@@ -3,6 +3,7 @@ use super::{ClassScore, Details, GroupScores, Measurement};
 use crate::prepare::Prepared;
 use anyhow::{Context, Result, ensure};
 use nalgebra::DMatrix;
+use serde::Serialize;
 use std::collections::BTreeMap;
 use std::io::Read;
 
@@ -114,25 +115,55 @@ fn ratio(n: usize, d: usize) -> f64 {
     if d == 0 { 0.0 } else { n as f64 / d as f64 }
 }
 
-fn class_scores(confusion: &[Vec<usize>]) -> Vec<ClassScore> {
+#[derive(Debug, Serialize)]
+pub struct ConfusionSummary {
+    pub rows: usize,
+    pub correct: usize,
+    pub accuracy: f64,
+    pub macro_f1: f64,
+    pub classes: Vec<ClassScore>,
+}
+
+/// Summarize counts with true classes on rows and predictions on columns.
+/// Class labels are one-based. Every class enters the macro average, and
+/// undefined per-class rates (zero denominator) are assigned zero.
+pub fn summarize_confusion(confusion: &[Vec<usize>]) -> Result<ConfusionSummary> {
+    ensure!(
+        confusion.iter().all(|row| row.len() == confusion.len()),
+        "expected square confusion matrix"
+    );
+    let rows = confusion
+        .iter()
+        .flatten()
+        .copied()
+        .try_fold(0usize, usize::checked_add)
+        .context("confusion matrix count overflow")?;
+    ensure!(
+        rows > 0 && rows <= usize::MAX / 2,
+        "invalid confusion matrix total"
+    );
     let mut classes = Vec::with_capacity(confusion.len());
+    let mut correct = 0;
     for (label, row) in confusion.iter().enumerate() {
         let tp = row[label];
+        correct += tp;
         let support = row.iter().sum();
         let predicted_count = confusion.iter().map(|r| r[label]).sum();
         classes.push(ClassScore {
-            label: label as u8 + 1,
+            label: label + 1,
             support,
             precision: ratio(tp, predicted_count),
             recall: ratio(tp, support),
             f1: ratio(2 * tp, support + predicted_count),
         });
     }
-    classes
-}
-
-fn macro_f1(classes: &[ClassScore]) -> f64 {
-    classes.iter().map(|c| c.f1).sum::<f64>() / classes.len() as f64
+    Ok(ConfusionSummary {
+        rows,
+        correct,
+        accuracy: ratio(correct, rows),
+        macro_f1: classes.iter().map(|c| c.f1).sum::<f64>() / classes.len() as f64,
+        classes,
+    })
 }
 
 fn evaluate(
@@ -149,12 +180,10 @@ fn evaluate(
     let empty = || vec![vec![0; k]; k];
     let mut confusion = empty();
     let mut grouped = BTreeMap::new();
-    let mut correct = 0;
     for ((&actual, &guess), &participant) in truth.iter().zip(predicted).zip(participants) {
         ensure!(actual < k && guess < k, "label outside confusion matrix");
         confusion[actual][guess] += 1;
         grouped.entry(participant).or_insert_with(empty)[actual][guess] += 1;
-        correct += usize::from(actual == guess);
     }
     let mut summary = GroupScores {
         count: grouped.len(),
@@ -163,24 +192,24 @@ fn evaluate(
         max: 0.,
     };
     for matrix in grouped.values() {
-        let classes = class_scores(matrix);
+        let participant = summarize_confusion(matrix)?;
         ensure!(
-            classes.iter().all(|c| c.support > 0),
+            participant.classes.iter().all(|c| c.support > 0),
             "participant missing an activity"
         );
-        let f1 = macro_f1(&classes);
+        let f1 = participant.macro_f1;
         summary.mean += f1;
         summary.min = summary.min.min(f1);
         summary.max = summary.max.max(f1);
     }
     summary.mean /= summary.count as f64;
-    let classes = class_scores(&confusion);
+    let pooled = summarize_confusion(&confusion)?;
     Ok(Measurement {
         model,
-        score: macro_f1(&classes),
+        score: pooled.macro_f1,
         details: Details::Multiclass {
-            accuracy: ratio(correct, truth.len()),
-            classes,
+            accuracy: pooled.accuracy,
+            classes: pooled.classes,
             confusion,
             participant_macro_f1: summary,
         },
@@ -218,6 +247,13 @@ pub(super) fn run(prepared: &Prepared) -> Result<Vec<Measurement>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn confusion_requires_complete_bounded_counts() {
+        assert!(summarize_confusion(&[vec![1, 2], vec![3]]).is_err());
+        assert!(summarize_confusion(&[vec![0]]).is_err());
+        assert!(summarize_confusion(&[vec![usize::MAX, 1], vec![0, 1]]).is_err());
+    }
 
     #[test]
     fn reports_macro_f1_not_accuracy_with_unpredicted_class() -> Result<()> {

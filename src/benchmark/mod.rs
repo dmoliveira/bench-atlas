@@ -4,6 +4,7 @@ mod classification;
 mod ratings;
 mod snapshot;
 
+pub use classification::{ConfusionSummary, summarize_confusion};
 pub use snapshot::check_snapshot;
 
 use crate::prepare::Prepared;
@@ -67,7 +68,7 @@ pub struct GroupScores {
 
 #[derive(Serialize, Debug)]
 pub struct ClassScore {
-    pub label: u8,
+    pub label: usize,
     pub support: usize,
     pub precision: f64,
     pub recall: f64,
