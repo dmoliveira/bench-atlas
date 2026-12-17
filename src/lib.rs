@@ -11,8 +11,11 @@
 pub mod benchmark;
 mod catalog;
 mod download;
+pub mod inventory;
 pub mod prepare;
 mod transfer;
 
-pub use catalog::{Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Research, Source};
+pub use catalog::{
+    Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Research, Source, Verification,
+};
 pub use download::{Cache, FileRecord, Plan, Receipt, State};
