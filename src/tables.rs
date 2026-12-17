@@ -155,11 +155,11 @@ impl Benchmark {
                 );
                 continue;
             }
-            match cache.prepare(id).and_then(|p| benchmark::run(&p)) {
+            match cache.benchmark(id) {
                 Ok(scores) => {
                     write_record(&output, &scores)?;
                     if self.check_snapshot {
-                        match benchmark::check_snapshot(&scores) {
+                        match scores.check_snapshot() {
                             Ok(delta) => {
                                 eprintln!("PASS {id}: snapshot matched · max |Δ| {delta:.3e}")
                             }
@@ -172,7 +172,27 @@ impl Benchmark {
                     }
                     if self.json {
                         println!("{}", serde_json::to_string(&scores)?);
-                    } else {
+                    } else if let benchmark::Report::Clustering(study) = scores {
+                        println!(
+                            "{id} · {} images · {} seeds × {} restarts · {}",
+                            study.rows,
+                            study.seeds,
+                            study.restarts,
+                            output.display()
+                        );
+                        for model in study.models {
+                            println!(
+                                "  {:12} mean ARI {:.8} · SD {:.8} · mean inertia {:.3}",
+                                model.model, model.score, model.population_sd, model.mean_inertia
+                            );
+                        }
+                        println!(
+                            "  k-means++ minus random: {:+.8} mean ARI · higher on {} of {} seeds",
+                            study.paired.mean_ari_difference,
+                            study.paired.plus_plus_higher_ari,
+                            study.seeds
+                        );
+                    } else if let benchmark::Report::Holdout(scores) = scores {
                         println!(
                             "{} · {} train / {} test · {}",
                             scores.id,

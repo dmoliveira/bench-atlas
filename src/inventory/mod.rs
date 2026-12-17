@@ -14,6 +14,7 @@ use std::fs::File;
 use std::io::{self, BufReader, Read};
 pub use text::{CleaningAudit, clean_newsgroup};
 pub(crate) use text::{blank, imdb_documents, news_documents};
+pub(crate) use vision::digit_rows;
 
 #[derive(Debug, Default, Serialize)]
 pub struct Partition {

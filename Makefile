@@ -38,8 +38,8 @@ help:
 	  '  read-split       Read the Bike training set with the Rust SDK' \
 	  '' \
 	  '🦀  Rust experiments (offline)' \
-	  '  benchmark        Fit baselines (ID=movies, har, news, imdb or all)' \
-	  '  reproduce        Also check the published splits and scores' \
+	  '  benchmark        Fit baselines (ID=movies, har, news, imdb, digits or all)' \
+	  '  reproduce        Check published partitions, diagnostics and scores' \
 	  '  audit            Rebuild evidence from cache (GROUP=all, p1–p5 or ID)' \
 	  '                   Optional DATA_DIR=data, REFERENCE_DIR=out for Mac parity' \
 	  '' \

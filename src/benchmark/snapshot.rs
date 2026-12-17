@@ -6,16 +6,20 @@ use serde_json::Value;
 /// Check all split hashes, models, counts and diagnostics. The platform and
 /// software version may differ. Return the largest absolute metric difference.
 pub fn check_snapshot(scores: &Scores) -> Result<f64> {
+    check(&scores.id, scores)
+}
+
+pub(super) fn check(id: &str, scores: &impl serde::Serialize) -> Result<f64> {
     let frozen: Vec<Value> = serde_json::from_str(include_str!("../../docs/rust-results.json"))?;
     let expected = frozen
         .iter()
-        .find(|s| s["id"] == scores.id)
-        .with_context(|| format!("missing benchmark snapshot for {}", scores.id))?;
+        .find(|s| s["id"] == id)
+        .with_context(|| format!("missing benchmark snapshot for {id}"))?;
     let mut actual = serde_json::to_value(scores)?;
     for field in ["platform", "version"] {
         actual[field] = expected[field].clone();
     }
-    compare(&actual, expected, &scores.id)
+    compare(&actual, expected, id)
 }
 
 // The comparison includes every field, including optional group hashes and
