@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1804.03209","creator":{"@type":"Organization","name":"Pete Warden and contributors · TensorFlow Datasets edition"},"description":"Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Use the TensorFlow Datasets split and its label mapping.","image":"https://dmoliveira.github.io/bench-atlas/datasets/speech/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.tensorflow.org/datasets/catalog/speech_commands","keywords":["Audio","Keyword spotting","Speech Commands","machine learning benchmark"],"name":"Speech Commands","url":"https://dmoliveira.github.io/bench-atlas/datasets/speech/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1804.03209","creator":{"@type":"Organization","name":"Pete Warden and contributors · TensorFlow Datasets edition"},"description":"Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Use the TensorFlow Datasets split and its label mapping.","distribution":[{"@type":"DataDownload","contentSize":"112563277 bytes","contentUrl":"https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz","name":"speech_commands_test_set_v0.02.tar.gz"},{"@type":"DataDownload","contentSize":"2428923189 bytes","contentUrl":"https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz","name":"speech_commands_v0.02.tar.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/speech/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.tensorflow.org/datasets/catalog/speech_commands","keywords":["Audio","Keyword spotting","Speech Commands","machine learning benchmark"],"name":"Speech Commands","url":"https://dmoliveira.github.io/bench-atlas/datasets/speech/","version":"speech-commands-v0.02"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Audio / Keyword spotting</div>
       <h1>Speech Commands</h1>
-      <div class="pills"><span>100,503 TFDS examples</span><span>Accuracy ↑</span><span>Hard</span></div>
+      <div class="pills"><span>100,503 TFDS examples</span><span>Accuracy ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,18 +51,28 @@
 <tr><td>Structure</td><td>12 TFDS labels including silence and unknown</td></tr>
 <tr><td>Split</td><td>85,511 train / 10,102 validation / 4,890 test</td></tr>
 <tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
-<p>This adapter differs from the original 35-word archive. Keep their scores separate.</p>
+<p>The two raw archives need the TFDS transformation to produce the reported 12-label task. Keep its scores separate from those for the 35-word task.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Use the TensorFlow Datasets split and its label mapping.</p>
 <p>Keep speaker partitions and the TFDS class mapping. Generate augmented variants only after splitting. For streaming deployment add false activations per hour and detection latency to isolated-clip accuracy.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Log-mel + CNN. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Optional Python package</strong> · 2.37 GiB transfer, 8.17 GiB prepared. Review the <a href="https://www.tensorflow.org/datasets/catalog/speech_commands">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install tensorflow tensorflow-datasets &amp;&amp; python -c "import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)"
+<p><a href="https://www.tensorflow.org/datasets/catalog/speech_commands">TensorFlow · Speech Commands v0.02 · terms and attribution</a> · 2.54 GB before extraction. Revision: <code>speech-commands-v0.02</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=speech
+make download ID=speech MAX_MIB=2424
+make verify ID=speech
 </code></pre>
+<p>Cache directory: <code>data/raw/speech/speech-commands-v0.02/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz">speech_commands_test_set_v0.02.tar.gz</a> · 112563277 bytes · SHA-256 <code>cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df</code></li>
+<li><a href="https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz">speech_commands_v0.02.tar.gz</a> · 2428923189 bytes · SHA-256 <code>af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58</code></li>
+</ul>
+<p><strong>Integrity check:</strong> Both compressed archives are pinned to TensorFlow Datasets. The TFDS 12-label transformation is a separate preparation step. <a href="https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1804.03209">Warden · Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition</a></li>

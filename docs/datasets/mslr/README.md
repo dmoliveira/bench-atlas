@@ -33,15 +33,15 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Microsoft • manual** · ≈1.2 GB. Review the [provider's access conditions](https://www.microsoft.com/en-us/research/project/mslr/) before following this recipe.
+**Microsoft • licensed download** · ≈1.2 GB. Review the [Microsoft agreement and file list](https://www.microsoft.com/en-us/research/project/mslr/). Once authorised, set `MSLR_WEB10K_URL` locally to a direct OneDrive download link or save the original ZIP to `data/mslr/MSLR-WEB10K.zip`.
 
-```text
-After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.
+```sh
+make access GROUP=mslr
 make download ID=mslr MAX_MIB=1536
 make verify ID=mslr
 ```
 
-The importer checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
+The downloader checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
 
 ## 📚 Sources and related work
 

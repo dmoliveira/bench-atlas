@@ -231,7 +231,9 @@ No local reference score is published for this workload. External numbers, where
 ## 📦 Access and preparation
 {% if d.native %}
 {% set size = d.native.files|total_bytes %}
-[{{ d.native.provider }} · terms and attribution]({{ d.native.terms }}) · {{ size|bytes }} before extraction. Revision: `{{ d.native.revision }}`.
+[{{ d.native.provider }} · terms and attribution]({{ d.native.terms }}) · {{ size|bytes }} before extraction. Revision: `{{ d.native.revision }}`.{% if d.download.status == 'registry pin' %}
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.{% endif %}
 
 From the repository root with Rust and Make:
 
@@ -294,14 +296,13 @@ The labelled CSV splits and score are written to `out/{{ d.id }}/`.
 
 The Rust downloader keeps the original ZIP in `data/raw/{{ d.id }}/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/{{ d.id }}/{{ d.download.competition }}.zip` before running `make download ID={{ d.id }}`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
 {% else %}
-**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [provider's access conditions]({{ d.source }}) before following this recipe.
+**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [Microsoft agreement and file list]({{ d.source }}). Once authorised, set `MSLR_WEB10K_URL` locally to a direct OneDrive download link or save the original ZIP to `data/mslr/MSLR-WEB10K.zip`.
 
-```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
+```sh
 {{ d.download.command }}
-```{% if d.id == 'mslr' %}
+```
 
-The importer checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
-{%- endif %}
+The downloader checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
 {% endif %}
 ## 📚 Sources and related work
 

@@ -17,7 +17,7 @@ Retrieve nearest neighbours of image descriptors in a million-vector base. The H
 | Structure | 128 dimensions |
 | Split | 1M base / 10,000 queries |
 | Primary metric | Recall@10 ↑ · higher is better |
-| Source evidence | Header checked |
+| Source evidence | Measured |
 
 Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.
 
@@ -33,12 +33,22 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Direct download** · 525.13 MB. Review the [provider's access conditions](https://ann-benchmarks.com/) before following this recipe.
+
+[ANN-Benchmarks · SIFT1M · terms and attribution](https://ann-benchmarks.com/) · 525.13 MB before extraction. Revision: `sift-128-euclidean`.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data/sift
-curl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'
+make plan ID=sift
+make download ID=sift MAX_MIB=501
+make verify ID=sift
 ```
+
+Cache directory: `data/raw/sift/sift-128-euclidean/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [sift-128-euclidean.hdf5](https://ann-benchmarks.com/sift-128-euclidean.hdf5) · 525128288 bytes · SHA-256 `dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984`
+
+
 
 ## 📚 Sources and related work
 

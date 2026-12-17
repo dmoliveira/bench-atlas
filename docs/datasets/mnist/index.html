@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.openml.org/d/554","creator":{"@type":"Organization","name":"Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition"},"description":"Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. Fit PCA and clustering on training only. Use labels solely for scoring.","image":"https://dmoliveira.github.io/bench-atlas/datasets/mnist/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/554","keywords":["Vision","Dimensionality reduction","MNIST","machine learning benchmark"],"name":"MNIST","url":"https://dmoliveira.github.io/bench-atlas/datasets/mnist/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.openml.org/d/554","creator":{"@type":"Organization","name":"Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition"},"description":"Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. Fit PCA and clustering on training only. Use labels solely for scoring.","distribution":[{"@type":"DataDownload","contentSize":"127888265 bytes","contentUrl":"https://openml.org/data/v1/download/52667/mnist_784.arff","name":"mnist_784.arff"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/mnist/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/554","keywords":["Vision","Dimensionality reduction","MNIST","machine learning benchmark"],"name":"MNIST","url":"https://dmoliveira.github.io/bench-atlas/datasets/mnist/","version":"openml-554-v1"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Vision / Dimensionality reduction</div>
       <h1>MNIST</h1>
-      <div class="pills"><span>70,000</span><span>ARI ↑</span><span>Medium</span></div>
+      <div class="pills"><span>70,000</span><span>ARI ↑</span><span>Medium</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>784 pixels, ten digits</td></tr>
 <tr><td>Split</td><td>First 60,000 train / last 10,000 test</td></tr>
 <tr><td>Primary metric</td><td>ARI ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>Compare cluster assignments with and without PCA. Record reconstruction error and runtime.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,17 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> PCA + K-means. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>scikit-learn</strong> · Cache dependent. Review the <a href="https://www.openml.org/d/554">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)"
+<p><a href="https://www.openml.org/d/554">OpenML · dataset 554 · terms and attribution</a> · 127.89 MB before extraction. Revision: <code>openml-554-v1</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=mnist
+make download ID=mnist
+make verify ID=mnist
 </code></pre>
+<p>Cache directory: <code>data/raw/mnist/openml-554-v1/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://openml.org/data/v1/download/52667/mnist_784.arff">mnist_784.arff</a> · 127888265 bytes · SHA-256 <code>418c0a60d2b4abc95db2e2bbf676f3af93ddaf18f79ba3f640624ab57007fb4b</code></li>
+</ul>
+<p><strong>Integrity check:</strong> ARFF file 52667 matched the OpenML MD5 (0298d579eb1b86163de7723944c7e495) and contained 70,000 data rows. <a href="https://www.openml.org/api/v1/json/data/554">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.openml.org/d/554">MNIST · OpenML data record 554</a></li>

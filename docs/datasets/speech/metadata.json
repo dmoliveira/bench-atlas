@@ -14,21 +14,42 @@
     "phase": "P5",
     "split": "85,511 train / 10,102 validation / 4,890 test",
     "shape": "12 TFDS labels including silence and unknown",
-    "stat": "This adapter differs from the original 35-word archive. Keep their scores separate.",
+    "stat": "The two raw archives need the TFDS transformation to produce the reported 12-label task. Keep its scores separate from those for the 35-word task.",
     "transfer": "2.37 GiB transfer, 8.17 GiB prepared",
-    "access": "Optional Python package",
-    "command": "python -m pip install tensorflow tensorflow-datasets && python -c \"import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)\"",
-    "evidence": "Published",
+    "access": "Direct download",
+    "command": "make download ID=speech MAX_MIB=2424\nmake verify ID=speech",
+    "evidence": "File manifest checked",
     "reference": "https://www.tensorflow.org/datasets/catalog/speech_commands",
     "links": [
       "https://arxiv.org/abs/1804.03209"
     ],
     "baseline": "Log-mel + CNN",
-    "status": "acquisition recipe",
-    "mode": "special"
+    "status": "registry pin",
+    "bytes": 2541486466,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "TensorFlow · Speech Commands v0.02",
+    "revision": "speech-commands-v0.02",
+    "terms": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv",
+      "note": "Both compressed archives are pinned to TensorFlow Datasets. The TFDS 12-label transformation is a separate preparation step."
+    },
+    "files": {
+      "speech_commands_test_set_v0.02.tar.gz": {
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz",
+        "bytes": 112563277,
+        "sha256": "cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df"
+      },
+      "speech_commands_v0.02.tar.gz": {
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+        "bytes": 2428923189,
+        "sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58"
+      }
+    }
+  },
   "research": {
     "steward": "Pete Warden and contributors · TensorFlow Datasets edition",
     "overview": "Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands.",

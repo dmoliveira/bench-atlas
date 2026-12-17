@@ -13,7 +13,9 @@
 - Added a [requirements audit](AUDIT.md), `make audit` for offline verification and `Prepared::verify_saved` for checking existing exports without writing them.
 - Added [Digits clustering](BENCHMARKS.md#digits-clustering) with two initialisations, 30 paired seeds and 240 partitions checked against scikit-learn.
 - Browse 50 illustrated reports on [six subject islands](https://dmoliveira.github.io/bench-atlas/) and a [printable field map](https://dmoliveira.github.io/bench-atlas/field-map.svg). Prepared reports show the measured train/test split.
-- Added ranked access checks, authenticated Rust downloads for eight Kaggle competitions and a checked import for Microsoft's original MSLR-WEB10K archive. `make download-all` reports incomplete batches.
+- Added ranked access checks, authenticated Rust downloads for eight Kaggle competitions and licensed OneDrive or ZIP import for Microsoft WEB10K. [Account setup](START_HERE.md#kaggle-competitions) · [Environment template](.env.example).
+- Pinned 59 files across all 41 public workloads. Verified 43 complete files on disk for 35 workloads. The six remaining public releases have published checksums and live probes. Filter the catalogue by verification status.
+- `make access` estimates missing bytes on the selected cache volume. `make download-all` tries every rank in order and reports incomplete batches. `make verify ID=all` checks all 50 offline.
 
 # v0.3.0 · Verified dataset acquisition
 

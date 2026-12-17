@@ -1,17 +1,17 @@
 {
   "distribution": null,
-  "evidence": "Header checked",
+  "evidence": "Measured",
   "id": "amazon",
   "linux_reference": null,
   "macos_reproduction": null,
   "metric": "NDCG@10 ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 94441517,
   "protocol": "Start with one category and freeze time cut-offs and candidate sets.",
   "repeated_rows": null,
   "size": "571M+ reviews",
   "source": "https://amazon-reviews-2023.github.io/",
   "split": "Choose temporal splits by category",
-  "statistics": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
+  "statistics": "Full release spans May 1996 to September 2023. The selected All_Beauty subset has 701,528 JSON lines.",
   "structure": "571.54M reviews across 33 categories"
 }

@@ -17,9 +17,9 @@ Separate simulated particle-physics signal events from background using measured
 | Structure | 28 predictors plus label |
 | Split | 10,500,000 train / 500,000 test |
 | Primary metric | ROC-AUC ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
-21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.
+21 low-level and 7 derived features. Download the original gzip CSV directly and stream batches in source order.
 
 ## 🔬 How to evaluate
 
@@ -33,12 +33,26 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Direct download** · ≈2.6 GB. Review the [provider's access conditions](https://archive.ics.uci.edu/dataset/280/higgs) before following this recipe.
+
+[UCI Machine Learning Repository · terms and attribution](https://archive.ics.uci.edu/dataset/280/higgs) · 2.82 GB before extraction. Revision: `uci-280-csv-gz`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data/higgs
-curl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/public/280/higgs.zip'
+make plan ID=higgs
+make download ID=higgs MAX_MIB=2686
+make verify ID=higgs
 ```
+
+Cache directory: `data/raw/higgs/uci-280-csv-gz/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [HIGGS.csv.gz](https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz) · 2816407858 bytes · SHA-256 `ea302c18164d4e3d916a1e2e83a9a8d07069fa6ebc7771e4c0540d54e593b698`
+
+**Integrity check:** TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest. [Verification source](https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt).
+
+
 
 ## 📚 Sources and related work
 

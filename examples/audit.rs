@@ -134,11 +134,43 @@ fn main() -> Result<()> {
     let cache = Cache::new(args.data_dir)?;
     let selected = cache.catalog().select(&args.selection)?;
     let mut totals = Totals::default();
-    let mut skipped = Vec::new();
+    let mut missing_external = Vec::new();
+    let mut local = 0;
     let mut failed = 0;
     for d in &selected {
         if d.native.is_none() {
-            skipped.push(d.info.id.as_str());
+            let id = &d.info.id;
+            // Private archives have no reference data in the repository.
+            // Check existing receipts, or require them for a direct request.
+            if selected.len() == 1
+                || args.selection == "kaggle"
+                || cache.raw_directory(id)?.try_exists()?
+            {
+                match cache.verify(id) {
+                    Ok(r) => {
+                        local += 1;
+                        println!(
+                            "PASS {id:12} {} B · local SHA-256 receipt",
+                            r.files[0].bytes
+                        );
+                    }
+                    Err(e) => {
+                        failed += 1;
+                        eprintln!("FAIL {id}: {e:#}");
+                    }
+                }
+            } else {
+                missing_external.push(id.as_str());
+            }
+            continue;
+        }
+        // Registry pins can cover very large releases whose complete bytes
+        // have not been audited locally. Published full runs remain required.
+        if d.download.status == "registry pin"
+            && selected.len() > 1
+            && !cache.raw_directory(&d.info.id)?.try_exists()?
+        {
+            missing_external.push(d.info.id.as_str());
             continue;
         }
         if let Err(e) = check(&cache, d, args.reference_dir.as_deref(), &mut totals) {
@@ -146,12 +178,20 @@ fn main() -> Result<()> {
             eprintln!("FAIL {}: {e:#}", d.info.id);
         }
     }
-    let pinned = selected.len() - skipped.len();
-    if !skipped.is_empty() {
-        println!("No native pin ({}): {}", skipped.len(), skipped.join(", "));
+    let checked = selected.len() - missing_external.len();
+    if !missing_external.is_empty() {
+        println!(
+            "No published full run or local cache ({}): {}",
+            missing_external.len(),
+            missing_external.join(", ")
+        );
     }
-    ensure!(pinned > 0, "no pinned source in this selection");
-    ensure!(failed == 0, "{failed} of {pinned} pinned workloads failed");
+    ensure!(checked > 0, "no available source in this selection");
+    ensure!(failed == 0, "{failed} of {checked} workload checks failed");
+    if local > 0 {
+        println!("Local receipts checked separately: {local}");
+    }
+    let pinned = checked - local;
     println!(
         "Verified workloads: {pinned} · files: {} · bytes: {}",
         totals.files, totals.bytes

@@ -1,17 +1,17 @@
 {
   "distribution": null,
-  "evidence": "Published",
+  "evidence": "File manifest checked",
   "id": "higgs",
   "linux_reference": null,
   "macos_reproduction": null,
   "metric": "ROC-AUC ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 2816407858,
   "protocol": "Reserve the last 500k observations as in the source study.",
   "repeated_rows": null,
   "size": "11M rows",
   "source": "https://archive.ics.uci.edu/dataset/280/higgs",
   "split": "10,500,000 train / 500,000 test",
-  "statistics": "21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.",
+  "statistics": "21 low-level and 7 derived features. Download the original gzip CSV directly and stream batches in source order.",
   "structure": "28 predictors plus label"
 }

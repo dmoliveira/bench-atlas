@@ -675,7 +675,7 @@
         "shape": "79 predictors plus Id and SalePrice",
         "split": "1,460 labelled / 1,459 blind",
         "stat": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
-        "status": "fixture only",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "ames",
@@ -714,7 +714,7 @@
         "shape": "122 columns in application_train.csv",
         "split": "307,511 labelled / 48,744 blind",
         "stat": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "credit",
@@ -754,7 +754,7 @@
         "shape": "1,115 stores, daily sales",
         "split": "1,017,209 train / 41,088 blind",
         "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "rossmann",
@@ -779,9 +779,9 @@
       "difficulty": "Hard",
       "domain": "Search",
       "download": {
-        "access": "Microsoft • manual",
+        "access": "Microsoft • licensed download",
         "baseline": "LambdaMART",
-        "command": "After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr",
+        "command": "make access GROUP=mslr\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr",
         "evidence": "Published",
         "links": [
           "https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank"
@@ -792,7 +792,7 @@
         "shape": "136 features per query–URL pair",
         "split": "Five folds with train / validation / test",
         "stat": "1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.",
-        "status": "acquisition recipe",
+        "status": "licensed ZIP required",
         "transfer": "≈1.2 GB"
       },
       "id": "mslr",
@@ -831,7 +831,7 @@
         "shape": "394 train transaction columns",
         "split": "590,540 train / 506,691 blind",
         "stat": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "ieee",
@@ -934,7 +934,7 @@
         "shape": "200 numerical predictors",
         "split": "200,000 labelled / 200,000 blind",
         "stat": "202 training columns including ID_code and target. Exclude ID_code from features.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "santander",
@@ -973,7 +973,7 @@
         "shape": "57 features plus id and target",
         "split": "595,212 labelled / 892,816 blind",
         "stat": "Binary claim outcome. Review the -1 missing-value code before encoding.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "porto",
@@ -1241,8 +1241,9 @@
       "download": {
         "access": "Direct download",
         "baseline": "Histogram boosting",
-        "command": "mkdir -p data/higgs\ncurl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/public/280/higgs.zip'",
-        "evidence": "Published",
+        "bytes": 2816407858,
+        "command": "make download ID=higgs MAX_MIB=2686\nmake verify ID=higgs",
+        "evidence": "File manifest checked",
         "links": [
           "https://arxiv.org/abs/1402.4735"
         ],
@@ -1251,14 +1252,29 @@
         "reference": "https://archive.ics.uci.edu/dataset/280/higgs",
         "shape": "28 predictors plus label",
         "split": "10,500,000 train / 500,000 test",
-        "stat": "21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.",
-        "status": "acquisition recipe",
-        "transfer": "≈2.6 GB"
+        "stat": "21 low-level and 7 derived features. Download the original gzip CSV directly and stream batches in source order.",
+        "status": "registry pin",
+        "transfer": "2.82 GB"
       },
       "id": "higgs",
       "metric": "ROC-AUC ↑",
       "name": "HIGGS",
-      "native": null,
+      "native": {
+        "files": {
+          "HIGGS.csv.gz": {
+            "bytes": 2816407858,
+            "sha256": "ea302c18164d4e3d916a1e2e83a9a8d07069fa6ebc7771e4c0540d54e593b698",
+            "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-280-csv-gz",
+        "terms": "https://archive.ics.uci.edu/dataset/280/higgs",
+        "verification": {
+          "note": "TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest.",
+          "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt"
+        }
+      },
       "phase": "P3",
       "protocol": "Reserve the last 500k observations as in the source study.",
       "research": {
@@ -1292,7 +1308,7 @@
         "shape": "3,049 products × 10 stores",
         "split": "1,913 days + 28 validation + 28 evaluation",
         "stat": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "m5",
@@ -1333,7 +1349,7 @@
         "shape": "1,855,603 training items",
         "split": "12,899,779 train / 1,671,803 test sessions",
         "stat": "216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.",
-        "status": "acquisition recipe",
+        "status": "competition access required",
         "transfer": "Check live file list"
       },
       "id": "otto",
@@ -1571,7 +1587,8 @@
       "download": {
         "access": "RelBench v3",
         "baseline": "Point-in-time features + GBDT",
-        "command": "python -m pip install 'relbench>=3,<4'\npython -c \"import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})\"",
+        "bytes": 7459708913,
+        "command": "make download ID=rel MAX_MIB=7115\nmake verify ID=rel",
         "evidence": "File manifest checked",
         "links": [
           "https://arxiv.org/abs/2407.20060",
@@ -1583,13 +1600,63 @@
         "shape": "3 tables, about 15M rows in total",
         "split": "Task-specific temporal tables",
         "stat": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
-        "status": "acquisition recipe",
+        "status": "registry pin",
         "transfer": "7.44 GB database + 24.68 MB churn"
       },
       "id": "rel",
       "metric": "ROC-AUC ↑",
       "name": "RelBench Amazon",
-      "native": null,
+      "native": {
+        "files": {
+          "db-customer.parquet": {
+            "bytes": 27098530,
+            "sha256": "b45076392619a3e68c8fe32b0b1b71f11d20b4ba9bf496b0226937fe962a333c",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet"
+          },
+          "db-product.parquet": {
+            "bytes": 206232478,
+            "sha256": "5420ce6202d2e3488985b40d83e11b14992cb20462a8e2deadc3a89c0aa95141",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet"
+          },
+          "db-review.parquet": {
+            "bytes": 7201695122,
+            "sha256": "47babb4b585bd81d784b39321d06bfd9fdc9083fba56c2580fe6ca15f93c5f92",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet"
+          },
+          "manifest.yaml": {
+            "bytes": 474,
+            "sha256": "979c14e9af28ae804bcabdd690b4929145a46e9f940ab556626bedb3581a192f",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml"
+          },
+          "user-churn-manifest.yaml": {
+            "bytes": 970,
+            "sha256": "850ec709b6ff80523ce7c05d60e03545b57f00db15e3d3c4d17b8a595b099e7b",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml"
+          },
+          "user-churn-test.parquet": {
+            "bytes": 1738967,
+            "sha256": "a7d86fe285525dddc44289d4f49bc9001a60e34c390ee92a3573bf0753bc6f5e",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet"
+          },
+          "user-churn-train.parquet": {
+            "bytes": 20962875,
+            "sha256": "5c36bdc532cf4abe63a9ce037d45f272996e6c908ecf7c471b1ba841785eae7c",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet"
+          },
+          "user-churn-val.parquet": {
+            "bytes": 1979497,
+            "sha256": "e311618033a8107d6b372c1be31c6354071aba3ed24eefabd1bdaec45fb8f842",
+            "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet"
+          }
+        },
+        "provider": "Stanford STAR Lab · RelBench",
+        "revision": "rel-amazon-21d7284-user-churn",
+        "terms": "https://huggingface.co/datasets/stanford-star/relbench-v1",
+        "verification": {
+          "note": "The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task.",
+          "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon"
+        }
+      },
       "phase": "P3",
       "protocol": "Begin with user churn and enforce point-in-time joins.",
       "research": {
@@ -1610,8 +1677,9 @@
       "download": {
         "access": "Direct download",
         "baseline": "Popularity, item similarity",
-        "command": "mkdir -p data/amazon\ncurl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'",
-        "evidence": "Header checked",
+        "bytes": 94441517,
+        "command": "make download ID=amazon\nmake verify ID=amazon",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2403.03952",
           "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
@@ -1621,14 +1689,25 @@
         "reference": "https://amazon-reviews-2023.github.io/",
         "shape": "571.54M reviews across 33 categories",
         "split": "Choose temporal splits by category",
-        "stat": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
-        "status": "acquisition recipe",
+        "stat": "Full release spans May 1996 to September 2023. The selected All_Beauty subset has 701,528 JSON lines.",
+        "status": "verified download",
         "transfer": "94.44 MB subset"
       },
       "id": "amazon",
       "metric": "NDCG@10 ↑",
       "name": "Amazon Reviews 2023",
-      "native": null,
+      "native": {
+        "files": {
+          "All_Beauty.jsonl.gz": {
+            "bytes": 94441517,
+            "sha256": "ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349",
+            "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz"
+          }
+        },
+        "provider": "McAuley Lab · UC San Diego",
+        "revision": "amazon-2023-all-beauty",
+        "terms": "https://amazon-reviews-2023.github.io/"
+      },
       "phase": "P3",
       "protocol": "Start with one category and freeze time cut-offs and candidate sets.",
       "research": {
@@ -1649,8 +1728,9 @@
       "download": {
         "access": "WILDS v1.0 data",
         "baseline": "DenseNet121",
-        "command": "python -m pip install wilds\npython -c \"from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))\"",
-        "evidence": "Published",
+        "bytes": 10658894493,
+        "command": "make download ID=cam MAX_MIB=10166\nmake verify ID=cam",
+        "evidence": "File manifest checked",
         "links": [
           "https://arxiv.org/abs/2012.07421",
           "https://github.com/p-lambda/wilds",
@@ -1662,13 +1742,28 @@
         "shape": "455,954 patches of 96 × 96 pixels",
         "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
         "stat": "Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.",
-        "status": "acquisition recipe",
+        "status": "registry pin",
         "transfer": "≈10.66 GB"
       },
       "id": "cam",
       "metric": "OOD accuracy ↑",
       "name": "Camelyon17",
-      "native": null,
+      "native": {
+        "files": {
+          "camelyon17_v1.0.tar.gz": {
+            "bytes": 10658894493,
+            "sha256": "9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0",
+            "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz"
+          }
+        },
+        "provider": "WILDS · Camelyon17",
+        "revision": "wilds-labeled-v1.0",
+        "terms": "https://huggingface.co/datasets/pangwei/wilds-camelyon17",
+        "verification": {
+          "note": "The WILDS data loader, checksum file and Hugging Face metadata identify this labelled archive. The separate unlabelled release is excluded.",
+          "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS"
+        }
+      },
       "phase": "P3",
       "protocol": "Evaluate on held-out hospitals. Declare pretraining.",
       "research": {
@@ -1687,27 +1782,68 @@
       "difficulty": "Hard",
       "domain": "News",
       "download": {
-        "access": "scikit-learn",
+        "access": "Figshare",
         "baseline": "One-vs-rest SGD",
-        "command": "python -c \"from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)\"",
-        "evidence": "Published",
+        "bytes": 655067582,
+        "command": "make download ID=rcv1 MAX_MIB=625\nmake verify ID=rcv1",
+        "evidence": "File manifest checked",
         "links": [
           "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
         ],
-        "mode": "sklearn",
+        "mode": "direct",
         "phase": "P4",
         "rank": 31,
         "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
         "shape": "47,236 sparse predictors, 103 topics",
         "split": "23,149 train / 781,265 test",
         "stat": "One document may have multiple labels. Add macro-F1 for rare topics.",
-        "status": "acquisition recipe",
-        "transfer": "Cache dependent"
+        "status": "verified download",
+        "transfer": "655.07 MB"
       },
       "id": "rcv1",
       "metric": "Micro-F1 ↑",
       "name": "RCV1-v2",
-      "native": null,
+      "native": {
+        "files": {
+          "lyrl2004_vectors_test_pt0.dat.gz": {
+            "bytes": 159714548,
+            "sha256": "ed40f7e418d10484091b059703eeb95ae3199fe042891dcec4be6696b9968374",
+            "url": "https://ndownloader.figshare.com/files/5976069"
+          },
+          "lyrl2004_vectors_test_pt1.dat.gz": {
+            "bytes": 161711007,
+            "sha256": "87700668ae45d45d5ca1ef6ae9bd81ab0f5ec88cc95dcef9ae7838f727a13aa6",
+            "url": "https://ndownloader.figshare.com/files/5976066"
+          },
+          "lyrl2004_vectors_test_pt2.dat.gz": {
+            "bytes": 158418861,
+            "sha256": "48143ac703cbe33299f7ae9f4995db49a258690f60e5debbff8995c34841c7f5",
+            "url": "https://ndownloader.figshare.com/files/5976063"
+          },
+          "lyrl2004_vectors_test_pt3.dat.gz": {
+            "bytes": 149356640,
+            "sha256": "dfcb0d658311481523c6e6ca0c3f5a3e1d3d12cde5d7a8ce629a9006ec7dbb39",
+            "url": "https://ndownloader.figshare.com/files/5976060"
+          },
+          "lyrl2004_vectors_train.dat.gz": {
+            "bytes": 18594396,
+            "sha256": "5468f656d0ba7a83afc7ad44841cf9a53048a5c083eedc005dcdb5cc768924ae",
+            "url": "https://ndownloader.figshare.com/files/5976057"
+          },
+          "rcv1v2.topics.qrels.gz": {
+            "bytes": 7272130,
+            "sha256": "2a98e5e5d8b770bded93afc8930d88299474317fe14181aee1466cc754d0d1c1",
+            "url": "https://ndownloader.figshare.com/files/5976048"
+          }
+        },
+        "provider": "Reuters RCV1-v2 · scikit-learn Figshare mirror",
+        "revision": "rcv1-v2-lyrl2004",
+        "terms": "https://jmlr.org/papers/v5/lewis04a.html",
+        "verification": {
+          "note": "All six Figshare IDs and compressed-file SHA-256 values follow scikit-learn 1.8.0. Merge by document ID, preserving the LYRL2004 split.",
+          "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_rcv1.py"
+        }
+      },
       "phase": "P4",
       "protocol": "Tune thresholds on training folds. Never densify.",
       "research": {
@@ -1780,8 +1916,9 @@
       "download": {
         "access": "Direct download",
         "baseline": "Exact kNN vs HNSW",
-        "command": "mkdir -p data/sift\ncurl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'",
-        "evidence": "Header checked",
+        "bytes": 525128288,
+        "command": "make download ID=sift MAX_MIB=501\nmake verify ID=sift",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/1807.05614",
           "https://github.com/erikbern/ann-benchmarks"
@@ -1793,13 +1930,24 @@
         "shape": "128 dimensions",
         "split": "1M base / 10,000 queries",
         "stat": "Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "525.13 MB"
       },
       "id": "sift",
       "metric": "Recall@10 ↑",
       "name": "SIFT1M",
-      "native": null,
+      "native": {
+        "files": {
+          "sift-128-euclidean.hdf5": {
+            "bytes": 525128288,
+            "sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984",
+            "url": "https://ann-benchmarks.com/sift-128-euclidean.hdf5"
+          }
+        },
+        "provider": "ANN-Benchmarks · SIFT1M",
+        "revision": "sift-128-euclidean",
+        "terms": "https://ann-benchmarks.com/"
+      },
       "phase": "P4",
       "protocol": "Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.",
       "research": {
@@ -1818,27 +1966,43 @@
       "difficulty": "Medium",
       "domain": "Australian energy",
       "download": {
-        "access": "scikit-learn",
+        "access": "OpenML",
         "baseline": "Persistence, incremental SGD",
-        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)\"",
-        "evidence": "File manifest checked",
+        "bytes": 3092013,
+        "command": "make download ID=electricity\nmake verify ID=electricity",
+        "evidence": "Measured",
         "links": [
           "https://github.com/online-ml/river"
         ],
-        "mode": "sklearn",
+        "mode": "direct",
         "phase": "P4",
         "rank": 34,
         "reference": "https://www.openml.org/d/151",
         "shape": "8 inputs and binary price movement",
         "split": "Proposed 1,000 warm-up / 44,312 streamed",
         "stat": "NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.",
-        "status": "acquisition recipe",
-        "transfer": "Cache dependent"
+        "status": "verified download",
+        "transfer": "3.09 MB"
       },
       "id": "electricity",
       "metric": "Rolling accuracy ↑",
       "name": "Electricity",
-      "native": null,
+      "native": {
+        "files": {
+          "electricity.arff": {
+            "bytes": 3092013,
+            "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2",
+            "url": "https://openml.org/data/v1/download/2419/electricity.arff"
+          }
+        },
+        "provider": "OpenML · dataset 151",
+        "revision": "openml-151-v1",
+        "terms": "https://www.openml.org/d/151",
+        "verification": {
+          "note": "ARFF file 2419 matched the OpenML MD5 (8ca97867d960ae029ae3a9ac2c923d34) and contained 45,312 data rows.",
+          "url": "https://www.openml.org/api/v1/json/data/151"
+        }
+      },
       "phase": "P4",
       "protocol": "Preserve row order. Predict before updating each time.",
       "research": {
@@ -1911,8 +2075,9 @@
       "download": {
         "access": "Direct download",
         "baseline": "Exact cosine vs HNSW",
-        "command": "mkdir -p data/glove\ncurl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'",
-        "evidence": "Header checked",
+        "bytes": 485413888,
+        "command": "make download ID=glove MAX_MIB=463\nmake verify ID=glove",
+        "evidence": "Measured",
         "links": [
           "https://aclanthology.org/D14-1162/",
           "https://github.com/erikbern/ann-benchmarks"
@@ -1924,13 +2089,24 @@
         "shape": "100 dimensions",
         "split": "1,183,514 base / 10,000 queries",
         "stat": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "485.41 MB"
       },
       "id": "glove",
       "metric": "Recall@10 ↑",
       "name": "GloVe-100",
-      "native": null,
+      "native": {
+        "files": {
+          "glove-100-angular.hdf5": {
+            "bytes": 485413888,
+            "sha256": "544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4",
+            "url": "https://ann-benchmarks.com/glove-100-angular.hdf5"
+          }
+        },
+        "provider": "ANN-Benchmarks · GloVe-100",
+        "revision": "glove-100-angular",
+        "terms": "https://ann-benchmarks.com/"
+      },
       "phase": "P4",
       "protocol": "Use angular distance and supplied ground truth. Record QPS and build time.",
       "research": {
@@ -2002,27 +2178,39 @@
       "difficulty": "Medium",
       "domain": "Health",
       "download": {
-        "access": "Optional Python package",
+        "access": "GitHub",
         "baseline": "Cox proportional hazards",
-        "command": "python -m pip install scikit-survival && python -c \"from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)\"",
-        "evidence": "Published",
+        "bytes": 5260,
+        "command": "make download ID=veterans\nmake verify ID=veterans",
+        "evidence": "Measured",
         "links": [
           "https://github.com/sebp/scikit-survival"
         ],
-        "mode": "special",
+        "mode": "direct",
         "phase": "P4",
         "rank": 38,
         "reference": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
         "shape": "6 features, event flag and time",
         "split": "Proposed 5 folds stratified by event",
         "stat": "128 observed events, 9 censored. Small-sample software test only.",
-        "status": "acquisition recipe",
-        "transfer": "Bundled with scikit-survival"
+        "status": "verified download",
+        "transfer": "5.26 kB"
       },
       "id": "veterans",
       "metric": "C-index ↑",
       "name": "Veterans Lung Cancer",
-      "native": null,
+      "native": {
+        "files": {
+          "veteran.arff": {
+            "bytes": 5260,
+            "sha256": "71dbc9e235f3cc2ed10b3a254e39f985c092346d1c845736ed21b13fbe263456",
+            "url": "https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff"
+          }
+        },
+        "provider": "scikit-survival · original Veterans trial ARFF",
+        "revision": "sksurv-0.25.0",
+        "terms": "https://github.com/sebp/scikit-survival/tree/v0.25.0"
+      },
       "phase": "P4",
       "protocol": "Preserve censoring. Fit encoders inside folds.",
       "research": {
@@ -2041,27 +2229,43 @@
       "difficulty": "Medium",
       "domain": "Vision",
       "download": {
-        "access": "scikit-learn",
+        "access": "OpenML",
         "baseline": "PCA + K-means",
-        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)\"",
-        "evidence": "Published",
+        "bytes": 127888265,
+        "command": "make download ID=mnist\nmake verify ID=mnist",
+        "evidence": "Measured",
         "links": [
           "https://huggingface.co/datasets/ylecun/mnist"
         ],
-        "mode": "sklearn",
+        "mode": "direct",
         "phase": "P4",
         "rank": 39,
         "reference": "https://www.openml.org/d/554",
         "shape": "784 pixels, ten digits",
         "split": "First 60,000 train / last 10,000 test",
         "stat": "Compare cluster assignments with and without PCA. Record reconstruction error and runtime.",
-        "status": "acquisition recipe",
-        "transfer": "Cache dependent"
+        "status": "verified download",
+        "transfer": "127.89 MB"
       },
       "id": "mnist",
       "metric": "ARI ↑",
       "name": "MNIST",
-      "native": null,
+      "native": {
+        "files": {
+          "mnist_784.arff": {
+            "bytes": 127888265,
+            "sha256": "418c0a60d2b4abc95db2e2bbf676f3af93ddaf18f79ba3f640624ab57007fb4b",
+            "url": "https://openml.org/data/v1/download/52667/mnist_784.arff"
+          }
+        },
+        "provider": "OpenML · dataset 554",
+        "revision": "openml-554-v1",
+        "terms": "https://www.openml.org/d/554",
+        "verification": {
+          "note": "ARFF file 52667 matched the OpenML MD5 (0298d579eb1b86163de7723944c7e495) and contained 70,000 data rows.",
+          "url": "https://www.openml.org/api/v1/json/data/554"
+        }
+      },
       "phase": "P4",
       "protocol": "Fit PCA and clustering on training only. Use labels solely for scoring.",
       "research": {
@@ -2082,7 +2286,8 @@
       "download": {
         "access": "Direct download",
         "baseline": "Two-model logistic regression",
-        "command": "mkdir -p data/uplift\ncurl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'",
+        "bytes": 311422618,
+        "command": "make download ID=uplift MAX_MIB=297\nmake verify ID=uplift",
         "evidence": "File manifest checked",
         "links": [
           "https://huggingface.co/datasets/criteo/criteo-uplift"
@@ -2094,13 +2299,28 @@
         "shape": "12 covariates, treatment, exposure, visit, conversion",
         "split": "Proposed 80/10/10",
         "stat": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
-        "status": "acquisition recipe",
-        "transfer": "~297 MB CSV.gz"
+        "status": "verified download",
+        "transfer": "311.42 MB"
       },
       "id": "uplift",
       "metric": "AUUC ↑",
       "name": "Criteo Uplift v2.1",
-      "native": null,
+      "native": {
+        "files": {
+          "criteo-research-uplift-v2.1.csv.gz": {
+            "bytes": 311422618,
+            "sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+            "url": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz"
+          }
+        },
+        "provider": "Criteo AI Lab · Hugging Face",
+        "revision": "uplift-v2.1-2424920",
+        "terms": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+        "verification": {
+          "note": "The Git LFS object identifies the corrected v2.1 gzip file by SHA-256.",
+          "url": "https://huggingface.co/datasets/criteo/criteo-uplift/tree/2424920019e49d52d72c13ac1143ec5d53af276b"
+        }
+      },
       "phase": "P4",
       "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
       "research": {
@@ -2329,29 +2549,41 @@
       "difficulty": "Hard",
       "domain": "Science",
       "download": {
-        "access": "Optional Python package",
+        "access": "Direct download",
         "baseline": "MLP, GraphSAGE",
-        "command": "python -m pip install ogb && python -c \"from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())\"",
-        "evidence": "Published",
+        "bytes": 83058288,
+        "command": "make download ID=arxiv\nmake verify ID=arxiv",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2005.00687",
           "https://ogb.stanford.edu/docs/leader_nodeprop/",
           "https://github.com/snap-stanford/ogb"
         ],
-        "mode": "special",
+        "mode": "direct",
         "phase": "P5",
         "rank": 45,
         "reference": "https://ogb.stanford.edu/docs/nodeprop/",
         "shape": "128 features, 40 topics",
         "split": "90,941 train / 29,799 valid / 48,603 test",
         "stat": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
-        "status": "acquisition recipe",
-        "transfer": "OGB archive, check before fetching"
+        "status": "verified download",
+        "transfer": "83.06 MB"
       },
       "id": "arxiv",
       "metric": "Accuracy ↑",
       "name": "OGBN-Arxiv",
-      "native": null,
+      "native": {
+        "files": {
+          "arxiv.zip": {
+            "bytes": 83058288,
+            "sha256": "49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276",
+            "url": "https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip"
+          }
+        },
+        "provider": "Open Graph Benchmark · Stanford SNAP",
+        "revision": "ogbn-arxiv",
+        "terms": "https://ogb.stanford.edu/docs/nodeprop/"
+      },
       "phase": "P5",
       "protocol": "Use official temporal splits and record graph direction.",
       "research": {
@@ -2372,25 +2604,41 @@
       "download": {
         "access": "GitHub",
         "baseline": "Log-mel + linear SVM",
-        "command": "mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc",
-        "evidence": "File manifest checked",
+        "bytes": 645832161,
+        "command": "make download ID=esc MAX_MIB=616\nmake verify ID=esc",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1145/2733373.2806390"
         ],
-        "mode": "git",
+        "mode": "direct",
         "phase": "P5",
         "rank": 46,
         "reference": "https://github.com/karolpiczak/ESC-50",
         "shape": "50 classes, 40 examples each",
         "split": "5 folds of 400 clips",
-        "stat": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
-        "status": "acquisition recipe",
-        "transfer": "Audio size unverified"
+        "stat": "The archive contains 2,000 five-second WAV clips. Check non-commercial terms and source licences.",
+        "status": "verified download",
+        "transfer": "645.83 MB"
       },
       "id": "esc",
       "metric": "Accuracy ↑",
       "name": "ESC-50",
-      "native": null,
+      "native": {
+        "files": {
+          "esc-50.zip": {
+            "bytes": 645832161,
+            "sha256": "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f",
+            "url": "https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"
+          }
+        },
+        "provider": "Karol J. Piczak · ESC-50",
+        "revision": "esc-50-33c8ce9",
+        "terms": "https://github.com/karolpiczak/ESC-50#license",
+        "verification": {
+          "note": "The commit archive passed ZIP integrity checks and contained 2,000 WAV files under audio/. Check the non-commercial licence and per-clip attribution.",
+          "url": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"
+        }
+      },
       "phase": "P5",
       "protocol": "Use five supplied folds to avoid source recording overlap.",
       "research": {
@@ -2409,27 +2657,48 @@
       "difficulty": "Hard",
       "domain": "Audio",
       "download": {
-        "access": "Optional Python package",
+        "access": "Direct download",
         "baseline": "Log-mel + CNN",
-        "command": "python -m pip install tensorflow tensorflow-datasets && python -c \"import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)\"",
-        "evidence": "Published",
+        "bytes": 2541486466,
+        "command": "make download ID=speech MAX_MIB=2424\nmake verify ID=speech",
+        "evidence": "File manifest checked",
         "links": [
           "https://arxiv.org/abs/1804.03209"
         ],
-        "mode": "special",
+        "mode": "direct",
         "phase": "P5",
         "rank": 47,
         "reference": "https://www.tensorflow.org/datasets/catalog/speech_commands",
         "shape": "12 TFDS labels including silence and unknown",
         "split": "85,511 train / 10,102 validation / 4,890 test",
-        "stat": "This adapter differs from the original 35-word archive. Keep their scores separate.",
-        "status": "acquisition recipe",
+        "stat": "The two raw archives need the TFDS transformation to produce the reported 12-label task. Keep its scores separate from those for the 35-word task.",
+        "status": "registry pin",
         "transfer": "2.37 GiB transfer, 8.17 GiB prepared"
       },
       "id": "speech",
       "metric": "Accuracy ↑",
       "name": "Speech Commands",
-      "native": null,
+      "native": {
+        "files": {
+          "speech_commands_test_set_v0.02.tar.gz": {
+            "bytes": 112563277,
+            "sha256": "cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df",
+            "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz"
+          },
+          "speech_commands_v0.02.tar.gz": {
+            "bytes": 2428923189,
+            "sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+            "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz"
+          }
+        },
+        "provider": "TensorFlow · Speech Commands v0.02",
+        "revision": "speech-commands-v0.02",
+        "terms": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+        "verification": {
+          "note": "Both compressed archives are pinned to TensorFlow Datasets. The TFDS 12-label transformation is a separate preparation step.",
+          "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv"
+        }
+      },
       "phase": "P5",
       "protocol": "Use the TensorFlow Datasets split and its label mapping.",
       "research": {
@@ -2448,28 +2717,44 @@
       "difficulty": "Hard",
       "domain": "Manufacturing",
       "download": {
-        "access": "Provider page",
+        "access": "Direct download",
         "baseline": "PatchCore",
-        "command": "Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.",
-        "evidence": "Published",
+        "bytes": 5264982680,
+        "command": "make download ID=mvtec MAX_MIB=5022\nmake verify ID=mvtec",
+        "evidence": "File manifest checked",
         "links": [
           "https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf",
           "https://github.com/amazon-science/patchcore-inspection"
         ],
-        "mode": "manual",
+        "mode": "direct",
         "phase": "P5",
         "rank": 48,
         "reference": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
         "shape": "15 categories with defect masks",
         "split": "3,629 train / 1,725 test",
         "stat": "Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.",
-        "status": "acquisition recipe",
-        "transfer": "Multi-GB, inspect publisher"
+        "status": "registry pin",
+        "transfer": "5.26 GB"
       },
       "id": "mvtec",
       "metric": "Image AUROC ↑",
       "name": "MVTec AD",
-      "native": null,
+      "native": {
+        "files": {
+          "mvtec_anomaly_detection.tar.xz": {
+            "bytes": 5264982680,
+            "sha256": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+            "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz"
+          }
+        },
+        "provider": "MVTec Software · original AD",
+        "revision": "mvtec-ad-original",
+        "terms": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+        "verification": {
+          "note": "Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms.",
+          "url": "https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py"
+        }
+      },
       "phase": "P5",
       "protocol": "Fit on normal training images only. Report pixel AUROC separately.",
       "research": {
@@ -2488,28 +2773,54 @@
       "difficulty": "Extreme",
       "domain": "Vision",
       "download": {
-        "access": "Provider page",
+        "access": "Direct download",
         "baseline": "Faster R-CNN",
-        "command": "Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.",
-        "evidence": "Published",
+        "bytes": 20405354669,
+        "command": "make download ID=coco MAX_MIB=19461\nmake verify ID=coco",
+        "evidence": "File manifest checked",
         "links": [
           "https://arxiv.org/abs/1405.0312",
           "https://github.com/cocodataset/cocoapi"
         ],
-        "mode": "manual",
+        "mode": "direct",
         "phase": "P5",
         "rank": 49,
         "reference": "https://cocodataset.org/#download",
         "shape": "80 object categories",
         "split": "118,287 train / 5,000 validation",
         "stat": "Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.",
-        "status": "acquisition recipe",
-        "transfer": "~18 GB train + ~1 GB validation plus annotations"
+        "status": "registry pin",
+        "transfer": "20.41 GB"
       },
       "id": "coco",
       "metric": "COCO AP ↑",
       "name": "COCO 2017",
-      "native": null,
+      "native": {
+        "files": {
+          "annotations_trainval2017.zip": {
+            "bytes": 252907541,
+            "sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+            "url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip"
+          },
+          "train2017.zip": {
+            "bytes": 19336861798,
+            "sha256": "69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929",
+            "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip"
+          },
+          "val2017.zip": {
+            "bytes": 815585330,
+            "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+            "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip"
+          }
+        },
+        "provider": "COCO Consortium · 2017 detection",
+        "revision": "coco-2017-trainval",
+        "terms": "https://cocodataset.org/#termsofuse",
+        "verification": {
+          "note": "These three original COCO archives use the HTTPS S3 endpoint. Lengths and SHA-256 pins come from TensorFlow Datasets.",
+          "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/coco.txt"
+        }
+      },
       "phase": "P5",
       "protocol": "Use COCOeval for bounding boxes and masks separately.",
       "research": {
@@ -2530,7 +2841,8 @@
       "download": {
         "access": "Hugging Face",
         "baseline": "Hashed logistic regression, DLRM",
-        "command": "python -m pip install huggingface_hub && python -c \"from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))\"",
+        "bytes": 97084253,
+        "command": "make download ID=click\nmake verify ID=click",
         "evidence": "File manifest checked",
         "links": [
           "https://huggingface.co/datasets/criteo/CriteoClickLogs",
@@ -2543,13 +2855,28 @@
         "shape": "13 numerical and 26 categorical features",
         "split": "Proposed days 1–22 train, 23 validation, 24 test",
         "stat": "Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.",
-        "status": "acquisition recipe",
-        "transfer": "~315 GB repository storage, subset varies"
+        "status": "verified download",
+        "transfer": "97.08 MB shard"
       },
       "id": "click",
       "metric": "Log loss ↓",
       "name": "Criteo Click Logs",
-      "native": null,
+      "native": {
+        "files": {
+          "part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet": {
+            "bytes": 97084253,
+            "sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc",
+            "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/resolve/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+          }
+        },
+        "provider": "Criteo AI Lab · Hugging Face",
+        "revision": "click-2015-02-15-part-00015-e11d69a",
+        "terms": "https://huggingface.co/datasets/criteo/CriteoClickLogs",
+        "verification": {
+          "note": "The SHA-256 is the published Git LFS object ID for a single dated shard. It cannot reproduce a 24-day evaluation.",
+          "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/tree/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day%3D2015-02-15"
+        }
+      },
       "phase": "P5",
       "protocol": "Stream partitions in order. Fit categorical dictionaries on training only.",
       "research": {

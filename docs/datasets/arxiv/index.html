@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://ogb.stanford.edu/docs/leader_nodeprop/","creator":{"@type":"Organization","name":"Open Graph Benchmark · Microsoft Academic Graph subset"},"description":"Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. Use official temporal splits and record graph direction.","image":"https://dmoliveira.github.io/bench-atlas/datasets/arxiv/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ogb.stanford.edu/docs/nodeprop/","keywords":["Science","Node classification","OGBN-Arxiv","machine learning benchmark"],"name":"OGBN-Arxiv","url":"https://dmoliveira.github.io/bench-atlas/datasets/arxiv/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://ogb.stanford.edu/docs/leader_nodeprop/","creator":{"@type":"Organization","name":"Open Graph Benchmark · Microsoft Academic Graph subset"},"description":"Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. Use official temporal splits and record graph direction.","distribution":[{"@type":"DataDownload","contentSize":"83058288 bytes","contentUrl":"https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip","name":"arxiv.zip"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/arxiv/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ogb.stanford.edu/docs/nodeprop/","keywords":["Science","Node classification","OGBN-Arxiv","machine learning benchmark"],"name":"OGBN-Arxiv","url":"https://dmoliveira.github.io/bench-atlas/datasets/arxiv/","version":"ogbn-arxiv"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Science / Node classification</div>
       <h1>OGBN-Arxiv</h1>
-      <div class="pills"><span>169,343 papers</span><span>Accuracy ↑</span><span>Hard</span></div>
+      <div class="pills"><span>169,343 papers</span><span>Accuracy ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>128 features, 40 topics</td></tr>
 <tr><td>Split</td><td>90,941 train / 29,799 valid / 48,603 test</td></tr>
 <tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,16 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> MLP, GraphSAGE. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Optional Python package</strong> · OGB archive, check before fetching. Review the <a href="https://ogb.stanford.edu/docs/nodeprop/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install ogb &amp;&amp; python -c "from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())"
+<p><a href="https://ogb.stanford.edu/docs/nodeprop/">Open Graph Benchmark · Stanford SNAP · terms and attribution</a> · 83.06 MB before extraction. Revision: <code>ogbn-arxiv</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=arxiv
+make download ID=arxiv
+make verify ID=arxiv
 </code></pre>
+<p>Cache directory: <code>data/raw/arxiv/ogbn-arxiv/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip">arxiv.zip</a> · 83058288 bytes · SHA-256 <code>49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276</code></li>
+</ul>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://ogb.stanford.edu/docs/leader_nodeprop/">Open Graph Benchmark · node property leaderboard</a></li>

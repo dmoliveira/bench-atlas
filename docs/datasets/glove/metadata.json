@@ -17,19 +17,31 @@
     "stat": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
     "transfer": "485.41 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/glove\ncurl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'",
-    "evidence": "Header checked",
+    "command": "make download ID=glove MAX_MIB=463\nmake verify ID=glove",
+    "evidence": "Measured",
     "reference": "https://ann-benchmarks.com/",
     "links": [
       "https://aclanthology.org/D14-1162/",
       "https://github.com/erikbern/ann-benchmarks"
     ],
     "baseline": "Exact cosine vs HNSW",
-    "status": "acquisition recipe",
+    "status": "verified download",
+    "bytes": 485413888,
     "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "ANN-Benchmarks · GloVe-100",
+    "revision": "glove-100-angular",
+    "terms": "https://ann-benchmarks.com/",
+    "files": {
+      "glove-100-angular.hdf5": {
+        "url": "https://ann-benchmarks.com/glove-100-angular.hdf5",
+        "bytes": 485413888,
+        "sha256": "544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4"
+      }
+    }
+  },
   "research": {
     "steward": "Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition",
     "overview": "Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels.",

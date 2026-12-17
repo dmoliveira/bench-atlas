@@ -17,7 +17,7 @@ Assign multiple topical labels to newswire documents. Sparse term weights and sp
 | Structure | 47,236 sparse predictors, 103 topics |
 | Split | 23,149 train / 781,265 test |
 | Primary metric | Micro-F1 ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
 One document may have multiple labels. Add macro-F1 for rare topics.
 
@@ -33,11 +33,29 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**scikit-learn** · Cache dependent. Review the [provider's access conditions](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html) before following this recipe.
+
+[Reuters RCV1-v2 · scikit-learn Figshare mirror · terms and attribution](https://jmlr.org/papers/v5/lewis04a.html) · 655.07 MB before extraction. Revision: `rcv1-v2-lyrl2004`.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -c "from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)"
+make plan ID=rcv1
+make download ID=rcv1 MAX_MIB=625
+make verify ID=rcv1
 ```
+
+Cache directory: `data/raw/rcv1/rcv1-v2-lyrl2004/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [lyrl2004_vectors_test_pt0.dat.gz](https://ndownloader.figshare.com/files/5976069) · 159714548 bytes · SHA-256 `ed40f7e418d10484091b059703eeb95ae3199fe042891dcec4be6696b9968374`
+- [lyrl2004_vectors_test_pt1.dat.gz](https://ndownloader.figshare.com/files/5976066) · 161711007 bytes · SHA-256 `87700668ae45d45d5ca1ef6ae9bd81ab0f5ec88cc95dcef9ae7838f727a13aa6`
+- [lyrl2004_vectors_test_pt2.dat.gz](https://ndownloader.figshare.com/files/5976063) · 158418861 bytes · SHA-256 `48143ac703cbe33299f7ae9f4995db49a258690f60e5debbff8995c34841c7f5`
+- [lyrl2004_vectors_test_pt3.dat.gz](https://ndownloader.figshare.com/files/5976060) · 149356640 bytes · SHA-256 `dfcb0d658311481523c6e6ca0c3f5a3e1d3d12cde5d7a8ce629a9006ec7dbb39`
+- [lyrl2004_vectors_train.dat.gz](https://ndownloader.figshare.com/files/5976057) · 18594396 bytes · SHA-256 `5468f656d0ba7a83afc7ad44841cf9a53048a5c083eedc005dcdb5cc768924ae`
+- [rcv1v2.topics.qrels.gz](https://ndownloader.figshare.com/files/5976048) · 7272130 bytes · SHA-256 `2a98e5e5d8b770bded93afc8930d88299474317fe14181aee1466cc754d0d1c1`
+
+**Integrity check:** All six Figshare IDs and compressed-file SHA-256 values follow scikit-learn 1.8.0. Merge by document ID, preserving the LYRL2004 split. [Verification source](https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_rcv1.py).
+
+
 
 ## 📚 Sources and related work
 

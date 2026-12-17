@@ -26,7 +26,7 @@
       "https://github.com/Mcompetitions/M5-methods"
     ],
     "baseline": "Seasonal naive, pooled LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

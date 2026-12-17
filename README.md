@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
-[![Rust](https://img.shields.io/badge/Rust_SDK-24_downloads-a84912)](examples/download.rs)
+[![Rust](https://img.shields.io/badge/Rust_SDK-41_public_pins-a84912)](examples/download.rs)
 [![Splits](https://img.shields.io/badge/native_splits-12-0b696b)](docs/profiles.json)
 [![Baselines](https://img.shields.io/badge/Rust_baselines-14-a84912)](docs/rust-results.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
@@ -50,11 +50,14 @@ make read-split
 ```sh
 make access                  # Local requirements and sizes, all 50 entries
 make check-access            # Test the eight Kaggle competition permissions
+make check-access GROUP=all  # Probe all download endpoints without saving data
 make download-all            # Serial, 128 MiB per dataset by default
 make verify ID=all           # Offline verification, including local receipts
 ```
 
-Set `KAGGLE_API_TOKEN` in the ignored `.env` or use `~/.kaggle/access_token`. [Account setup and rules](START_HERE.md#kaggle-competitions) · [Microsoft WEB10K import](START_HERE.md#microsoft-research). A batch continues after an unavailable entry and reports failure if anything is missing. For a larger transfer, review its size first and raise `MAX_MIB` for that ID only.
+All 50 workloads have a Rust acquisition path. See [`.env.example`](.env.example) for the two settings. Eight [Kaggle competitions](START_HERE.md#kaggle-competitions) share `KAGGLE_API_TOKEN`. For [Microsoft WEB10K](START_HERE.md#microsoft-research), use the original licensed ZIP or set `MSLR_WEB10K_URL` locally.
+
+A batch continues after an unavailable entry and reports failure if anything is missing. Review sizes with `make access` before raising `MAX_MIB` for a large transfer. To use another disk, pass the same `DATA_DIR=/path/to/cache` to each Rust command.
 
 **Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
 
@@ -115,7 +118,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The 24 pinned workloads cover 27 original files (864,716,554 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
+The 41 public workloads pin 59 files (53,039,985,766 bytes). Of these, 35 workloads have full local hash checks. Six large releases have provider or registry checksums and live endpoint checks. The Amazon Reviews and Criteo Click Logs downloads are named subsets. [SDK example](examples/download.rs) · [Sizes, credentials and offline use](START_HERE.md)
 
 The nine public Python reference datasets also support **offline Rust preparation**, from nested ZIP archives and spreadsheets to raw IDX images. The [split audit](BENCHMARKS.md#native-split-audit) compares 97,130,394 ordered cells against the Mac reference exports. Run `make profile ID=p1` for statistics without writing the split files.
 

@@ -16,15 +16,15 @@
     "shape": "136 features per query–URL pair",
     "stat": "1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.",
     "transfer": "≈1.2 GB",
-    "access": "Microsoft • manual",
-    "command": "After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr",
+    "access": "Microsoft • licensed download",
+    "command": "make access GROUP=mslr\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr",
     "evidence": "Published",
     "reference": "https://www.microsoft.com/en-us/research/project/mslr/",
     "links": [
       "https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank"
     ],
     "baseline": "LambdaMART",
-    "status": "acquisition recipe"
+    "status": "licensed ZIP required"
   },
   "result": null,
   "native": null,

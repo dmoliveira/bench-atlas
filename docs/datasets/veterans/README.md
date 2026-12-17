@@ -17,7 +17,7 @@ Study time-to-event prediction in a historical treatment trial. Each outcome con
 | Structure | 6 features, event flag and time |
 | Split | Proposed 5 folds stratified by event |
 | Primary metric | C-index ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | Measured |
 
 128 observed events, 9 censored. Small-sample software test only.
 
@@ -33,11 +33,22 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Optional Python package** · Bundled with scikit-survival. Review the [provider's access conditions](https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html) before following this recipe.
+
+[scikit-survival · original Veterans trial ARFF · terms and attribution](https://github.com/sebp/scikit-survival/tree/v0.25.0) · 5.3 kB before extraction. Revision: `sksurv-0.25.0`.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -m pip install scikit-survival && python -c "from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)"
+make plan ID=veterans
+make download ID=veterans
+make verify ID=veterans
 ```
+
+Cache directory: `data/raw/veterans/sksurv-0.25.0/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [veteran.arff](https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff) · 5260 bytes · SHA-256 `71dbc9e235f3cc2ed10b3a254e39f985c092346d1c845736ed21b13fbe263456`
+
+
 
 ## 📚 Sources and related work
 

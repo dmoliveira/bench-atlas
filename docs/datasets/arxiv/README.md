@@ -17,7 +17,7 @@ Predict the subject area of computer science papers from document features and c
 | Structure | 128 features, 40 topics |
 | Split | 90,941 train / 29,799 valid / 48,603 test |
 | Primary metric | Accuracy ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | Measured |
 
 1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.
 
@@ -33,11 +33,22 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Optional Python package** · OGB archive, check before fetching. Review the [provider's access conditions](https://ogb.stanford.edu/docs/nodeprop/) before following this recipe.
+
+[Open Graph Benchmark · Stanford SNAP · terms and attribution](https://ogb.stanford.edu/docs/nodeprop/) · 83.06 MB before extraction. Revision: `ogbn-arxiv`.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -m pip install ogb && python -c "from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())"
+make plan ID=arxiv
+make download ID=arxiv
+make verify ID=arxiv
 ```
+
+Cache directory: `data/raw/arxiv/ogbn-arxiv/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [arxiv.zip](https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip) · 83058288 bytes · SHA-256 `49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276`
+
+
 
 ## 📚 Sources and related work
 

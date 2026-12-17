@@ -6,7 +6,7 @@
   "macos_reproduction": null,
   "metric": "ROC-AUC ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 7459708913,
   "protocol": "Begin with user churn and enforce point-in-time joins.",
   "repeated_rows": null,
   "size": "Multiple tables",

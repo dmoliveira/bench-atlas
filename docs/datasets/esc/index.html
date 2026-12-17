@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1145/2733373.2806390","creator":{"@type":"Organization","name":"Karol J. Piczak · Freesound contributors"},"description":"Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. Use five supplied folds to avoid source recording overlap.","image":"https://dmoliveira.github.io/bench-atlas/datasets/esc/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/karolpiczak/ESC-50","keywords":["Audio","Sound classification","ESC-50","machine learning benchmark"],"name":"ESC-50","url":"https://dmoliveira.github.io/bench-atlas/datasets/esc/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1145/2733373.2806390","creator":{"@type":"Organization","name":"Karol J. Piczak · Freesound contributors"},"description":"Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. Use five supplied folds to avoid source recording overlap.","distribution":[{"@type":"DataDownload","contentSize":"645832161 bytes","contentUrl":"https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6","name":"esc-50.zip"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/esc/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/karolpiczak/ESC-50","keywords":["Audio","Sound classification","ESC-50","machine learning benchmark"],"name":"ESC-50","url":"https://dmoliveira.github.io/bench-atlas/datasets/esc/","version":"esc-50-33c8ce9"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Audio / Sound classification</div>
       <h1>ESC-50</h1>
-      <div class="pills"><span>2,000 clips</span><span>Accuracy ↑</span><span>Medium</span></div>
+      <div class="pills"><span>2,000 clips</span><span>Accuracy ↑</span><span>Medium</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,18 +51,26 @@
 <tr><td>Structure</td><td>50 classes, 40 examples each</td></tr>
 <tr><td>Split</td><td>5 folds of 400 clips</td></tr>
 <tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>File manifest checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
-<p>Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.</p>
+<p>The archive contains 2,000 five-second WAV clips. Check non-commercial terms and source licences.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Use five supplied folds to avoid source recording overlap.</p>
 <p>Respect the provided folds, which group clips from the same source recording. Report the mean and spread over all five folds. Review the licence of each original recording and the ESC-50 collection before sharing clips.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Log-mel + linear SVM. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>GitHub</strong> · Audio size unverified. Review the <a href="https://github.com/karolpiczak/ESC-50">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data &amp;&amp; git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc
+<p><a href="https://github.com/karolpiczak/ESC-50#license">Karol J. Piczak · ESC-50 · terms and attribution</a> · 645.83 MB before extraction. Revision: <code>esc-50-33c8ce9</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=esc
+make download ID=esc MAX_MIB=616
+make verify ID=esc
 </code></pre>
+<p>Cache directory: <code>data/raw/esc/esc-50-33c8ce9/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6">esc-50.zip</a> · 645832161 bytes · SHA-256 <code>661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The commit archive passed ZIP integrity checks and contained 2,000 WAV files under audio/. Check the non-commercial licence and per-clip attribution. <a href="https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://doi.org/10.1145/2733373.2806390">Piczak · ESC: Dataset for Environmental Sound Classification</a></li>
@@ -73,7 +81,7 @@
       <span class="kicker">Dataset ID · esc</span>
       <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;karolpiczak&#x2f;ESC-50">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;github.com&#x2f;karolpiczak&#x2f;ESC-50">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;karolpiczak&#x2f;ESC-50#license">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/esc">GitHub folder ↗</a>

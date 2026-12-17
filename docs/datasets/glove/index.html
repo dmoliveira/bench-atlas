@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://aclanthology.org/D14-1162/","creator":{"@type":"Organization","name":"Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition"},"description":"Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels. Use angular distance and supplied ground truth. Record QPS and build time.","image":"https://dmoliveira.github.io/bench-atlas/datasets/glove/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ann-benchmarks.com/","keywords":["Language","Vector retrieval","GloVe-100","machine learning benchmark"],"name":"GloVe-100","url":"https://dmoliveira.github.io/bench-atlas/datasets/glove/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://aclanthology.org/D14-1162/","creator":{"@type":"Organization","name":"Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition"},"description":"Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels. Use angular distance and supplied ground truth. Record QPS and build time.","distribution":[{"@type":"DataDownload","contentSize":"485413888 bytes","contentUrl":"https://ann-benchmarks.com/glove-100-angular.hdf5","name":"glove-100-angular.hdf5"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/glove/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ann-benchmarks.com/","keywords":["Language","Vector retrieval","GloVe-100","machine learning benchmark"],"name":"GloVe-100","url":"https://dmoliveira.github.io/bench-atlas/datasets/glove/","version":"glove-100-angular"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Language / Vector retrieval</div>
       <h1>GloVe-100</h1>
-      <div class="pills"><span>1,183,514 base</span><span>Recall@10 ↑</span><span>Hard</span></div>
+      <div class="pills"><span>1,183,514 base</span><span>Recall@10 ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>100 dimensions</td></tr>
 <tr><td>Split</td><td>1,183,514 base / 10,000 queries</td></tr>
 <tr><td>Primary metric</td><td>Recall@10 ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Header checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,10 +60,16 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Exact cosine vs HNSW. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · 485.41 MB. Review the <a href="https://ann-benchmarks.com/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/glove
-curl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'
+<p><a href="https://ann-benchmarks.com/">ANN-Benchmarks · GloVe-100 · terms and attribution</a> · 485.41 MB before extraction. Revision: <code>glove-100-angular</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=glove
+make download ID=glove MAX_MIB=463
+make verify ID=glove
 </code></pre>
+<p>Cache directory: <code>data/raw/glove/glove-100-angular/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://ann-benchmarks.com/glove-100-angular.hdf5">glove-100-angular.hdf5</a> · 485413888 bytes · SHA-256 <code>544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4</code></li>
+</ul>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://aclanthology.org/D14-1162/">Pennington, Socher and Manning · GloVe: Global Vectors for Word Representation</a></li>

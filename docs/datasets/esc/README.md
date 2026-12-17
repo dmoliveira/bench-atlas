@@ -17,9 +17,9 @@ Classify environmental sounds such as rain, engines and animal calls from five-s
 | Structure | 50 classes, 40 examples each |
 | Split | 5 folds of 400 clips |
 | Primary metric | Accuracy ↑ · higher is better |
-| Source evidence | File manifest checked |
+| Source evidence | Measured |
 
-Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.
+The archive contains 2,000 five-second WAV clips. Check non-commercial terms and source licences.
 
 ## 🔬 How to evaluate
 
@@ -33,11 +33,24 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**GitHub** · Audio size unverified. Review the [provider's access conditions](https://github.com/karolpiczak/ESC-50) before following this recipe.
+
+[Karol J. Piczak · ESC-50 · terms and attribution](https://github.com/karolpiczak/ESC-50#license) · 645.83 MB before extraction. Revision: `esc-50-33c8ce9`.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc
+make plan ID=esc
+make download ID=esc MAX_MIB=616
+make verify ID=esc
 ```
+
+Cache directory: `data/raw/esc/esc-50-33c8ce9/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [esc-50.zip](https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6) · 645832161 bytes · SHA-256 `661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f`
+
+**Integrity check:** The commit archive passed ZIP integrity checks and contained 2,000 WAV files under audio/. Check the non-commercial licence and per-clip attribution. [Verification source](https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6).
+
+
 
 ## 📚 Sources and related work
 

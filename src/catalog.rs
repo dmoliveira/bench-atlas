@@ -267,14 +267,20 @@ impl Catalog {
             }
             let mut native = sources.remove(id);
             ensure!(
+                usize::from(native.is_some())
+                    + usize::from(guide.competition.is_some())
+                    + usize::from(id == "mslr")
+                    == 1,
+                "{id}: expected exactly one supported acquisition route"
+            );
+            ensure!(
                 guide.competition.is_some() == (guide.access == "Kaggle competition"),
                 "missing or unexpected competition: {id}"
             );
             if let Some(slug) = &guide.competition {
                 let page = format!("https://www.kaggle.com/competitions/{slug}");
                 ensure!(
-                    native.is_none()
-                        && !slug.is_empty()
+                    !slug.is_empty()
                         && slug
                             .bytes()
                             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
@@ -354,6 +360,15 @@ mod tests {
         let catalog = Catalog::load()?;
         assert_eq!(catalog.datasets().len(), 50);
         assert_eq!(catalog.select("p1")?.len(), 10);
+        assert_eq!(catalog.select("native")?.len(), 41);
+        assert_eq!(
+            catalog
+                .select("kaggle")?
+                .iter()
+                .map(|d| d.download.rank)
+                .collect::<Vec<_>>(),
+            [10, 11, 12, 14, 16, 17, 22, 23]
+        );
         assert_eq!(catalog.get("fashion")?.source()?.bytes(), 30_878_645);
         assert!(catalog.get("ames")?.source().is_err());
         assert!(catalog.get("../bike").is_err());

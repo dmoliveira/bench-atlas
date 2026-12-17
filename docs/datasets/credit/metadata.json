@@ -25,7 +25,7 @@
       "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
     ],
     "baseline": "Aggregations + LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

@@ -57,6 +57,8 @@ atlas download native --dry-run --json
 
 The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 291` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
 
+`make access` totals known missing files, counts unknown sizes separately and checks the cache volume, leaving 256 MiB in reserve. A partial file is budgeted at full size in case its server restarts the transfer. Already cached files are rechecked without raising the limit. For a different cache, use e.g. `make access DATA_DIR=/Volumes/Research/bench-data`, then pass that same `DATA_DIR` to the Rust download, verification, preparation and benchmark commands.
+
 ### Kaggle competitions
 
 1. Generate a token at [Kaggle API settings](https://www.kaggle.com/settings/api). Set `KAGGLE_API_TOKEN` in your process environment or put a single `KAGGLE_API_TOKEN=…` line in `.env` at the project root. Alternatively, save the token alone in `~/.kaggle/access_token`. The Rust SDK checks those locations in that order and respects `KAGGLE_CONFIG_DIR`. Keep the token local. The downloader never sources `.env` as a script.
@@ -75,7 +77,15 @@ Kaggle's original ZIP is stored in `data/raw/<id>/kaggle/`. Atlas checks the ZIP
 
 ### Microsoft Research
 
-For rank 13, read the [MSLR licence and file list](https://www.microsoft.com/en-us/research/project/mslr/). If authorised, save the original WEB10K file as `data/mslr/MSLR-WEB10K.zip`, then run `make download ID=mslr MAX_MIB=1536` and `make verify ID=mslr`. Import checks Microsoft's published MD5 plus ZIP integrity, then records a SHA-256 locally. This needs space for both copies. The WEB30K file is a different workload.
+For rank 13, read the [MSLR licence and file list](https://www.microsoft.com/en-us/research/project/mslr/). If authorised, set `MSLR_WEB10K_URL` in the environment or `.env` to a direct HTTPS OneDrive link to the ZIP. This link can expire and should stay private. Alternatively, save the original WEB10K file as `data/mslr/MSLR-WEB10K.zip`. Local import needs space for two copies. The WEB30K file is a different workload.
+
+```sh
+make check-access GROUP=mslr
+make download ID=mslr MAX_MIB=1536
+make verify ID=mslr
+```
+
+Both routes check Microsoft's published MD5 and ZIP integrity, then record a SHA-256 locally. The receipt uses the public source locator, never the signed download URL. See [`.env.example`](.env.example) for both account settings. The other 41 editions are public, including the selected Hugging Face and OpenML files.
 
 ### Inspect a source before modelling
 
@@ -99,7 +109,7 @@ In Rust, `cache.inventory("imdb")?` returns the partitions, class counts and con
 - **Interrupted connection:** repeat `download`. A valid partial response resumes the file; a full response starts from zero. If a server keeps returning an incompatible range, move the partial file aside before retrying.
 - **Incorrect digest:** check the edition, filename, provider release and archive format. Save a suspect cached file elsewhere for investigation before downloading again. A new pin requires reviewing the source. Hash the outer ZIP for HAR, Olist and RetailRocket, before extraction.
 
-Repository examples use publicly reachable endpoints without credentials. Account authentication stays in the provider's own tools. Never commit API keys, raw observations, sample rows, derived splits or models.
+The Kaggle token is sent only to `api.kaggle.com`. Signed storage redirects use a separate request without that token. Never commit API keys, raw observations, sample rows, derived splits or models.
 
 ## 4. Prepare data for an experiment with Rust
 
@@ -190,6 +200,6 @@ make download ID=bike
 make audit GROUP=bike
 ```
 
-`make audit` checks the generated site, verifies original files, rebuilds supported profiles and inventories, checks any existing split exports, and refits available Rust baselines. It reads the data and results in place. A missing pinned source fails the check. Entries without a native pin are listed separately and never count as passes. Use `DATA_DIR=/path/to/cache` to select a different cache.
+`make audit` checks the generated site, verifies original files, rebuilds supported profiles and inventories, checks any existing split exports, and refits available Rust baselines. It reads the data and results in place. The aggregate audit requires every published full download. It also checks any locally present registry-only or account archive and names each unavailable entry. A direct ID always requires that dataset. Use `make verify ID=all` for a strict check of all 50 downloads, or `DATA_DIR=/path/to/cache` to select a different cache.
 
 Use `GROUP=p1` for a phase or omit `GROUP` for the entire catalogue. Add `REFERENCE_DIR=out` to also compare P1 cells and require the recorded Mac CSV hashes and rounding counts. For an independent Python run with different CSV formatting, use `make parity ID=p1` to check values and order instead. The [dated audit](AUDIT.md) explains the scope of each result.

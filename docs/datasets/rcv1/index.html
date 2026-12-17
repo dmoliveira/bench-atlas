@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf","creator":{"@type":"Organization","name":"Reuters and the RCV1-v2 research team · scikit-learn distribution"},"description":"Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions. Tune thresholds on training folds. Never densify.","image":"https://dmoliveira.github.io/bench-atlas/datasets/rcv1/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html","keywords":["News","Multi-label","RCV1-v2","machine learning benchmark"],"name":"RCV1-v2","url":"https://dmoliveira.github.io/bench-atlas/datasets/rcv1/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf","creator":{"@type":"Organization","name":"Reuters and the RCV1-v2 research team · scikit-learn distribution"},"description":"Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions. Tune thresholds on training folds. Never densify.","distribution":[{"@type":"DataDownload","contentSize":"159714548 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976069","name":"lyrl2004_vectors_test_pt0.dat.gz"},{"@type":"DataDownload","contentSize":"161711007 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976066","name":"lyrl2004_vectors_test_pt1.dat.gz"},{"@type":"DataDownload","contentSize":"158418861 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976063","name":"lyrl2004_vectors_test_pt2.dat.gz"},{"@type":"DataDownload","contentSize":"149356640 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976060","name":"lyrl2004_vectors_test_pt3.dat.gz"},{"@type":"DataDownload","contentSize":"18594396 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976057","name":"lyrl2004_vectors_train.dat.gz"},{"@type":"DataDownload","contentSize":"7272130 bytes","contentUrl":"https://ndownloader.figshare.com/files/5976048","name":"rcv1v2.topics.qrels.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/rcv1/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html","keywords":["News","Multi-label","RCV1-v2","machine learning benchmark"],"name":"RCV1-v2","url":"https://dmoliveira.github.io/bench-atlas/datasets/rcv1/","version":"rcv1-v2-lyrl2004"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">News / Multi-label</div>
       <h1>RCV1-v2</h1>
-      <div class="pills"><span>804,414 docs</span><span>Micro-F1 ↑</span><span>Hard</span></div>
+      <div class="pills"><span>804,414 docs</span><span>Micro-F1 ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>47,236 sparse predictors, 103 topics</td></tr>
 <tr><td>Split</td><td>23,149 train / 781,265 test</td></tr>
 <tr><td>Primary metric</td><td>Micro-F1 ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
 <p>One document may have multiple labels. Add macro-F1 for rare topics.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,22 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> One-vs-rest SGD. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>scikit-learn</strong> · Cache dependent. Review the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)"
+<p><a href="https://jmlr.org/papers/v5/lewis04a.html">Reuters RCV1-v2 · scikit-learn Figshare mirror · terms and attribution</a> · 655.07 MB before extraction. Revision: <code>rcv1-v2-lyrl2004</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=rcv1
+make download ID=rcv1 MAX_MIB=625
+make verify ID=rcv1
 </code></pre>
+<p>Cache directory: <code>data/raw/rcv1/rcv1-v2-lyrl2004/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://ndownloader.figshare.com/files/5976069">lyrl2004_vectors_test_pt0.dat.gz</a> · 159714548 bytes · SHA-256 <code>ed40f7e418d10484091b059703eeb95ae3199fe042891dcec4be6696b9968374</code></li>
+<li><a href="https://ndownloader.figshare.com/files/5976066">lyrl2004_vectors_test_pt1.dat.gz</a> · 161711007 bytes · SHA-256 <code>87700668ae45d45d5ca1ef6ae9bd81ab0f5ec88cc95dcef9ae7838f727a13aa6</code></li>
+<li><a href="https://ndownloader.figshare.com/files/5976063">lyrl2004_vectors_test_pt2.dat.gz</a> · 158418861 bytes · SHA-256 <code>48143ac703cbe33299f7ae9f4995db49a258690f60e5debbff8995c34841c7f5</code></li>
+<li><a href="https://ndownloader.figshare.com/files/5976060">lyrl2004_vectors_test_pt3.dat.gz</a> · 149356640 bytes · SHA-256 <code>dfcb0d658311481523c6e6ca0c3f5a3e1d3d12cde5d7a8ce629a9006ec7dbb39</code></li>
+<li><a href="https://ndownloader.figshare.com/files/5976057">lyrl2004_vectors_train.dat.gz</a> · 18594396 bytes · SHA-256 <code>5468f656d0ba7a83afc7ad44841cf9a53048a5c083eedc005dcdb5cc768924ae</code></li>
+<li><a href="https://ndownloader.figshare.com/files/5976048">rcv1v2.topics.qrels.gz</a> · 7272130 bytes · SHA-256 <code>2a98e5e5d8b770bded93afc8930d88299474317fe14181aee1466cc754d0d1c1</code></li>
+</ul>
+<p><strong>Integrity check:</strong> All six Figshare IDs and compressed-file SHA-256 values follow scikit-learn 1.8.0. Merge by document ID, preserving the LYRL2004 split. <a href="https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_rcv1.py">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf">Lewis et al. · RCV1: A New Benchmark Collection for Text Categorization Research</a></li>
@@ -73,7 +86,7 @@
       <span class="kicker">Dataset ID · rcv1</span>
       <a class="primary" href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;modules&#x2f;generated&#x2f;sklearn.datasets.fetch_rcv1.html">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;modules&#x2f;generated&#x2f;sklearn.datasets.fetch_rcv1.html">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;jmlr.org&#x2f;papers&#x2f;v5&#x2f;lewis04a.html">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/rcv1">GitHub folder ↗</a>

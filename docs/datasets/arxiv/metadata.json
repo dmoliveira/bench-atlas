@@ -15,10 +15,10 @@
     "split": "90,941 train / 29,799 valid / 48,603 test",
     "shape": "128 features, 40 topics",
     "stat": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
-    "transfer": "OGB archive, check before fetching",
-    "access": "Optional Python package",
-    "command": "python -m pip install ogb && python -c \"from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())\"",
-    "evidence": "Published",
+    "transfer": "83.06 MB",
+    "access": "Direct download",
+    "command": "make download ID=arxiv\nmake verify ID=arxiv",
+    "evidence": "Measured",
     "reference": "https://ogb.stanford.edu/docs/nodeprop/",
     "links": [
       "https://arxiv.org/abs/2005.00687",
@@ -26,11 +26,23 @@
       "https://github.com/snap-stanford/ogb"
     ],
     "baseline": "MLP, GraphSAGE",
-    "status": "acquisition recipe",
-    "mode": "special"
+    "status": "verified download",
+    "bytes": 83058288,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Open Graph Benchmark · Stanford SNAP",
+    "revision": "ogbn-arxiv",
+    "terms": "https://ogb.stanford.edu/docs/nodeprop/",
+    "files": {
+      "arxiv.zip": {
+        "url": "https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip",
+        "bytes": 83058288,
+        "sha256": "49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276"
+      }
+    }
+  },
   "research": {
     "steward": "Open Graph Benchmark · Microsoft Academic Graph subset",
     "overview": "Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions.",

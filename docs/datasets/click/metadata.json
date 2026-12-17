@@ -15,9 +15,9 @@
     "split": "Proposed days 1–22 train, 23 validation, 24 test",
     "shape": "13 numerical and 26 categorical features",
     "stat": "Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.",
-    "transfer": "~315 GB repository storage, subset varies",
+    "transfer": "97.08 MB shard",
     "access": "Hugging Face",
-    "command": "python -m pip install huggingface_hub && python -c \"from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))\"",
+    "command": "make download ID=click\nmake verify ID=click",
     "evidence": "File manifest checked",
     "reference": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
     "links": [
@@ -25,11 +25,27 @@
       "https://github.com/facebookresearch/dlrm"
     ],
     "baseline": "Hashed logistic regression, DLRM",
-    "status": "acquisition recipe",
+    "status": "verified download",
+    "bytes": 97084253,
     "mode": "hf"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Criteo AI Lab · Hugging Face",
+    "revision": "click-2015-02-15-part-00015-e11d69a",
+    "terms": "https://huggingface.co/datasets/criteo/CriteoClickLogs",
+    "verification": {
+      "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/tree/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day%3D2015-02-15",
+      "note": "The SHA-256 is the published Git LFS object ID for a single dated shard. It cannot reproduce a 24-day evaluation."
+    },
+    "files": {
+      "part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet": {
+        "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/resolve/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+        "bytes": 97084253,
+        "sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc"
+      }
+    }
+  },
   "research": {
     "steward": "Criteo AI Lab · Terabyte Click Logs",
     "overview": "Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard.",

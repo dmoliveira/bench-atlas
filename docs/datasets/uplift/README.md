@@ -33,12 +33,24 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Direct download** · ~297 MB CSV.gz. Review the [provider's access conditions](https://ailab.criteo.com/criteo-uplift-prediction-dataset/) before following this recipe.
+
+[Criteo AI Lab · Hugging Face · terms and attribution](https://ailab.criteo.com/criteo-uplift-prediction-dataset/) · 311.42 MB before extraction. Revision: `uplift-v2.1-2424920`.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data/uplift
-curl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'
+make plan ID=uplift
+make download ID=uplift MAX_MIB=297
+make verify ID=uplift
 ```
+
+Cache directory: `data/raw/uplift/uplift-v2.1-2424920/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [criteo-research-uplift-v2.1.csv.gz](https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz) · 311422618 bytes · SHA-256 `2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc`
+
+**Integrity check:** The Git LFS object identifies the corrected v2.1 gzip file by SHA-256. [Verification source](https://huggingface.co/datasets/criteo/criteo-uplift/tree/2424920019e49d52d72c13ac1143ec5d53af276b).
+
+
 
 ## 📚 Sources and related work
 

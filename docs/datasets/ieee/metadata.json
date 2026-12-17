@@ -25,7 +25,7 @@
       "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
     ],
     "baseline": "Time-aware LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

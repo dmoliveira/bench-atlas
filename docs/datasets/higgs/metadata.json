@@ -14,20 +14,36 @@
     "phase": "P3",
     "split": "10,500,000 train / 500,000 test",
     "shape": "28 predictors plus label",
-    "stat": "21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.",
-    "transfer": "≈2.6 GB",
+    "stat": "21 low-level and 7 derived features. Download the original gzip CSV directly and stream batches in source order.",
+    "transfer": "2.82 GB",
     "access": "Direct download",
-    "command": "mkdir -p data/higgs\ncurl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/public/280/higgs.zip'",
-    "evidence": "Published",
+    "command": "make download ID=higgs MAX_MIB=2686\nmake verify ID=higgs",
+    "evidence": "File manifest checked",
     "reference": "https://archive.ics.uci.edu/dataset/280/higgs",
     "links": [
       "https://arxiv.org/abs/1402.4735"
     ],
     "baseline": "Histogram boosting",
-    "status": "acquisition recipe"
+    "status": "registry pin",
+    "bytes": 2816407858
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-280-csv-gz",
+    "terms": "https://archive.ics.uci.edu/dataset/280/higgs",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt",
+      "note": "TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest."
+    },
+    "files": {
+      "HIGGS.csv.gz": {
+        "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz",
+        "bytes": 2816407858,
+        "sha256": "ea302c18164d4e3d916a1e2e83a9a8d07069fa6ebc7771e4c0540d54e593b698"
+      }
+    }
+  },
   "research": {
     "steward": "Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository",
     "overview": "Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations.",

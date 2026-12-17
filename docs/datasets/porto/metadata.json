@@ -25,7 +25,7 @@
       "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
     ],
     "baseline": "LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

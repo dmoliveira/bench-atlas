@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://ailab.criteo.com/criteo-uplift-prediction-dataset/","creator":{"@type":"Organization","name":"Criteo AI Lab · corrected uplift modelling release"},"description":"Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables. Exclude exposure from inputs. Stratify by assignment and outcome.","image":"https://dmoliveira.github.io/bench-atlas/datasets/uplift/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ailab.criteo.com/criteo-uplift-prediction-dataset/","keywords":["Advertising","Causal inference","Criteo Uplift v2.1","machine learning benchmark"],"name":"Criteo Uplift v2.1","url":"https://dmoliveira.github.io/bench-atlas/datasets/uplift/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://ailab.criteo.com/criteo-uplift-prediction-dataset/","creator":{"@type":"Organization","name":"Criteo AI Lab · corrected uplift modelling release"},"description":"Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables. Exclude exposure from inputs. Stratify by assignment and outcome.","distribution":[{"@type":"DataDownload","contentSize":"311422618 bytes","contentUrl":"https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz","name":"criteo-research-uplift-v2.1.csv.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/uplift/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ailab.criteo.com/criteo-uplift-prediction-dataset/","keywords":["Advertising","Causal inference","Criteo Uplift v2.1","machine learning benchmark"],"name":"Criteo Uplift v2.1","url":"https://dmoliveira.github.io/bench-atlas/datasets/uplift/","version":"uplift-v2.1-2424920"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Advertising / Causal inference</div>
       <h1>Criteo Uplift v2.1</h1>
-      <div class="pills"><span>13,979,592</span><span>AUUC ↑</span><span>Extreme</span></div>
+      <div class="pills"><span>13,979,592</span><span>AUUC ↑</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -60,10 +60,17 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Two-model logistic regression. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · ~297 MB CSV.gz. Review the <a href="https://ailab.criteo.com/criteo-uplift-prediction-dataset/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/uplift
-curl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'
+<p><a href="https://ailab.criteo.com/criteo-uplift-prediction-dataset/">Criteo AI Lab · Hugging Face · terms and attribution</a> · 311.42 MB before extraction. Revision: <code>uplift-v2.1-2424920</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=uplift
+make download ID=uplift MAX_MIB=297
+make verify ID=uplift
 </code></pre>
+<p>Cache directory: <code>data/raw/uplift/uplift-v2.1-2424920/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz">criteo-research-uplift-v2.1.csv.gz</a> · 311422618 bytes · SHA-256 <code>2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The Git LFS object identifies the corrected v2.1 gzip file by SHA-256. <a href="https://huggingface.co/datasets/criteo/criteo-uplift/tree/2424920019e49d52d72c13ac1143ec5d53af276b">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://ailab.criteo.com/criteo-uplift-prediction-dataset/">Criteo · uplift prediction dataset and correction notice</a></li>

@@ -17,7 +17,7 @@ Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an i
 | Structure | 100 dimensions |
 | Split | 1,183,514 base / 10,000 queries |
 | Primary metric | Recall@10 ↑ · higher is better |
-| Source evidence | Header checked |
+| Source evidence | Measured |
 
 The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.
 
@@ -33,12 +33,22 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Direct download** · 485.41 MB. Review the [provider's access conditions](https://ann-benchmarks.com/) before following this recipe.
+
+[ANN-Benchmarks · GloVe-100 · terms and attribution](https://ann-benchmarks.com/) · 485.41 MB before extraction. Revision: `glove-100-angular`.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data/glove
-curl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'
+make plan ID=glove
+make download ID=glove MAX_MIB=463
+make verify ID=glove
 ```
+
+Cache directory: `data/raw/glove/glove-100-angular/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [glove-100-angular.hdf5](https://ann-benchmarks.com/glove-100-angular.hdf5) · 485413888 bytes · SHA-256 `544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4`
+
+
 
 ## 📚 Sources and related work
 

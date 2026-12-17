@@ -33,12 +33,33 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**RelBench v3** · 7.44 GB database + 24.68 MB churn. Review the [provider's access conditions](https://github.com/stanford-star/relbench) before following this recipe.
+
+[Stanford STAR Lab · RelBench · terms and attribution](https://huggingface.co/datasets/stanford-star/relbench-v1) · 7.46 GB before extraction. Revision: `rel-amazon-21d7284-user-churn`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -m pip install 'relbench>=3,<4'
-python -c "import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})"
+make plan ID=rel
+make download ID=rel MAX_MIB=7115
+make verify ID=rel
 ```
+
+Cache directory: `data/raw/rel/rel-amazon-21d7284-user-churn/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [db-customer.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet) · 27098530 bytes · SHA-256 `b45076392619a3e68c8fe32b0b1b71f11d20b4ba9bf496b0226937fe962a333c`
+- [db-product.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet) · 206232478 bytes · SHA-256 `5420ce6202d2e3488985b40d83e11b14992cb20462a8e2deadc3a89c0aa95141`
+- [db-review.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet) · 7201695122 bytes · SHA-256 `47babb4b585bd81d784b39321d06bfd9fdc9083fba56c2580fe6ca15f93c5f92`
+- [manifest.yaml](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml) · 474 bytes · SHA-256 `979c14e9af28ae804bcabdd690b4929145a46e9f940ab556626bedb3581a192f`
+- [user-churn-manifest.yaml](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml) · 970 bytes · SHA-256 `850ec709b6ff80523ce7c05d60e03545b57f00db15e3d3c4d17b8a595b099e7b`
+- [user-churn-test.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet) · 1738967 bytes · SHA-256 `a7d86fe285525dddc44289d4f49bc9001a60e34c390ee92a3573bf0753bc6f5e`
+- [user-churn-train.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet) · 20962875 bytes · SHA-256 `5c36bdc532cf4abe63a9ce037d45f272996e6c908ecf7c471b1ba841785eae7c`
+- [user-churn-val.parquet](https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet) · 1979497 bytes · SHA-256 `e311618033a8107d6b372c1be31c6354071aba3ed24eefabd1bdaec45fb8f842`
+
+**Integrity check:** The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task. [Verification source](https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon).
+
+
 
 ## 📚 Sources and related work
 

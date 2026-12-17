@@ -15,20 +15,36 @@
     "split": "Proposed 1,000 warm-up / 44,312 streamed",
     "shape": "8 inputs and binary price movement",
     "stat": "NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.",
-    "transfer": "Cache dependent",
-    "access": "scikit-learn",
-    "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)\"",
-    "evidence": "File manifest checked",
+    "transfer": "3.09 MB",
+    "access": "OpenML",
+    "command": "make download ID=electricity\nmake verify ID=electricity",
+    "evidence": "Measured",
     "reference": "https://www.openml.org/d/151",
     "links": [
       "https://github.com/online-ml/river"
     ],
     "baseline": "Persistence, incremental SGD",
-    "status": "acquisition recipe",
-    "mode": "sklearn"
+    "status": "verified download",
+    "bytes": 3092013,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "OpenML · dataset 151",
+    "revision": "openml-151-v1",
+    "terms": "https://www.openml.org/d/151",
+    "verification": {
+      "url": "https://www.openml.org/api/v1/json/data/151",
+      "note": "ARFF file 2419 matched the OpenML MD5 (8ca97867d960ae029ae3a9ac2c923d34) and contained 45,312 data rows."
+    },
+    "files": {
+      "electricity.arff": {
+        "url": "https://openml.org/data/v1/download/2419/electricity.arff",
+        "bytes": 3092013,
+        "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2"
+      }
+    }
+  },
   "research": {
     "steward": "NSW electricity market data · OpenML Electricity dataset 151",
     "overview": "Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market.",
