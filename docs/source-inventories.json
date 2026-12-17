@@ -1,0 +1,228 @@
+[
+  {
+    "id": "cifar",
+    "revision": "cifar-10-binary",
+    "archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+    "partitions": {
+      "test": {
+        "records": 10000,
+        "distinct_inputs": 10000,
+        "payload_bytes": 30730000,
+        "counts": {
+          "airplane": 1000,
+          "automobile": 1000,
+          "bird": 1000,
+          "cat": 1000,
+          "deer": 1000,
+          "dog": 1000,
+          "frog": 1000,
+          "horse": 1000,
+          "ship": 1000,
+          "truck": 1000
+        }
+      },
+      "train": {
+        "records": 50000,
+        "distinct_inputs": 50000,
+        "payload_bytes": 153650000,
+        "counts": {
+          "airplane": 5000,
+          "automobile": 5000,
+          "bird": 5000,
+          "cat": 5000,
+          "deer": 5000,
+          "dog": 5000,
+          "frog": 5000,
+          "horse": 5000,
+          "ship": 5000,
+          "truck": 5000
+        }
+      }
+    },
+    "measurements": {
+      "blue_sum": 7006015842,
+      "green_sum": 7561835263,
+      "red_sum": 7706206532
+    },
+    "content": {
+      "distinct_inputs": 60000,
+      "extra_copies": 0,
+      "inputs_with_conflicting_labels": 0,
+      "overlap": {
+        "shared_train_test_inputs": 0,
+        "test_records_matching_train": 0
+      }
+    }
+  },
+  {
+    "id": "digits",
+    "revision": "sklearn-1.8.0",
+    "archive_sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "partitions": {
+      "all": {
+        "records": 1797,
+        "distinct_inputs": 1797,
+        "payload_bytes": 264712,
+        "counts": {
+          "0": 178,
+          "1": 182,
+          "2": 177,
+          "3": 183,
+          "4": 181,
+          "5": 182,
+          "6": 181,
+          "7": 179,
+          "8": 174,
+          "9": 180
+        }
+      }
+    },
+    "measurements": {
+      "pixels": 115008,
+      "zero_pixels": 56272
+    },
+    "content": {
+      "distinct_inputs": 1797,
+      "extra_copies": 0,
+      "inputs_with_conflicting_labels": 0
+    }
+  },
+  {
+    "id": "imdb",
+    "revision": "acl-imdb-v1",
+    "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+    "partitions": {
+      "test": {
+        "records": 25000,
+        "distinct_inputs": 24801,
+        "payload_bytes": 32350685,
+        "counts": {
+          "negative": 12500,
+          "positive": 12500
+        }
+      },
+      "train": {
+        "records": 25000,
+        "distinct_inputs": 24904,
+        "payload_bytes": 33132823,
+        "counts": {
+          "negative": 12500,
+          "positive": 12500
+        }
+      },
+      "unlabelled": {
+        "records": 50000,
+        "distinct_inputs": 49507,
+        "payload_bytes": 66506794,
+        "counts": {}
+      }
+    },
+    "measurements": {
+      "shared_films": 1,
+      "test_films": 3581,
+      "test_reviews_of_shared_films": 23,
+      "train_films": 3456,
+      "train_reviews_of_shared_films": 2
+    },
+    "content": {
+      "distinct_inputs": 98469,
+      "extra_copies": 1531,
+      "inputs_with_conflicting_labels": 0,
+      "overlap": {
+        "shared_train_test_inputs": 123,
+        "test_records_matching_train": 123,
+        "test_records_matching_unlabelled": 269,
+        "test_records_matching_both": 0
+      }
+    }
+  },
+  {
+    "id": "news",
+    "revision": "20news-bydate",
+    "archive_sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+    "partitions": {
+      "test": {
+        "records": 7532,
+        "distinct_inputs": 7532,
+        "payload_bytes": 13800509,
+        "counts": {
+          "alt.atheism": 319,
+          "comp.graphics": 389,
+          "comp.os.ms-windows.misc": 394,
+          "comp.sys.ibm.pc.hardware": 392,
+          "comp.sys.mac.hardware": 385,
+          "comp.windows.x": 395,
+          "misc.forsale": 390,
+          "rec.autos": 396,
+          "rec.motorcycles": 398,
+          "rec.sport.baseball": 397,
+          "rec.sport.hockey": 399,
+          "sci.crypt": 396,
+          "sci.electronics": 393,
+          "sci.med": 396,
+          "sci.space": 394,
+          "soc.religion.christian": 398,
+          "talk.politics.guns": 364,
+          "talk.politics.mideast": 376,
+          "talk.politics.misc": 310,
+          "talk.religion.misc": 251
+        }
+      },
+      "train": {
+        "records": 11314,
+        "distinct_inputs": 11314,
+        "payload_bytes": 22054494,
+        "counts": {
+          "alt.atheism": 480,
+          "comp.graphics": 584,
+          "comp.os.ms-windows.misc": 591,
+          "comp.sys.ibm.pc.hardware": 590,
+          "comp.sys.mac.hardware": 578,
+          "comp.windows.x": 593,
+          "misc.forsale": 585,
+          "rec.autos": 594,
+          "rec.motorcycles": 598,
+          "rec.sport.baseball": 597,
+          "rec.sport.hockey": 600,
+          "sci.crypt": 595,
+          "sci.electronics": 591,
+          "sci.med": 594,
+          "sci.space": 593,
+          "soc.religion.christian": 599,
+          "talk.politics.guns": 546,
+          "talk.politics.mideast": 564,
+          "talk.politics.misc": 465,
+          "talk.religion.misc": 377
+        }
+      }
+    },
+    "measurements": {
+      "largest_document_bytes": 160616
+    },
+    "content": {
+      "distinct_inputs": 18846,
+      "extra_copies": 0,
+      "inputs_with_conflicting_labels": 0,
+      "overlap": {
+        "shared_train_test_inputs": 0,
+        "test_records_matching_train": 0
+      }
+    },
+    "after_cleaning": {
+      "method": "scikit-learn 1.8.0 · Latin-1, remove headers, footers, quotes",
+      "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb",
+      "blank_train": 300,
+      "blank_test": 215,
+      "nonblank_test_records_matching_train": 14,
+      "content": {
+        "distinct_inputs": 18287,
+        "extra_copies": 559,
+        "inputs_with_conflicting_labels": 22,
+        "overlap": {
+          "shared_train_test_inputs": 18,
+          "test_records_matching_train": 226
+        }
+      }
+    }
+  }
+]

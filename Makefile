@@ -1,12 +1,18 @@
 .DEFAULT_GOAL := help
-ID ?= $(if $(filter benchmark reproduce,$(MAKECMDGOALS)),movies,cancer)
+ifneq ($(filter benchmark reproduce,$(MAKECMDGOALS)),)
+ID ?= movies
+else ifneq ($(filter inventory check-inventory,$(MAKECMDGOALS)),)
+ID ?= digits
+else
+ID ?= cancer
+endif
 GROUP ?= all
 JOBS ?= 3
 MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example prepare profile read-split parity benchmark reproduce setup-reference reference compare test test-reference fmt lint check site check-site preview
+.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce setup-reference reference compare test test-reference fmt lint check site check-site preview
 
 help:
 	@printf '%s\n' \
@@ -20,6 +26,8 @@ help:
 	  '📦  Acquire' \
 	  '  download         Download pinned files for ID or phase; default cancer' \
 	  '  verify           Verify the local cache offline' \
+	  '  inventory        Audit raw records (ID=digits, news, imdb, cifar or all)' \
+	  '  check-inventory  Compare local counts and overlaps with the published audit' \
 	  '  example          Use the Rust SDK to fetch a dataset' \
 	  '' \
 	  '📊  Prepare offline (after download)' \
@@ -64,6 +72,10 @@ download:
 	@$(ATLAS) download "$(ID)" --jobs "$(JOBS)" --max-mib "$(MAX_MIB)"
 verify:
 	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)"
+inventory:
+	@$(ATLAS) inventory "$(ID)"
+check-inventory:
+	@$(ATLAS) inventory "$(ID)" --check-snapshot
 example:
 	cargo run --locked --release --example download -- "$(ID)"
 

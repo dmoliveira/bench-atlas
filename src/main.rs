@@ -44,6 +44,8 @@ enum Command {
     },
     /// Recompute local SHA-256 digests offline
     Verify(Batch),
+    /// Count raw records and classes inside verified text and vision archives
+    Inventory(tables::Inventory),
     /// Prepare train/test CSVs, source IDs, schema and aggregate profile offline
     Prepare(tables::Tables),
     /// Compute aggregate split and target statistics from the verified cache
@@ -188,6 +190,7 @@ fn main() -> Result<()> {
             max_mib,
         } => run(batch, offline, dry_run, max_mib)?,
         Command::Verify(batch) => run(batch, true, false, 0)?,
+        Command::Inventory(t) => t.run()?,
         Command::Prepare(t) => t.run(true)?,
         Command::Profile(t) => t.run(false)?,
         Command::Benchmark(b) => b.run()?,
