@@ -16,7 +16,7 @@ pub(super) struct Split {
 
 // RandomState draws from the smallest covering bit mask, rejecting the excess.
 // Using modulo or a generic uniform distribution changes all later permutations.
-fn shuffle(indices: &mut [usize], rng: &mut Mt) {
+pub(crate) fn shuffle(indices: &mut [usize], rng: &mut Mt) {
     for i in (1..indices.len()).rev() {
         let mask = u32::MAX >> (i as u32).leading_zeros();
         let j = loop {

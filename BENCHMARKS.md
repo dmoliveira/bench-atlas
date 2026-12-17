@@ -33,7 +33,7 @@ All 18,846 documents in the MIT by-date archive are distinct before preprocessin
 | Test posts matching training | 0 | 226 |
 | Nonblank test posts matching training | 0 | 14 |
 
-The cleaner decodes Latin-1 and applies the three heuristics in order. After cleaning, 300 training posts and 215 test posts are empty or whitespace-only. Of the 226 test matches, 212 are blank. Different whitespace sequences remain distinct. Matching an empty document says little about whether a classifier has seen the original message.
+The cleaner decodes Latin-1 and applies the three heuristics in order. After cleaning, 300 training posts and 215 test posts are blank. Across both partitions, 380 are empty strings and 135 contain only whitespace. Of the 226 test matches, 212 are blank. Different whitespace sequences remain distinct. Matching an empty document says little about whether a classifier has seen the original message.
 
 **Parity check:** the Rust implementation and a separate run of scikit-learn 1.8.0 produced the same SHA-256 over all cleaned documents. In original TAR order, feed each UTF-8 byte length as an unsigned 64-bit big-endian integer, then the bytes themselves. `make check-inventory ID=news` verifies the digest and counts. The [report](docs/datasets/news/) links the source and the [snapshot](docs/source-inventories.json) includes the aggregate digest.
 
@@ -46,11 +46,13 @@ The cleaner decodes Latin-1 and applies the three heuristics in order. After cle
 
 ## Rust baselines
 
-The [frozen Rust runs](docs/rust-results.json) use the provider splits in the [ten prepared profiles](docs/profiles.json). We ran the six deterministic baselines on an Apple M5 Pro, macOS 26.4.1 arm64, with Rust 1.100.1 in release mode and [locked dependencies](Cargo.lock). All aggregate outputs matched on a repeat run. These single-split experiments measure predictive quality; they do not estimate training speed or uncertainty across new samples.
+The [frozen Rust runs](docs/rust-results.json) cover four of the [twelve prepared datasets](docs/profiles.json). We ran 12 deterministic baselines on an Apple M5 Pro, macOS 26.4.1 arm64, with Rust 1.100.1 in release mode and [locked dependencies](Cargo.lock). All aggregate outputs matched on a repeat run. These single-split experiments measure predictive quality; they do not estimate training speed or uncertainty across new samples.
 
 ```sh
 make download ID=movies
 make download ID=har
+make download ID=news
+make download ID=imdb
 make reproduce ID=all
 ```
 
@@ -83,6 +85,39 @@ The [HAR report](docs/datasets/har/) uses the 561 supplied features per window. 
 **Scoring.** For each class, F1 is twice the true positives divided by actual plus predicted support; a zero denominator gives zero. The primary score is the mean of the six F1 values from a single pooled confusion matrix. Individuals contributed 288–381 windows each. For a second view, compute macro-F1 separately for each person and average the nine scores equally. All nine contributed every activity. The range describes these participants, not a confidence interval.
 
 **Error analysis.** Standardising reduced centroid macro-F1 by 0.023697. Ridge correctly classified 2,834 windows, with 79 of the 113 mistakes between sitting and standing. The [source paper, Table 4](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf) reports 96% accuracy for a one-vs-all Gaussian SVM tuned by ten-fold cross-validation. We transcribed the matrix and checked all six class totals against the official test set. The same Rust scoring function gives 2,840 correct, accuracy 0.963692 and macro-F1 0.963850. The latter is **derived here**, not a score quoted by the authors. Different tuning budgets and no paired predictions preclude a significance claim. The [statistics JSON](docs/datasets/har/stats.json) contains both the published matrix and local measurements.
+
+### Text classification
+
+Two comparisons answer different questions. **Changing the input** requires fitting a new vocabulary and classifier on the same training IDs. **Changing the evaluation set** keeps the fitted model and its test predictions fixed. Primary scores always cover the entire official test set.
+
+| Dataset and metric | Model | Official test | Sensitivity subset |
+|---|---|---:|---:|
+| [Newsgroups](docs/datasets/news/) · macro-F1 | Training majority | 0.005031 | 0.005060 |
+| 7,532 posts → 7,317 nonblank | Multinomial NB | 0.589002 | 0.606572 |
+| | TF-IDF + linear SVM | 0.688108 | 0.703696 |
+| [IMDb](docs/datasets/imdb/) · accuracy | Training majority | 0.500000 | 0.498653 |
+| 25,000 reviews → 24,877 unmatched | Multinomial NB | 0.813840 | 0.813523 |
+| | TF-IDF + logistic regression | 0.888560 | 0.888532 |
+
+**Newsgroups.** The cleaned SVM got 5,241 posts right. Its 39,423-term training vocabulary left 314 training and 224 test vectors empty. Of the latter, 215 posts were blank after cleaning and nine contained text but no retained term. With no intercept, a zero vector gives equal scores for all topics. The smallest label (`alt.atheism`) was correct on eight of the 215 blank posts. Scoring the 7,317 nonblank posts, including the nine with empty vectors, raises macro-F1 by 0.015588.
+
+**Restoring headers, signatures and quotes** increased the training vocabulary to 56,431 terms. The refitted SVM got 6,464 of the same 7,532 posts right, with macro-F1 **0.851664**. Only the unfiltered model was correct on 1,417 posts; only the cleaned model was correct on 194. Even on the same 7,317 posts that were nonblank after cleaning, the scores were 0.852045 unfiltered versus 0.703696 cleaned. Removing blank posts from scoring therefore explains little of the gap. The comparison changes all three cleaning rules together; it cannot assign the difference to any one field.
+
+**IMDb.** Logistic regression got 22,214 reviews right, including 110 of the 123 [exact matches](#imdb--texts-and-films) in labelled training. Accuracy went from 88.856% to 88.85316% when we scored only the 24,877 unmatched reviews. This 0.00284 percentage point difference describes a change of test population. It does not estimate the effect of deleting duplicates and retraining. Neither the 50,000 unlabelled reviews nor the film URLs were used for fitting or selection.
+
+#### Fitting rules
+
+1. Read the labelled TAR members in archive order within each partition. Assign source ordinals to training first, then test, and class IDs starting at 1 in alphabetical training-label order. Use [cleaned Newsgroups posts](#newsgroups-cleaning) or the original UTF-8 IMDb reviews including markup. Keep paths and ratings out of the inputs.
+2. Lowercase ASCII letters and extract maximal `[a-z0-9_]{2,}` runs. Keep tokens present in at least two distinct **training** documents. There are 44,770 IMDb terms. The majority rule uses training counts. Multinomial naive Bayes uses raw term counts, empirical class priors and additive smoothing α = 1.
+3. For each nonzero count `c`, use `(1 + ln c) × (1 + ln((N + 1)/(df + 1)))` with training document count `N` and training document frequency `df`. L2-normalise each nonempty vector. Leave empty vectors at zero.
+4. Fit one squared-hinge linear SVM per topic versus the rest, or a binary logistic regression for positive sentiment. Both minimise `½‖w‖² + C Σ loss` with `C = 1`, no intercept or class weights. Rust uses dual coordinate descent from zero, reshuffling rows with MT19937 seed 42 per binary problem. Stop after a pass with maximum absolute coefficient change ≤ 10⁻⁸, or fail after 1,000 passes. Independent topic fits may run in parallel.
+5. Break ties by smallest class ID. Compute macro-F1 over the complete class list, including all 20 topics on both Newsgroups populations. Confusion matrices use true labels for rows and predictions for columns.
+
+#### Independent prediction checks
+
+We separately read both original archives, applied scikit-learn 1.8.0's Newsgroups cleaner and compared all **68,846** labelled texts, targets and source ordinals to the Rust exports. Training-only `CountVectorizer` and `TfidfTransformer(sublinear_tf=True)` used the token and weighting rules above. For the linear models we used `LinearSVC(dual=True, tol=1e-7, max_iter=5000)` and `LogisticRegression(solver="liblinear", tol=1e-11, max_iter=2000)`, both with `fit_intercept=False`, `C=1` and `random_state=42`. The count model used `MultinomialNB(alpha=1)`.
+
+All **105,128** predictions matched: four sets of 7,532 including the unfiltered SVM, and three sets of 25,000. Full and subset confusion matrices matched for all seven runs. The [independent snapshot](docs/text-crosscheck.json) records SHA-256 over one unsigned byte per one-based predicted class in test order. It also fingerprints each retained set of source ordinals (decimal ID followed by LF) and the pair of confusion matrices (compact JSON). `make check-site` checks these against the frozen Rust results offline. `make reproduce ID=news` and `make reproduce ID=imdb` refit the Rust models and check the same evidence.
 
 ## Native split audit
 

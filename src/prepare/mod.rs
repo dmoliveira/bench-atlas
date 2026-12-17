@@ -5,6 +5,7 @@ mod har;
 mod p1;
 mod split;
 mod table;
+mod text;
 
 use crate::{Cache, Dataset, Receipt};
 use anyhow::{Context, Result, ensure};
@@ -12,6 +13,7 @@ use csv::StringRecord;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use split::Split;
+pub(crate) use split::shuffle;
 use std::collections::{BTreeMap, HashSet};
 use std::fs::{self, File};
 use std::io::{BufWriter, Read, Write};
@@ -69,6 +71,8 @@ pub struct Profile {
     pub groups: Option<GroupAudit>,
     pub test_rows_matching_training: usize,
     pub target_unit: &'static str,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub class_names: BTreeMap<u8, String>,
     pub train: Partition,
     pub test: Partition,
 }
@@ -118,6 +122,7 @@ impl Cache {
         let receipt = self.verify(id)?;
         let (table, split) = match id {
             "har" => har::load(&receipt),
+            "news" | "imdb" => text::load(&receipt),
             _ => p1::load(&receipt),
         }
         .with_context(|| format!("parsing {id}"))?;
@@ -147,6 +152,8 @@ pub fn supported(dataset: &Dataset) -> bool {
             | "movies"
             | "bike"
             | "har"
+            | "news"
+            | "imdb"
     )
 }
 
@@ -227,6 +234,7 @@ impl Prepared {
                     Kind::Float => "float",
                     Kind::Integer => "integer",
                     Kind::Category => "category",
+                    Kind::Text => "text",
                 };
                 *feature_types.entry(kind).or_default() += 1;
             }
@@ -262,6 +270,12 @@ impl Prepared {
             groups,
             test_rows_matching_training,
             target_unit: table.unit,
+            class_names: table
+                .class_names
+                .iter()
+                .enumerate()
+                .map(|(i, name)| ((i + 1) as u8, name.clone()))
+                .collect(),
             train: summarize(&table, &split.train, 0),
             test: summarize(&table, &split.test, 1),
         };
@@ -325,6 +339,10 @@ impl Prepared {
         self.table.groups.as_deref()
     }
 
+    pub(crate) fn original_posts(&self) -> Option<&[String]> {
+        self.table.original_posts.as_deref()
+    }
+
     fn stream<'a>(&'a self, ids: &'a [usize]) -> CsvStream<'a> {
         CsvStream {
             table: &self.table,
@@ -377,6 +395,14 @@ impl Prepared {
                 saved == serde_json::to_value(self.schema())?,
                 "modified schema"
             );
+            if !self.profile.class_names.is_empty() {
+                let labels: BTreeMap<u8, String> =
+                    serde_json::from_reader(File::open(dest.join("labels.json"))?)?;
+                ensure!(
+                    labels == self.profile.class_names,
+                    "modified label dictionary"
+                );
+            }
             return Ok(());
         }
         let parent = dest
@@ -415,6 +441,12 @@ impl Prepared {
             temp.path().join("schema.json"),
             serde_json::to_vec_pretty(self.schema())?,
         )?;
+        if !self.profile.class_names.is_empty() {
+            fs::write(
+                temp.path().join("labels.json"),
+                serde_json::to_vec_pretty(&self.profile.class_names)?,
+            )?;
+        }
         fs::rename(temp.path(), dest)?;
         Ok(())
     }

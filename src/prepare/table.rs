@@ -10,6 +10,8 @@ pub enum Kind {
     Integer,
     Float,
     Category,
+    /// An empty document is an observed string, not an unknown value.
+    Text,
 }
 
 #[derive(Debug, Serialize)]
@@ -27,6 +29,10 @@ pub(super) struct Table {
     pub windows: Option<[String; 2]>,
     /// Per-source group IDs are never predictors. Retain only for disjoint splits.
     pub groups: Option<Vec<u32>>,
+    /// One-based text classification targets in training-label order.
+    pub class_names: Vec<String>,
+    /// In-memory comparator for the metadata ablation. Never written with the split.
+    pub original_posts: Option<Vec<String>>,
     pub unit: &'static str,
     pub discrete: bool,
     response: usize,
@@ -76,6 +82,8 @@ impl Table {
             targets: Vec::new(),
             windows: None,
             groups: None,
+            class_names: Vec::new(),
+            original_posts: None,
             unit,
             discrete,
             response,
@@ -96,7 +104,7 @@ impl Table {
         );
         let mut target = None;
         for (i, (field, value)) in self.fields.iter_mut().zip(record).enumerate() {
-            if value.is_empty() {
+            if value.is_empty() && field.kind != Kind::Text {
                 field.missing += 1;
                 continue;
             }
@@ -108,7 +116,7 @@ impl Table {
                 Kind::Float => value
                     .parse::<f64>()
                     .with_context(|| format!("non-numeric {}", field.name))?,
-                Kind::Category => continue,
+                Kind::Category | Kind::Text => continue,
             };
             ensure!(number.is_finite(), "non-finite {}", field.name);
             if i == self.response {

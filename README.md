@@ -5,8 +5,8 @@
 [![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
 [![Rust](https://img.shields.io/badge/Rust_SDK-24_downloads-a84912)](examples/download.rs)
-[![Splits](https://img.shields.io/badge/native_splits-10-0b696b)](docs/profiles.json)
-[![Baselines](https://img.shields.io/badge/Rust_baselines-6-a84912)](docs/rust-results.json)
+[![Splits](https://img.shields.io/badge/native_splits-12-0b696b)](docs/profiles.json)
+[![Baselines](https://img.shields.io/badge/Rust_baselines-12-a84912)](docs/rust-results.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
 [![Integrity](https://img.shields.io/badge/integrity-SHA--256-684881)](sources.json)
 
@@ -39,6 +39,7 @@ make read-split
 ```sh
 make download ID=imdb
 make inventory ID=imdb
+make reproduce ID=imdb
 ```
 
 In [IMDb Reviews](docs/datasets/imdb/), 123 of the 25,000 test texts also occur in labelled training. A further 269 occur in the unlabelled pool. The [source inventories](docs/source-inventories.json) compare raw inputs without using the labels. They also cover [20 Newsgroups](docs/datasets/news/), [CIFAR-10](docs/datasets/cifar/) and [Digits](docs/datasets/digits/). See the [audit and sensitivity protocol](BENCHMARKS.md#source-inventories).
@@ -50,6 +51,8 @@ make download ID=movies
 make reproduce ID=movies
 make download ID=har
 make reproduce ID=har
+make download ID=news
+make reproduce ID=news
 ```
 
 Each experiment rebuilds the official split from the local cache, trains fixed baselines and checks the results against [published scores and split hashes](docs/rust-results.json).
@@ -58,8 +61,10 @@ Each experiment rebuilds the official split from the local cache, trains fixed b
 |---|---|---|
 | [MovieLens 100K](docs/datasets/movies/) | Global mean → item mean | RMSE fell from 1.153676 to 1.033411 on the same 20,000 ratings. |
 | [Human Activity Recognition](docs/datasets/har/) | Nearest centroid → standardised ridge | Macro-F1 rose from 0.836953 to 0.962370 on nine unseen participants. Sitting and standing accounted for 79 of 113 ridge errors. |
+| [20 Newsgroups](docs/datasets/news/) | Cleaned → unfiltered posts | The linear SVM scored 0.688108 macro-F1 on cleaned text and 0.851664 with headers, signatures and quotes retained, on the same 7,532 posts. |
+| [IMDb Reviews](docs/datasets/imdb/) | Full test → no training matches | Logistic regression scored 88.856% accuracy on 25,000 reviews and 88.853% on the 24,877 without a labelled training match. |
 
-`make benchmark ID=all` runs both suites without enforcing score agreement. See the [protocol](BENCHMARKS.md#rust-baselines) for participant-level scores, confusion matrices and comparisons with published work.
+With all four datasets cached, `make reproduce ID=all` checks 12 baselines. `make benchmark ID=all` runs them without enforcing score agreement. The [text experiments](BENCHMARKS.md#text-classification) include an independent check against scikit-learn: all 105,128 predictions matched, including the unfiltered comparison.
 
 ## 🦀 Rust SDK
 
@@ -136,7 +141,7 @@ The other loaders use scikit-learn's bundled data or download on demand. The fir
 ## 🗺️ Roadmap
 
 1. **P1 · Core**. Nine native preparations with reference parity. Validate Ames with authorised competition data.
-2. **P2 · Industry**. HAR has four measured classifiers and a participant audit. Extend the coverage to [Home Credit](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR with leak checks and fixed evaluation folds.
+2. **P2 · Industry**. HAR, Newsgroups and IMDb have ten measured classifiers and participant or input overlap checks. Extend the coverage to [Home Credit](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR with leak checks and fixed evaluation folds.
 3. **P3 · Research**. Start with HIGGS, [M5 winning code](https://github.com/Mcompetitions/M5-methods) and [OTTO](https://github.com/otto-de/recsys-dataset). Record memory requirements and provide small development subsets where permitted.
 
 4. **P4 · Advanced ML**. Sparse multi-label, survival, online learning, causal effects and approximate search.

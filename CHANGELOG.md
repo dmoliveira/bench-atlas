@@ -8,6 +8,8 @@
 - Added Rust downloads and [streaming source inventories](BENCHMARKS.md#source-inventories) for 20 Newsgroups, IMDb Reviews, CIFAR-10 binary and Digits. Counts cover the original partitions before preprocessing.
 - Measured exact review and film overlap in IMDb. The official 25,000-review test set has 123 matches in labelled training and 269 others in the unlabelled pool.
 - Verified the Rust Newsgroups cleaner against all 18,846 scikit-learn outputs. Of 226 test-to-training matches after cleaning, 212 were blank. Use `make check-inventory ID=news` to reproduce the comparison.
+- Prepared 68,846 labelled documents with multiline CSV support, training label dictionaries and explicit empty strings. Newsgroups and IMDb bring the total to 12 native preparations.
+- Measured six [text baselines](BENCHMARKS.md#text-classification) and a separate unfiltered Newsgroups comparison. All 105,128 predictions matched the independent scikit-learn check. Reproduction checks include the precise test subsets used for sensitivity scores.
 
 # v0.3.0 · Verified dataset acquisition
 

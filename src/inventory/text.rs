@@ -20,6 +20,10 @@ fn space(c: char) -> bool {
     c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
 }
 
+pub(crate) fn blank(text: &str) -> bool {
+    text.trim_matches(space).is_empty()
+}
+
 /// Interpret a by-date document as Latin-1 and apply the scikit-learn 1.8
 /// header, footer and quote heuristics, in that order. Keep blank results.
 pub fn clean_newsgroup(raw: &[u8]) -> String {
@@ -51,12 +55,12 @@ pub fn clean_newsgroup(raw: &[u8]) -> String {
         .join("\n")
 }
 
-pub(super) fn news(input: impl Read, inventory: &mut Scan) -> Result<CleaningAudit> {
-    let mut longest = 0;
-    let mut cleaned = Scan::default();
-    let mut blank = [0; 2];
-    let mut blank_hashes = HashSet::new();
-    let mut ordered = Sha256::new();
+/// The partition and topic are metadata. The original message bytes alone
+/// go to the cleaner, and the source filename is never a model input.
+pub(crate) fn news_documents(
+    input: impl Read,
+    mut visit: impl FnMut(&'static str, &str, &[u8]) -> Result<()>,
+) -> Result<()> {
     let mut raw = Vec::new();
     archive::files(input, |name, bytes, file| {
         let mut fields = name.split('/');
@@ -76,11 +80,23 @@ pub(super) fn news(input: impl Read, inventory: &mut Scan) -> Result<CleaningAud
         raw.clear();
         file.read_to_end(&mut raw)?;
         ensure!(raw.len() as u64 == bytes, "truncated newsgroup document");
-        inventory.add(part, Some(topic), bytes, Sha256::digest(&raw).into());
-        let body = clean_newsgroup(&raw);
+        visit(part, topic, &raw)
+    })
+}
+
+pub(super) fn news(input: impl Read, inventory: &mut Scan) -> Result<CleaningAudit> {
+    let mut longest = 0;
+    let mut cleaned = Scan::default();
+    let mut blanks = [0; 2];
+    let mut blank_hashes = HashSet::new();
+    let mut ordered = Sha256::new();
+    news_documents(input, |part, topic, raw| {
+        let bytes = raw.len() as u64;
+        inventory.add(part, Some(topic), bytes, Sha256::digest(raw).into());
+        let body = clean_newsgroup(raw);
         let hash: [u8; 32] = Sha256::digest(body.as_bytes()).into();
-        if body.trim_matches(space).is_empty() {
-            blank[usize::from(part == "test")] += 1;
+        if blank(&body) {
+            blanks[usize::from(part == "test")] += 1;
             blank_hashes.insert(hash);
         }
         let len = body.len() as u64;
@@ -111,8 +127,8 @@ pub(super) fn news(input: impl Read, inventory: &mut Scan) -> Result<CleaningAud
     Ok(CleaningAudit {
         method: "scikit-learn 1.8.0 · Latin-1, remove headers, footers, quotes",
         utf8_sha256: format!("{:x}", ordered.finalize()),
-        blank_train: blank[0],
-        blank_test: blank[1],
+        blank_train: blanks[0],
+        blank_test: blanks[1],
         nonblank_test_records_matching_train,
         content: cleaned.summarize(),
     })
@@ -159,8 +175,12 @@ fn review_id(filename: &str, folder: &str) -> Result<u32> {
     Ok(id)
 }
 
-pub(super) fn imdb(input: impl Read, inventory: &mut Scan) -> Result<()> {
-    let mut films = [HashMap::new(), HashMap::new()];
+/// Consumers may skip the unlabelled pool and URL lists without decoding them.
+pub(crate) fn imdb_documents(
+    input: impl Read,
+    mut visit: impl FnMut(&'static str, Option<&'static str>, u64, &mut dyn Read) -> Result<()>,
+    mut urls: impl FnMut(usize, &mut dyn Read) -> Result<()>,
+) -> Result<()> {
     let mut seen = HashSet::new();
     let mut url_files = 0;
     archive::files(input, |name, bytes, file| {
@@ -185,7 +205,7 @@ pub(super) fn imdb(input: impl Read, inventory: &mut Scan) -> Result<()> {
                     "invalid IMDb reference list"
                 );
                 url_files += 1;
-                return film_ids(file, &mut films[index]);
+                return urls(index, file);
             }
             "labeledBow.feat" | "unsupBow.feat" | "urls_unsup.txt" => return Ok(()),
             _ => anyhow::bail!("unknown IMDb member"),
@@ -193,16 +213,30 @@ pub(super) fn imdb(input: impl Read, inventory: &mut Scan) -> Result<()> {
         let filename = fields.next().context("missing review")?;
         let id = review_id(filename, folder)?;
         ensure!(
-            fields.next().is_none() && bytes > 0 && seen.insert((partition, label, id)),
-            "empty, nested or duplicate review"
+            fields.next().is_none()
+                && (1..=1 << 20).contains(&bytes)
+                && seen.insert((partition, label, id)),
+            "invalid or duplicate review"
         );
-        inventory.add(partition, label, bytes, digest(file, bytes)?);
-        Ok(())
+        visit(partition, label, bytes, file)
     })?;
+    ensure!(url_files == 4, "incomplete film metadata");
+    Ok(())
+}
+
+pub(super) fn imdb(input: impl Read, inventory: &mut Scan) -> Result<()> {
+    let mut films = [HashMap::new(), HashMap::new()];
+    imdb_documents(
+        input,
+        |partition, label, bytes, file| {
+            inventory.add(partition, label, bytes, digest(file, bytes)?);
+            Ok(())
+        },
+        |index, file| film_ids(file, &mut films[index]),
+    )?;
     inventory.check("train", 25_000, 2)?;
     inventory.check("test", 25_000, 2)?;
     inventory.check("unlabelled", 50_000, 0)?;
-    ensure!(url_files == 4, "incomplete film metadata");
     inventory
         .measurements
         .insert("train_films", films[0].len() as u64);

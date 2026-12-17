@@ -861,20 +861,22 @@
           "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159",
           "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb"
         },
-        "command": "make download ID=news\nmake inventory ID=news",
+        "command": "make download ID=news\nmake prepare ID=news",
+        "duplicates": 475,
         "evidence": "Measured",
         "links": [
           "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
           "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
           "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
         ],
+        "missing": 0,
         "phase": "P2",
         "rank": 15,
         "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
         "shape": "18,846 documents, 20 topics",
         "split": "11,314 train / 7,532 test",
         "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
-        "status": "verified download",
+        "status": "measured Rust baselines",
         "transfer": "14.46 MB"
       },
       "id": "news",
@@ -1118,7 +1120,8 @@
         "access": "Direct download",
         "baseline": "TF-IDF + logistic regression",
         "bytes": 84125825,
-        "command": "make download ID=imdb\nmake inventory ID=imdb",
+        "command": "make download ID=imdb\nmake prepare ID=imdb",
+        "duplicates": 418,
         "evidence": "Measured",
         "links": [
           "https://aclanthology.org/P11-1015/",
@@ -1126,13 +1129,14 @@
           "https://aclanthology.org/2022.acl-long.577/",
           "https://huggingface.co/datasets/stanfordnlp/imdb"
         ],
+        "missing": 0,
         "phase": "P2",
         "rank": 19,
         "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
         "shape": "50,000 labelled reviews, binary",
         "split": "25,000 train / 25,000 test",
         "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
-        "status": "verified download",
+        "status": "measured Rust baselines",
         "transfer": "84.13 MB"
       },
       "id": "imdb",
@@ -2556,7 +2560,9 @@
   "rust_benchmarks": {
     "datasets": [
       "har",
-      "movies"
+      "imdb",
+      "movies",
+      "news"
     ],
     "results": "rust-results.json"
   },
@@ -2571,7 +2577,9 @@
       "fraud",
       "har",
       "housing",
-      "movies"
+      "imdb",
+      "movies",
+      "news"
     ],
     "profiles": "profiles.json"
   },
@@ -2691,5 +2699,12 @@
       "validation": "Check sample counts, numerical equivalence and peak RSS. Skip unsafe allocations."
     }
   ],
+  "text_crosscheck": {
+    "datasets": [
+      "imdb",
+      "news"
+    ],
+    "results": "text-crosscheck.json"
+  },
   "version": "0.4.0-dev"
 }

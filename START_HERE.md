@@ -95,11 +95,13 @@ Preparation runs offline. `make prepare ID=p1` processes the nine public workloa
 | `train.ids`, `test.ids` | One zero-based source row number per line, in CSV order, excluding headers. For official split files, count the training file first and then the test file. |
 | `schema.json` | Column order, storage type and missing cells. An integer may represent a category, such as weekday. |
 
-CSV fields are UTF-8. Empty fields denote missing data. No encoders, scaling or imputation have been fitted. Repeating `prepare` verifies existing splits against the original cache and stops if they changed. Keep transformed versions in a separate directory. `out/bike/profile.json` contains raw file hashes and retrieval dates, row counts, time boundaries, target distributions and output fingerprints.
+CSV fields are UTF-8. In numeric and categorical columns, empty fields denote missing data. No scaling or imputation has been fitted. Repeating `prepare` verifies existing splits against the original cache and stops if they changed. Keep transformed versions in a separate directory. `out/bike/profile.json` contains raw file hashes and retrieval dates, row counts, time boundaries, target distributions and output fingerprints.
 
 The [Rust SDK example](examples/read_split.rs) opens the training partition directly in memory. `Cache::prepare` first checks the cache; call `Cache::download` to populate it. `Prepared::train_csv()` and `test_csv()` implement `std::io::Read`. Use `Prepared::indices()` to align a second representation with these rows.
 
 For [Human Activity Recognition](docs/datasets/har/), `make prepare ID=har` also writes `train.groups` and `test.groups`. Each line holds the participant ID for the corresponding CSV record. Use the training IDs to build participant-disjoint validation folds. In the SDK, `Prepared::groups()` returns the IDs in **source order**; index them with `indices()`. Treat IDs only as grouping information.
+
+For [20 Newsgroups](docs/datasets/news/) and [IMDb Reviews](docs/datasets/imdb/), `make prepare ID=news` or `make prepare ID=imdb` writes `text,target` records and `labels.json`. The dictionary maps one-based target codes to training class names. Use a CSV parser: a single post may span many lines or contain quotes, commas or an **empty string**. Keep every record. Newsgroups exports cleaned posts; IMDb exports the original labelled reviews with markup. Access the dictionary in Rust via `prepared.profile().class_names`.
 
 ## 5. Run a Rust benchmark
 
@@ -109,9 +111,15 @@ make download ID=movies
 make reproduce ID=movies
 make download ID=har
 make reproduce ID=har
+make download ID=news
+make reproduce ID=news
+make download ID=imdb
+make reproduce ID=imdb
 ```
 
 `make benchmark ID=movies` fits global and item means; `make benchmark ID=har` fits four activity classifiers. The CLI verifies the original bytes and prepares data in memory. You can skip CSV export. `make reproduce` also checks against the frozen outputs and returns an error on any mismatch outside the [tolerance](BENCHMARKS.md#rust-baselines). Inspect `out/ID/benchmark.json` for your local scores, platform and hashes.
+
+`news` and `imdb` each fit a majority rule, multinomial naive Bayes and a linear classifier. Read `models[].score` for the full test result. `sensitivity` uses the same predictions on a specified subset. For Newsgroups, the SVM's `unfiltered` comparison refits using the original messages. The [text protocol](BENCHMARKS.md#text-classification) explains why those scores differ.
 
 Use `atlas benchmark all --check-snapshot --json` for one result per line, with diagnostics on stderr. Both `--data-dir` and `--out-dir` are supported. To do the same in a Rust project with the `bench-atlas` dependency:
 
@@ -120,10 +128,16 @@ use bench_atlas::{Cache, benchmark};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let cache = Cache::new("data")?;
-    cache.download("movies")?;
-    let scores = benchmark::run(&cache.prepare("movies")?)?;
+    cache.download("news")?;
+    let scores = benchmark::run(&cache.prepare("news")?)?;
     let difference = benchmark::check_snapshot(&scores)?;
     println!("{} models, max |Δ| {difference:e}", scores.models.len());
+    for model in &scores.models {
+        if let benchmark::Details::Text { report, .. } = &model.details {
+            println!("{}: {:.6} all, {:.6} nonblank", model.model,
+                     model.score, report.sensitivity.macro_f1);
+        }
+    }
     Ok(())
 }
 ```

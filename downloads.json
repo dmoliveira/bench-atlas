@@ -345,7 +345,9 @@
     "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
     "transfer": "14.46 MB",
     "access": "Direct download",
-    "command": "make download ID=news\nmake inventory ID=news",
+    "command": "make download ID=news\nmake prepare ID=news",
+    "missing": 0,
+    "duplicates": 475,
     "evidence": "Measured",
     "bytes": 14464277,
     "cleaning_reference": {
@@ -363,7 +365,7 @@
       "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
     ],
     "phase": "P2",
-    "status": "verified download"
+    "status": "measured Rust baselines"
   },
   "imdb": {
     "split": "25,000 train / 25,000 test",
@@ -371,7 +373,9 @@
     "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
     "transfer": "84.13 MB",
     "access": "Direct download",
-    "command": "make download ID=imdb\nmake inventory ID=imdb",
+    "command": "make download ID=imdb\nmake prepare ID=imdb",
+    "missing": 0,
+    "duplicates": 418,
     "evidence": "Measured",
     "bytes": 84125825,
     "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
@@ -384,7 +388,7 @@
       "https://huggingface.co/datasets/stanfordnlp/imdb"
     ],
     "phase": "P2",
-    "status": "verified download"
+    "status": "measured Rust baselines"
   },
   "har": {
     "split": "7,352 train / 2,947 test",

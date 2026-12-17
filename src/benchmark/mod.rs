@@ -3,9 +3,11 @@
 mod classification;
 mod ratings;
 mod snapshot;
+mod text;
 
 pub use classification::{ConfusionSummary, summarize_confusion};
 pub use snapshot::check_snapshot;
+pub use text::{MetadataComparison, TextReport, TextSubset, Vocabulary};
 
 use crate::prepare::Prepared;
 use anyhow::{Result, bail};
@@ -43,6 +45,13 @@ pub struct Measurement {
 #[derive(Serialize, Debug)]
 #[serde(tag = "task", rename_all = "snake_case")]
 pub enum Details {
+    Text {
+        #[serde(flatten)]
+        report: Box<TextReport>,
+        /// Same Newsgroups document IDs, with original message metadata retained.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        unfiltered: Option<Box<MetadataComparison>>,
+    },
     Multiclass {
         accuracy: f64,
         classes: Vec<ClassScore>,
@@ -84,6 +93,7 @@ pub fn run(prepared: &Prepared) -> Result<Scores> {
             ratings::run(prepared.train_csv(), prepared.test_csv())?,
         ),
         "har" => ("Macro-F1", classification::run(prepared)?),
+        "news" | "imdb" => text::run(prepared)?,
         other => bail!("no native benchmark for {other}"),
     };
     Ok(Scores {
@@ -106,5 +116,5 @@ pub fn run(prepared: &Prepared) -> Result<Scores> {
 }
 
 pub fn supported(id: &str) -> bool {
-    matches!(id, "movies" | "har")
+    matches!(id, "movies" | "har" | "news" | "imdb")
 }

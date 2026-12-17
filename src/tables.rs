@@ -182,6 +182,24 @@ impl Benchmark {
                         );
                         for m in scores.models {
                             println!("  {:34} {} {:.8}", m.model, scores.metric, m.score);
+                            if let benchmark::Details::Text { report, unfiltered } = &m.details {
+                                let subset = &report.sensitivity;
+                                let value = if scores.metric == "Macro-F1" {
+                                    subset.macro_f1
+                                } else {
+                                    subset.accuracy
+                                };
+                                println!(
+                                    "    {} (n={}): {:.8}",
+                                    subset.selection, subset.rows, value
+                                );
+                                if let Some(raw) = unfiltered {
+                                    println!(
+                                        "    Unfiltered comparator (n={}): {:.8}",
+                                        raw.report.full.rows, raw.report.full.macro_f1
+                                    );
+                                }
+                            }
                         }
                     }
                 }
@@ -275,10 +293,11 @@ impl Tables {
             println!("{record}");
         } else {
             println!(
-                "OK   {id:12} {} train / {} test · {} features · {} repeats · {} test matches · {}",
+                "OK   {id:12} {} train / {} test · {} feature{} · {} repeated rows · {} test rows matching train · {}",
                 p.train.target.rows,
                 p.test.target.rows,
                 p.features,
+                if p.features == 1 { "" } else { "s" },
                 p.repeated_rows,
                 p.test_rows_matching_training,
                 profile.display()

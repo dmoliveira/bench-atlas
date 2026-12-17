@@ -17,7 +17,7 @@
     "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
     "transfer": "84.13 MB",
     "access": "Direct download",
-    "command": "make download ID=imdb\nmake inventory ID=imdb",
+    "command": "make download ID=imdb\nmake prepare ID=imdb",
     "evidence": "Measured",
     "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
     "links": [
@@ -27,8 +27,10 @@
       "https://huggingface.co/datasets/stanfordnlp/imdb"
     ],
     "baseline": "TF-IDF + logistic regression",
-    "status": "verified download",
-    "bytes": 84125825
+    "status": "measured Rust baselines",
+    "bytes": 84125825,
+    "missing": 0,
+    "duplicates": 418
   },
   "result": null,
   "native": {

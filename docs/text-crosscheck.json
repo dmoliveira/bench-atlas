@@ -1,0 +1,101 @@
+{
+  "engine": "scikit-learn",
+  "version": "1.8.0",
+  "platform": "macos-aarch64",
+  "ordering": "TAR order within each labelled partition; training labels sorted alphabetically, starting at 1",
+  "digest": "SHA-256 over one unsigned byte per predicted class in test order",
+  "sensitivity_ids_digest": "SHA-256 over retained test.ids entries in test order (zero-based decimal ordinal and LF)",
+  "matrices_digest": "SHA-256 over compact JSON [full_confusion,subset_confusion] with true classes on rows, predictions on columns",
+  "results": [
+    {
+      "id": "imdb",
+      "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+      "train_rows": 25000,
+      "test_rows": 25000,
+      "selection": "no exact labelled training match",
+      "sensitivity_rows": 24877,
+      "sensitivity_ids_sha256": "c2462330287de967e9411ef2fcd4dc8da377dcf3b7de3a4c067761089b3d59f4",
+      "models": [
+        {
+          "model": "Training majority",
+          "view": "primary",
+          "correct": 12500,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5,
+          "matrices_sha256": "a9916b985e768a0ab6911f32ee5aef1b65ec7f5c4107360fa4126734fd861c4f",
+          "predictions_sha256": "b3134b4053cbec64e4c3ca11046e6cd55ab8fa866e938ac7b8f8f09d8ed0899f"
+        },
+        {
+          "model": "Multinomial NB",
+          "view": "primary",
+          "correct": 20346,
+          "macro_f1": 0.8130413257053037,
+          "accuracy": 0.81384,
+          "matrices_sha256": "17c1a18abbfd51c6e0560c6bdf36a5d7bf5f3af8eb6d96c68f46b8238d89a8ed",
+          "predictions_sha256": "720f7f882579dd96d82c5453a2938ddc5b7b96ca72a9cbc0e087be0ac7763a51",
+          "terms": 44770
+        },
+        {
+          "model": "TF-IDF + logistic regression",
+          "view": "primary",
+          "correct": 22214,
+          "macro_f1": 0.8885594408358504,
+          "accuracy": 0.88856,
+          "matrices_sha256": "dc3f4eb69a74139e7806c814ef22f86a6ae6f45025b1034aa03de8d5eeb6b933",
+          "predictions_sha256": "881a25e2bf4fd1370ad0baff9961532166efb0fc7290858033ee51865928e5e9",
+          "terms": 44770
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "archive_sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+      "train_rows": 11314,
+      "test_rows": 7532,
+      "selection": "nonblank after cleaning",
+      "sensitivity_rows": 7317,
+      "sensitivity_ids_sha256": "7001025e9ec659a86683c5a149d50a0e4ccd092f6adfa1fece812705bd65671c",
+      "models": [
+        {
+          "model": "Training majority",
+          "view": "primary",
+          "correct": 399,
+          "macro_f1": 0.005030891438658429,
+          "accuracy": 0.05297397769516728,
+          "matrices_sha256": "256eec8c2842f3143e33e72ea874cebdd59e95995ea5605e55693892c781dd58",
+          "predictions_sha256": "a2ca741dd18d06b3e5dc3145cdc9db8a3fbb09f8dddcf1a448f451e17191afb7"
+        },
+        {
+          "model": "Multinomial NB",
+          "view": "primary",
+          "correct": 4672,
+          "macro_f1": 0.5890017267682589,
+          "accuracy": 0.6202867764206054,
+          "matrices_sha256": "1c266946b71a57baf67e21ed0a2823d2c8ca221c5e0b0ec28c439717228e2370",
+          "predictions_sha256": "2fb6bc29c23b8bf1bb33f60eef16bb21abd27fed77e081313347502ad5e1cb28",
+          "terms": 39423
+        },
+        {
+          "model": "TF-IDF + linear SVM",
+          "view": "primary",
+          "correct": 5241,
+          "macro_f1": 0.6881079827309013,
+          "accuracy": 0.6958311205523101,
+          "matrices_sha256": "f020314d619c5d3edbf9cd9626c47687922c0023333903acb0299fff5a98c623",
+          "predictions_sha256": "d0e33a87fd7f0a6a4c9c1bcbee97043b8ac069782bc9fbf53e0658f5341475d4",
+          "terms": 39423
+        },
+        {
+          "model": "TF-IDF + linear SVM",
+          "view": "unfiltered",
+          "correct": 6464,
+          "macro_f1": 0.8516644991827311,
+          "accuracy": 0.8582049920339884,
+          "matrices_sha256": "44e56b8dc0e3710228a29f470c2ce437d106611771c8e35ba9ceb052c0051be1",
+          "predictions_sha256": "053d1e8a0ab2e832f8493ef0c06c4dcb39df609dc0e916cd2cc51dd8b54e102e",
+          "terms": 56431
+        }
+      ]
+    }
+  ]
+}

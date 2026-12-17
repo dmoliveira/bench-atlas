@@ -18,11 +18,11 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | 12 | P2 | [Rossmann Store Sales](docs/datasets/rossmann/) | Seasonal naive, entity embeddings | Kaggle competition | Pending |
 | 13 | P2 | [MSLR-WEB10K](docs/datasets/mslr/) | LambdaMART | Microsoft • manual | Pending |
 | 14 | P2 | [IEEE-CIS Fraud](docs/datasets/ieee/) | Time-aware LightGBM | Kaggle competition | Pending |
-| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | Rust | Pending |
+| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | Rust | 3 Rust baselines |
 | 16 | P2 | [Santander Transactions](docs/datasets/santander/) | Logistic regression, LightGBM | Kaggle competition | Pending |
 | 17 | P2 | [Porto Seguro](docs/datasets/porto/) | LightGBM | Kaggle competition | Pending |
 | 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Rust | 4 Rust baselines |
-| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Rust | Pending |
+| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Rust | 3 Rust baselines |
 | 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Rust | Pending |
 | 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Direct download | Pending |
 | 22 | P3 | [M5 Forecasting](docs/datasets/m5/) | Seasonal naive, pooled LightGBM | Kaggle competition | Pending |

@@ -33,7 +33,7 @@
       <div><strong>50</strong>Datasets</div>
       <div><strong>27</strong>Domains</div>
       <div><strong>24</strong>Rust downloads</div>
-      <div><strong>10</strong>Rust preparations</div>
+      <div><strong>12</strong>Rust preparations</div>
     </div>
   </header>
   <section id="catalogue" aria-labelledby="heading">
@@ -50,9 +50,10 @@
 make download ID=bike
 make verify ID=bike
 make prepare ID=bike</code></pre>
-      <p>The <a href="profiles.json">10 prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
+      <p>The <a href="profiles.json">12 prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
       <p><a href="source-inventories.json">4 source inventories</a> count records, classes and exact input matches before preprocessing. Try <code>make download ID=imdb</code> and <code>make inventory ID=imdb</code>.</p>
       <p>For a complete Rust experiment, run <code>make download ID=movies</code> then <code>make reproduce ID=movies</code>. This checks the official MovieLens split and two RMSE scores. See <a href="datasets/har/index.html">Human Activity Recognition</a> for participant-level evaluation and <a href="rust-results.json">all Rust scores</a> for diagnostics.</p>
+      <p>How much does preprocessing affect a score? Compare <a href="datasets/news/index.html">cleaned and original Newsgroups posts</a> or <a href="datasets/imdb/index.html">IMDb reviews with and without training matches</a>. Both reports include an <a href="text-crosscheck.json">independent prediction check</a>.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
@@ -243,7 +244,7 @@ make prepare ID=bike</code></pre>
 
       </article>
 
-      <article class="card" data-phase="P2" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory" data-keywords="news Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary. Direct download TF-IDF + linear SVM">
+      <article class="card" data-phase="P2" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory prepared benchmark" data-keywords="news Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary. Direct download TF-IDF + linear SVM Training majority Multinomial NB TF-IDF + linear SVM">
         <div class="line"><span class="kicker">P2 · Medium</span>
           <span class="label">Rust · 14.46 MB</span>
         </div>
@@ -252,7 +253,7 @@ make prepare ID=bike</code></pre>
         <p>Use official split and strip headers, footers and quotes.</p>
         <div class="line measure"><span>18.8k documents</span><b>Macro-F1 ↑</b></div>
         <div class="line run"><span>Source inventory</span><b>18,846 distinct inputs</b></div>
-
+        <div class="line run"><span>Rust · 3 baselines</span><b>Macro-F1</b></div>
       </article>
 
       <article class="card" data-phase="P2" data-task="Classification" data-level="Hard" data-domain="Banking" data-access="provider kaggle" data-keywords="santander Santander · Kaggle Predict whether an anonymised customer will make a transaction. The competition supplies numerical variables without their business meanings, making it a test of distribution modelling and validation design. Kaggle competition Logistic regression, LightGBM">
@@ -291,7 +292,7 @@ make prepare ID=bike</code></pre>
         <div class="line run"><span>Rust · 4 baselines</span><b>Macro-F1</b></div>
       </article>
 
-      <article class="card" data-phase="P2" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory" data-keywords="imdb Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0 Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task. Direct download TF-IDF + logistic regression">
+      <article class="card" data-phase="P2" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory prepared benchmark" data-keywords="imdb Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0 Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task. Direct download TF-IDF + logistic regression Training majority Multinomial NB TF-IDF + logistic regression">
         <div class="line"><span class="kicker">P2 · Medium</span>
           <span class="label">Rust · 84.13 MB</span>
         </div>
@@ -300,7 +301,7 @@ make prepare ID=bike</code></pre>
         <p>Use the supplied split. Fit vocabulary on training reviews.</p>
         <div class="line measure"><span>50k labelled</span><b>Accuracy ↑</b></div>
         <div class="line run"><span>Source inventory</span><b>98,469 distinct inputs</b></div>
-
+        <div class="line run"><span>Rust · 3 baselines</span><b>Accuracy</b></div>
       </article>
 
       <article class="card" data-phase="P2" data-task="Vision" data-level="Hard" data-domain="Vision" data-access="rust inventory" data-keywords="cifar Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. Direct download Small CNN, linear probe">

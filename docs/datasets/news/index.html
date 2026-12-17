@@ -43,9 +43,12 @@
 <tr><td>Structure</td><td>18,846 documents, 20 topics</td></tr>
 <tr><td>Split</td><td>11,314 train / 7,532 test</td></tr>
 <tr><td>Primary metric</td><td>Macro-F1 ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>475</td></tr>
 <tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.</p>
+<p>Repeated rows count additional copies of an identical <strong>text and target</strong> pair in the labelled splits. A cleaned post with no text is an observed empty string. It stays in the evaluation.</p>
 <h3>Measured source inventory</h3>
 <table><thead><tr><th>Partition</th><th style="text-align: right">Records</th><th style="text-align: right">Distinct inputs</th><th style="text-align: right">Uncompressed bytes</th></tr></thead><tbody>
 <tr><td>Train</td><td style="text-align: right">11,314</td><td style="text-align: right">11,314</td><td style="text-align: right">22,054,494</td></tr>
@@ -54,34 +57,46 @@
 <p>We compared SHA-256 digests of the original text bytes before cleaning, excluding labels. All 18,846 inputs are distinct. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#source-inventories">Audit method</a> · <a href="stats.json">Full counts</a>.</p>
 <p><strong>What changes after cleaning?</strong> Removing headers, footers and quotations leaves 300 training posts and 215 test posts blank. Of the 226 test posts that now match training, 212 are blank and 14 contain text. Across both splits, 22 distinct cleaned inputs have more than one topic label. A blank post provides no textual evidence of its topic.</p>
 <p>The Rust cleaner matched the <a href="https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159">scikit-learn 1.8.0 implementation</a> on all 18,846 documents. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#newsgroups-cleaning">matched comparison</a> for the digest method and scoring rule.</p>
-<table><thead><tr><th>Class</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
-<tr><td>alt.atheism</td><td style="text-align: right">480</td><td style="text-align: right">319</td></tr>
-<tr><td>comp.graphics</td><td style="text-align: right">584</td><td style="text-align: right">389</td></tr>
-<tr><td>comp.os.ms-windows.misc</td><td style="text-align: right">591</td><td style="text-align: right">394</td></tr>
-<tr><td>comp.sys.ibm.pc.hardware</td><td style="text-align: right">590</td><td style="text-align: right">392</td></tr>
-<tr><td>comp.sys.mac.hardware</td><td style="text-align: right">578</td><td style="text-align: right">385</td></tr>
-<tr><td>comp.windows.x</td><td style="text-align: right">593</td><td style="text-align: right">395</td></tr>
-<tr><td>misc.forsale</td><td style="text-align: right">585</td><td style="text-align: right">390</td></tr>
-<tr><td>rec.autos</td><td style="text-align: right">594</td><td style="text-align: right">396</td></tr>
-<tr><td>rec.motorcycles</td><td style="text-align: right">598</td><td style="text-align: right">398</td></tr>
-<tr><td>rec.sport.baseball</td><td style="text-align: right">597</td><td style="text-align: right">397</td></tr>
-<tr><td>rec.sport.hockey</td><td style="text-align: right">600</td><td style="text-align: right">399</td></tr>
-<tr><td>sci.crypt</td><td style="text-align: right">595</td><td style="text-align: right">396</td></tr>
-<tr><td>sci.electronics</td><td style="text-align: right">591</td><td style="text-align: right">393</td></tr>
-<tr><td>sci.med</td><td style="text-align: right">594</td><td style="text-align: right">396</td></tr>
-<tr><td>sci.space</td><td style="text-align: right">593</td><td style="text-align: right">394</td></tr>
-<tr><td>soc.religion.christian</td><td style="text-align: right">599</td><td style="text-align: right">398</td></tr>
-<tr><td>talk.politics.guns</td><td style="text-align: right">546</td><td style="text-align: right">364</td></tr>
-<tr><td>talk.politics.mideast</td><td style="text-align: right">564</td><td style="text-align: right">376</td></tr>
-<tr><td>talk.politics.misc</td><td style="text-align: right">465</td><td style="text-align: right">310</td></tr>
-<tr><td>talk.religion.misc</td><td style="text-align: right">377</td><td style="text-align: right">251</td></tr>
-</tbody></table>
+<p><strong>Prepared splits:</strong> official by-date split · headers, footers and quotes removed. The splits share no source row IDs. Of the 226 test posts matching a cleaned training input, 206 also match its topic label. <a href="stats.json">Split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Use official split and strip headers, footers and quotes.</p>
 <p>Use the supplied 20news-bydate-train and 20news-bydate-test directories. Derive labels from the topic directory and keep paths out of the model. Header fields, signatures and repeated quotations can identify a group or author. Clean before fitting the training vocabulary and IDF. Retain empty cleaned posts in the denominator. Inspect per-topic F1. The linked scikit-learn example reports logistic regression accuracy of 0.772 on just four topics. This protocol requires macro-F1 over all twenty.</p>
 <p><strong>Historical context:</strong> <a href="https://doi.org/10.1016/B978-1-55860-377-6.50048-7">Lang’s NewsWeeder paper (1995)</a> studied filtering netnews for a reader. Predicting the discussion group of a post is a separate task.</p>
-<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
-<p><strong>Suggested comparison:</strong> TF-IDF + linear SVM. Select hyperparameters without using the final evaluation labels.</p>
+<h3>Rust baseline results</h3>
+<p>We scored all 7,532 test posts across 20 topics. The last column rescores the same predictions on 7,317 posts that are nonblank after cleaning.</p>
+<table><thead><tr><th>Model</th><th style="text-align: right">Correct</th><th style="text-align: right">Macro-F1 ↑</th><th style="text-align: right">Nonblank macro-F1 ↑</th></tr></thead><tbody>
+<tr><td>Training majority</td><td style="text-align: right">399</td><td style="text-align: right">0.005031</td><td style="text-align: right">0.005060</td></tr>
+<tr><td>Multinomial NB</td><td style="text-align: right">4,672</td><td style="text-align: right">0.589002</td><td style="text-align: right">0.606572</td></tr>
+<tr><td>TF-IDF + linear SVM</td><td style="text-align: right">5,241</td><td style="text-align: right">0.688108</td><td style="text-align: right">0.703696</td></tr>
+</tbody></table>
+<p><strong>What did cleaning change?</strong> With headers, signatures and quotes retained, the same linear SVM procedure scored 0.851664 macro-F1. We refitted the vocabulary and classifier on the same training posts. The unfiltered model alone got 1,417 posts right, while the cleaned model alone got 194 right. Metadata and quoted replies can identify a topic.</p>
+<p><strong>Do blank posts explain the gap?</strong> On the same 7,317 nonblank posts, the unfiltered model still scored 0.852045 versus 0.703696 after cleaning. Of 224 test posts with no terms in the cleaned 39,423-term vocabulary, 215 were blank. The other 9 stay in the nonblank comparison.</p>
+<p><strong>TF-IDF + linear SVM by class</strong> · labels are assigned alphabetically from training directories, starting at 1.</p>
+<table><thead><tr><th style="text-align: right">ID</th><th>Class</th><th style="text-align: right">Train</th><th style="text-align: right">Test</th><th style="text-align: right">Precision</th><th style="text-align: right">Recall</th><th style="text-align: right">F1</th></tr></thead><tbody>
+<tr><td style="text-align: right">1</td><td>alt.atheism</td><td style="text-align: right">480</td><td style="text-align: right">319</td><td style="text-align: right">0.311</td><td style="text-align: right">0.514</td><td style="text-align: right">0.388</td></tr>
+<tr><td style="text-align: right">2</td><td>comp.graphics</td><td style="text-align: right">584</td><td style="text-align: right">389</td><td style="text-align: right">0.642</td><td style="text-align: right">0.725</td><td style="text-align: right">0.681</td></tr>
+<tr><td style="text-align: right">3</td><td>comp.os.ms-windows.misc</td><td style="text-align: right">591</td><td style="text-align: right">394</td><td style="text-align: right">0.638</td><td style="text-align: right">0.612</td><td style="text-align: right">0.624</td></tr>
+<tr><td style="text-align: right">4</td><td>comp.sys.ibm.pc.hardware</td><td style="text-align: right">590</td><td style="text-align: right">392</td><td style="text-align: right">0.649</td><td style="text-align: right">0.666</td><td style="text-align: right">0.657</td></tr>
+<tr><td style="text-align: right">5</td><td>comp.sys.mac.hardware</td><td style="text-align: right">578</td><td style="text-align: right">385</td><td style="text-align: right">0.734</td><td style="text-align: right">0.694</td><td style="text-align: right">0.713</td></tr>
+<tr><td style="text-align: right">6</td><td>comp.windows.x</td><td style="text-align: right">593</td><td style="text-align: right">395</td><td style="text-align: right">0.813</td><td style="text-align: right">0.704</td><td style="text-align: right">0.754</td></tr>
+<tr><td style="text-align: right">7</td><td>misc.forsale</td><td style="text-align: right">585</td><td style="text-align: right">390</td><td style="text-align: right">0.778</td><td style="text-align: right">0.792</td><td style="text-align: right">0.785</td></tr>
+<tr><td style="text-align: right">8</td><td>rec.autos</td><td style="text-align: right">594</td><td style="text-align: right">396</td><td style="text-align: right">0.749</td><td style="text-align: right">0.702</td><td style="text-align: right">0.725</td></tr>
+<tr><td style="text-align: right">9</td><td>rec.motorcycles</td><td style="text-align: right">598</td><td style="text-align: right">398</td><td style="text-align: right">0.793</td><td style="text-align: right">0.749</td><td style="text-align: right">0.770</td></tr>
+<tr><td style="text-align: right">10</td><td>rec.sport.baseball</td><td style="text-align: right">597</td><td style="text-align: right">397</td><td style="text-align: right">0.852</td><td style="text-align: right">0.798</td><td style="text-align: right">0.824</td></tr>
+<tr><td style="text-align: right">11</td><td>rec.sport.hockey</td><td style="text-align: right">600</td><td style="text-align: right">399</td><td style="text-align: right">0.912</td><td style="text-align: right">0.855</td><td style="text-align: right">0.882</td></tr>
+<tr><td style="text-align: right">12</td><td>sci.crypt</td><td style="text-align: right">595</td><td style="text-align: right">396</td><td style="text-align: right">0.843</td><td style="text-align: right">0.730</td><td style="text-align: right">0.782</td></tr>
+<tr><td style="text-align: right">13</td><td>sci.electronics</td><td style="text-align: right">591</td><td style="text-align: right">393</td><td style="text-align: right">0.628</td><td style="text-align: right">0.611</td><td style="text-align: right">0.619</td></tr>
+<tr><td style="text-align: right">14</td><td>sci.med</td><td style="text-align: right">594</td><td style="text-align: right">396</td><td style="text-align: right">0.798</td><td style="text-align: right">0.768</td><td style="text-align: right">0.782</td></tr>
+<tr><td style="text-align: right">15</td><td>sci.space</td><td style="text-align: right">593</td><td style="text-align: right">394</td><td style="text-align: right">0.739</td><td style="text-align: right">0.726</td><td style="text-align: right">0.732</td></tr>
+<tr><td style="text-align: right">16</td><td>soc.religion.christian</td><td style="text-align: right">599</td><td style="text-align: right">398</td><td style="text-align: right">0.637</td><td style="text-align: right">0.819</td><td style="text-align: right">0.716</td></tr>
+<tr><td style="text-align: right">17</td><td>talk.politics.guns</td><td style="text-align: right">546</td><td style="text-align: right">364</td><td style="text-align: right">0.593</td><td style="text-align: right">0.695</td><td style="text-align: right">0.640</td></tr>
+<tr><td style="text-align: right">18</td><td>talk.politics.mideast</td><td style="text-align: right">564</td><td style="text-align: right">376</td><td style="text-align: right">0.835</td><td style="text-align: right">0.755</td><td style="text-align: right">0.793</td></tr>
+<tr><td style="text-align: right">19</td><td>talk.politics.misc</td><td style="text-align: right">465</td><td style="text-align: right">310</td><td style="text-align: right">0.565</td><td style="text-align: right">0.465</td><td style="text-align: right">0.510</td></tr>
+<tr><td style="text-align: right">20</td><td>talk.religion.misc</td><td style="text-align: right">377</td><td style="text-align: right">251</td><td style="text-align: right">0.485</td><td style="text-align: right">0.315</td><td style="text-align: right">0.382</td></tr>
+</tbody></table>
+<p>We independently checked the ordered predictions, retained test IDs and both confusion matrices for each model against a scikit-learn 1.8.0 run. <a href="../../text-crosscheck.json">Verification hashes</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#text-classification">Fitting and scoring rules</a>.</p>
+<p>Run <code>make reproduce ID=news</code> to check the split hashes and scores against this macos-aarch64 run. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#rust-baselines">Methods and limits</a> · <a href="stats.json">Full diagnostics</a>.</p>
+<p><strong>Next comparison:</strong> Strip headers, footers and quotations one at a time. Use the same posts and classifier settings to isolate the effect of each rule.</p>
 <h2>📦 Access and preparation</h2>
 <p><a href="https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset">20 Newsgroups · Jason Rennie, MIT CSAIL · terms and attribution</a> · 14.46 MB before extraction. Revision: <code>20news-bydate</code>.</p>
 <p>From the repository root with Rust and Make:</p>
@@ -89,12 +104,16 @@
 make download ID=news
 make verify ID=news
 make inventory ID=news
+make prepare ID=news
+make reproduce ID=news
 </code></pre>
 <p>Cache directory: <code>data/raw/news/20news-bydate/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz">20news-bydate.tar.gz</a> · 14464277 bytes · SHA-256 <code>8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610</code></li>
 </ul>
 <p><strong>Integrity check:</strong> The MIT archive matches the SHA-256 in scikit-learn 1.8.0 for the by-date edition. <a href="https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L59-L64">Verification source</a>.</p>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/news/20news-bydate/</code>. <code>make profile ID=news</code> computes statistics without exporting data.</p>
+<p>Use a CSV reader that preserves multiline UTF-8 fields. The columns are <code>text,target</code>, with the target dictionary in <code>labels.json</code>. Only cleaned text is exported. Preserve empty strings instead of interpreting them as missing values.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://scikit-learn.org/1.8/auto_examples/text/plot_document_classification_20newsgroups.html">scikit-learn 1.8 · classification of text documents using sparse features</a></li>
@@ -109,7 +128,7 @@ make inventory ID=news
       <a href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;datasets&#x2f;real_world.html#the-20-newsgroups-text-dataset">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="../../source-inventories.json">Source inventories</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/news">GitHub folder ↗</a>
+      <a href="../../source-inventories.json">Source inventories</a><a href="../../rust-results.json">Rust benchmark results</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/news">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>

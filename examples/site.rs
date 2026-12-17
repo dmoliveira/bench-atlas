@@ -1,4 +1,6 @@
 //! Offline, deterministic publication of the same records used by the SDK.
+#[path = "site/text.rs"]
+mod text;
 use anyhow::{Context, Result, ensure};
 use bench_atlas::{Catalog, Dataset, benchmark, inventory, prepare};
 use minijinja::{Environment, UndefinedBehavior, context};
@@ -180,6 +182,9 @@ fn publish_dataset(
     }
     if let Some(run) = scores {
         stats["rust_benchmark"] = run.clone();
+        if matches!(id.as_str(), "news" | "imdb") {
+            stats["text_crosscheck"] = json!("../../text-crosscheck.json");
+        }
     }
     if let Some(raw) = inventory {
         stats["source_inventory"] = raw.clone();
@@ -595,6 +600,7 @@ fn main() -> Result<()> {
     let scores = audited_benchmarks(&catalog, &profiles, &results)?;
     let raw: Vec<Value> = serde_json::from_str(include_str!("../docs/source-inventories.json"))?;
     let inventories = audited_inventories(&catalog, &raw)?;
+    text::audit(&profiles, &inventories, &scores)?;
     out.json("docs/profiles.json", &snapshots)?;
     let mut observed = BTreeMap::new();
     for pair in &pairs {
@@ -618,6 +624,7 @@ fn main() -> Result<()> {
         "docs/manifest.json",
         &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
             "source_inventory":{"results":"source-inventories.json","datasets":inventories.keys().collect::<Vec<_>>()},
+            "text_crosscheck":{"results":"text-crosscheck.json","datasets":["imdb","news"]},
             "rust_preparation": {"profiles":"profiles.json","datasets":profiles.keys().collect::<Vec<_>>()},
             "rust_benchmarks": {"results":"rust-results.json","datasets":scores.keys().collect::<Vec<_>>()}}),
     )?;
