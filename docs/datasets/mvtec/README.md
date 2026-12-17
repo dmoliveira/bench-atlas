@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 2.10 MB
+
+One broken_large test image (000.png), its segmentation mask, readme and licence. For non-commercial reader checks only; exclude this test image from training.
+
+```sh
+make sample ID=mvtec
+make verify-sample ID=mvtec
+```
+
+Sample directory: `data/samples/mvtec/mvtec-ad-original/bottle-pair/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 5.26 GB
+
 From the repository root with Rust and Make:
 
 ```sh

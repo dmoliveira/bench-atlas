@@ -37,6 +37,18 @@
       "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon",
       "note": "The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task."
     },
+    "sample": {
+      "name": "user-churn-task",
+      "description": "Both manifests and the three official churn task tables. Use these to inspect temporal cutoffs and partitions. Building historical features requires the separate database tables.",
+      "bytes": 24682783,
+      "files": [
+        "manifest.yaml",
+        "user-churn-manifest.yaml",
+        "user-churn-train.parquet",
+        "user-churn-val.parquet",
+        "user-churn-test.parquet"
+      ]
+    },
     "files": {
       "db-customer.parquet": {
         "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet",

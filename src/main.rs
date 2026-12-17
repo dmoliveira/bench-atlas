@@ -58,6 +58,23 @@ enum Command {
     },
     /// Recompute local SHA-256 digests offline
     Verify(Batch),
+    /// Fetch a bounded development slice in a separate cache
+    Sample {
+        /// ID or all to visit the named slices in rank order
+        #[arg(default_value = "higgs")]
+        selection: String,
+        #[arg(long, default_value = "data")]
+        data_dir: PathBuf,
+        #[arg(long, default_value_t = bench_atlas::DEFAULT_MAX_MIB)]
+        max_mib: u32,
+        #[arg(long, conflicts_with = "offline")]
+        dry_run: bool,
+        /// Require the checked sample files on disk; no writes or network
+        #[arg(long)]
+        offline: bool,
+        #[arg(long)]
+        json: bool,
+    },
     /// Check the House Prices archive and export its labelled CSV for the Python reference
     AmesTrain {
         #[arg(long, default_value = "data")]
@@ -293,6 +310,55 @@ fn main() -> Result<()> {
             max_mib,
         } => run(batch, offline, dry_run, max_mib)?,
         Command::Verify(batch) => run(batch, true, false, 0)?,
+        Command::Sample {
+            selection,
+            data_dir,
+            max_mib,
+            dry_run,
+            offline,
+            json,
+        } => {
+            let cache = Cache::new(data_dir)?.with_max_bytes(u64::from(max_mib) * 1024 * 1024);
+            let mut count = 0;
+            let mut failures = 0;
+            for dataset in cache.catalog().select(&selection)? {
+                if !dataset.native.as_ref().is_some_and(|s| s.sample.is_some()) {
+                    continue;
+                }
+                count += 1;
+                let id = &dataset.info.id;
+                let result = if dry_run {
+                    cache.sample_plan(id)
+                } else if offline {
+                    cache.verify_sample(id)
+                } else {
+                    cache.download_sample(id)
+                };
+                match result {
+                    Ok(plan) if json => println!("{}", serde_json::to_string(&plan)?),
+                    Ok(plan) => {
+                        let state = if dry_run { "PLAN" } else { "OK  " };
+                        println!(
+                            "{state} {id:8} {} · {} B input · {} B output · {}",
+                            plan.sample.name,
+                            plan.sample.bytes,
+                            plan.output_bytes,
+                            plan.directory.display()
+                        );
+                        println!("     {}\n     {}", plan.sample.description, plan.terms);
+                    }
+                    Err(err) => {
+                        failures += 1;
+                        eprintln!("FAIL {id:8} {err:#}");
+                    }
+                }
+            }
+            ensure!(
+                count > 0,
+                "no development samples in this selection; try atlas sample all --dry-run"
+            );
+            ensure!(failures == 0, "{failures} of {count} samples failed");
+        }
         Command::AmesTrain { data_dir } => {
             let output = Cache::new(data_dir)?.export_ames_train()?;
             println!(

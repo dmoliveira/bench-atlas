@@ -59,6 +59,18 @@ All 50 workloads have a Rust acquisition path. See [`.env.example`](.env.example
 
 A batch continues after an unavailable entry and reports failure if anything is missing. Review sizes with `make access` before raising `MAX_MIB` for a large transfer. To use another disk, pass the same `DATA_DIR=/path/to/cache` to each Rust command.
 
+### Try a large dataset on a small disk
+
+```sh
+make plan-sample ID=all     # Inspect six development samples
+make sample ID=higgs        # Read 256 KiB of the 2.82 GB archive
+make verify-sample ID=higgs # Check 1,000 complete CSV records offline
+```
+
+[Other small downloads](DOWNLOADS.md#small-downloads) include RelBench churn tables, Camelyon17 patch metadata, Speech Commands test audio, one MVTec bottle and mask, and COCO validation annotations. Each sample has its own checksums and directory.
+
+### After preparing Bike Sharing
+
 **Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
 
 ## 🔍 Check a dataset for overlap

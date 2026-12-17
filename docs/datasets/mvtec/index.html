@@ -62,6 +62,13 @@
 <h2>📦 Access and preparation</h2>
 <p><a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec Software · original AD · terms and attribution</a> · 5.26 GB before extraction. Revision: <code>mvtec-ad-original</code>.</p>
 <p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<h3>Small download · 2.10 MB</h3>
+<p>One broken_large test image (000.png), its segmentation mask, readme and licence. For non-commercial reader checks only; exclude this test image from training.</p>
+<pre><code class="language-sh">make sample ID=mvtec
+make verify-sample ID=mvtec
+</code></pre>
+<p>Sample directory: <code>data/samples/mvtec/mvtec-ad-original/bottle-pair/</code>. This check covers only the named sample. <a href="metadata.json">Sample pins and method</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads">How verification works</a>.</p>
+<h3>Full edition · 5.26 GB</h3>
 <p>From the repository root with Rust and Make:</p>
 <pre><code class="language-sh">make plan ID=mvtec
 make download ID=mvtec MAX_MIB=5022

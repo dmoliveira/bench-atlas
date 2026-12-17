@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 24.68 MB
+
+Both manifests and the three official churn task tables. Use these to inspect temporal cutoffs and partitions. Building historical features requires the separate database tables.
+
+```sh
+make sample ID=rel
+make verify-sample ID=rel
+```
+
+Sample directory: `data/samples/rel/rel-amazon-21d7284-user-churn/user-churn-task/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 7.46 GB
+
 From the repository root with Rust and Make:
 
 ```sh

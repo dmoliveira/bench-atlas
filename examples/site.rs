@@ -757,6 +757,10 @@ fn main() -> Result<()> {
         .filter(|d| d.native.is_some() && d.download.status != "registry pin")
         .count();
     let competitions = catalog.select("kaggle")?.len();
+    let samples = datasets
+        .iter()
+        .filter(|d| d.native.as_ref().is_some_and(|s| s.sample.is_some()))
+        .count();
     let runs = datasets.iter().filter(|d| d.result.is_some()).count();
     let domains: BTreeSet<_> = datasets.iter().map(|d| &d.info.domain).collect();
     let tasks: BTreeSet<_> = datasets.iter().map(|d| &d.info.task).collect();
@@ -828,7 +832,7 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, reports, islands, tasks, domains, runs, native, verified, competitions, profiles, scores, inventories, schema => structured(&schema)?,
+        datasets, reports, islands, tasks, domains, runs, native, verified, competitions, samples, profiles, scores, inventories, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(

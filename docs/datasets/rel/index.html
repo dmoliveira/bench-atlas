@@ -62,6 +62,13 @@
 <h2>📦 Access and preparation</h2>
 <p><a href="https://huggingface.co/datasets/stanford-star/relbench-v1">Stanford STAR Lab · RelBench · terms and attribution</a> · 7.46 GB before extraction. Revision: <code>rel-amazon-21d7284-user-churn</code>.</p>
 <p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<h3>Small download · 24.68 MB</h3>
+<p>Both manifests and the three official churn task tables. Use these to inspect temporal cutoffs and partitions. Building historical features requires the separate database tables.</p>
+<pre><code class="language-sh">make sample ID=rel
+make verify-sample ID=rel
+</code></pre>
+<p>Sample directory: <code>data/samples/rel/rel-amazon-21d7284-user-churn/user-churn-task/</code>. This check covers only the named sample. <a href="metadata.json">Sample pins and method</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads">How verification works</a>.</p>
+<h3>Full edition · 7.46 GB</h3>
 <p>From the repository root with Rust and Make:</p>
 <pre><code class="language-sh">make plan ID=rel
 make download ID=rel MAX_MIB=7115

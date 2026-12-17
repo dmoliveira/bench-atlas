@@ -1,6 +1,8 @@
 .DEFAULT_GOAL := help
 ifneq ($(filter benchmark reproduce,$(MAKECMDGOALS)),)
 ID ?= movies
+else ifneq ($(filter plan-sample sample verify-sample,$(MAKECMDGOALS)),)
+ID ?= higgs
 else ifneq ($(filter inventory check-inventory,$(MAKECMDGOALS)),)
 ID ?= digits
 else
@@ -14,7 +16,7 @@ MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect access check-access plan download download-all verify example inventory check-inventory prepare profile read-split ames-train parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
+.PHONY: help build install list inspect access check-access plan download download-all verify plan-sample sample verify-sample example inventory check-inventory prepare profile read-split ames-train parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
 
 help:
 	@printf '%s\n' \
@@ -31,6 +33,9 @@ help:
 	  '  download         Fetch or import ID, phase or kaggle; default cancer' \
 	  '  download-all     Try every workload in rank order; report all blockers' \
 	  '  verify           Verify the local cache offline' \
+	  '  plan-sample      Review a small development slice (ID=higgs or all)' \
+	  '  sample           Download the named slice only, under DATA_DIR/samples' \
+	  '  verify-sample    Check sample hashes offline, separate from full data' \
 	  '  inventory        Audit raw records (ID=digits, news, imdb, cifar or all)' \
 	  '  check-inventory  Compare local counts and overlaps with the published audit' \
 	  '  example          Use the Rust SDK to fetch a dataset' \
@@ -87,6 +92,12 @@ download-all:
 	@$(ATLAS) download all --jobs 1 --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
 verify:
 	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)" --data-dir "$(DATA_DIR)"
+plan-sample:
+	@$(ATLAS) sample "$(ID)" --dry-run --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
+sample:
+	@$(ATLAS) sample "$(ID)" --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
+verify-sample:
+	@$(ATLAS) sample "$(ID)" --offline --data-dir "$(DATA_DIR)"
 inventory:
 	@$(ATLAS) inventory "$(ID)" --data-dir "$(DATA_DIR)"
 check-inventory:

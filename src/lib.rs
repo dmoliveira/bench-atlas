@@ -18,6 +18,7 @@ mod download;
 pub mod inventory;
 mod local;
 pub mod prepare;
+mod sample;
 mod transfer;
 
 pub use access::Access;
@@ -25,3 +26,4 @@ pub use catalog::{
     Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Research, Source, Verification,
 };
 pub use download::{Cache, DEFAULT_MAX_MIB, FileRecord, Plan, Receipt, State};
+pub use sample::{Sample, SamplePlan};

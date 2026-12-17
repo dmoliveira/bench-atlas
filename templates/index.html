@@ -34,7 +34,7 @@
       <label>Island<select id="island"><option value="">All islands</option>{% for i in islands %}<option value="{{ i.slug }}">{{ i.name }}</option>{% endfor %}</select></label>
       <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
       <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download ({{ native }})</option><option value="verified">Verified public pin ({{ verified }})</option><option value="registry">Registry pin ({{ native - verified }})</option><option value="provider">Account or licence ({{ datasets|length - native }})</option><option value="kaggle">Kaggle competition ({{ competitions }})</option><option value="inventory">Source inventory ({{ inventories|length }})</option><option value="prepared">Rust preparation ({{ profiles|length }})</option><option value="benchmark">Rust benchmark ({{ scores|length }})</option><option value="run">Python reference ({{ runs }})</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download ({{ native }})</option><option value="sample">Small sample ({{ samples }})</option><option value="verified">Verified public pin ({{ verified }})</option><option value="registry">Registry pin ({{ native - verified }})</option><option value="provider">Account or licence ({{ datasets|length - native }})</option><option value="kaggle">Kaggle competition ({{ competitions }})</option><option value="inventory">Source inventory ({{ inventories|length }})</option><option value="prepared">Rust preparation ({{ profiles|length }})</option><option value="benchmark">Rust benchmark ({{ scores|length }})</option><option value="run">Python reference ({{ runs }})</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
     </form>
     <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
@@ -52,13 +52,14 @@ make prepare ID=bike</code></pre>
       <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Run <code>make access</code> to see download requirements in order. For competitions, <a href="{{ repo }}/blob/main/START_HERE.md#kaggle-competitions">configure a local Kaggle token</a> and run <code>make check-access</code>. Review the reported sizes before raising the transfer limit.</p>
+      <p>To try a large dataset, choose <strong>Small sample</strong> in the Access filter. For example, <code>make sample ID=higgs</code> reads the first 1,000 training rows. <a href="{{ repo }}/blob/main/DOWNLOADS.md#small-downloads">See all sample sizes and contents</a>.</p>
     </details>
     <div class="grid" id="cards">
     {% for island in islands %}
       <noscript><h3 id="island-{{ island.slug }}">{{ island.name }} · {{ island.ids|length }}</h3></noscript>
     {% for id in island.ids %}
     {% set d = reports[id] %}
-      <article class="card" data-island="{{ island.slug }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust {% if d.download.status == 'registry pin' %}registry{% else %}verified{% endif %}{% else %}provider{% if d.download.competition is defined %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
+      <article class="card" data-island="{{ island.slug }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust {% if d.download.status == 'registry pin' %}registry{% else %}verified{% endif %}{% if d.native.sample is defined %} sample{% endif %}{% else %}provider{% if d.download.competition is defined %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
         <div class="line">
           <img src="datasets/{{ d.id }}/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -70,6 +71,7 @@ make prepare ID=bike</code></pre>
         <div class="category">{{ d.domain }}{% if d.domain != d.task %} <span>/</span> {{ d.task }}{% endif %}</div>
         <p>{{ d.protocol }}</p>
         <div class="line measure"><span>{{ d.size }}</span><b>{{ d.metric }}</b></div>
+        {% if d.native and d.native.sample is defined %}<div class="line run"><span>Small sample</span><b>{{ d.native.sample.bytes|bytes }}</b></div>{% endif -%}
         {% if d.id in inventories %}<div class="line run"><span>Source inventory</span><b>{{ inventories[d.id].content.distinct_inputs|integer }} distinct inputs</b></div>{% endif -%}
         {% if d.result %}<div class="line run"><span>Reference run · {{ d.result.model }}</span><b>{{ d.result.score|score }}</b></div>{% endif %}
         {% if d.id in scores %}<div class="line run"><span>Rust · {{ scores[d.id].models|length }} baselines</span><b>{{ scores[d.id].metric }}</b></div>{% endif %}

@@ -136,6 +136,8 @@ fn main() -> Result<()> {
     let mut totals = Totals::default();
     let mut missing_external = Vec::new();
     let mut local = 0;
+    let mut samples = 0;
+    let mut sample_bytes = 0;
     let mut failed = 0;
     for d in &selected {
         if d.native.is_none() {
@@ -166,6 +168,26 @@ fn main() -> Result<()> {
             }
             continue;
         }
+        // A valid development slice never substitutes for a full download.
+        let id = &d.info.id;
+        if d.native.as_ref().is_some_and(|s| s.sample.is_some())
+            && cache.sample_plan(id)?.directory.try_exists()?
+        {
+            match cache.verify_sample(id) {
+                Ok(plan) => {
+                    samples += 1;
+                    sample_bytes += plan.output_bytes;
+                    println!(
+                        "SAMPLE {id:10} {} · {} B",
+                        plan.sample.name, plan.output_bytes
+                    );
+                }
+                Err(e) => {
+                    eprintln!("FAIL sample {id}: {e:#}");
+                    failed += 1;
+                }
+            }
+        }
         // Registry pins can cover very large releases whose complete bytes
         // have not been audited locally. Published full runs remain required.
         if d.download.status == "registry pin"
@@ -189,12 +211,17 @@ fn main() -> Result<()> {
         );
     }
     ensure!(checked > 0, "no available source in this selection");
-    ensure!(failed == 0, "{failed} of {checked} workload checks failed");
+    ensure!(failed == 0, "{failed} workload or sample checks failed");
     let pinned = checked - local;
     println!(
         "Verified workloads: {checked} ({pinned} public pins, {local} local receipts) · files: {} · bytes: {}",
         totals.files, totals.bytes
     );
+    if samples > 0 {
+        println!(
+            "Development samples checked separately: {samples} · output bytes: {sample_bytes}"
+        );
+    }
     if totals.inventories > 0 {
         println!(
             "Source inventories: {} · records: {}",
