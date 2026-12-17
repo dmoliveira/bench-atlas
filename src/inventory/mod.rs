@@ -1,4 +1,4 @@
-//! Source-level measurements before text cleaning, image reshaping or fitting.
+//! Source-level measurements and an optional comparison after text cleaning.
 //! Nothing is extracted to disk. Partition names refer to the upstream release.
 mod archive;
 mod text;
@@ -7,11 +7,12 @@ mod vision;
 use crate::Cache;
 use anyhow::{Result, ensure};
 use flate2::read::GzDecoder;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
 use std::fs::File;
 use std::io::{self, BufReader, Read};
+pub use text::{CleaningAudit, clean_newsgroup};
 
 #[derive(Debug, Default, Serialize)]
 pub struct Partition {
@@ -23,8 +24,8 @@ pub struct Partition {
     pub counts: BTreeMap<String, usize>,
 }
 
-/// Exact raw inputs, ignoring labels. A repeated input may be assigned different labels.
-#[derive(Debug, Serialize)]
+/// Exact inputs, ignoring labels. A repeated input may be assigned different labels.
+#[derive(Debug, Deserialize, Serialize)]
 pub struct ContentAudit {
     pub distinct_inputs: usize,
     pub extra_copies: usize,
@@ -33,7 +34,7 @@ pub struct ContentAudit {
     pub overlap: Option<Overlap>,
 }
 
-#[derive(Debug, Default, Serialize)]
+#[derive(Debug, Default, Deserialize, Serialize)]
 pub struct Overlap {
     pub shared_train_test_inputs: usize,
     pub test_records_matching_train: usize,
@@ -51,6 +52,8 @@ pub struct Inventory {
     pub partitions: BTreeMap<&'static str, Partition>,
     pub measurements: BTreeMap<&'static str, u64>,
     pub content: ContentAudit,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub after_cleaning: Option<CleaningAudit>,
 }
 
 #[derive(Default)]
@@ -177,9 +180,10 @@ impl Cache {
         );
         let file = &receipt.files[0];
         let mut result = Scan::default();
+        let mut after_cleaning = None;
         let input = GzDecoder::new(BufReader::new(File::open(&file.path)?));
         match id {
-            "news" => text::news(input, &mut result)?,
+            "news" => after_cleaning = Some(text::news(input, &mut result)?),
             "imdb" => text::imdb(input, &mut result)?,
             "cifar" => vision::cifar(input, &mut result)?,
             "digits" => vision::digits(input, &mut result)?,
@@ -192,6 +196,7 @@ impl Cache {
             content: result.summarize(),
             partitions: result.partitions,
             measurements: result.measurements,
+            after_cleaning,
         })
     }
 }
