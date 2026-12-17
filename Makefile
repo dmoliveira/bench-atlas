@@ -14,7 +14,7 @@ MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site check-site preview
+.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
 
 help:
 	@printf '%s\n' \
@@ -57,7 +57,8 @@ help:
 	  '  fmt              Format Rust sources' \
 	  '' \
 	  '📚  Publish' \
-	  '  site             Regenerate reports, manifest, guides, Pages and sitemap' \
+	  '  site             Regenerate reports, guides, Pages, field map and sitemap' \
+	  '  site-art         Resize new artwork for cards and the map (needs cwebp)' \
 	  '  check-site       Check for stale generated files without modifying them' \
 	  '  preview          Serve docs on http://127.0.0.1:8000'
 
@@ -121,6 +122,14 @@ check: lint test check-site
 
 site:
 	cargo run --quiet --locked --example site
+THUMBNAILS = $(patsubst %/symbol.webp,%/thumb.webp,$(wildcard docs/datasets/*/symbol.webp))
+site-art: docs/islands.webp docs/islands-480.webp docs/islands-804.webp docs/islands-1080.webp $(THUMBNAILS)
+docs/islands.webp: assets/bench-atlas/archipelago.png
+	@cwebp -quiet -q 88 -m 6 -mt $< -o $@
+docs/islands-%.webp: assets/bench-atlas/archipelago.png
+	@cwebp -quiet -resize $* 0 -m 6 -q 84 $< -o $@
+docs/datasets/%/thumb.webp: docs/datasets/%/symbol.webp
+	@cwebp -quiet -resize 160 160 -m 6 -q 83 -alpha_q 90 $< -o $@
 check-site:
 	cargo run --quiet --locked --example site -- --check
 preview:
