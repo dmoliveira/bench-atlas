@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="hero">
+    <img src="hero.webp" width="1800" height="600" alt="Bench Atlas, mountain peaks under an orange sun" fetchpriority="high">
+    <div class="overview">
+      <div><strong>{{ datasets|length }}</strong>Datasets</div>
+      <div><strong>{{ domains|length }}</strong>Domains</div>
+      <div><strong>{{ native }}</strong>Rust downloads</div>
+      <div><strong>{{ runs }}</strong>Reference runs</div>
+    </div>
+  </header>
+  <section id="catalogue" aria-labelledby="heading">
+    <div class="intro">
+      <div><span class="kicker">Research field guide</span>
+      <h1 id="heading">Find a dataset for your next experiment.</h1>
+      <p>Explore machine learning benchmarks by task, domain and access. Each report includes the data source, evaluation split, metrics, papers and download steps.</p></div>
+      <a class="primary" href="{{ repo }}/blob/main/START_HERE.md">Start with Rust ↗</a>
+    </div>
+    <details class="how">
+      <summary>How do I reproduce a benchmark?</summary>
+      <p>Try Bike Sharing, a 280 KB hourly forecasting dataset. From a clone of <a href="{{ repo }}">Bench Atlas</a> with Rust and Make installed:</p>
+      <pre><code>make plan ID=bike
+make download ID=bike
+make verify ID=bike</code></pre>
+      <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
+      <p>The Rust SDK verifies source files. Only records labelled “Reference run” have a local score. Large transfers require a higher size limit; use the plan command first.</p>
+    </details>
+    <form id="filters" role="search" hidden>
+      <label class="query">Search
+        <input id="q" type="search" placeholder="e.g. fraud, graphs, RMSE, UCI" autocomplete="off">
+      </label>
+      <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
+      <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
+      <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
+      <div class="filterbar">
+        <div id="tabs" role="group" aria-label="Implementation phase">
+          {% for name in ['All','P1','P2','P3','P4','P5'] %}<button type="button" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">{{ name }}</button>{% endfor %}
+        </div>
+        <button type="reset" class="reset">Clear filters</button>
+        <output id="count" aria-live="polite">{{ datasets|length }} datasets</output>
+      </div>
+    </form>
+    <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
+    <div class="grid" id="cards">
+    {% for d in datasets %}
+      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}">
+        <div class="line"><span class="kicker">{{ d.phase }} · {{ d.difficulty }}</span>
+          {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
+        </div>
+        <h2><a href="datasets/{{ d.id }}/index.html">{{ d.name }} <span aria-hidden="true">↗</span></a></h2>
+        <div class="category">{{ d.domain }} / {{ d.task }}</div>
+        <p>{{ d.protocol }}</p>
+        <div class="line measure"><span>{{ d.size }}</span><b>{{ d.metric }}</b></div>
+        {% if d.result %}<div class="line run"><span>Reference run · {{ d.result.model }}</span><b>{{ d.result.score|score }}</b></div>{% endif %}
+      </article>
+    {% endfor %}
+    </div>
+    <p id="empty" hidden>No dataset matches those filters. Try a shorter search or clear the filters.</p>
+  </section>
+  <script>
+  // Progressive enhancement: search the Rust-rendered catalogue, including offline.
+  const $ = id => document.getElementById(id), cards = Array.from($('cards').children);
+  const controls = ['task', 'domain', 'level', 'access'];
+  let phase = 'All';
+  function render() {
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === phase);
+    const words = $('q').value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const card of cards) {
+      const fields = card.dataset;
+      const text = (card.textContent + ' ' + fields.keywords).toLowerCase();
+      card.hidden = (phase !== 'All' && fields.phase !== phase) ||
+        controls.some(k => $(k).value && (k === 'access' ? !fields.access.split(' ').includes($(k).value) : fields[k] !== $(k).value)) ||
+        words.some(word => !text.includes(word));
+      if (!card.hidden) count++;
+    }
+    $('count').textContent = `${count} of ${cards.length} datasets`;
+    $('empty').hidden = count !== 0;
+  }
+  for (const b of $('tabs').children) b.onclick = () => {phase = b.textContent; render()};
+  $('filters').oninput = render;
+  $('filters').onsubmit = e => e.preventDefault();
+  $('filters').onreset = () => {phase = 'All'; requestAnimationFrame(render)};
+  $('filters').hidden = false;
+  render();
+  </script>
+{% endblock %}

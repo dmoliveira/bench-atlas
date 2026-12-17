@@ -1,0 +1,52 @@
+{
+  "id": "olist",
+  "name": "Olist",
+  "domain": "Brazilian commerce",
+  "task": "Relational classification",
+  "size": "99,441 orders",
+  "difficulty": "Medium",
+  "metric": "AP ↑",
+  "protocol": "Predict late delivery at purchase. Use known-at-order features and completed historical labels only.",
+  "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "phase": "P5",
+  "download": {
+    "rank": 42,
+    "phase": "P5",
+    "split": "Proposed time-based 80/10/10",
+    "shape": "9 CSV tables, 112,650 order items",
+    "stat": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
+    "transfer": "44.718 MB",
+    "access": "Kaggle dataset",
+    "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
+    "evidence": "Measured",
+    "reference": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "links": [
+      "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
+    ],
+    "baseline": "Temporal logistic regression",
+    "status": "acquisition recipe",
+    "bytes": 44717580,
+    "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "mode": "kaggle"
+  },
+  "result": null,
+  "native": {
+    "provider": "Olist · Kaggle",
+    "revision": "brazilian-ecommerce",
+    "terms": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "files": {
+      "olist.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce",
+        "bytes": 44717580,
+        "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
+      }
+    }
+  },
+  "research": {
+    "steward": "Olist · Brazilian E-Commerce Public Dataset",
+    "overview": "Predict whether a purchase will arrive later than its estimated delivery date. The release connects orders to products, payments, sellers and customers in Brazil.",
+    "design": "Define an order's prediction time and when the actual delivery label becomes available. Avoid multiplying rows on joins. Record how cancellations and orders with incomplete follow-up are handled; reviews are post-delivery information.",
+    "reading": "Olist · data schema and example analyses",
+    "url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
+  }
+}

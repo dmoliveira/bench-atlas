@@ -1,0 +1,38 @@
+{
+  "id": "ames",
+  "name": "House Prices",
+  "domain": "Property",
+  "task": "Regression",
+  "size": "1,460",
+  "difficulty": "Medium",
+  "metric": "Log RMSE ↓",
+  "protocol": "Local holdout on labelled train.csv only. Drop Id. Requires competition access.",
+  "source": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+  "phase": "P1",
+  "download": {
+    "rank": 10,
+    "phase": "P1",
+    "split": "1,460 labelled / 1,459 blind",
+    "shape": "79 predictors plus Id and SalePrice",
+    "stat": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files house-prices-advanced-regression-techniques --page-size 100\nkaggle competitions download house-prices-advanced-regression-techniques -p data/ames --unzip\npython atlas.py ames --export",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/Rswcf/houseprices_kaggle",
+    "links": [
+      "https://jse.amstat.org/v19n3/decock.pdf"
+    ],
+    "baseline": "Elastic net, CatBoost",
+    "status": "fixture only"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Kaggle House Prices competition · original Ames data by Dean De Cock",
+    "overview": "Estimate residential sale prices from house, lot and neighbourhood characteristics. The competition is an adapted split of the Ames, Iowa housing study, which covers 2006–2010.",
+    "design": "Validate unique Id values, positive SalePrice and train/test disjointness. Learn encoders on the labelled training subset. Compute RMSE on natural log prices and report the local holdout separately from competition submissions.",
+    "reading": "De Cock · Ames, Iowa: Alternative to the Boston Housing Data",
+    "url": "https://jse.amstat.org/v19n3/decock.pdf"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "porto",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Gini ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Track normalised Gini and handle missing-value codes.",
+  "repeated_rows": null,
+  "size": "595k train",
+  "source": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction",
+  "split": "595,212 labelled / 892,816 blind",
+  "statistics": "Binary claim outcome. Review the -1 missing-value code before encoding.",
+  "structure": "57 features plus id and target"
+}

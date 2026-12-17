@@ -1,0 +1,54 @@
+{
+  "id": "beir",
+  "name": "BEIR / SciFact",
+  "domain": "Search",
+  "task": "Retrieval",
+  "size": "5,183 documents",
+  "difficulty": "Hard",
+  "metric": "NDCG@10 ↑",
+  "protocol": "Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.",
+  "source": "https://github.com/beir-cellar/beir",
+  "phase": "P5",
+  "download": {
+    "rank": 44,
+    "phase": "P5",
+    "split": "809 train / 300 test queries",
+    "shape": "1,109 queries in total",
+    "stat": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
+    "transfer": "2.816 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
+    "evidence": "Measured",
+    "reference": "https://github.com/beir-cellar/beir",
+    "links": [
+      "https://arxiv.org/abs/2104.08663",
+      "https://arxiv.org/abs/2004.14974",
+      "https://huggingface.co/datasets/BeIR/scifact"
+    ],
+    "baseline": "BM25, dense retrieval",
+    "status": "acquisition recipe",
+    "bytes": 2816079,
+    "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": {
+    "provider": "BEIR · UKP Lab, TU Darmstadt",
+    "revision": "scifact",
+    "terms": "https://github.com/beir-cellar/beir",
+    "files": {
+      "scifact.zip": {
+        "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+        "bytes": 2816079,
+        "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
+      }
+    }
+  },
+  "research": {
+    "steward": "Allen Institute for AI · SciFact as packaged by BEIR",
+    "overview": "Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself.",
+    "design": "Keep document identifiers as strings and evaluate the test qrels against the full corpus. Establish a BM25 baseline with documented tokenisation. A system fine-tuned on SciFact is not zero-shot on SciFact.",
+    "reading": "Thakur et al. · BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "url": "https://arxiv.org/abs/2104.08663"
+  }
+}

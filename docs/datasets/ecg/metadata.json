@@ -1,0 +1,51 @@
+{
+  "id": "ecg",
+  "name": "ECG5000",
+  "domain": "Health",
+  "task": "Signals",
+  "size": "5,000 beats",
+  "difficulty": "Medium",
+  "metric": "Macro-F1 ↑",
+  "protocol": "Preserve supplied split and report per-class recall.",
+  "source": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+  "phase": "P3",
+  "download": {
+    "rank": 26,
+    "phase": "P3",
+    "split": "500 train / 4,500 test",
+    "shape": "140 time steps per beat",
+    "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
+    "transfer": "10.614 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/ecg\ncurl -fL --retry 3 -o data/ecg/ECG5000.zip 'https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip'",
+    "evidence": "Measured",
+    "reference": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+    "links": [
+      "https://arxiv.org/abs/1810.07758"
+    ],
+    "baseline": "1-NN with DTW",
+    "status": "acquisition recipe",
+    "bytes": 10614407,
+    "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4"
+  },
+  "result": null,
+  "native": {
+    "provider": "Time Series Classification Archive",
+    "revision": "ecg5000",
+    "terms": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+    "files": {
+      "ECG5000.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip",
+        "bytes": 10614407,
+        "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4"
+      }
+    }
+  },
+  "research": {
+    "steward": "UCR and UEA time series archive · ECG5000",
+    "overview": "Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length.",
+    "design": "Do not concatenate the TXT, ARFF and other encodings of the same observations. Tune distance and warping-window choices on training beats only. The provided split does not establish generalisation across patients.",
+    "reading": "Dau et al. · The UCR Time Series Archive",
+    "url": "https://arxiv.org/abs/1810.07758"
+  }
+}

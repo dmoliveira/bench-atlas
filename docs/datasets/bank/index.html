@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bank Marketing dataset: Classification benchmark, splits and AP | Bench Atlas</title>
+  <meta name="description" content="Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. 36,168 train &#x2f; 9,043 test. Stratified split. Exclude call duration because it is unknown before a call.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;bank&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Bank Marketing dataset: Classification benchmark, splits and AP | Bench Atlas">
+  <meta property="og:description" content="Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. 36,168 train &#x2f; 9,043 test. Stratified split. Exclude call duration because it is unknown before a call.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;bank&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1016/j.dss.2014.03.001","creator":{"@type":"Organization","name":"Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository"},"description":"Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. Stratified split. Exclude call duration because it is unknown before a call.","distribution":[{"@type":"DataDownload","contentSize":"1023843 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/222/bank+marketing.zip","name":"bank.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/222/bank+marketing","keywords":["Banking","Classification","Bank Marketing","machine learning benchmark"],"name":"Bank Marketing","url":"https://dmoliveira.github.io/bench-atlas/datasets/bank/","version":"bank-full"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Banking / Classification · P1</div>
+    <h1>Bank Marketing</h1>
+    <div class="pills"><span>45,211</span><span>AP ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition.</p>
+<p><strong>Steward &amp; edition:</strong> Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository · <a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Banking · Classification</td></tr>
+<tr><td>Scale</td><td>45,211</td></tr>
+<tr><td>Structure</td><td>15 features after removing duration</td></tr>
+<tr><td>Split</td><td>36,168 train / 9,043 test</td></tr>
+<tr><td>Primary metric</td><td>AP ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>16</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Stratified split. Exclude call duration because it is unknown before a call.</p>
+<p>Choose the moment of prediction before modelling. Duration is available only after the call. Treat the string unknown explicitly, and compare average precision with the test subscription rate. A random holdout does not simulate a later campaign.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">AP</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">36168</td><td style="text-align: right">9043</td><td style="text-align: right">0.425485</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">36168</td><td style="text-align: right">9043</td><td style="text-align: right">0.426877</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Stratified 80/20 holdout with seed 42.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Logistic regression, CatBoost. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">UCI Machine Learning Repository · terms and attribution</a> · 1.02 MB before extraction. Revision: <code>bank-full</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=bank
+make download ID=bank
+make verify ID=bank
+</code></pre>
+<p>Cache directory: <code>data/raw/bank/bank-full/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/222/bank+marketing.zip">bank.zip</a> · 1023843 bytes · SHA-256 <code>e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=bank
+make compare GROUP=bank
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/bank/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.1016/j.dss.2014.03.001">Moro, Cortez and Rita · A data-driven approach to predict the success of bank telemarketing</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · bank</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;222&#x2f;bank+marketing">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;222&#x2f;bank+marketing">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/bank">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

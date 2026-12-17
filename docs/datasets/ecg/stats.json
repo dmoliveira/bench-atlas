@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "ecg",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Macro-F1 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 10614407,
+  "protocol": "Preserve supplied split and report per-class recall.",
+  "repeated_rows": null,
+  "size": "5,000 beats",
+  "source": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+  "split": "500 train / 4,500 test",
+  "statistics": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
+  "structure": "140 time steps per beat"
+}

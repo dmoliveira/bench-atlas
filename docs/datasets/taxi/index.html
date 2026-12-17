@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NYC Yellow Taxi dataset: Geospatial regression benchmark, splits and MAE | Bench Atlas</title>
+  <meta name="description" content="Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories. January 2024, proposed last 7 days held out. Predict duration at pickup. Remove drop-off time and all post-trip values from features.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;taxi&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="NYC Yellow Taxi dataset: Geospatial regression benchmark, splits and MAE | Bench Atlas">
+  <meta property="og:description" content="Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories. January 2024, proposed last 7 days held out. Predict duration at pickup. Remove drop-off time and all post-trip values from features.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;taxi&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page","creator":{"@type":"Organization","name":"New York City Taxi and Limousine Commission"},"description":"Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories. Predict duration at pickup. Remove drop-off time and all post-trip values from features.","distribution":[{"@type":"DataDownload","contentSize":"49961641 bytes","contentUrl":"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet","name":"yellow_tripdata_2024-01.parquet"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page","keywords":["Transport","Geospatial regression","NYC Yellow Taxi","machine learning benchmark"],"name":"NYC Yellow Taxi","url":"https://dmoliveira.github.io/bench-atlas/datasets/taxi/","version":"yellow-2024-01"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Transport / Geospatial regression · P5</div>
+    <h1>NYC Yellow Taxi</h1>
+    <div class="pills"><span>2,964,624 trips</span><span>MAE ↓</span><span>Extreme</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories.</p>
+<p><strong>Steward &amp; edition:</strong> New York City Taxi and Limousine Commission · <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Transport · Geospatial regression</td></tr>
+<tr><td>Scale</td><td>2,964,624 trips</td></tr>
+<tr><td>Structure</td><td>19 raw columns</td></tr>
+<tr><td>Split</td><td>January 2024, proposed last 7 days held out</td></tr>
+<tr><td>Primary metric</td><td>MAE ↓ · lower is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Predict duration at pickup. Remove drop-off time and all post-trip values from features.</p>
+<p>Calculate duration from the timestamps only for labels. Reject invalid trips, disclose out-of-month records and exclude training trips ending after the cutoff. Distances, fares, tips and drop-off fields are not pickup-time predictors.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Median by pickup zone, GBDT. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">New York City Taxi and Limousine Commission · terms and attribution</a> · 49.96 MB before extraction. Revision: <code>yellow-2024-01</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=taxi
+make download ID=taxi
+make verify ID=taxi
+</code></pre>
+<p>Cache directory: <code>data/raw/taxi/yellow-2024-01/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet">yellow_tripdata_2024-01.parquet</a> · 49961641 bytes · SHA-256 <code>c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC TLC · trip records and data dictionaries</a></li>
+<li><a href="https://github.com/duckdb/duckdb">Related resource · github.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · taxi</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.nyc.gov&#x2f;site&#x2f;tlc&#x2f;about&#x2f;tlc-trip-record-data.page">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.nyc.gov&#x2f;site&#x2f;tlc&#x2f;about&#x2f;tlc-trip-record-data.page">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/taxi">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

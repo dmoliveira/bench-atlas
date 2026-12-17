@@ -1,0 +1,38 @@
+{
+  "id": "credit",
+  "name": "Home Credit Default Risk",
+  "domain": "Lending",
+  "task": "Classification",
+  "size": "308k applicants",
+  "difficulty": "Hard",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Split by applicant before joining credit histories.",
+  "source": "https://www.kaggle.com/competitions/home-credit-default-risk",
+  "phase": "P2",
+  "download": {
+    "rank": 11,
+    "phase": "P2",
+    "split": "307,511 labelled / 48,744 blind",
+    "shape": "122 columns in application_train.csv",
+    "stat": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files home-credit-default-risk --page-size 100\nkaggle competitions download home-credit-default-risk -p data/credit --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://jkunst.com/risk3r/reference/home_credit_application.html",
+    "links": [
+      "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
+    ],
+    "baseline": "Aggregations + LightGBM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Home Credit · Kaggle",
+    "overview": "Estimate repayment risk using an application and earlier bureau, balance, credit card and instalment histories. One customer may contribute many historical records.",
+    "design": "Create folds on SK_ID_CURR. Aggregate child records before joining, preserve customers with no history and check row counts after every join. Derive overdue-payment features only from information available at application time.",
+    "reading": "Home Credit · first-place solution discussion",
+    "url": "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
+  }
+}

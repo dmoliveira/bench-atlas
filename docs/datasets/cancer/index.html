@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Breast Cancer Wisconsin dataset: Classification benchmark, splits and ROC-AUC | Bench Atlas</title>
+  <meta name="description" content="Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. 455 train &#x2f; 114 test. Stratified split. Malignant is positive. Check probability estimates.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cancer&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Breast Cancer Wisconsin dataset: Classification benchmark, splits and ROC-AUC | Bench Atlas">
+  <meta property="og:description" content="Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. 455 train &#x2f; 114 test. Stratified split. Malignant is positive. Check probability estimates.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cancer&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.24432/C5DW2B","creator":{"@type":"Organization","name":"W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin"},"description":"Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. Stratified split. Malignant is positive. Check probability estimates.","distribution":[{"@type":"DataDownload","contentSize":"51284 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip","name":"wdbc.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic","keywords":["Health","Classification","Breast Cancer Wisconsin","machine learning benchmark"],"name":"Breast Cancer Wisconsin","url":"https://dmoliveira.github.io/bench-atlas/datasets/cancer/","version":"wdbc-1995"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Health / Classification · P1</div>
+    <h1>Breast Cancer Wisconsin</h1>
+    <div class="pills"><span>569</span><span>ROC-AUC ↑</span><span>Easy</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values.</p>
+<p><strong>Steward &amp; edition:</strong> W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin · <a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Health · Classification</td></tr>
+<tr><td>Scale</td><td>569</td></tr>
+<tr><td>Structure</td><td>30 numeric features</td></tr>
+<tr><td>Split</td><td>455 train / 114 test</td></tr>
+<tr><td>Primary metric</td><td>ROC-AUC ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>0</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Stratified split. Malignant is positive. Check probability estimates.</p>
+<p>Exclude the case identifier. Map malignant to 1 before selecting a probability column: the bundled scikit-learn labels use the opposite convention. A stratified sample preserves class proportions but cannot establish clinical performance at another hospital.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">ROC-AUC</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">455</td><td style="text-align: right">114</td><td style="text-align: right">0.997024</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">455</td><td style="text-align: right">114</td><td style="text-align: right">0.997024</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Stratified 80/20 holdout with seed 42.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Logistic regression. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">UCI Machine Learning Repository · terms and attribution</a> · 51.3 kB before extraction. Revision: <code>wdbc-1995</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=cancer
+make download ID=cancer
+make verify ID=cancer
+</code></pre>
+<p>Cache directory: <code>data/raw/cancer/wdbc-1995/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip">wdbc.zip</a> · 51284 bytes · SHA-256 <code>bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af</code></li>
+</ul>
+<p>For the optional Python reference (uses scikit-learn's bundled copy):</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=cancer
+make compare GROUP=cancer
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/cancer/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.24432/C5DW2B">Wisconsin Diagnostic Breast Cancer · UCI data record</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html">Related resource · scikit-learn.org</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · cancer</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;17&#x2f;breast+cancer+wisconsin+diagnostic">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;17&#x2f;breast+cancer+wisconsin+diagnostic">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cancer">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

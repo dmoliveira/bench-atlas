@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adult Census Income dataset: Classification benchmark, splits and ROC-AUC | Bench Atlas</title>
+  <meta name="description" content="Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values. 32,561 train &#x2f; 16,281 test. Report calibration and subgroup error rates with counts. Avoid individual decisions.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;adult&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Adult Census Income dataset: Classification benchmark, splits and ROC-AUC | Bench Atlas">
+  <meta property="og:description" content="Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values. 32,561 train &#x2f; 16,281 test. Report calibration and subgroup error rates with counts. Avoid individual decisions.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;adult&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/fairlearn/fairlearn","creator":{"@type":"Organization","name":"Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI"},"description":"Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values. Report calibration and subgroup error rates with counts. Avoid individual decisions.","distribution":[{"@type":"DataDownload","contentSize":"620237 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/2/adult.zip","name":"adult.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/2/adult","keywords":["Demographics","Classification","Adult Census Income","machine learning benchmark"],"name":"Adult Census Income","url":"https://dmoliveira.github.io/bench-atlas/datasets/adult/","version":"uci-2"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Demographics / Classification · P4</div>
+    <h1>Adult Census Income</h1>
+    <div class="pills"><span>48,842</span><span>ROC-AUC ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values.</p>
+<p><strong>Steward &amp; edition:</strong> Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI · <a href="https://archive.ics.uci.edu/dataset/2/adult">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Demographics · Classification</td></tr>
+<tr><td>Scale</td><td>48,842</td></tr>
+<tr><td>Structure</td><td>14 inputs, two income bands</td></tr>
+<tr><td>Split</td><td>32,561 train / 16,281 test</td></tr>
+<tr><td>Primary metric</td><td>ROC-AUC ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Report calibration and subgroup error rates with counts. Avoid individual decisions.</p>
+<p>Preserve the original files and document the role of fnlwgt. Report unweighted and weighted estimates separately if both are used. Include subgroup support, uncertainty, calibration and error rates. This study does not validate individual decisions.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Logistic regression, CatBoost. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/2/adult">UCI Machine Learning Repository · terms and attribution</a> · 620.2 kB before extraction. Revision: <code>uci-2</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=adult
+make download ID=adult
+make verify ID=adult
+</code></pre>
+<p>Cache directory: <code>data/raw/adult/uci-2/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/2/adult.zip">adult.zip</a> · 620237 bytes · SHA-256 <code>7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/fairlearn/fairlearn">Fairlearn · assessment and mitigation examples</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · adult</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;2&#x2f;adult">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;2&#x2f;adult">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/adult">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

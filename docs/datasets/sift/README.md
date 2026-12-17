@@ -1,0 +1,45 @@
+# SIFT1M
+
+[Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/sift/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)
+
+Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours.
+
+**Steward & edition:** INRIA TEXMEX descriptors · ANN-Benchmarks edition · [Original source](https://ann-benchmarks.com/)
+
+## 📊 Dataset profile
+
+| Property | Details |
+|---|---|
+| Domain | Search · Vector retrieval |
+| Scale | 1M vectors |
+| Structure | 128 dimensions |
+| Split | 1M base / 10,000 queries |
+| Primary metric | Recall@10 ↑ · higher is better |
+| Source evidence | Header checked |
+
+Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.
+
+## 🔬 How to evaluate
+
+Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.
+
+Use Euclidean distance and retain the provider's ID convention. Report recall at ten together with index size, build cost and query latency percentiles at each search setting. Avoid tuning on the evaluation queries.
+
+No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.
+
+**Suggested comparison:** Exact kNN vs HNSW. Select hyperparameters without using the final evaluation labels.
+
+## 📦 Access and preparation
+
+**Direct download** · 525.13 MB. Review the [provider's access conditions](https://ann-benchmarks.com/) before following this recipe.
+
+```sh
+mkdir -p data/sift
+curl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'
+```
+
+## 📚 Sources and related work
+
+- [Aumüller et al. · ANN-Benchmarks](https://arxiv.org/abs/1807.05614)
+- [Related resource · github.com](https://github.com/erikbern/ann-benchmarks)
+- [SDK, access notes and troubleshooting](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md)

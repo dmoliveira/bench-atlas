@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CIFAR-10 dataset: Vision benchmark, splits and Accuracy | Bench Atlas</title>
+  <meta name="description" content="Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cifar&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="CIFAR-10 dataset: Vision benchmark, splits and Accuracy | Bench Atlas">
+  <meta property="og:description" content="Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cifar&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf","creator":{"@type":"Organization","name":"Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto"},"description":"Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. Separate raw pixels and pretrained embeddings in reports.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.cs.toronto.edu/~kriz/cifar.html","keywords":["Vision","Vision","CIFAR-10","machine learning benchmark"],"name":"CIFAR-10","url":"https://dmoliveira.github.io/bench-atlas/datasets/cifar/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Vision / Vision · P2</div>
+    <h1>CIFAR-10</h1>
+    <div class="pills"><span>60k images</span><span>Accuracy ↑</span><span>Hard</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release.</p>
+<p><strong>Steward &amp; edition:</strong> Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto · <a href="https://www.cs.toronto.edu/~kriz/cifar.html">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Vision · Vision</td></tr>
+<tr><td>Scale</td><td>60k images</td></tr>
+<tr><td>Structure</td><td>32 × 32 RGB, 10 classes</td></tr>
+<tr><td>Split</td><td>50,000 train / 10,000 test</td></tr>
+<tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Header checked</td></tr>
+</tbody></table>
+<p>6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Separate raw pixels and pretrained embeddings in reports.</p>
+<p>Reserve validation images from the training batches. Document crop, flip, normalisation and pretraining choices. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Small CNN, linear probe. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Direct download</strong> · 170.50 MB. Review the <a href="https://www.cs.toronto.edu/~kriz/cifar.html">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">mkdir -p data/cifar
+curl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf">Krizhevsky · Learning Multiple Layers of Features from Tiny Images</a></li>
+<li><a href="https://huggingface.co/datasets/uoft-cs/cifar10">Related resource · huggingface.co</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · cifar</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.cs.toronto.edu&#x2f;~kriz&#x2f;cifar.html">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.cs.toronto.edu&#x2f;~kriz&#x2f;cifar.html">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cifar">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

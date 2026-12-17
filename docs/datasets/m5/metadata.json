@@ -1,0 +1,39 @@
+{
+  "id": "m5",
+  "name": "M5 Forecasting",
+  "domain": "Retail",
+  "task": "Forecasting",
+  "size": "30,490 series",
+  "difficulty": "Extreme",
+  "metric": "WRMSSE ↓",
+  "protocol": "Use the official hierarchy, weights and 28-day horizon.",
+  "source": "https://github.com/Mcompetitions/M5-methods",
+  "phase": "P3",
+  "download": {
+    "rank": 22,
+    "phase": "P3",
+    "split": "1,913 days + 28 validation + 28 evaluation",
+    "shape": "3,049 products × 10 stores",
+    "stat": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files m5-forecasting-accuracy --page-size 100\nkaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/Mcompetitions/M5-methods",
+    "links": [
+      "https://www.kaggle.com/competitions/m5-forecasting-accuracy",
+      "https://github.com/Mcompetitions/M5-methods"
+    ],
+    "baseline": "Seasonal naive, pooled LightGBM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "M Competitions and Walmart",
+    "overview": "Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals.",
+    "design": "Use 28-day rolling origins and recompute scale denominators and dollar-sales weights using the appropriate history at each origin. Reconcile bottom forecasts to the official hierarchy before computing WRMSSE.",
+    "reading": "M5 organisers · winning methods, forecasts, scoring and benchmarks",
+    "url": "https://github.com/Mcompetitions/M5-methods"
+  }
+}

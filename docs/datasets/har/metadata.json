@@ -1,0 +1,51 @@
+{
+  "id": "har",
+  "name": "Human Activity Recognition",
+  "domain": "Wearables",
+  "task": "Multiclass",
+  "size": "10.3k windows",
+  "difficulty": "Medium",
+  "metric": "Macro-F1 ↑",
+  "protocol": "Keep the official participant split.",
+  "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+  "phase": "P2",
+  "download": {
+    "rank": 18,
+    "phase": "P2",
+    "split": "7,352 train / 2,947 test",
+    "shape": "561 features per window",
+    "stat": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
+    "transfer": "61.006 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/har\ncurl -fL --retry 3 -o data/har/har.zip 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip'",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "links": [
+      "https://doi.org/10.24432/C54S4K"
+    ],
+    "baseline": "Standardised SVM",
+    "status": "acquisition recipe",
+    "bytes": 61005872,
+    "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+  },
+  "result": null,
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-har-v1",
+    "terms": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "files": {
+      "har.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+        "bytes": 61005872,
+        "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+      }
+    }
+  },
+  "research": {
+    "steward": "Davide Anguita and collaborators · UCI HAR project",
+    "overview": "Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows.",
+    "design": "Read subject_train.txt and subject_test.txt and check zero participant overlap. Randomly splitting neighbouring windows would reuse measurements. Distinguish the published feature-vector task from raw-signal modelling.",
+    "reading": "Human Activity Recognition Using Smartphones · UCI data record",
+    "url": "https://doi.org/10.24432/C54S4K"
+  }
+}

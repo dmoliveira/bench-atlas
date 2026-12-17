@@ -1,0 +1,52 @@
+{
+  "id": "taxi",
+  "name": "NYC Yellow Taxi",
+  "domain": "Transport",
+  "task": "Geospatial regression",
+  "size": "2,964,624 trips",
+  "difficulty": "Extreme",
+  "metric": "MAE ↓",
+  "protocol": "Predict duration at pickup. Remove drop-off time and all post-trip values from features.",
+  "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "phase": "P5",
+  "download": {
+    "rank": 41,
+    "phase": "P5",
+    "split": "January 2024, proposed last 7 days held out",
+    "shape": "19 raw columns",
+    "stat": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
+    "transfer": "49.962 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
+    "evidence": "Measured",
+    "reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "links": [
+      "https://github.com/duckdb/duckdb"
+    ],
+    "baseline": "Median by pickup zone, GBDT",
+    "status": "acquisition recipe",
+    "bytes": 49961641,
+    "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": {
+    "provider": "New York City Taxi and Limousine Commission",
+    "revision": "yellow-2024-01",
+    "terms": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "files": {
+      "yellow_tripdata_2024-01.parquet": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+        "bytes": 49961641,
+        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510"
+      }
+    }
+  },
+  "research": {
+    "steward": "New York City Taxi and Limousine Commission",
+    "overview": "Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories.",
+    "design": "Calculate duration from the timestamps only for labels. Reject invalid trips, disclose out-of-month records and exclude training trips ending after the cutoff. Distances, fares, tips and drop-off fields are not pickup-time predictors.",
+    "reading": "NYC TLC · trip records and data dictionaries",
+    "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
+  }
+}

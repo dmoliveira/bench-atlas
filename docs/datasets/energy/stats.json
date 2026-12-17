@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "energy",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Per-target RMSE ↓",
+  "missing_cells": null,
+  "native_archive_bytes": 76321,
+  "protocol": "Group by building geometry. Preserve both outputs.",
+  "repeated_rows": null,
+  "size": "768",
+  "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+  "split": "Proposed 5 grouped folds",
+  "statistics": "Heating and cooling loads. Remove empty spreadsheet padding only.",
+  "structure": "8 features and 2 responses"
+}

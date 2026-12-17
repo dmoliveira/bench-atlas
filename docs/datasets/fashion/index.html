@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fashion-MNIST dataset: Vision benchmark, splits and Accuracy | Bench Atlas</title>
+  <meta name="description" content="Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. 60,000 train &#x2f; 10,000 test. Official 60k &#x2f; 10k split. Use 784 raw pixels per image.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;fashion&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Fashion-MNIST dataset: Vision benchmark, splits and Accuracy | Bench Atlas">
+  <meta property="og:description" content="Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. 60,000 train &#x2f; 10,000 test. Official 60k &#x2f; 10k split. Use 784 raw pixels per image.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;fashion&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1708.07747","creator":{"@type":"Organization","name":"Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research"},"description":"Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. Official 60k / 10k split. Use 784 raw pixels per image.","distribution":[{"@type":"DataDownload","contentSize":"4422102 bytes","contentUrl":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz","name":"t10k-images-idx3-ubyte.gz"},{"@type":"DataDownload","contentSize":"5148 bytes","contentUrl":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz","name":"t10k-labels-idx1-ubyte.gz"},{"@type":"DataDownload","contentSize":"26421880 bytes","contentUrl":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz","name":"train-images-idx3-ubyte.gz"},{"@type":"DataDownload","contentSize":"29515 bytes","contentUrl":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz","name":"train-labels-idx1-ubyte.gz"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/zalandoresearch/fashion-mnist","keywords":["Retail","Vision","Fashion-MNIST","machine learning benchmark"],"name":"Fashion-MNIST","url":"https://dmoliveira.github.io/bench-atlas/datasets/fashion/","version":"fashion-mnist-2017"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Retail / Vision · P1</div>
+    <h1>Fashion-MNIST</h1>
+    <div class="pills"><span>70,000</span><span>Accuracy ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags.</p>
+<p><strong>Steward &amp; edition:</strong> Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research · <a href="https://github.com/zalandoresearch/fashion-mnist">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Retail · Vision</td></tr>
+<tr><td>Scale</td><td>70,000</td></tr>
+<tr><td>Structure</td><td>28 × 28 greyscale, 10 classes</td></tr>
+<tr><td>Split</td><td>60,000 train / 10,000 test</td></tr>
+<tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>0</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>7,000 images per class overall. Keep the official train and test archives separate.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Official 60k / 10k split. Use 784 raw pixels per image.</p>
+<p>Keep image and label indices aligned within each official partition. Report raw-pixel, augmented and pretrained pipelines separately. Inspect confusion between shirts, T-shirts and pullovers before interpreting overall accuracy.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">Accuracy</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">60000</td><td style="text-align: right">10000</td><td style="text-align: right">0.860200</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">60000</td><td style="text-align: right">10000</td><td style="text-align: right">0.860600</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Official partitions; each pixel is a predictor.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Extra Trees, small CNN. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://github.com/zalandoresearch/fashion-mnist">Zalando Research · terms and attribution</a> · 30.88 MB before extraction. Revision: <code>fashion-mnist-2017</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=fashion
+make download ID=fashion
+make verify ID=fashion
+</code></pre>
+<p>Cache directory: <code>data/raw/fashion/fashion-mnist-2017/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz">t10k-images-idx3-ubyte.gz</a> · 4422102 bytes · SHA-256 <code>346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073</code></li>
+<li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz">t10k-labels-idx1-ubyte.gz</a> · 5148 bytes · SHA-256 <code>67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5</code></li>
+<li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz">train-images-idx3-ubyte.gz</a> · 26421880 bytes · SHA-256 <code>3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84</code></li>
+<li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz">train-labels-idx1-ubyte.gz</a> · 29515 bytes · SHA-256 <code>a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=fashion
+make compare GROUP=fashion
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/fashion/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1708.07747">Fashion-MNIST · original paper and task design</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · fashion</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;zalandoresearch&#x2f;fashion-mnist">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;zalandoresearch&#x2f;fashion-mnist">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/fashion">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "distribution": {
+    "1": 211840,
+    "2": 283301,
+    "3": 35754,
+    "4": 2747,
+    "5": 9493,
+    "6": 17367,
+    "7": 20510
+  },
+  "evidence": "Measured",
+  "id": "cover",
+  "linux_reference": {
+    "features": 54,
+    "id": "cover",
+    "machine": "x86_64",
+    "metric": "Accuracy",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.75941240759705,
+    "seconds": 16.297,
+    "sklearn": "1.8.0",
+    "test": 116203,
+    "train": 464809
+  },
+  "macos_reproduction": {
+    "features": 54,
+    "id": "cover",
+    "machine": "arm64",
+    "metric": "Accuracy",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.7590595767751263,
+    "seconds": 7.577,
+    "sklearn": "1.8.0",
+    "test": 116203,
+    "train": 464809
+  },
+  "metric": "Accuracy ↑",
+  "missing_cells": 0,
+  "native_archive_bytes": 11251206,
+  "protocol": "Stratified split across seven cover types. Measure tree throughput.",
+  "repeated_rows": 0,
+  "size": "581,012",
+  "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "split": "464,809 train / 116,203 test",
+  "statistics": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
+  "structure": "54 predictors, 7 classes"
+}

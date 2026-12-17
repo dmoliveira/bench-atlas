@@ -1,0 +1,52 @@
+{
+  "id": "rocket",
+  "name": "RetailRocket",
+  "domain": "Commerce",
+  "task": "Sequential recommendation",
+  "size": "2,756,101 events",
+  "difficulty": "Hard",
+  "metric": "Recall@20 ↑",
+  "protocol": "Use time-aware item properties and a fixed candidate universe.",
+  "source": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+  "phase": "P5",
+  "download": {
+    "rank": 43,
+    "phase": "P5",
+    "split": "Proposed last 14 days test, preceding 14 validation",
+    "shape": "4 CSVs covering events, categories and item properties",
+    "stat": "Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.",
+    "transfer": "304.720 MB",
+    "access": "Kaggle dataset",
+    "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
+    "evidence": "Measured",
+    "reference": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+    "links": [
+      "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
+    ],
+    "baseline": "Popularity, item co-visitation",
+    "status": "acquisition recipe",
+    "bytes": 304719974,
+    "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
+    "mode": "kaggle"
+  },
+  "result": null,
+  "native": {
+    "provider": "Retail Rocket · Kaggle",
+    "revision": "ecommerce-dataset",
+    "terms": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+    "files": {
+      "rocket.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset",
+        "bytes": 304719974,
+        "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2"
+      }
+    }
+  },
+  "research": {
+    "steward": "Retail Rocket · e-commerce event logs",
+    "overview": "Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period.",
+    "design": "Join an event to the latest property value already available. Use the preceding 14 days to select hyperparameters and hold out the final 14 days. State the session gap and whether repeated purchases are eligible.",
+    "reading": "Retail Rocket · event and property dictionaries",
+    "url": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
+  }
+}

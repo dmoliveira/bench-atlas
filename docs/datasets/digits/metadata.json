@@ -1,0 +1,38 @@
+{
+  "id": "digits",
+  "name": "Digits",
+  "domain": "Vision",
+  "task": "Clustering",
+  "size": "1,797",
+  "difficulty": "Easy",
+  "metric": "ARI ↑",
+  "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
+  "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+  "phase": "P3",
+  "download": {
+    "rank": 24,
+    "phase": "P3",
+    "split": "Full set for clustering",
+    "shape": "1,797 images × 64 features",
+    "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
+    "transfer": "Bundled",
+    "access": "scikit-learn built in",
+    "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
+    "evidence": "Measured",
+    "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "links": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+    ],
+    "baseline": "K-means++",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset",
+    "overview": "Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.",
+    "design": "Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.",
+    "reading": "scikit-learn · benchmarking K-means on handwritten digits",
+    "url": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html"
+  }
+}

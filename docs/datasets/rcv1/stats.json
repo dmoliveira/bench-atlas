@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "rcv1",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Micro-F1 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Tune thresholds on training folds. Never densify.",
+  "repeated_rows": null,
+  "size": "804,414 docs",
+  "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+  "split": "23,149 train / 781,265 test",
+  "statistics": "One document may have multiple labels. Add macro-F1 for rare topics.",
+  "structure": "47,236 sparse predictors, 103 topics"
+}

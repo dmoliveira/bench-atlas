@@ -1,228 +1,291 @@
 {
-  "version": "0.2.1",
   "datasets": [
     {
-      "id": "cancer",
-      "name": "Breast Cancer Wisconsin",
-      "domain": "Health",
-      "task": "Classification",
-      "size": "569",
       "difficulty": "Easy",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Stratified split. Malignant is positive. Check probability estimates.",
-      "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+      "domain": "Health",
       "download": {
-        "split": "455 train / 114 test",
-        "shape": "30 numeric features",
-        "stat": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
-        "transfer": "Bundled",
         "access": "Atlas • built in",
-        "command": "python atlas.py cancer --export",
-        "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+        "baseline": "Logistic regression",
         "bytes": 0,
+        "command": "python atlas.py cancer --export",
         "dist": {
           "0": 357,
           "1": 212
         },
         "duplicates": 0,
-        "missing": 0,
-        "rank": 1,
-        "baseline": "Logistic regression",
+        "evidence": "Measured",
         "links": [
           "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 1,
+        "reference": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+        "shape": "30 numeric features",
+        "split": "455 train / 114 test",
+        "stat": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
+        "status": "measured baseline",
+        "transfer": "Bundled"
+      },
+      "id": "cancer",
+      "metric": "ROC-AUC ↑",
+      "name": "Breast Cancer Wisconsin",
+      "native": {
+        "files": {
+          "wdbc.zip": {
+            "bytes": 51284,
+            "sha256": "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af",
+            "url": "https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "wdbc-1995",
+        "terms": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
       },
       "phase": "P1",
+      "protocol": "Stratified split. Malignant is positive. Check probability estimates.",
+      "research": {
+        "design": "Exclude the case identifier. Map malignant to 1 before selecting a probability column: the bundled scikit-learn labels use the opposite convention. A stratified sample preserves class proportions but cannot establish clinical performance at another hospital.",
+        "overview": "Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values.",
+        "reading": "Wisconsin Diagnostic Breast Cancer · UCI data record",
+        "steward": "W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin",
+        "url": "https://doi.org/10.24432/C5DW2B"
+      },
       "result": {
-        "id": "cancer",
-        "train": 455,
-        "test": 114,
         "features": 30,
+        "id": "cancer",
+        "machine": "x86_64",
+        "metric": "ROC-AUC",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "ROC-AUC",
+        "python": "3.12.16",
         "score": 0.9970238095238095,
         "seconds": 0.061,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 114,
+        "train": 455
+      },
+      "size": "569",
+      "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+      "task": "Classification"
     },
     {
-      "id": "housing",
-      "name": "California Housing",
-      "domain": "Property",
-      "task": "Regression",
-      "size": "20,640",
       "difficulty": "Easy",
-      "metric": "RMSE ↓",
-      "protocol": "Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.",
-      "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+      "domain": "Property",
       "download": {
-        "split": "16,512 train / 4,128 test",
-        "shape": "9 features including ocean proximity",
-        "stat": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
-        "transfer": "1.424 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py housing --export",
-        "evidence": "Measured",
-        "reference": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+        "baseline": "Extra Trees",
         "bytes": 1423529,
+        "command": "python atlas.py housing --export",
         "dist": {
-          "min": 14999.0,
           "max": 500001.0,
-          "mean": 206855.81690891474
+          "mean": 206855.81690891474,
+          "min": 14999.0
         },
         "duplicates": 0,
-        "missing": 207,
-        "rank": 2,
-        "baseline": "Extra Trees",
+        "evidence": "Measured",
         "links": [
           "https://github.com/ageron/handson-ml2"
         ],
+        "missing": 207,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 2,
+        "reference": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+        "shape": "9 features including ocean proximity",
+        "split": "16,512 train / 4,128 test",
+        "stat": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
+        "status": "measured baseline",
+        "transfer": "1.424 MB"
+      },
+      "id": "housing",
+      "metric": "RMSE ↓",
+      "name": "California Housing",
+      "native": {
+        "files": {
+          "housing.csv": {
+            "bytes": 1423529,
+            "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+            "url": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv"
+          }
+        },
+        "provider": "Aurélien Géron · Hands-On Machine Learning",
+        "revision": "handson-ml2",
+        "terms": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing"
       },
       "phase": "P1",
+      "protocol": "Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.",
+      "research": {
+        "design": "Fit bedroom imputation and category encoding on training rows. The upper price cap compresses errors in expensive areas. For a spatial transfer study, hold out geographic blocks and label that as a separate protocol.",
+        "overview": "Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale.",
+        "reading": "Hands-On Machine Learning · end-to-end housing project",
+        "steward": "R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron",
+        "url": "https://github.com/ageron/handson-ml2/blob/master/02_end_to_end_machine_learning_project.ipynb"
+      },
       "result": {
-        "id": "housing",
-        "train": 16512,
-        "test": 4128,
         "features": 9,
+        "id": "housing",
+        "machine": "x86_64",
+        "metric": "RMSE",
         "missing": 207,
         "model": "Extra Trees",
-        "metric": "RMSE",
+        "python": "3.12.16",
         "score": 54986.045386661,
         "seconds": 0.849,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 4128,
+        "train": 16512
+      },
+      "size": "20,640",
+      "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+      "task": "Regression"
     },
     {
-      "id": "concrete",
-      "name": "Concrete Strength",
-      "domain": "Engineering",
-      "task": "Regression",
-      "size": "1,030",
       "difficulty": "Easy",
-      "metric": "RMSE ↓",
-      "protocol": "Random split. Predict compressive strength in MPa from mix and age.",
-      "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+      "domain": "Engineering",
       "download": {
-        "split": "824 train / 206 test",
-        "shape": "8 numeric features",
-        "stat": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
-        "transfer": "0.034 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py concrete --export",
-        "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+        "baseline": "Ridge, Extra Trees",
         "bytes": 34444,
+        "command": "python atlas.py concrete --export",
         "dist": {
-          "min": 2.331807832,
           "max": 82.5992248,
-          "mean": 35.81783582611361
+          "mean": 35.81783582611361,
+          "min": 2.331807832
         },
         "duplicates": 25,
-        "missing": 0,
-        "rank": 3,
-        "baseline": "Ridge, Extra Trees",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1016/S0008-8846(98)00165-3"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 3,
+        "reference": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+        "shape": "8 numeric features",
+        "split": "824 train / 206 test",
+        "stat": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
+        "status": "measured baseline",
+        "transfer": "0.034 MB"
+      },
+      "id": "concrete",
+      "metric": "RMSE ↓",
+      "name": "Concrete Strength",
+      "native": {
+        "files": {
+          "concrete.zip": {
+            "bytes": 34444,
+            "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+            "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-165",
+        "terms": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength"
       },
       "phase": "P1",
+      "protocol": "Random split. Predict compressive strength in MPa from mix and age.",
+      "research": {
+        "design": "Mixtures can recur at several ages. Group on the seven constituent amounts, excluding age, to test a new formulation. Keep that result separate from the random holdout; repeated measurements make it easier to interpolate.",
+        "overview": "Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals.",
+        "reading": "Yeh · Modeling of strength of high-performance concrete using artificial neural networks",
+        "steward": "I-Cheng Yeh · UCI Machine Learning Repository",
+        "url": "https://doi.org/10.1016/S0008-8846(98)00165-3"
+      },
       "result": {
-        "id": "concrete",
-        "train": 824,
-        "test": 206,
         "features": 8,
+        "id": "concrete",
+        "machine": "x86_64",
+        "metric": "RMSE",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "RMSE",
+        "python": "3.12.16",
         "score": 5.464562400414841,
         "seconds": 0.083,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 206,
+        "train": 824
+      },
+      "size": "1,030",
+      "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+      "task": "Regression"
     },
     {
-      "id": "bank",
-      "name": "Bank Marketing",
-      "domain": "Banking",
-      "task": "Classification",
-      "size": "45,211",
       "difficulty": "Medium",
-      "metric": "AP ↑",
-      "protocol": "Stratified split. Exclude call duration because it is unknown before a call.",
-      "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+      "domain": "Banking",
       "download": {
-        "split": "36,168 train / 9,043 test",
-        "shape": "15 features after removing duration",
-        "stat": "5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.",
-        "transfer": "1.024 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py bank --export",
-        "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+        "baseline": "Logistic regression, CatBoost",
         "bytes": 1023843,
+        "command": "python atlas.py bank --export",
         "dist": {
           "0": 39922,
           "1": 5289
         },
         "duplicates": 16,
-        "missing": 0,
-        "rank": 4,
-        "baseline": "Logistic regression, CatBoost",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1016/j.dss.2014.03.001"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 4,
+        "reference": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+        "shape": "15 features after removing duration",
+        "split": "36,168 train / 9,043 test",
+        "stat": "5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.",
+        "status": "measured baseline",
+        "transfer": "1.024 MB"
+      },
+      "id": "bank",
+      "metric": "AP ↑",
+      "name": "Bank Marketing",
+      "native": {
+        "files": {
+          "bank.zip": {
+            "bytes": 1023843,
+            "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+            "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "bank-full",
+        "terms": "https://archive.ics.uci.edu/dataset/222/bank+marketing"
       },
       "phase": "P1",
+      "protocol": "Stratified split. Exclude call duration because it is unknown before a call.",
+      "research": {
+        "design": "Choose the moment of prediction before modelling. Duration is available only after the call. Treat the string unknown explicitly, and compare average precision with the test subscription rate. A random holdout does not simulate a later campaign.",
+        "overview": "Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition.",
+        "reading": "Moro, Cortez and Rita · A data-driven approach to predict the success of bank telemarketing",
+        "steward": "Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository",
+        "url": "https://doi.org/10.1016/j.dss.2014.03.001"
+      },
       "result": {
-        "id": "bank",
-        "train": 36168,
-        "test": 9043,
         "features": 15,
+        "id": "bank",
+        "machine": "x86_64",
+        "metric": "AP",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "AP",
+        "python": "3.12.16",
         "score": 0.4254850808937053,
         "seconds": 0.676,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 9043,
+        "train": 36168
+      },
+      "size": "45,211",
+      "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+      "task": "Classification"
     },
     {
-      "id": "cover",
-      "name": "Forest CoverType",
-      "domain": "Environment",
-      "task": "Multiclass",
-      "size": "581,012",
       "difficulty": "Medium",
-      "metric": "Accuracy ↑",
-      "protocol": "Stratified split across seven cover types. Measure tree throughput.",
-      "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "domain": "Environment",
       "download": {
-        "split": "464,809 train / 116,203 test",
-        "shape": "54 predictors, 7 classes",
-        "stat": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
-        "transfer": "11.251 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py cover --export",
-        "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/31/covertype",
+        "baseline": "Random forest, LightGBM",
         "bytes": 11251206,
+        "command": "python atlas.py cover --export",
         "dist": {
           "1": 211840,
           "2": 283301,
@@ -233,101 +296,139 @@
           "7": 20510
         },
         "duplicates": 0,
-        "missing": 0,
-        "rank": 5,
-        "baseline": "Random forest, LightGBM",
+        "evidence": "Measured",
         "links": [
           "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_covtype.html"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 5,
+        "reference": "https://archive.ics.uci.edu/dataset/31/covertype",
+        "shape": "54 predictors, 7 classes",
+        "split": "464,809 train / 116,203 test",
+        "stat": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
+        "status": "measured baseline",
+        "transfer": "11.251 MB"
+      },
+      "id": "cover",
+      "metric": "Accuracy ↑",
+      "name": "Forest CoverType",
+      "native": {
+        "files": {
+          "cover.zip": {
+            "bytes": 11251206,
+            "sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d",
+            "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-31",
+        "terms": "https://archive.ics.uci.edu/dataset/31/covertype"
       },
       "phase": "P1",
+      "protocol": "Stratified split across seven cover types. Measure tree throughput.",
+      "research": {
+        "design": "Preserve the labels 1–7 and verify one selected soil and wilderness area per cell. Nearby cells can be similar. For a transfer experiment leave out an area and report class support alongside per-class recall.",
+        "overview": "Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators.",
+        "reading": "Covertype · scikit-learn dataset loader",
+        "steward": "Jock Blackard, Denis Dean and Charles Anderson · Colorado State University",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_covtype.html"
+      },
       "result": {
-        "id": "cover",
-        "train": 464809,
-        "test": 116203,
         "features": 54,
+        "id": "cover",
+        "machine": "x86_64",
+        "metric": "Accuracy",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "Accuracy",
+        "python": "3.12.16",
         "score": 0.75941240759705,
         "seconds": 16.297,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 116203,
+        "train": 464809
+      },
+      "size": "581,012",
+      "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "task": "Multiclass"
     },
     {
-      "id": "fraud",
-      "name": "Credit Card Fraud",
-      "domain": "Finance",
-      "task": "Classification",
-      "size": "284,807",
       "difficulty": "Medium",
-      "metric": "AP ↑",
-      "protocol": "Chronological holdout with timestamp ties kept together. Estimate rare-event precision.",
-      "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "domain": "Finance",
       "download": {
-        "split": "227,845 train / 56,962 test",
-        "shape": "30 predictors including Time and Amount",
-        "stat": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
-        "transfer": "69.156 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py fraud --export",
-        "evidence": "Measured",
-        "reference": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+        "baseline": "Class-weighted logistic regression",
         "bytes": 69155672,
+        "command": "python atlas.py fraud --export",
         "dist": {
           "0": 284315,
           "1": 492
         },
         "duplicates": 1081,
-        "missing": 0,
-        "rank": 6,
-        "baseline": "Class-weighted logistic regression",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1109/SSCI.2015.33"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 6,
+        "reference": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+        "shape": "30 predictors including Time and Amount",
+        "split": "227,845 train / 56,962 test",
+        "stat": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
+        "status": "measured baseline",
+        "transfer": "69.156 MB"
+      },
+      "id": "fraud",
+      "metric": "AP ↑",
+      "name": "Credit Card Fraud",
+      "native": {
+        "files": {
+          "fraud.zip": {
+            "bytes": 69155672,
+            "sha256": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a",
+            "url": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud"
+          }
+        },
+        "provider": "Machine Learning Group, Université libre de Bruxelles · Kaggle",
+        "revision": "mlg-ulb-2013",
+        "terms": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud"
       },
       "phase": "P1",
+      "protocol": "Chronological holdout with timestamp ties kept together. Estimate rare-event precision.",
+      "research": {
+        "design": "Sort stably on Time. If the 80% boundary divides a timestamp, move the boundary left to the start of that group. Fit any resampling on training only. At this prevalence a high accuracy can coexist with zero fraud recall.",
+        "overview": "Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount.",
+        "reading": "Dal Pozzolo et al. · Calibrating probability with undersampling for unbalanced classification",
+        "steward": "Worldline and the Machine Learning Group at Université libre de Bruxelles",
+        "url": "https://doi.org/10.1109/SSCI.2015.33"
+      },
       "result": {
-        "id": "fraud",
-        "train": 227845,
-        "test": 56962,
         "features": 30,
+        "id": "fraud",
+        "machine": "x86_64",
+        "metric": "AP",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "AP",
+        "python": "3.12.16",
         "score": 0.7951048637885483,
         "seconds": 3.948,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 56962,
+        "train": 227845
+      },
+      "size": "284,807",
+      "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "task": "Classification"
     },
     {
-      "id": "fashion",
-      "name": "Fashion-MNIST",
-      "domain": "Retail",
-      "task": "Vision",
-      "size": "70,000",
       "difficulty": "Medium",
-      "metric": "Accuracy ↑",
-      "protocol": "Official 60k / 10k split. Use 784 raw pixels per image.",
-      "source": "https://github.com/zalandoresearch/fashion-mnist",
+      "domain": "Retail",
       "download": {
-        "split": "60,000 train / 10,000 test",
-        "shape": "28 × 28 greyscale, 10 classes",
-        "stat": "7,000 images per class overall. Keep the official train and test archives separate.",
-        "transfer": "30.879 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py fashion --export",
-        "evidence": "Measured",
-        "reference": "https://github.com/zalandoresearch/fashion-mnist",
+        "baseline": "Extra Trees, small CNN",
         "bytes": 30878645,
+        "command": "python atlas.py fashion --export",
         "dist": {
           "0": 7000,
           "1": 7000,
@@ -341,52 +442,86 @@
           "9": 7000
         },
         "duplicates": 0,
-        "missing": 0,
-        "rank": 7,
-        "baseline": "Extra Trees, small CNN",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/1708.07747",
           "https://github.com/zalandoresearch/fashion-mnist"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 7,
+        "reference": "https://github.com/zalandoresearch/fashion-mnist",
+        "shape": "28 × 28 greyscale, 10 classes",
+        "split": "60,000 train / 10,000 test",
+        "stat": "7,000 images per class overall. Keep the official train and test archives separate.",
+        "status": "measured baseline",
+        "transfer": "30.879 MB"
+      },
+      "id": "fashion",
+      "metric": "Accuracy ↑",
+      "name": "Fashion-MNIST",
+      "native": {
+        "files": {
+          "t10k-images-idx3-ubyte.gz": {
+            "bytes": 4422102,
+            "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+            "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz"
+          },
+          "t10k-labels-idx1-ubyte.gz": {
+            "bytes": 5148,
+            "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+            "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz"
+          },
+          "train-images-idx3-ubyte.gz": {
+            "bytes": 26421880,
+            "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+            "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz"
+          },
+          "train-labels-idx1-ubyte.gz": {
+            "bytes": 29515,
+            "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+            "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz"
+          }
+        },
+        "provider": "Zalando Research",
+        "revision": "fashion-mnist-2017",
+        "terms": "https://github.com/zalandoresearch/fashion-mnist"
       },
       "phase": "P1",
+      "protocol": "Official 60k / 10k split. Use 784 raw pixels per image.",
+      "research": {
+        "design": "Keep image and label indices aligned within each official partition. Report raw-pixel, augmented and pretrained pipelines separately. Inspect confusion between shirts, T-shirts and pullovers before interpreting overall accuracy.",
+        "overview": "Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags.",
+        "reading": "Fashion-MNIST · original paper and task design",
+        "steward": "Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research",
+        "url": "https://arxiv.org/abs/1708.07747"
+      },
       "result": {
-        "id": "fashion",
-        "train": 60000,
-        "test": 10000,
         "features": 784,
+        "id": "fashion",
+        "machine": "x86_64",
+        "metric": "Accuracy",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "Accuracy",
+        "python": "3.12.16",
         "score": 0.8602,
         "seconds": 11.911,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 10000,
+        "train": 60000
+      },
+      "size": "70,000",
+      "source": "https://github.com/zalandoresearch/fashion-mnist",
+      "task": "Vision"
     },
     {
-      "id": "movies",
-      "name": "MovieLens 100K",
-      "domain": "Media",
-      "task": "Recommendation",
-      "size": "100,000 ratings",
       "difficulty": "Medium",
-      "metric": "RMSE ↓",
-      "protocol": "Official u1 split. Predict explicit ratings using training item means.",
-      "source": "https://grouplens.org/datasets/movielens/100k/",
+      "domain": "Media",
       "download": {
-        "split": "80,000 train / 20,000 test",
-        "shape": "943 users, 1,682 films",
-        "stat": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
-        "transfer": "4.924 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py movies --export",
-        "evidence": "Measured",
-        "reference": "https://grouplens.org/datasets/movielens/100k/",
+        "baseline": "Item mean, biased SVD",
         "bytes": 4924029,
+        "command": "python atlas.py movies --export",
         "dist": {
           "1": 6110,
           "2": 11370,
@@ -395,1483 +530,1983 @@
           "5": 21201
         },
         "duplicates": 0,
-        "missing": 0,
-        "rank": 8,
-        "baseline": "Item mean, biased SVD",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1145/2827872",
           "https://surpriselib.com/"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 8,
+        "reference": "https://grouplens.org/datasets/movielens/100k/",
+        "shape": "943 users, 1,682 films",
+        "split": "80,000 train / 20,000 test",
+        "stat": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
+        "status": "measured baseline",
+        "transfer": "4.924 MB"
+      },
+      "id": "movies",
+      "metric": "RMSE ↓",
+      "name": "MovieLens 100K",
+      "native": {
+        "files": {
+          "movies.zip": {
+            "bytes": 4924029,
+            "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+            "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
+          }
+        },
+        "provider": "GroupLens Research, University of Minnesota",
+        "revision": "ml-100k",
+        "terms": "https://files.grouplens.org/datasets/movielens/ml-100k-README.txt"
       },
       "phase": "P1",
+      "protocol": "Official u1 split. Predict explicit ratings using training item means.",
+      "research": {
+        "design": "Use u1.base and u1.test. Estimate each movie mean on training ratings only; use the training global mean for unseen items. Report the fallback count. Surprise reports five-fold SVD RMSE 0.934 and SVD++ 0.919, which use a different protocol from u1. GroupLens requires attribution and separate permission for redistribution or commercial use.",
+        "overview": "Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings.",
+        "reading": "Harper and Konstan · The MovieLens Datasets: History and Context",
+        "steward": "GroupLens Research · University of Minnesota",
+        "url": "https://doi.org/10.1145/2827872"
+      },
       "result": {
-        "id": "movies",
-        "train": 80000,
-        "test": 20000,
         "features": 2,
+        "id": "movies",
+        "machine": "x86_64",
+        "metric": "RMSE",
         "missing": 0,
         "model": "Item mean",
-        "metric": "RMSE",
+        "python": "3.12.16",
         "score": 1.0334113714152895,
         "seconds": 0.006,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 20000,
+        "train": 80000
+      },
+      "size": "100,000 ratings",
+      "source": "https://grouplens.org/datasets/movielens/100k/",
+      "task": "Recommendation"
     },
     {
-      "id": "bike",
-      "name": "Bike Sharing",
-      "domain": "Transport",
-      "task": "Forecasting",
-      "size": "17,379 hours",
       "difficulty": "Medium",
-      "metric": "MAE ↓",
-      "protocol": "Time order. Calendar features only. Exclude realised weather and component counts.",
-      "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+      "domain": "Transport",
       "download": {
-        "split": "13,903 train / 3,476 test",
-        "shape": "7 calendar features",
-        "stat": "Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.",
-        "transfer": "0.280 MB",
         "access": "Atlas • on demand",
-        "command": "python atlas.py bike --export",
-        "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+        "baseline": "Seasonal naive, histogram boosting",
         "bytes": 279992,
+        "command": "python atlas.py bike --export",
         "dist": {
-          "min": 1.0,
           "max": 977.0,
-          "mean": 189.46308763450142
+          "mean": 189.46308763450142,
+          "min": 1.0
         },
         "duplicates": 541,
-        "missing": 0,
-        "rank": 9,
-        "baseline": "Seasonal naive, histogram boosting",
+        "evidence": "Measured",
         "links": [
           "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
         ],
+        "missing": 0,
         "phase": "P1",
-        "status": "measured baseline"
+        "rank": 9,
+        "reference": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+        "shape": "7 calendar features",
+        "split": "13,903 train / 3,476 test",
+        "stat": "Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.",
+        "status": "measured baseline",
+        "transfer": "0.280 MB"
+      },
+      "id": "bike",
+      "metric": "MAE ↓",
+      "name": "Bike Sharing",
+      "native": {
+        "files": {
+          "bike.zip": {
+            "bytes": 279992,
+            "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+            "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "hour-2011-2012",
+        "terms": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset"
       },
       "phase": "P1",
+      "protocol": "Time order. Calendar features only. Exclude realised weather and component counts.",
+      "research": {
+        "design": "Reserve the latest observations by instant. The target equals casual plus registered, so those counts reveal the answer. Realised weather would also change the prediction scenario. For rolling validation, use past-only folds and account for missing hours before adding lags.",
+        "overview": "Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload.",
+        "reading": "scikit-learn · lagged features for time series forecasting",
+        "steward": "Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository",
+        "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
+      },
       "result": {
-        "id": "bike",
-        "train": 13903,
-        "test": 3476,
         "features": 7,
+        "id": "bike",
+        "machine": "x86_64",
+        "metric": "MAE",
         "missing": 0,
         "model": "Extra Trees",
-        "metric": "MAE",
+        "python": "3.12.16",
         "score": 71.67563231047232,
         "seconds": 0.418,
-        "python": "3.12.16",
         "sklearn": "1.8.0",
-        "machine": "x86_64"
-      }
+        "test": 3476,
+        "train": 13903
+      },
+      "size": "17,379 hours",
+      "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+      "task": "Forecasting"
     },
     {
-      "id": "ames",
-      "name": "House Prices",
-      "domain": "Property",
-      "task": "Regression",
-      "size": "1,460",
       "difficulty": "Medium",
-      "metric": "Log RMSE ↓",
-      "protocol": "Local holdout on labelled train.csv only. Drop Id. Requires competition access.",
-      "source": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+      "domain": "Property",
       "download": {
-        "split": "1,460 labelled / 1,459 blind",
-        "shape": "79 predictors plus Id and SalePrice",
-        "stat": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Elastic net, CatBoost",
         "command": "kaggle competitions files house-prices-advanced-regression-techniques --page-size 100\nkaggle competitions download house-prices-advanced-regression-techniques -p data/ames --unzip\npython atlas.py ames --export",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/Rswcf/houseprices_kaggle",
-        "rank": 10,
-        "baseline": "Elastic net, CatBoost",
         "links": [
           "https://jse.amstat.org/v19n3/decock.pdf"
         ],
         "phase": "P1",
-        "status": "fixture only"
+        "rank": 10,
+        "reference": "https://github.com/Rswcf/houseprices_kaggle",
+        "shape": "79 predictors plus Id and SalePrice",
+        "split": "1,460 labelled / 1,459 blind",
+        "stat": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
+        "status": "fixture only",
+        "transfer": "Check live file list"
       },
+      "id": "ames",
+      "metric": "Log RMSE ↓",
+      "name": "House Prices",
+      "native": null,
       "phase": "P1",
-      "result": null
+      "protocol": "Local holdout on labelled train.csv only. Drop Id. Requires competition access.",
+      "research": {
+        "design": "Validate unique Id values, positive SalePrice and train/test disjointness. Learn encoders on the labelled training subset. Compute RMSE on natural log prices and report the local holdout separately from competition submissions.",
+        "overview": "Estimate residential sale prices from house, lot and neighbourhood characteristics. The competition is an adapted split of the Ames, Iowa housing study, which covers 2006–2010.",
+        "reading": "De Cock · Ames, Iowa: Alternative to the Boston Housing Data",
+        "steward": "Kaggle House Prices competition · original Ames data by Dean De Cock",
+        "url": "https://jse.amstat.org/v19n3/decock.pdf"
+      },
+      "result": null,
+      "size": "1,460",
+      "source": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+      "task": "Regression"
     },
     {
-      "id": "credit",
-      "name": "Home Credit Default Risk",
-      "domain": "Lending",
-      "task": "Classification",
-      "size": "308k applicants",
       "difficulty": "Hard",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Split by applicant before joining credit histories.",
-      "source": "https://www.kaggle.com/competitions/home-credit-default-risk",
+      "domain": "Lending",
       "download": {
-        "split": "307,511 labelled / 48,744 blind",
-        "shape": "122 columns in application_train.csv",
-        "stat": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Aggregations + LightGBM",
         "command": "kaggle competitions files home-credit-default-risk --page-size 100\nkaggle competitions download home-credit-default-risk -p data/credit --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://jkunst.com/risk3r/reference/home_credit_application.html",
-        "rank": 11,
-        "baseline": "Aggregations + LightGBM",
         "links": [
           "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 11,
+        "reference": "https://jkunst.com/risk3r/reference/home_credit_application.html",
+        "shape": "122 columns in application_train.csv",
+        "split": "307,511 labelled / 48,744 blind",
+        "stat": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "credit",
+      "metric": "ROC-AUC ↑",
+      "name": "Home Credit Default Risk",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Split by applicant before joining credit histories.",
+      "research": {
+        "design": "Create folds on SK_ID_CURR. Aggregate child records before joining, preserve customers with no history and check row counts after every join. Derive overdue-payment features only from information available at application time.",
+        "overview": "Estimate repayment risk using an application and earlier bureau, balance, credit card and instalment histories. One customer may contribute many historical records.",
+        "reading": "Home Credit · first-place solution discussion",
+        "steward": "Home Credit · Kaggle",
+        "url": "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
+      },
+      "result": null,
+      "size": "308k applicants",
+      "source": "https://www.kaggle.com/competitions/home-credit-default-risk",
+      "task": "Classification"
     },
     {
-      "id": "rossmann",
-      "name": "Rossmann Store Sales",
-      "domain": "Retail",
-      "task": "Forecasting",
-      "size": "1M rows",
       "difficulty": "Hard",
-      "metric": "RMSPE ↓",
-      "protocol": "Backtest the final six weeks. Exclude zero sales when scoring.",
-      "source": "https://www.kaggle.com/competitions/rossmann-store-sales",
+      "domain": "Retail",
       "download": {
-        "split": "1,017,209 train / 41,088 blind",
-        "shape": "1,115 stores, daily sales",
-        "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Seasonal naive, entity embeddings",
         "command": "kaggle competitions files rossmann-store-sales --page-size 100\nkaggle competitions download rossmann-store-sales -p data/rossmann --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
-        "rank": 12,
-        "baseline": "Seasonal naive, entity embeddings",
         "links": [
           "https://arxiv.org/abs/1604.06737",
           "https://www.kaggle.com/competitions/rossmann-store-sales/writeups/neokami-inc-code-sharing-3rd-place-category-embedd"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 12,
+        "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
+        "shape": "1,115 stores, daily sales",
+        "split": "1,017,209 train / 41,088 blind",
+        "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "rossmann",
+      "metric": "RMSPE ↓",
+      "name": "Rossmann Store Sales",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Backtest the final six weeks. Exclude zero sales when scoring.",
+      "research": {
+        "design": "Split all stores on the same dates. Use prior sales only where the lag is available at the forecast origin. Validate store closures separately and apply the competition rule for zero-sales days in RMSPE.",
+        "overview": "Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores.",
+        "reading": "Guo and Berkhahn · Entity Embeddings of Categorical Variables",
+        "steward": "Rossmann · Kaggle",
+        "url": "https://arxiv.org/abs/1604.06737"
+      },
+      "result": null,
+      "size": "1M rows",
+      "source": "https://www.kaggle.com/competitions/rossmann-store-sales",
+      "task": "Forecasting"
     },
     {
-      "id": "mslr",
-      "name": "MSLR-WEB10K",
-      "domain": "Search",
-      "task": "Ranking",
-      "size": "10k queries",
       "difficulty": "Hard",
-      "metric": "NDCG@10 ↑",
-      "protocol": "Use provided folds and keep each query intact.",
-      "source": "https://www.microsoft.com/en-us/research/project/mslr/",
+      "domain": "Search",
       "download": {
-        "split": "Five folds with train / validation / test",
-        "shape": "136 features per query–URL pair",
-        "stat": "1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.",
-        "transfer": "≈1.2 GB",
         "access": "Microsoft • manual",
+        "baseline": "LambdaMART",
         "command": "Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.",
         "evidence": "Published",
-        "reference": "https://www.microsoft.com/en-us/research/project/mslr/",
-        "rank": 13,
-        "baseline": "LambdaMART",
         "links": [
           "https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 13,
+        "reference": "https://www.microsoft.com/en-us/research/project/mslr/",
+        "shape": "136 features per query–URL pair",
+        "split": "Five folds with train / validation / test",
+        "stat": "1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.",
+        "status": "acquisition recipe",
+        "transfer": "≈1.2 GB"
       },
+      "id": "mslr",
+      "metric": "NDCG@10 ↑",
+      "name": "MSLR-WEB10K",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Use provided folds and keep each query intact.",
+      "research": {
+        "design": "Parse the qid field separately from the 136 features. Score each query at depth ten, document treatment of queries with zero ideal gain and average across queries. Repeat on the supplied folds.",
+        "overview": "Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family.",
+        "reading": "LightGBM · LambdaRank example",
+        "steward": "Microsoft Research",
+        "url": "https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank"
+      },
+      "result": null,
+      "size": "10k queries",
+      "source": "https://www.microsoft.com/en-us/research/project/mslr/",
+      "task": "Ranking"
     },
     {
-      "id": "ieee",
-      "name": "IEEE-CIS Fraud",
-      "domain": "Commerce",
-      "task": "Classification",
-      "size": "591k train",
       "difficulty": "Hard",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Join identity data by transaction and reserve future events.",
-      "source": "https://www.kaggle.com/competitions/ieee-fraud-detection",
+      "domain": "Commerce",
       "download": {
-        "split": "590,540 train / 506,691 blind",
-        "shape": "394 train transaction columns",
-        "stat": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Time-aware LightGBM",
         "command": "kaggle competitions files ieee-fraud-detection --page-size 100\nkaggle competitions download ieee-fraud-detection -p data/ieee --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/peyamikenanoglu/ieee-fraud-detection/blob/main/notebooks/dataset_notes.md",
-        "rank": 14,
-        "baseline": "Time-aware LightGBM",
         "links": [
           "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 14,
+        "reference": "https://github.com/peyamikenanoglu/ieee-fraud-detection/blob/main/notebooks/dataset_notes.md",
+        "shape": "394 train transaction columns",
+        "split": "590,540 train / 506,691 blind",
+        "stat": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "ieee",
+      "metric": "ROC-AUC ↑",
+      "name": "IEEE-CIS Fraud",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Join identity data by transaction and reserve future events.",
+      "research": {
+        "design": "Ensure identity keys do not multiply transactions. Backtest in increasing TransactionDT, and fit card-frequency and historical chargeback features without future records. Report the positive rate for each period.",
+        "overview": "Identify fraudulent e-commerce payments from transaction records with optional device and identity attributes. TransactionDT is a relative time offset.",
+        "reading": "IEEE-CIS · competition solution discussions",
+        "steward": "IEEE Computational Intelligence Society and Vesta · Kaggle",
+        "url": "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
+      },
+      "result": null,
+      "size": "591k train",
+      "source": "https://www.kaggle.com/competitions/ieee-fraud-detection",
+      "task": "Classification"
     },
     {
-      "id": "news",
-      "name": "20 Newsgroups",
-      "domain": "Media",
-      "task": "Text",
-      "size": "18.8k documents",
       "difficulty": "Medium",
-      "metric": "Macro-F1 ↑",
-      "protocol": "Use official split and strip headers, footers and quotes.",
-      "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+      "domain": "Media",
       "download": {
-        "split": "11,314 train / 7,532 test",
-        "shape": "18,846 documents, 20 topics",
-        "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
-        "transfer": "Unverified",
         "access": "scikit-learn download",
+        "baseline": "TF-IDF + linear SVM",
         "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
         "evidence": "Reported • host blocked",
-        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
-        "rank": 15,
-        "baseline": "TF-IDF + linear SVM",
         "links": [
           "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 15,
+        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+        "shape": "18,846 documents, 20 topics",
+        "split": "11,314 train / 7,532 test",
+        "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
+        "status": "acquisition recipe",
+        "transfer": "Unverified"
       },
+      "id": "news",
+      "metric": "Macro-F1 ↑",
+      "name": "20 Newsgroups",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Use official split and strip headers, footers and quotes.",
+      "research": {
+        "design": "Use the date-based split. Header fields, signatures and repeated quotations can name the group or author directly. Fit the vocabulary and inverse document frequencies on cleaned training posts. Inspect per-topic F1.",
+        "overview": "Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems.",
+        "reading": "scikit-learn · classification of text documents using sparse features",
+        "steward": "20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn",
+        "url": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+      },
+      "result": null,
+      "size": "18.8k documents",
+      "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+      "task": "Text"
     },
     {
-      "id": "santander",
-      "name": "Santander Transactions",
-      "domain": "Banking",
-      "task": "Classification",
-      "size": "200k train",
       "difficulty": "Hard",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Stratify folds and fit distribution features within each fold.",
-      "source": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+      "domain": "Banking",
       "download": {
-        "split": "200,000 labelled / 200,000 blind",
-        "shape": "200 numerical predictors",
-        "stat": "202 training columns including ID_code and target. Exclude ID_code from features.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Logistic regression, LightGBM",
         "command": "kaggle competitions files santander-customer-transaction-prediction --page-size 100\nkaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
-        "rank": 16,
-        "baseline": "Logistic regression, LightGBM",
         "links": [
           "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 16,
+        "reference": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+        "shape": "200 numerical predictors",
+        "split": "200,000 labelled / 200,000 blind",
+        "stat": "202 training columns including ID_code and target. Exclude ID_code from features.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "santander",
+      "metric": "ROC-AUC ↑",
+      "name": "Santander Transactions",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Stratify folds and fit distribution features within each fold.",
+      "research": {
+        "design": "Remove the identifier. Create count or density features inside each training fold, then apply the learned statistics to validation rows. Using the full test feature distribution changes the setting to a transductive competition experiment.",
+        "overview": "Predict whether an anonymised customer will make a transaction. The competition supplies numerical variables without their business meanings, making it a test of distribution modelling and validation design.",
+        "reading": "Santander Customer Transaction Prediction · leaderboard",
+        "steward": "Santander · Kaggle",
+        "url": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard"
+      },
+      "result": null,
+      "size": "200k train",
+      "source": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+      "task": "Classification"
     },
     {
-      "id": "porto",
-      "name": "Porto Seguro",
-      "domain": "Insurance",
-      "task": "Classification",
-      "size": "595k train",
       "difficulty": "Hard",
-      "metric": "Gini ↑",
-      "protocol": "Track normalised Gini and handle missing-value codes.",
-      "source": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction",
+      "domain": "Insurance",
       "download": {
-        "split": "595,212 labelled / 892,816 blind",
-        "shape": "57 features plus id and target",
-        "stat": "Binary claim outcome. Review the -1 missing-value code before encoding.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "LightGBM",
         "command": "kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100\nkaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/MSK-237/porto-seguro-safe-driver-prediction",
-        "rank": 17,
-        "baseline": "LightGBM",
         "links": [
           "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 17,
+        "reference": "https://github.com/MSK-237/porto-seguro-safe-driver-prediction",
+        "shape": "57 features plus id and target",
+        "split": "595,212 labelled / 892,816 blind",
+        "stat": "Binary claim outcome. Review the -1 missing-value code before encoding.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "porto",
+      "metric": "Gini ↑",
+      "name": "Porto Seguro",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Track normalised Gini and handle missing-value codes.",
+      "research": {
+        "design": "Reserve distinct policy IDs for validation. Inventory the −1 missing code by column before encoding. Use the competition normalised Gini calculation and document tie handling. Ranking quality alone says little about calibration of absolute risk.",
+        "overview": "Rank drivers by the likelihood of filing an insurance claim in the following year. Anonymised fields mix binary indicators, categories and continuous quantities.",
+        "reading": "Porto Seguro Safe Driver Prediction · leaderboard",
+        "steward": "Porto Seguro · Kaggle",
+        "url": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
+      },
+      "result": null,
+      "size": "595k train",
+      "source": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction",
+      "task": "Classification"
     },
     {
-      "id": "har",
-      "name": "Human Activity Recognition",
-      "domain": "Wearables",
-      "task": "Multiclass",
-      "size": "10.3k windows",
       "difficulty": "Medium",
-      "metric": "Macro-F1 ↑",
-      "protocol": "Keep the official participant split.",
-      "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+      "domain": "Wearables",
       "download": {
-        "split": "7,352 train / 2,947 test",
-        "shape": "561 features per window",
-        "stat": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
-        "transfer": "61.006 MB",
         "access": "Direct download",
+        "baseline": "Standardised SVM",
+        "bytes": 61005872,
         "command": "mkdir -p data/har\ncurl -fL --retry 3 -o data/har/har.zip 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip'",
         "evidence": "Measured",
-        "reference": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
-        "bytes": 61005872,
-        "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
-        "rank": 18,
-        "baseline": "Standardised SVM",
         "links": [
           "https://doi.org/10.24432/C54S4K"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 18,
+        "reference": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+        "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+        "shape": "561 features per window",
+        "split": "7,352 train / 2,947 test",
+        "stat": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
+        "status": "acquisition recipe",
+        "transfer": "61.006 MB"
+      },
+      "id": "har",
+      "metric": "Macro-F1 ↑",
+      "name": "Human Activity Recognition",
+      "native": {
+        "files": {
+          "har.zip": {
+            "bytes": 61005872,
+            "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+            "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-har-v1",
+        "terms": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones"
       },
       "phase": "P2",
-      "result": null
+      "protocol": "Keep the official participant split.",
+      "research": {
+        "design": "Read subject_train.txt and subject_test.txt and check zero participant overlap. Randomly splitting neighbouring windows would reuse measurements. Distinguish the published feature-vector task from raw-signal modelling.",
+        "overview": "Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows.",
+        "reading": "Human Activity Recognition Using Smartphones · UCI data record",
+        "steward": "Davide Anguita and collaborators · UCI HAR project",
+        "url": "https://doi.org/10.24432/C54S4K"
+      },
+      "result": null,
+      "size": "10.3k windows",
+      "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+      "task": "Multiclass"
     },
     {
-      "id": "imdb",
-      "name": "IMDb Reviews",
-      "domain": "Media",
-      "task": "Text",
-      "size": "50k labelled",
       "difficulty": "Medium",
-      "metric": "Accuracy ↑",
-      "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
-      "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+      "domain": "Media",
       "download": {
-        "split": "25,000 train / 25,000 test",
-        "shape": "50,000 labelled reviews, binary",
-        "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
-        "transfer": "84.13 MB",
         "access": "Direct download",
+        "baseline": "TF-IDF + logistic regression",
         "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
         "evidence": "Header checked",
-        "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
-        "rank": 19,
-        "baseline": "TF-IDF + logistic regression",
         "links": [
           "https://aclanthology.org/P11-1015/",
           "https://huggingface.co/datasets/stanfordnlp/imdb"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 19,
+        "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
+        "shape": "50,000 labelled reviews, binary",
+        "split": "25,000 train / 25,000 test",
+        "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+        "status": "acquisition recipe",
+        "transfer": "84.13 MB"
       },
+      "id": "imdb",
+      "metric": "Accuracy ↑",
+      "name": "IMDb Reviews",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
+      "research": {
+        "design": "Read the label from the directory, never from the file name or numeric rating. Use the separate unlabelled corpus only in a declared semi-supervised track. Keep tokenisation and truncation rules fixed across models.",
+        "overview": "Classify positive and negative movie reviews. The labelled corpus uses polarised reviews and controls film overlap across the train and test partitions.",
+        "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis",
+        "steward": "Andrew Maas and collaborators · Stanford AI Lab",
+        "url": "https://aclanthology.org/P11-1015/"
+      },
+      "result": null,
+      "size": "50k labelled",
+      "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+      "task": "Text"
     },
     {
-      "id": "cifar",
-      "name": "CIFAR-10",
-      "domain": "Vision",
-      "task": "Vision",
-      "size": "60k images",
       "difficulty": "Hard",
-      "metric": "Accuracy ↑",
-      "protocol": "Separate raw pixels and pretrained embeddings in reports.",
-      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "domain": "Vision",
       "download": {
-        "split": "50,000 train / 10,000 test",
-        "shape": "32 × 32 RGB, 10 classes",
-        "stat": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
-        "transfer": "170.50 MB",
         "access": "Direct download",
+        "baseline": "Small CNN, linear probe",
         "command": "mkdir -p data/cifar\ncurl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'",
         "evidence": "Header checked",
-        "reference": "https://www.cs.toronto.edu/~kriz/cifar.html",
-        "rank": 20,
-        "baseline": "Small CNN, linear probe",
         "links": [
           "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
           "https://huggingface.co/datasets/uoft-cs/cifar10"
         ],
         "phase": "P2",
-        "status": "acquisition recipe"
+        "rank": 20,
+        "reference": "https://www.cs.toronto.edu/~kriz/cifar.html",
+        "shape": "32 × 32 RGB, 10 classes",
+        "split": "50,000 train / 10,000 test",
+        "stat": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
+        "status": "acquisition recipe",
+        "transfer": "170.50 MB"
       },
+      "id": "cifar",
+      "metric": "Accuracy ↑",
+      "name": "CIFAR-10",
+      "native": null,
       "phase": "P2",
-      "result": null
+      "protocol": "Separate raw pixels and pretrained embeddings in reports.",
+      "research": {
+        "design": "Reserve validation images from the training batches. Document crop, flip, normalisation and pretraining choices. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.",
+        "overview": "Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release.",
+        "reading": "Krizhevsky · Learning Multiple Layers of Features from Tiny Images",
+        "steward": "Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto",
+        "url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"
+      },
+      "result": null,
+      "size": "60k images",
+      "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "task": "Vision"
     },
     {
-      "id": "higgs",
-      "name": "HIGGS",
-      "domain": "Physics",
-      "task": "Classification",
-      "size": "11M rows",
       "difficulty": "Extreme",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Reserve the last 500k observations as in the source study.",
-      "source": "https://archive.ics.uci.edu/dataset/280/higgs",
+      "domain": "Physics",
       "download": {
-        "split": "10,500,000 train / 500,000 test",
-        "shape": "28 predictors plus label",
-        "stat": "21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.",
-        "transfer": "≈2.6 GB",
         "access": "Direct download",
+        "baseline": "Histogram boosting",
         "command": "mkdir -p data/higgs\ncurl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/public/280/higgs.zip'",
         "evidence": "Published",
-        "reference": "https://archive.ics.uci.edu/dataset/280/higgs",
-        "rank": 21,
-        "baseline": "Histogram boosting",
         "links": [
           "https://arxiv.org/abs/1402.4735"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 21,
+        "reference": "https://archive.ics.uci.edu/dataset/280/higgs",
+        "shape": "28 predictors plus label",
+        "split": "10,500,000 train / 500,000 test",
+        "stat": "21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.",
+        "status": "acquisition recipe",
+        "transfer": "≈2.6 GB"
       },
+      "id": "higgs",
+      "metric": "ROC-AUC ↑",
+      "name": "HIGGS",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Reserve the last 500k observations as in the source study.",
+      "research": {
+        "design": "Preserve the original row order when streaming. Hold out the final 500,000 events before shuffling training data. Compare low-level, high-level and combined feature sets at matched training budgets.",
+        "overview": "Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations.",
+        "reading": "Baldi et al. · Searching for Exotic Particles in High-Energy Physics with Deep Learning",
+        "steward": "Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository",
+        "url": "https://arxiv.org/abs/1402.4735"
+      },
+      "result": null,
+      "size": "11M rows",
+      "source": "https://archive.ics.uci.edu/dataset/280/higgs",
+      "task": "Classification"
     },
     {
-      "id": "m5",
-      "name": "M5 Forecasting",
-      "domain": "Retail",
-      "task": "Forecasting",
-      "size": "30,490 series",
       "difficulty": "Extreme",
-      "metric": "WRMSSE ↓",
-      "protocol": "Use the official hierarchy, weights and 28-day horizon.",
-      "source": "https://github.com/Mcompetitions/M5-methods",
+      "domain": "Retail",
       "download": {
-        "split": "1,913 days + 28 validation + 28 evaluation",
-        "shape": "3,049 products × 10 stores",
-        "stat": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Seasonal naive, pooled LightGBM",
         "command": "kaggle competitions files m5-forecasting-accuracy --page-size 100\nkaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/Mcompetitions/M5-methods",
-        "rank": 22,
-        "baseline": "Seasonal naive, pooled LightGBM",
         "links": [
           "https://www.kaggle.com/competitions/m5-forecasting-accuracy",
           "https://github.com/Mcompetitions/M5-methods"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 22,
+        "reference": "https://github.com/Mcompetitions/M5-methods",
+        "shape": "3,049 products × 10 stores",
+        "split": "1,913 days + 28 validation + 28 evaluation",
+        "stat": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "m5",
+      "metric": "WRMSSE ↓",
+      "name": "M5 Forecasting",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Use the official hierarchy, weights and 28-day horizon.",
+      "research": {
+        "design": "Use 28-day rolling origins and recompute scale denominators and dollar-sales weights using the appropriate history at each origin. Reconcile bottom forecasts to the official hierarchy before computing WRMSSE.",
+        "overview": "Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals.",
+        "reading": "M5 organisers · winning methods, forecasts, scoring and benchmarks",
+        "steward": "M Competitions and Walmart",
+        "url": "https://github.com/Mcompetitions/M5-methods"
+      },
+      "result": null,
+      "size": "30,490 series",
+      "source": "https://github.com/Mcompetitions/M5-methods",
+      "task": "Forecasting"
     },
     {
-      "id": "otto",
-      "name": "OTTO",
-      "domain": "Commerce",
-      "task": "Recommendation",
-      "size": "12M+ sessions",
       "difficulty": "Extreme",
-      "metric": "Weighted Recall@20 ↑",
-      "protocol": "Hold out session suffixes and score clicks, carts and orders.",
-      "source": "https://github.com/otto-de/recsys-dataset",
+      "domain": "Commerce",
       "download": {
-        "split": "12,899,779 train / 1,671,803 test sessions",
-        "shape": "1,855,603 training items",
-        "stat": "216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.",
-        "transfer": "Check live file list",
         "access": "Kaggle competition",
+        "baseline": "Co-visitation + ranker",
         "command": "kaggle competitions files otto-recommender-system --page-size 100\nkaggle competitions download otto-recommender-system -p data/otto --unzip\n# Alternative research release, separate directory\nkaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip",
         "evidence": "Reported • sign-in required",
-        "reference": "https://github.com/otto-de/recsys-dataset/blob/main/KAGGLE.md",
-        "rank": 23,
-        "baseline": "Co-visitation + ranker",
         "links": [
           "https://www.kaggle.com/competitions/otto-recommender-system",
           "https://github.com/otto-de/recsys-dataset",
           "https://www.kaggle.com/competitions/otto-recommender-system/writeups/nikhilmishra-6th-place-solution"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 23,
+        "reference": "https://github.com/otto-de/recsys-dataset/blob/main/KAGGLE.md",
+        "shape": "1,855,603 training items",
+        "split": "12,899,779 train / 1,671,803 test sessions",
+        "stat": "216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.",
+        "status": "acquisition recipe",
+        "transfer": "Check live file list"
       },
+      "id": "otto",
+      "metric": "Weighted Recall@20 ↑",
+      "name": "OTTO",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Hold out session suffixes and score clicks, carts and orders.",
+      "research": {
+        "design": "Recreate prefix and suffix boundaries without placing later interactions into co-visitation counts. Evaluate up to 20 items per type. The competition weights click, cart and order recall by 0.10, 0.30 and 0.60.",
+        "overview": "Recommend products for the remainder of a shopping session. The three event types are clicks, cart additions and orders, each with a distinct ranking target.",
+        "reading": "OTTO · multi-objective recommender system research release",
+        "steward": "OTTO · RecSys and Kaggle",
+        "url": "https://github.com/otto-de/recsys-dataset"
+      },
+      "result": null,
+      "size": "12M+ sessions",
+      "source": "https://github.com/otto-de/recsys-dataset",
+      "task": "Recommendation"
     },
     {
-      "id": "digits",
-      "name": "Digits",
-      "domain": "Vision",
-      "task": "Clustering",
-      "size": "1,797",
       "difficulty": "Easy",
-      "metric": "ARI ↑",
-      "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
-      "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+      "domain": "Vision",
       "download": {
-        "split": "Full set for clustering",
-        "shape": "1,797 images × 64 features",
-        "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
-        "transfer": "Bundled",
         "access": "scikit-learn built in",
+        "baseline": "K-means++",
         "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
         "evidence": "Measured",
-        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
-        "rank": 24,
-        "baseline": "K-means++",
         "links": [
           "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 24,
+        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+        "shape": "1,797 images × 64 features",
+        "split": "Full set for clustering",
+        "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
+        "status": "acquisition recipe",
+        "transfer": "Bundled"
       },
+      "id": "digits",
+      "metric": "ARI ↑",
+      "name": "Digits",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
+      "research": {
+        "design": "Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.",
+        "overview": "Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.",
+        "reading": "scikit-learn · benchmarking K-means on handwritten digits",
+        "steward": "Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset",
+        "url": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html"
+      },
+      "result": null,
+      "size": "1,797",
+      "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+      "task": "Clustering"
     },
     {
-      "id": "thyroid",
-      "name": "AnnThyroid",
-      "domain": "Health",
-      "task": "Anomaly detection",
-      "size": "7,200",
       "difficulty": "Medium",
-      "metric": "AP ↑",
-      "protocol": "Keep labels hidden during unsupervised fitting.",
-      "source": "https://github.com/Minqi824/ADBench",
+      "domain": "Health",
       "download": {
-        "split": "No fixed split in NPZ",
-        "shape": "7,200 examples × 6 features",
-        "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
-        "transfer": "66.55 kB",
         "access": "Direct download",
+        "baseline": "Isolation Forest",
+        "bytes": 66547,
         "command": "mkdir -p data/thyroid\ncurl -fL --retry 3 -o data/thyroid/2_annthyroid.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz'",
         "evidence": "Measured",
-        "reference": "https://github.com/Minqi824/ADBench",
-        "bytes": 66547,
-        "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b",
-        "rank": 25,
-        "baseline": "Isolation Forest",
         "links": [
           "https://arxiv.org/abs/2206.09426",
           "https://github.com/Minqi824/ADBench"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 25,
+        "reference": "https://github.com/Minqi824/ADBench",
+        "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b",
+        "shape": "7,200 examples × 6 features",
+        "split": "No fixed split in NPZ",
+        "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
+        "status": "acquisition recipe",
+        "transfer": "66.55 kB"
+      },
+      "id": "thyroid",
+      "metric": "AP ↑",
+      "name": "AnnThyroid",
+      "native": {
+        "files": {
+          "2_annthyroid.npz": {
+            "bytes": 66547,
+            "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b",
+            "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz"
+          }
+        },
+        "provider": "ADBench",
+        "revision": "adbench-classical-2",
+        "terms": "https://github.com/Minqi824/ADBench"
       },
       "phase": "P3",
-      "result": null
+      "protocol": "Keep labels hidden during unsupervised fitting.",
+      "research": {
+        "design": "Declare whether unlabelled training data include anomalies. Fit scaling without the test partition. Report the prevalence and average precision for several fixed seeds. This is an anomaly benchmark, not a diagnostic threshold study.",
+        "overview": "Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem.",
+        "reading": "Han et al. · ADBench: Anomaly Detection Benchmark",
+        "steward": "ADBench maintainers · AnnThyroid variant",
+        "url": "https://arxiv.org/abs/2206.09426"
+      },
+      "result": null,
+      "size": "7,200",
+      "source": "https://github.com/Minqi824/ADBench",
+      "task": "Anomaly detection"
     },
     {
-      "id": "ecg",
-      "name": "ECG5000",
-      "domain": "Health",
-      "task": "Signals",
-      "size": "5,000 beats",
       "difficulty": "Medium",
-      "metric": "Macro-F1 ↑",
-      "protocol": "Preserve supplied split and report per-class recall.",
-      "source": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+      "domain": "Health",
       "download": {
-        "split": "500 train / 4,500 test",
-        "shape": "140 time steps per beat",
-        "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
-        "transfer": "10.614 MB",
         "access": "Direct download",
+        "baseline": "1-NN with DTW",
+        "bytes": 10614407,
         "command": "mkdir -p data/ecg\ncurl -fL --retry 3 -o data/ecg/ECG5000.zip 'https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip'",
         "evidence": "Measured",
-        "reference": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
-        "bytes": 10614407,
-        "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4",
-        "rank": 26,
-        "baseline": "1-NN with DTW",
         "links": [
           "https://arxiv.org/abs/1810.07758"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 26,
+        "reference": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+        "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4",
+        "shape": "140 time steps per beat",
+        "split": "500 train / 4,500 test",
+        "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
+        "status": "acquisition recipe",
+        "transfer": "10.614 MB"
+      },
+      "id": "ecg",
+      "metric": "Macro-F1 ↑",
+      "name": "ECG5000",
+      "native": {
+        "files": {
+          "ECG5000.zip": {
+            "bytes": 10614407,
+            "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4",
+            "url": "https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip"
+          }
+        },
+        "provider": "Time Series Classification Archive",
+        "revision": "ecg5000",
+        "terms": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000"
       },
       "phase": "P3",
-      "result": null
+      "protocol": "Preserve supplied split and report per-class recall.",
+      "research": {
+        "design": "Do not concatenate the TXT, ARFF and other encodings of the same observations. Tune distance and warping-window choices on training beats only. The provided split does not establish generalisation across patients.",
+        "overview": "Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length.",
+        "reading": "Dau et al. · The UCR Time Series Archive",
+        "steward": "UCR and UEA time series archive · ECG5000",
+        "url": "https://arxiv.org/abs/1810.07758"
+      },
+      "result": null,
+      "size": "5,000 beats",
+      "source": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+      "task": "Signals"
     },
     {
-      "id": "mol",
-      "name": "OGBG-MolHIV",
-      "domain": "Chemistry",
-      "task": "Graphs",
-      "size": "41,127 molecules",
       "difficulty": "Hard",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Use the scaffold split. Compare fingerprint and graph models separately.",
-      "source": "https://ogb.stanford.edu/docs/graphprop/",
+      "domain": "Chemistry",
       "download": {
-        "split": "32,901 train / 4,113 valid / 4,113 test",
-        "shape": "41,127 molecular graphs",
-        "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
-        "transfer": "2.063 MB",
         "access": "Direct download",
+        "baseline": "Fingerprint forest, GIN",
+        "bytes": 2062527,
         "command": "mkdir -p data/mol\ncurl -fL --retry 3 -o data/mol/hiv.zip 'https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip'",
         "evidence": "Measured",
-        "reference": "https://ogb.stanford.edu/docs/graphprop/",
-        "bytes": 2062527,
-        "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b",
-        "rank": 27,
-        "baseline": "Fingerprint forest, GIN",
         "links": [
           "https://arxiv.org/abs/2005.00687",
           "https://ogb.stanford.edu/docs/leader_graphprop/"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 27,
+        "reference": "https://ogb.stanford.edu/docs/graphprop/",
+        "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b",
+        "shape": "41,127 molecular graphs",
+        "split": "32,901 train / 4,113 valid / 4,113 test",
+        "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
+        "status": "acquisition recipe",
+        "transfer": "2.063 MB"
+      },
+      "id": "mol",
+      "metric": "ROC-AUC ↑",
+      "name": "OGBG-MolHIV",
+      "native": {
+        "files": {
+          "hiv.zip": {
+            "bytes": 2062527,
+            "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b",
+            "url": "https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip"
+          }
+        },
+        "provider": "Open Graph Benchmark",
+        "revision": "ogbg-molhiv",
+        "terms": "https://ogb.stanford.edu/docs/graphprop/"
       },
       "phase": "P3",
-      "result": null
+      "protocol": "Use the scaffold split. Compare fingerprint and graph models separately.",
+      "research": {
+        "design": "Use the official train, validation and test indices and the OGB evaluator. Match atom features, bond handling and ensembling when interpreting the published Multi-RF Fusion + Multi-GNN test ROC-AUC of 0.8476. A screen label does not imply clinical efficacy.",
+        "overview": "Predict whether a compound is active in an HIV replication assay. Atoms are graph nodes and bonds are edges. A scaffold split tests transfer to different chemical structures.",
+        "reading": "Open Graph Benchmark · graph property prediction leaderboard",
+        "steward": "Open Graph Benchmark · MoleculeNet HIV screen",
+        "url": "https://ogb.stanford.edu/docs/leader_graphprop/"
+      },
+      "result": null,
+      "size": "41,127 molecules",
+      "source": "https://ogb.stanford.edu/docs/graphprop/",
+      "task": "Graphs"
     },
     {
-      "id": "rel",
-      "name": "RelBench Amazon",
-      "domain": "Commerce",
-      "task": "Relational",
-      "size": "Multiple tables",
       "difficulty": "Hard",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Begin with user churn and enforce point-in-time joins.",
-      "source": "https://github.com/stanford-star/relbench",
+      "domain": "Commerce",
       "download": {
-        "split": "Task-specific temporal tables",
-        "shape": "3 tables, about 15M rows in total",
-        "stat": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
-        "transfer": "7.44 GB database + 24.68 MB churn",
         "access": "RelBench v3",
+        "baseline": "Point-in-time features + GBDT",
         "command": "python -m pip install 'relbench>=3,<4'\npython -c \"import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})\"",
         "evidence": "File manifest checked",
-        "reference": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon",
-        "rank": 28,
-        "baseline": "Point-in-time features + GBDT",
         "links": [
           "https://arxiv.org/abs/2407.20060",
           "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 28,
+        "reference": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon",
+        "shape": "3 tables, about 15M rows in total",
+        "split": "Task-specific temporal tables",
+        "stat": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
+        "status": "acquisition recipe",
+        "transfer": "7.44 GB database + 24.68 MB churn"
       },
+      "id": "rel",
+      "metric": "ROC-AUC ↑",
+      "name": "RelBench Amazon",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Begin with user churn and enforce point-in-time joins.",
+      "research": {
+        "design": "Construct histories strictly before each query timestamp. A review can be a label at one cutoff and a historical feature later. Record the RelBench version, task name and official temporal partitions.",
+        "overview": "Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs.",
+        "reading": "Robinson et al. · RelBench: A Benchmark for Deep Learning on Relational Databases",
+        "steward": "RelBench team · Amazon review database",
+        "url": "https://arxiv.org/abs/2407.20060"
+      },
+      "result": null,
+      "size": "Multiple tables",
+      "source": "https://github.com/stanford-star/relbench",
+      "task": "Relational"
     },
     {
-      "id": "amazon",
-      "name": "Amazon Reviews 2023",
-      "domain": "Commerce",
-      "task": "Recommendation",
-      "size": "571M+ reviews",
       "difficulty": "Extreme",
-      "metric": "NDCG@10 ↑",
-      "protocol": "Start with one category and freeze time cut-offs and candidate sets.",
-      "source": "https://amazon-reviews-2023.github.io/",
+      "domain": "Commerce",
       "download": {
-        "split": "Choose temporal splits by category",
-        "shape": "571.54M reviews across 33 categories",
-        "stat": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
-        "transfer": "94.44 MB subset",
         "access": "Direct download",
+        "baseline": "Popularity, item similarity",
         "command": "mkdir -p data/amazon\ncurl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'",
         "evidence": "Header checked",
-        "reference": "https://amazon-reviews-2023.github.io/",
-        "rank": 29,
-        "baseline": "Popularity, item similarity",
         "links": [
           "https://arxiv.org/abs/2403.03952",
           "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 29,
+        "reference": "https://amazon-reviews-2023.github.io/",
+        "shape": "571.54M reviews across 33 categories",
+        "split": "Choose temporal splits by category",
+        "stat": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
+        "status": "acquisition recipe",
+        "transfer": "94.44 MB subset"
       },
+      "id": "amazon",
+      "metric": "NDCG@10 ↑",
+      "name": "Amazon Reviews 2023",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Start with one category and freeze time cut-offs and candidate sets.",
+      "research": {
+        "design": "Specify whether items are individual ASINs or parent products. Freeze the candidate universe at each cutoff. Report cold-start users, repeat purchases and negative sampling rules with ranking results.",
+        "overview": "Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus.",
+        "reading": "Hou et al. · Bridging Language and Items for Retrieval and Recommendation",
+        "steward": "McAuley Lab · University of California San Diego",
+        "url": "https://arxiv.org/abs/2403.03952"
+      },
+      "result": null,
+      "size": "571M+ reviews",
+      "source": "https://amazon-reviews-2023.github.io/",
+      "task": "Recommendation"
     },
     {
-      "id": "cam",
-      "name": "Camelyon17",
-      "domain": "Health",
-      "task": "Vision",
-      "size": "455k+ patches",
       "difficulty": "Extreme",
-      "metric": "OOD accuracy ↑",
-      "protocol": "Evaluate on held-out hospitals. Declare pretraining.",
-      "source": "https://wilds.stanford.edu/leaderboard/",
+      "domain": "Health",
       "download": {
-        "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
-        "shape": "455,954 patches of 96 × 96 pixels",
-        "stat": "Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.",
-        "transfer": "≈10.66 GB",
         "access": "WILDS v1.0 data",
+        "baseline": "DenseNet121",
         "command": "python -m pip install wilds\npython -c \"from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))\"",
         "evidence": "Published",
-        "reference": "https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py",
-        "rank": 30,
-        "baseline": "DenseNet121",
         "links": [
           "https://arxiv.org/abs/2012.07421",
           "https://github.com/p-lambda/wilds",
           "https://huggingface.co/datasets/pangwei/wilds-camelyon17"
         ],
         "phase": "P3",
-        "status": "acquisition recipe"
+        "rank": 30,
+        "reference": "https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py",
+        "shape": "455,954 patches of 96 × 96 pixels",
+        "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
+        "stat": "Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.",
+        "status": "acquisition recipe",
+        "transfer": "≈10.66 GB"
       },
+      "id": "cam",
+      "metric": "OOD accuracy ↑",
+      "name": "Camelyon17",
+      "native": null,
       "phase": "P3",
-      "result": null
+      "protocol": "Evaluate on held-out hospitals. Declare pretraining.",
+      "research": {
+        "design": "Keep hospital and slide groupings intact. Tune on the designated validation domains. WILDS reports 82.0% test accuracy for an augmented DenseNet121 and 96.5% for a pretrained CLIP ViT-L; training resources differ.",
+        "overview": "Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift.",
+        "reading": "WILDS · official out-of-distribution leaderboard",
+        "steward": "WILDS team · CAMELYON17 challenge data",
+        "url": "https://wilds.stanford.edu/leaderboard/"
+      },
+      "result": null,
+      "size": "455k+ patches",
+      "source": "https://wilds.stanford.edu/leaderboard/",
+      "task": "Vision"
     },
     {
-      "id": "rcv1",
-      "name": "RCV1-v2",
-      "domain": "News",
-      "task": "Multi-label",
-      "size": "804,414 docs",
       "difficulty": "Hard",
-      "metric": "Micro-F1 ↑",
-      "protocol": "Tune thresholds on training folds. Never densify.",
-      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+      "domain": "News",
       "download": {
-        "split": "23,149 train / 781,265 test",
-        "shape": "47,236 sparse predictors, 103 topics",
-        "stat": "One document may have multiple labels. Add macro-F1 for rare topics.",
         "access": "scikit-learn",
-        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
-        "evidence": "Published",
-        "command": "python -c \"from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)\"",
-        "transfer": "Cache dependent",
-        "mode": "sklearn",
-        "rank": 31,
         "baseline": "One-vs-rest SGD",
+        "command": "python -c \"from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)\"",
+        "evidence": "Published",
         "links": [
           "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
         ],
+        "mode": "sklearn",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 31,
+        "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+        "shape": "47,236 sparse predictors, 103 topics",
+        "split": "23,149 train / 781,265 test",
+        "stat": "One document may have multiple labels. Add macro-F1 for rare topics.",
+        "status": "acquisition recipe",
+        "transfer": "Cache dependent"
       },
+      "id": "rcv1",
+      "metric": "Micro-F1 ↑",
+      "name": "RCV1-v2",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Tune thresholds on training folds. Never densify.",
+      "research": {
+        "design": "Preserve the chronological LYRL2004 split and sparse representation. Optimise thresholds on training folds, then report micro-F1 over all decisions and macro-F1 over topics. Document whether hierarchy constraints are applied.",
+        "overview": "Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions.",
+        "reading": "Lewis et al. · RCV1: A New Benchmark Collection for Text Categorization Research",
+        "steward": "Reuters and the RCV1-v2 research team · scikit-learn distribution",
+        "url": "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
+      },
+      "result": null,
+      "size": "804,414 docs",
+      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+      "task": "Multi-label"
     },
     {
-      "id": "energy",
-      "name": "Energy Efficiency",
-      "domain": "Property",
-      "task": "Multi-output",
-      "size": "768",
       "difficulty": "Easy",
-      "metric": "Per-target RMSE ↓",
-      "protocol": "Group by building geometry. Preserve both outputs.",
-      "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+      "domain": "Property",
       "download": {
-        "split": "Proposed 5 grouped folds",
-        "shape": "8 features and 2 responses",
-        "stat": "Heating and cooling loads. Remove empty spreadsheet padding only.",
         "access": "Direct download",
-        "reference": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
-        "evidence": "Measured",
-        "bytes": 76321,
-        "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
-        "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
-        "transfer": "0.076 MB",
-        "mode": "direct",
-        "rank": 32,
         "baseline": "Multi-output ridge, forest",
+        "bytes": 76321,
+        "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
+        "evidence": "Measured",
         "links": [
           "https://doi.org/10.1016/j.enbuild.2012.03.003"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 32,
+        "reference": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+        "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
+        "shape": "8 features and 2 responses",
+        "split": "Proposed 5 grouped folds",
+        "stat": "Heating and cooling loads. Remove empty spreadsheet padding only.",
+        "status": "acquisition recipe",
+        "transfer": "0.076 MB"
+      },
+      "id": "energy",
+      "metric": "Per-target RMSE ↓",
+      "name": "Energy Efficiency",
+      "native": {
+        "files": {
+          "energy.zip": {
+            "bytes": 76321,
+            "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
+            "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-242",
+        "terms": "https://archive.ics.uci.edu/dataset/242/energy+efficiency"
       },
       "phase": "P4",
-      "result": null
+      "protocol": "Group by building geometry. Preserve both outputs.",
+      "research": {
+        "design": "Construct geometry groups from compactness, surface, wall and roof areas and height. Hold whole shapes out. Fit preprocessing on training groups and report two RMSE values, one per load.",
+        "overview": "Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution.",
+        "reading": "Tsanas and Xifara · Accurate quantitative estimation of energy performance of residential buildings",
+        "steward": "Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository",
+        "url": "https://doi.org/10.1016/j.enbuild.2012.03.003"
+      },
+      "result": null,
+      "size": "768",
+      "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+      "task": "Multi-output"
     },
     {
-      "id": "sift",
-      "name": "SIFT1M",
-      "domain": "Search",
-      "task": "Vector retrieval",
-      "size": "1M vectors",
       "difficulty": "Hard",
-      "metric": "Recall@10 ↑",
-      "protocol": "Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.",
-      "source": "https://ann-benchmarks.com/",
+      "domain": "Search",
       "download": {
-        "split": "1M base / 10,000 queries",
-        "shape": "128 dimensions",
-        "stat": "Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.",
         "access": "Direct download",
-        "reference": "https://ann-benchmarks.com/",
-        "evidence": "Header checked",
-        "command": "mkdir -p data/sift\ncurl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'",
-        "transfer": "525.13 MB",
-        "mode": "direct",
-        "rank": 33,
         "baseline": "Exact kNN vs HNSW",
+        "command": "mkdir -p data/sift\ncurl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'",
+        "evidence": "Header checked",
         "links": [
           "https://arxiv.org/abs/1807.05614",
           "https://github.com/erikbern/ann-benchmarks"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 33,
+        "reference": "https://ann-benchmarks.com/",
+        "shape": "128 dimensions",
+        "split": "1M base / 10,000 queries",
+        "stat": "Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.",
+        "status": "acquisition recipe",
+        "transfer": "525.13 MB"
       },
+      "id": "sift",
+      "metric": "Recall@10 ↑",
+      "name": "SIFT1M",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.",
+      "research": {
+        "design": "Use Euclidean distance and retain the provider's ID convention. Report recall at ten together with index size, build cost and query latency percentiles at each search setting. Avoid tuning on the evaluation queries.",
+        "overview": "Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours.",
+        "reading": "Aumüller et al. · ANN-Benchmarks",
+        "steward": "INRIA TEXMEX descriptors · ANN-Benchmarks edition",
+        "url": "https://arxiv.org/abs/1807.05614"
+      },
+      "result": null,
+      "size": "1M vectors",
+      "source": "https://ann-benchmarks.com/",
+      "task": "Vector retrieval"
     },
     {
-      "id": "electricity",
-      "name": "Electricity",
-      "domain": "Australian energy",
-      "task": "Online learning",
-      "size": "45,312",
       "difficulty": "Medium",
-      "metric": "Rolling accuracy ↑",
-      "protocol": "Preserve row order. Predict before updating each time.",
-      "source": "https://www.openml.org/d/151",
+      "domain": "Australian energy",
       "download": {
-        "split": "Proposed 1,000 warm-up / 44,312 streamed",
-        "shape": "8 inputs and binary price movement",
-        "stat": "NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.",
         "access": "scikit-learn",
-        "reference": "https://www.openml.org/d/151",
-        "evidence": "File manifest checked",
-        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)\"",
-        "transfer": "Cache dependent",
-        "mode": "sklearn",
-        "rank": 34,
         "baseline": "Persistence, incremental SGD",
+        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)\"",
+        "evidence": "File manifest checked",
         "links": [
           "https://github.com/online-ml/river"
         ],
+        "mode": "sklearn",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 34,
+        "reference": "https://www.openml.org/d/151",
+        "shape": "8 inputs and binary price movement",
+        "split": "Proposed 1,000 warm-up / 44,312 streamed",
+        "stat": "NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.",
+        "status": "acquisition recipe",
+        "transfer": "Cache dependent"
       },
+      "id": "electricity",
+      "metric": "Rolling accuracy ↑",
+      "name": "Electricity",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Preserve row order. Predict before updating each time.",
+      "research": {
+        "design": "Use the first 1,000 examples only for warm-up. Predict before applying each update and report the rolling window size. Compare with persistence, which is informative when neighbouring labels repeat.",
+        "overview": "Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market.",
+        "reading": "River · online learning implementations",
+        "steward": "NSW electricity market data · OpenML Electricity dataset 151",
+        "url": "https://github.com/online-ml/river"
+      },
+      "result": null,
+      "size": "45,312",
+      "source": "https://www.openml.org/d/151",
+      "task": "Online learning"
     },
     {
-      "id": "adult",
-      "name": "Adult Census Income",
-      "domain": "Demographics",
-      "task": "Classification",
-      "size": "48,842",
       "difficulty": "Medium",
-      "metric": "ROC-AUC ↑",
-      "protocol": "Report calibration and subgroup error rates with counts. Avoid individual decisions.",
-      "source": "https://archive.ics.uci.edu/dataset/2/adult",
+      "domain": "Demographics",
       "download": {
-        "split": "32,561 train / 16,281 test",
-        "shape": "14 inputs, two income bands",
-        "stat": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
         "access": "Direct download",
-        "reference": "https://archive.ics.uci.edu/dataset/2/adult",
-        "evidence": "Measured",
-        "bytes": 620237,
-        "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
-        "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
-        "transfer": "0.620 MB",
-        "mode": "direct",
-        "rank": 35,
         "baseline": "Logistic regression, CatBoost",
+        "bytes": 620237,
+        "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
+        "evidence": "Measured",
         "links": [
           "https://github.com/fairlearn/fairlearn"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 35,
+        "reference": "https://archive.ics.uci.edu/dataset/2/adult",
+        "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+        "shape": "14 inputs, two income bands",
+        "split": "32,561 train / 16,281 test",
+        "stat": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
+        "status": "acquisition recipe",
+        "transfer": "0.620 MB"
+      },
+      "id": "adult",
+      "metric": "ROC-AUC ↑",
+      "name": "Adult Census Income",
+      "native": {
+        "files": {
+          "adult.zip": {
+            "bytes": 620237,
+            "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+            "url": "https://archive.ics.uci.edu/static/public/2/adult.zip"
+          }
+        },
+        "provider": "UCI Machine Learning Repository",
+        "revision": "uci-2",
+        "terms": "https://archive.ics.uci.edu/dataset/2/adult"
       },
       "phase": "P4",
-      "result": null
+      "protocol": "Report calibration and subgroup error rates with counts. Avoid individual decisions.",
+      "research": {
+        "design": "Preserve the original files and document the role of fnlwgt. Report unweighted and weighted estimates separately if both are used. Include subgroup support, uncertainty, calibration and error rates. This study does not validate individual decisions.",
+        "overview": "Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values.",
+        "reading": "Fairlearn · assessment and mitigation examples",
+        "steward": "Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI",
+        "url": "https://github.com/fairlearn/fairlearn"
+      },
+      "result": null,
+      "size": "48,842",
+      "source": "https://archive.ics.uci.edu/dataset/2/adult",
+      "task": "Classification"
     },
     {
-      "id": "glove",
-      "name": "GloVe-100",
-      "domain": "Language",
-      "task": "Vector retrieval",
-      "size": "1,183,514 base",
       "difficulty": "Hard",
-      "metric": "Recall@10 ↑",
-      "protocol": "Use angular distance and supplied ground truth. Record QPS and build time.",
-      "source": "https://ann-benchmarks.com/",
+      "domain": "Language",
       "download": {
-        "split": "1,183,514 base / 10,000 queries",
-        "shape": "100 dimensions",
-        "stat": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
         "access": "Direct download",
-        "reference": "https://ann-benchmarks.com/",
-        "evidence": "Header checked",
-        "command": "mkdir -p data/glove\ncurl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'",
-        "transfer": "485.41 MB",
-        "mode": "direct",
-        "rank": 36,
         "baseline": "Exact cosine vs HNSW",
+        "command": "mkdir -p data/glove\ncurl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'",
+        "evidence": "Header checked",
         "links": [
           "https://aclanthology.org/D14-1162/",
           "https://github.com/erikbern/ann-benchmarks"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 36,
+        "reference": "https://ann-benchmarks.com/",
+        "shape": "100 dimensions",
+        "split": "1,183,514 base / 10,000 queries",
+        "stat": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
+        "status": "acquisition recipe",
+        "transfer": "485.41 MB"
       },
+      "id": "glove",
+      "metric": "Recall@10 ↑",
+      "name": "GloVe-100",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Use angular distance and supplied ground truth. Record QPS and build time.",
+      "research": {
+        "design": "Check vector norms and the library's angular-distance convention. Normalised inner product can yield the same ranking while returning different distances. Preserve the query partition and state whether queries are batched.",
+        "overview": "Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels.",
+        "reading": "Pennington, Socher and Manning · GloVe: Global Vectors for Word Representation",
+        "steward": "Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition",
+        "url": "https://aclanthology.org/D14-1162/"
+      },
+      "result": null,
+      "size": "1,183,514 base",
+      "source": "https://ann-benchmarks.com/",
+      "task": "Vector retrieval"
     },
     {
-      "id": "shuttle",
-      "name": "Shuttle",
-      "domain": "Aerospace",
-      "task": "Anomaly detection",
-      "size": "49,097",
       "difficulty": "Medium",
-      "metric": "AP ↑",
-      "protocol": "Hide labels while fitting. Repeat across seeds.",
-      "source": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+      "domain": "Aerospace",
       "download": {
-        "split": "No predefined split in NPZ",
-        "shape": "9 numerical features",
-        "stat": "3,511 anomalies (7.15%). Use ADBench binary variant.",
         "access": "Direct download",
-        "reference": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
-        "evidence": "Measured",
-        "bytes": 332929,
-        "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
-        "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
-        "transfer": "0.333 MB",
-        "mode": "direct",
-        "rank": 37,
         "baseline": "Isolation Forest",
+        "bytes": 332929,
+        "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2206.09426",
           "https://github.com/Minqi824/ADBench"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 37,
+        "reference": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+        "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
+        "shape": "9 numerical features",
+        "split": "No predefined split in NPZ",
+        "stat": "3,511 anomalies (7.15%). Use ADBench binary variant.",
+        "status": "acquisition recipe",
+        "transfer": "0.333 MB"
+      },
+      "id": "shuttle",
+      "metric": "AP ↑",
+      "name": "Shuttle",
+      "native": {
+        "files": {
+          "32_shuttle.npz": {
+            "bytes": 332929,
+            "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
+            "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz"
+          }
+        },
+        "provider": "ADBench",
+        "revision": "adbench-classical-32",
+        "terms": "https://github.com/Minqi824/ADBench"
       },
       "phase": "P4",
-      "result": null
+      "protocol": "Hide labels while fitting. Repeat across seeds.",
+      "research": {
+        "design": "Read X and y separately and keep labels out of unsupervised fitting. Fix the contamination policy and check for repeated feature vectors between partitions. Report variation over repeat splits.",
+        "overview": "Detect uncommon operating states from numerical space shuttle measurements. The ADBench edition converts the original multiclass problem to a binary anomaly task.",
+        "reading": "ADBench · benchmark data and evaluation code",
+        "steward": "ADBench maintainers · Statlog Shuttle variant",
+        "url": "https://github.com/Minqi824/ADBench"
+      },
+      "result": null,
+      "size": "49,097",
+      "source": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+      "task": "Anomaly detection"
     },
     {
-      "id": "veterans",
-      "name": "Veterans Lung Cancer",
-      "domain": "Health",
-      "task": "Survival",
-      "size": "137",
       "difficulty": "Medium",
-      "metric": "C-index ↑",
-      "protocol": "Preserve censoring. Fit encoders inside folds.",
-      "source": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+      "domain": "Health",
       "download": {
-        "split": "Proposed 5 folds stratified by event",
-        "shape": "6 features, event flag and time",
-        "stat": "128 observed events, 9 censored. Small-sample software test only.",
         "access": "Optional Python package",
-        "reference": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
-        "evidence": "Published",
-        "command": "python -m pip install scikit-survival && python -c \"from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)\"",
-        "transfer": "Bundled with scikit-survival",
-        "mode": "special",
-        "rank": 38,
         "baseline": "Cox proportional hazards",
+        "command": "python -m pip install scikit-survival && python -c \"from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)\"",
+        "evidence": "Published",
         "links": [
           "https://github.com/sebp/scikit-survival"
         ],
+        "mode": "special",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 38,
+        "reference": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+        "shape": "6 features, event flag and time",
+        "split": "Proposed 5 folds stratified by event",
+        "stat": "128 observed events, 9 censored. Small-sample software test only.",
+        "status": "acquisition recipe",
+        "transfer": "Bundled with scikit-survival"
       },
+      "id": "veterans",
+      "metric": "C-index ↑",
+      "name": "Veterans Lung Cancer",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Preserve censoring. Fit encoders inside folds.",
+      "research": {
+        "design": "Preserve right censoring. Treat shorter event times as higher risk when computing concordance. Report the estimator, comparable-pair count and fold variability. The sample is too small to support individual treatment guidance.",
+        "overview": "Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed.",
+        "reading": "scikit-survival · Veterans’ Administration Lung Cancer Trial loader",
+        "steward": "Veterans Administration lung cancer trial · scikit-survival distribution",
+        "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html"
+      },
+      "result": null,
+      "size": "137",
+      "source": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+      "task": "Survival"
     },
     {
-      "id": "mnist",
-      "name": "MNIST",
-      "domain": "Vision",
-      "task": "Dimensionality reduction",
-      "size": "70,000",
       "difficulty": "Medium",
-      "metric": "ARI ↑",
-      "protocol": "Fit PCA and clustering on training only. Use labels solely for scoring.",
-      "source": "https://www.openml.org/d/554",
+      "domain": "Vision",
       "download": {
-        "split": "First 60,000 train / last 10,000 test",
-        "shape": "784 pixels, ten digits",
-        "stat": "Compare cluster assignments with and without PCA. Record reconstruction error and runtime.",
         "access": "scikit-learn",
-        "reference": "https://www.openml.org/d/554",
-        "evidence": "Published",
-        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)\"",
-        "transfer": "Cache dependent",
-        "mode": "sklearn",
-        "rank": 39,
         "baseline": "PCA + K-means",
+        "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)\"",
+        "evidence": "Published",
         "links": [
           "https://huggingface.co/datasets/ylecun/mnist"
         ],
+        "mode": "sklearn",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 39,
+        "reference": "https://www.openml.org/d/554",
+        "shape": "784 pixels, ten digits",
+        "split": "First 60,000 train / last 10,000 test",
+        "stat": "Compare cluster assignments with and without PCA. Record reconstruction error and runtime.",
+        "status": "acquisition recipe",
+        "transfer": "Cache dependent"
       },
+      "id": "mnist",
+      "metric": "ARI ↑",
+      "name": "MNIST",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Fit PCA and clustering on training only. Use labels solely for scoring.",
+      "research": {
+        "design": "Fit centring, PCA and K-means on training images. Predict cluster membership on held-out images. Choose the component count without looking at test labels and compare against clustering raw pixels at the same restart budget.",
+        "overview": "Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy.",
+        "reading": "MNIST · OpenML data record 554",
+        "steward": "Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition",
+        "url": "https://www.openml.org/d/554"
+      },
+      "result": null,
+      "size": "70,000",
+      "source": "https://www.openml.org/d/554",
+      "task": "Dimensionality reduction"
     },
     {
-      "id": "uplift",
-      "name": "Criteo Uplift v2.1",
-      "domain": "Advertising",
-      "task": "Causal inference",
-      "size": "13,979,592",
       "difficulty": "Extreme",
-      "metric": "AUUC ↑",
-      "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
-      "source": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+      "domain": "Advertising",
       "download": {
-        "split": "Proposed 80/10/10",
-        "shape": "12 covariates, treatment, exposure, visit, conversion",
-        "stat": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
         "access": "Direct download",
-        "reference": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
-        "evidence": "File manifest checked",
-        "command": "mkdir -p data/uplift\ncurl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'",
-        "transfer": "~297 MB CSV.gz",
-        "mode": "direct",
-        "rank": 40,
         "baseline": "Two-model logistic regression",
+        "command": "mkdir -p data/uplift\ncurl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'",
+        "evidence": "File manifest checked",
         "links": [
           "https://huggingface.co/datasets/criteo/criteo-uplift"
         ],
+        "mode": "direct",
         "phase": "P4",
-        "status": "acquisition recipe"
+        "rank": 40,
+        "reference": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+        "shape": "12 covariates, treatment, exposure, visit, conversion",
+        "split": "Proposed 80/10/10",
+        "stat": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
+        "status": "acquisition recipe",
+        "transfer": "~297 MB CSV.gz"
       },
+      "id": "uplift",
+      "metric": "AUUC ↑",
+      "name": "Criteo Uplift v2.1",
+      "native": null,
       "phase": "P4",
-      "result": null
+      "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
+      "research": {
+        "design": "Use the v2.1 file only. Exclude exposure and all outcomes from pretreatment features. Define the response, treatment fraction and uplift-curve normalisation. Compare with a random ranking under the same convention.",
+        "overview": "Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables.",
+        "reading": "Criteo · uplift prediction dataset and correction notice",
+        "steward": "Criteo AI Lab · corrected uplift modelling release",
+        "url": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/"
+      },
+      "result": null,
+      "size": "13,979,592",
+      "source": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+      "task": "Causal inference"
     },
     {
-      "id": "taxi",
-      "name": "NYC Yellow Taxi",
-      "domain": "Transport",
-      "task": "Geospatial regression",
-      "size": "2,964,624 trips",
       "difficulty": "Extreme",
-      "metric": "MAE ↓",
-      "protocol": "Predict duration at pickup. Remove drop-off time and all post-trip values from features.",
-      "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "domain": "Transport",
       "download": {
-        "split": "January 2024, proposed last 7 days held out",
-        "shape": "19 raw columns",
-        "stat": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
         "access": "Direct download",
-        "reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
-        "evidence": "Measured",
-        "bytes": 49961641,
-        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
-        "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
-        "transfer": "49.962 MB",
-        "mode": "direct",
-        "rank": 41,
         "baseline": "Median by pickup zone, GBDT",
+        "bytes": 49961641,
+        "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
+        "evidence": "Measured",
         "links": [
           "https://github.com/duckdb/duckdb"
         ],
+        "mode": "direct",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 41,
+        "reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+        "shape": "19 raw columns",
+        "split": "January 2024, proposed last 7 days held out",
+        "stat": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
+        "status": "acquisition recipe",
+        "transfer": "49.962 MB"
+      },
+      "id": "taxi",
+      "metric": "MAE ↓",
+      "name": "NYC Yellow Taxi",
+      "native": {
+        "files": {
+          "yellow_tripdata_2024-01.parquet": {
+            "bytes": 49961641,
+            "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+            "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+          }
+        },
+        "provider": "New York City Taxi and Limousine Commission",
+        "revision": "yellow-2024-01",
+        "terms": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
       },
       "phase": "P5",
-      "result": null
+      "protocol": "Predict duration at pickup. Remove drop-off time and all post-trip values from features.",
+      "research": {
+        "design": "Calculate duration from the timestamps only for labels. Reject invalid trips, disclose out-of-month records and exclude training trips ending after the cutoff. Distances, fares, tips and drop-off fields are not pickup-time predictors.",
+        "overview": "Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories.",
+        "reading": "NYC TLC · trip records and data dictionaries",
+        "steward": "New York City Taxi and Limousine Commission",
+        "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
+      },
+      "result": null,
+      "size": "2,964,624 trips",
+      "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "task": "Geospatial regression"
     },
     {
-      "id": "olist",
-      "name": "Olist",
-      "domain": "Brazilian commerce",
-      "task": "Relational classification",
-      "size": "99,441 orders",
       "difficulty": "Medium",
-      "metric": "AP ↑",
-      "protocol": "Predict late delivery at purchase. Use known-at-order features and completed historical labels only.",
-      "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "domain": "Brazilian commerce",
       "download": {
-        "split": "Proposed time-based 80/10/10",
-        "shape": "9 CSV tables, 112,650 order items",
-        "stat": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
         "access": "Kaggle dataset",
-        "reference": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
-        "evidence": "Measured",
-        "bytes": 44717580,
-        "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
-        "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
-        "transfer": "44.718 MB",
-        "mode": "kaggle",
-        "rank": 42,
         "baseline": "Temporal logistic regression",
+        "bytes": 44717580,
+        "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
+        "evidence": "Measured",
         "links": [
           "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
         ],
+        "mode": "kaggle",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 42,
+        "reference": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+        "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+        "shape": "9 CSV tables, 112,650 order items",
+        "split": "Proposed time-based 80/10/10",
+        "stat": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
+        "status": "acquisition recipe",
+        "transfer": "44.718 MB"
+      },
+      "id": "olist",
+      "metric": "AP ↑",
+      "name": "Olist",
+      "native": {
+        "files": {
+          "olist.zip": {
+            "bytes": 44717580,
+            "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+            "url": "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce"
+          }
+        },
+        "provider": "Olist · Kaggle",
+        "revision": "brazilian-ecommerce",
+        "terms": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
       },
       "phase": "P5",
-      "result": null
+      "protocol": "Predict late delivery at purchase. Use known-at-order features and completed historical labels only.",
+      "research": {
+        "design": "Define an order's prediction time and when the actual delivery label becomes available. Avoid multiplying rows on joins. Record how cancellations and orders with incomplete follow-up are handled; reviews are post-delivery information.",
+        "overview": "Predict whether a purchase will arrive later than its estimated delivery date. The release connects orders to products, payments, sellers and customers in Brazil.",
+        "reading": "Olist · data schema and example analyses",
+        "steward": "Olist · Brazilian E-Commerce Public Dataset",
+        "url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
+      },
+      "result": null,
+      "size": "99,441 orders",
+      "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "task": "Relational classification"
     },
     {
-      "id": "rocket",
-      "name": "RetailRocket",
-      "domain": "Commerce",
-      "task": "Sequential recommendation",
-      "size": "2,756,101 events",
       "difficulty": "Hard",
-      "metric": "Recall@20 ↑",
-      "protocol": "Use time-aware item properties and a fixed candidate universe.",
-      "source": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+      "domain": "Commerce",
       "download": {
-        "split": "Proposed last 14 days test, preceding 14 validation",
-        "shape": "4 CSVs covering events, categories and item properties",
-        "stat": "Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.",
         "access": "Kaggle dataset",
-        "reference": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
-        "evidence": "Measured",
-        "bytes": 304719974,
-        "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
-        "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
-        "transfer": "304.720 MB",
-        "mode": "kaggle",
-        "rank": 43,
         "baseline": "Popularity, item co-visitation",
+        "bytes": 304719974,
+        "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
+        "evidence": "Measured",
         "links": [
           "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
         ],
+        "mode": "kaggle",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 43,
+        "reference": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+        "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
+        "shape": "4 CSVs covering events, categories and item properties",
+        "split": "Proposed last 14 days test, preceding 14 validation",
+        "stat": "Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.",
+        "status": "acquisition recipe",
+        "transfer": "304.720 MB"
+      },
+      "id": "rocket",
+      "metric": "Recall@20 ↑",
+      "name": "RetailRocket",
+      "native": {
+        "files": {
+          "rocket.zip": {
+            "bytes": 304719974,
+            "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
+            "url": "https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset"
+          }
+        },
+        "provider": "Retail Rocket · Kaggle",
+        "revision": "ecommerce-dataset",
+        "terms": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset"
       },
       "phase": "P5",
-      "result": null
+      "protocol": "Use time-aware item properties and a fixed candidate universe.",
+      "research": {
+        "design": "Join an event to the latest property value already available. Use the preceding 14 days to select hyperparameters and hold out the final 14 days. State the session gap and whether repeated purchases are eligible.",
+        "overview": "Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period.",
+        "reading": "Retail Rocket · event and property dictionaries",
+        "steward": "Retail Rocket · e-commerce event logs",
+        "url": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
+      },
+      "result": null,
+      "size": "2,756,101 events",
+      "source": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+      "task": "Sequential recommendation"
     },
     {
-      "id": "beir",
-      "name": "BEIR / SciFact",
-      "domain": "Search",
-      "task": "Retrieval",
-      "size": "5,183 documents",
       "difficulty": "Hard",
-      "metric": "NDCG@10 ↑",
-      "protocol": "Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.",
-      "source": "https://github.com/beir-cellar/beir",
+      "domain": "Search",
       "download": {
-        "split": "809 train / 300 test queries",
-        "shape": "1,109 queries in total",
-        "stat": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
         "access": "Direct download",
-        "reference": "https://github.com/beir-cellar/beir",
-        "evidence": "Measured",
-        "bytes": 2816079,
-        "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
-        "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
-        "transfer": "2.816 MB",
-        "mode": "direct",
-        "rank": 44,
         "baseline": "BM25, dense retrieval",
+        "bytes": 2816079,
+        "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
+        "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2104.08663",
           "https://arxiv.org/abs/2004.14974",
           "https://huggingface.co/datasets/BeIR/scifact"
         ],
+        "mode": "direct",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 44,
+        "reference": "https://github.com/beir-cellar/beir",
+        "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "shape": "1,109 queries in total",
+        "split": "809 train / 300 test queries",
+        "stat": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
+        "status": "acquisition recipe",
+        "transfer": "2.816 MB"
+      },
+      "id": "beir",
+      "metric": "NDCG@10 ↑",
+      "name": "BEIR / SciFact",
+      "native": {
+        "files": {
+          "scifact.zip": {
+            "bytes": 2816079,
+            "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+            "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
+          }
+        },
+        "provider": "BEIR · UKP Lab, TU Darmstadt",
+        "revision": "scifact",
+        "terms": "https://github.com/beir-cellar/beir"
       },
       "phase": "P5",
-      "result": null
+      "protocol": "Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.",
+      "research": {
+        "design": "Keep document identifiers as strings and evaluate the test qrels against the full corpus. Establish a BM25 baseline with documented tokenisation. A system fine-tuned on SciFact is not zero-shot on SciFact.",
+        "overview": "Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself.",
+        "reading": "Thakur et al. · BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+        "steward": "Allen Institute for AI · SciFact as packaged by BEIR",
+        "url": "https://arxiv.org/abs/2104.08663"
+      },
+      "result": null,
+      "size": "5,183 documents",
+      "source": "https://github.com/beir-cellar/beir",
+      "task": "Retrieval"
     },
     {
-      "id": "arxiv",
-      "name": "OGBN-Arxiv",
-      "domain": "Science",
-      "task": "Node classification",
-      "size": "169,343 papers",
       "difficulty": "Hard",
-      "metric": "Accuracy ↑",
-      "protocol": "Use official temporal splits and record graph direction.",
-      "source": "https://ogb.stanford.edu/docs/nodeprop/",
+      "domain": "Science",
       "download": {
-        "split": "90,941 train / 29,799 valid / 48,603 test",
-        "shape": "128 features, 40 topics",
-        "stat": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
         "access": "Optional Python package",
-        "reference": "https://ogb.stanford.edu/docs/nodeprop/",
-        "evidence": "Published",
-        "command": "python -m pip install ogb && python -c \"from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())\"",
-        "transfer": "OGB archive, check before fetching",
-        "mode": "special",
-        "rank": 45,
         "baseline": "MLP, GraphSAGE",
+        "command": "python -m pip install ogb && python -c \"from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())\"",
+        "evidence": "Published",
         "links": [
           "https://arxiv.org/abs/2005.00687",
           "https://ogb.stanford.edu/docs/leader_nodeprop/",
           "https://github.com/snap-stanford/ogb"
         ],
+        "mode": "special",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 45,
+        "reference": "https://ogb.stanford.edu/docs/nodeprop/",
+        "shape": "128 features, 40 topics",
+        "split": "90,941 train / 29,799 valid / 48,603 test",
+        "stat": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
+        "status": "acquisition recipe",
+        "transfer": "OGB archive, check before fetching"
       },
+      "id": "arxiv",
+      "metric": "Accuracy ↑",
+      "name": "OGBN-Arxiv",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Use official temporal splits and record graph direction.",
+      "research": {
+        "design": "Keep the published node indices fixed. Report whether the entire graph is visible during training, whether reverse edges are added and how self-loops are handled. A feature-only MLP isolates the gain from message passing.",
+        "overview": "Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions.",
+        "reading": "Open Graph Benchmark · node property leaderboard",
+        "steward": "Open Graph Benchmark · Microsoft Academic Graph subset",
+        "url": "https://ogb.stanford.edu/docs/leader_nodeprop/"
+      },
+      "result": null,
+      "size": "169,343 papers",
+      "source": "https://ogb.stanford.edu/docs/nodeprop/",
+      "task": "Node classification"
     },
     {
-      "id": "esc",
-      "name": "ESC-50",
-      "domain": "Audio",
-      "task": "Sound classification",
-      "size": "2,000 clips",
       "difficulty": "Medium",
-      "metric": "Accuracy ↑",
-      "protocol": "Use five supplied folds to avoid source recording overlap.",
-      "source": "https://github.com/karolpiczak/ESC-50",
+      "domain": "Audio",
       "download": {
-        "split": "5 folds of 400 clips",
-        "shape": "50 classes, 40 examples each",
-        "stat": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
         "access": "GitHub",
-        "reference": "https://github.com/karolpiczak/ESC-50",
-        "evidence": "File manifest checked",
-        "command": "mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc",
-        "transfer": "Audio size unverified",
-        "mode": "git",
-        "rank": 46,
         "baseline": "Log-mel + linear SVM",
+        "command": "mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc",
+        "evidence": "File manifest checked",
         "links": [
           "https://doi.org/10.1145/2733373.2806390"
         ],
+        "mode": "git",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 46,
+        "reference": "https://github.com/karolpiczak/ESC-50",
+        "shape": "50 classes, 40 examples each",
+        "split": "5 folds of 400 clips",
+        "stat": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
+        "status": "acquisition recipe",
+        "transfer": "Audio size unverified"
       },
+      "id": "esc",
+      "metric": "Accuracy ↑",
+      "name": "ESC-50",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Use five supplied folds to avoid source recording overlap.",
+      "research": {
+        "design": "Respect the provided folds, which group clips from the same source recording. Report the mean and spread over all five folds. Review the licence of each original recording and the ESC-50 collection before sharing clips.",
+        "overview": "Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings.",
+        "reading": "Piczak · ESC: Dataset for Environmental Sound Classification",
+        "steward": "Karol J. Piczak · Freesound contributors",
+        "url": "https://doi.org/10.1145/2733373.2806390"
+      },
+      "result": null,
+      "size": "2,000 clips",
+      "source": "https://github.com/karolpiczak/ESC-50",
+      "task": "Sound classification"
     },
     {
-      "id": "speech",
-      "name": "Speech Commands",
-      "domain": "Audio",
-      "task": "Keyword spotting",
-      "size": "100,503 TFDS examples",
       "difficulty": "Hard",
-      "metric": "Accuracy ↑",
-      "protocol": "Use the TensorFlow Datasets split and its label mapping.",
-      "source": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+      "domain": "Audio",
       "download": {
-        "split": "85,511 train / 10,102 validation / 4,890 test",
-        "shape": "12 TFDS labels including silence and unknown",
-        "stat": "This adapter differs from the original 35-word archive. Keep their scores separate.",
         "access": "Optional Python package",
-        "reference": "https://www.tensorflow.org/datasets/catalog/speech_commands",
-        "evidence": "Published",
-        "command": "python -m pip install tensorflow tensorflow-datasets && python -c \"import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)\"",
-        "transfer": "2.37 GiB transfer, 8.17 GiB prepared",
-        "mode": "special",
-        "rank": 47,
         "baseline": "Log-mel + CNN",
+        "command": "python -m pip install tensorflow tensorflow-datasets && python -c \"import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)\"",
+        "evidence": "Published",
         "links": [
           "https://arxiv.org/abs/1804.03209"
         ],
+        "mode": "special",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 47,
+        "reference": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+        "shape": "12 TFDS labels including silence and unknown",
+        "split": "85,511 train / 10,102 validation / 4,890 test",
+        "stat": "This adapter differs from the original 35-word archive. Keep their scores separate.",
+        "status": "acquisition recipe",
+        "transfer": "2.37 GiB transfer, 8.17 GiB prepared"
       },
+      "id": "speech",
+      "metric": "Accuracy ↑",
+      "name": "Speech Commands",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Use the TensorFlow Datasets split and its label mapping.",
+      "research": {
+        "design": "Keep speaker partitions and the TFDS class mapping. Generate augmented variants only after splitting. For streaming deployment add false activations per hour and detection latency to isolated-clip accuracy.",
+        "overview": "Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands.",
+        "reading": "Warden · Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition",
+        "steward": "Pete Warden and contributors · TensorFlow Datasets edition",
+        "url": "https://arxiv.org/abs/1804.03209"
+      },
+      "result": null,
+      "size": "100,503 TFDS examples",
+      "source": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+      "task": "Keyword spotting"
     },
     {
-      "id": "mvtec",
-      "name": "MVTec AD",
-      "domain": "Manufacturing",
-      "task": "Anomaly localisation",
-      "size": "5,354 images",
       "difficulty": "Hard",
-      "metric": "Image AUROC ↑",
-      "protocol": "Fit on normal training images only. Report pixel AUROC separately.",
-      "source": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+      "domain": "Manufacturing",
       "download": {
-        "split": "3,629 train / 1,725 test",
-        "shape": "15 categories with defect masks",
-        "stat": "Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.",
         "access": "Provider page",
-        "reference": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
-        "evidence": "Published",
-        "command": "Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.",
-        "transfer": "Multi-GB, inspect publisher",
-        "mode": "manual",
-        "rank": 48,
         "baseline": "PatchCore",
+        "command": "Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.",
+        "evidence": "Published",
         "links": [
           "https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf",
           "https://github.com/amazon-science/patchcore-inspection"
         ],
+        "mode": "manual",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 48,
+        "reference": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+        "shape": "15 categories with defect masks",
+        "split": "3,629 train / 1,725 test",
+        "stat": "Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.",
+        "status": "acquisition recipe",
+        "transfer": "Multi-GB, inspect publisher"
       },
+      "id": "mvtec",
+      "metric": "Image AUROC ↑",
+      "name": "MVTec AD",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Fit on normal training images only. Report pixel AUROC separately.",
+      "research": {
+        "design": "Fit representations and any memory bank on normal training images. Keep test defect masks out of threshold selection. Evaluate categories separately and state the averaging rule. The provider restricts commercial use.",
+        "overview": "Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks.",
+        "reading": "Bergmann et al. · MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+        "steward": "MVTec Software GmbH · original MVTec AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+      },
+      "result": null,
+      "size": "5,354 images",
+      "source": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+      "task": "Anomaly localisation"
     },
     {
-      "id": "coco",
-      "name": "COCO 2017",
-      "domain": "Vision",
-      "task": "Detection",
-      "size": "118,287 train",
       "difficulty": "Extreme",
-      "metric": "COCO AP ↑",
-      "protocol": "Use COCOeval for bounding boxes and masks separately.",
-      "source": "https://cocodataset.org/#download",
+      "domain": "Vision",
       "download": {
-        "split": "118,287 train / 5,000 validation",
-        "shape": "80 object categories",
-        "stat": "Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.",
         "access": "Provider page",
-        "reference": "https://cocodataset.org/#download",
-        "evidence": "Published",
-        "command": "Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.",
-        "transfer": "~18 GB train + ~1 GB validation plus annotations",
-        "mode": "manual",
-        "rank": 49,
         "baseline": "Faster R-CNN",
+        "command": "Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.",
+        "evidence": "Published",
         "links": [
           "https://arxiv.org/abs/1405.0312",
           "https://github.com/cocodataset/cocoapi"
         ],
+        "mode": "manual",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 49,
+        "reference": "https://cocodataset.org/#download",
+        "shape": "80 object categories",
+        "split": "118,287 train / 5,000 validation",
+        "stat": "Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.",
+        "status": "acquisition recipe",
+        "transfer": "~18 GB train + ~1 GB validation plus annotations"
       },
+      "id": "coco",
+      "metric": "COCO AP ↑",
+      "name": "COCO 2017",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Use COCOeval for bounding boxes and masks separately.",
+      "research": {
+        "design": "Check image IDs and category mappings against the matching 2017 annotations. Use the COCO evaluator to average precision over IoU thresholds 0.50 to 0.95. Declare the split, image resolution and pretraining data. Image rights vary by source.",
+        "overview": "Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations.",
+        "reading": "Lin et al. · Microsoft COCO: Common Objects in Context",
+        "steward": "COCO Consortium · 2017 release",
+        "url": "https://arxiv.org/abs/1405.0312"
+      },
+      "result": null,
+      "size": "118,287 train",
+      "source": "https://cocodataset.org/#download",
+      "task": "Detection"
     },
     {
-      "id": "click",
-      "name": "Criteo Click Logs",
-      "domain": "Advertising",
-      "task": "Click prediction",
-      "size": "24 days",
       "difficulty": "Extreme",
-      "metric": "Log loss ↓",
-      "protocol": "Stream partitions in order. Fit categorical dictionaries on training only.",
-      "source": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
+      "domain": "Advertising",
       "download": {
-        "split": "Proposed days 1–22 train, 23 validation, 24 test",
-        "shape": "13 numerical and 26 categorical features",
-        "stat": "Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.",
         "access": "Hugging Face",
-        "reference": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
-        "evidence": "File manifest checked",
-        "command": "python -m pip install huggingface_hub && python -c \"from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))\"",
-        "transfer": "~315 GB repository storage, subset varies",
-        "mode": "hf",
-        "rank": 50,
         "baseline": "Hashed logistic regression, DLRM",
+        "command": "python -m pip install huggingface_hub && python -c \"from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))\"",
+        "evidence": "File manifest checked",
         "links": [
           "https://huggingface.co/datasets/criteo/CriteoClickLogs",
           "https://github.com/facebookresearch/dlrm"
         ],
+        "mode": "hf",
         "phase": "P5",
-        "status": "acquisition recipe"
+        "rank": 50,
+        "reference": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
+        "shape": "13 numerical and 26 categorical features",
+        "split": "Proposed days 1–22 train, 23 validation, 24 test",
+        "stat": "Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.",
+        "status": "acquisition recipe",
+        "transfer": "~315 GB repository storage, subset varies"
       },
+      "id": "click",
+      "metric": "Log loss ↓",
+      "name": "Criteo Click Logs",
+      "native": null,
       "phase": "P5",
-      "result": null
+      "protocol": "Stream partitions in order. Fit categorical dictionaries on training only.",
+      "research": {
+        "design": "Use the shard for parser and memory checks. For the full protocol stream days in order and freeze the training vocabulary before validation. Report hashing width, missing-value rules and probability clipping alongside log loss.",
+        "overview": "Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard.",
+        "reading": "DLRM · reference recommendation and click prediction implementation",
+        "steward": "Criteo AI Lab · Terabyte Click Logs",
+        "url": "https://github.com/facebookresearch/dlrm"
+      },
+      "result": null,
+      "size": "24 days",
+      "source": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
+      "task": "Click prediction"
     }
   ],
   "synthetic": [
     {
-      "id": "S01",
       "family": "Row scaling",
-      "levels": "1000,10000,100000,1000000,10000000,100000000",
       "generator": "Generate 32 float32 normal columns in seeded blocks with fixed logistic weights.",
+      "id": "S01",
+      "levels": "1000,10000,100000,1000000,10000000,100000000",
       "validation": "Match class balance and report rows/s, peak RSS and allocation failures."
     },
     {
-      "id": "S02",
       "family": "Feature scaling",
-      "levels": "10,100,1000,10000,100000",
       "generator": "Keep 10000 rows and 5 informative features, append independent noise.",
+      "id": "S02",
+      "levels": "10,100,1000,10000,100000",
       "validation": "Check feature count, fit time and AP degradation."
     },
     {
-      "id": "S03",
       "family": "Sparse matrices",
-      "levels": "90,99,99.9,99.99,99.999 percent zeros",
       "generator": "Generate CSR with unique sampled columns per row at 10000 by 10000.",
+      "id": "S03",
+      "levels": "90,99,99.9,99.99,99.999 percent zeros",
       "validation": "Compare sparse dot with dense on a small slice. Log nonzero count and memory."
     },
     {
-      "id": "S04",
       "family": "Imbalance",
-      "levels": "1:10,1:100,1:1000,1:10000,1:100000",
       "generator": "Generate class-conditional normals with exact quotas. Scale rows for at least 100 positives.",
+      "id": "S04",
+      "levels": "1:10,1:100,1:1000,1:10000,1:100000",
       "validation": "Stratify before weighting. Record prevalence, AP and recall at fixed precision."
     },
     {
-      "id": "S05",
       "family": "Missingness",
-      "levels": "0,10,30,50,70,90 percent",
       "generator": "Mask cells after retaining a clean test copy. Start with missing completely at random.",
+      "id": "S05",
+      "levels": "0,10,30,50,70,90 percent",
       "validation": "Train-only imputation. Record masked-cell RMSE and downstream loss."
     },
     {
-      "id": "S06",
       "family": "Multiclass",
-      "levels": "2,10,100,1000,10000",
       "generator": "Sample equal classes around seeded 32D centroids. At least 20 samples per class.",
+      "id": "S06",
+      "levels": "2,10,100,1000,10000",
       "validation": "Check probabilities sum to one, macro-F1 and batch memory."
     },
     {
-      "id": "S07",
       "family": "Collinearity",
-      "levels": "0,0.9,0.99,0.9999,1",
       "generator": "Mix independent Gaussian columns with a common factor. Add an exact duplicate at 1.",
+      "id": "S07",
+      "levels": "0,0.9,0.99,0.9999,1",
       "validation": "Record condition number, rank and relative prediction error versus SVD."
     },
     {
-      "id": "S08",
       "family": "Precision",
-      "levels": "float32,float64,scale 1e-8 to 1e8",
       "generator": "Rescale a fixed linear regression matrix by powers of ten and adjust known weights.",
+      "id": "S08",
+      "levels": "float32,float64,scale 1e-8 to 1e8",
       "validation": "Compare residuals with float64 reference. Count NaN and Inf."
     },
     {
-      "id": "S09",
       "family": "Label noise",
-      "levels": "0,5,10,20,30,50 percent",
       "generator": "Flip exact quotas of binary train labels. Test labels stay clean.",
+      "id": "S09",
+      "levels": "0,5,10,20,30,50 percent",
       "validation": "Report accuracy loss against clean fit and actual flips."
     },
     {
-      "id": "S10",
       "family": "Cardinality",
-      "levels": "10,100,1000,10000,100000,1000000",
       "generator": "Generate categorical codes with uniform and Zipf frequencies. Reserve unseen categories.",
+      "id": "S10",
+      "levels": "10,100,1000,10000,100000,1000000",
       "validation": "Track vocabulary size, unknown handling and encoded bytes."
     },
     {
-      "id": "S11",
       "family": "Cluster geometry",
-      "levels": "blobs,moons,rings,spirals",
       "generator": "Use make_blobs, make_moons, make_circles and two noisy polar spirals.",
+      "id": "S11",
+      "levels": "blobs,moons,rings,spirals",
       "validation": "Score ARI, NMI and runtime. Keep labels hidden while fitting."
     },
     {
-      "id": "S12",
       "family": "Drift",
-      "levels": "sudden,gradual,recurring",
       "generator": "Rotate a binary hyperplane at 50 percent, over 20 percent, or in alternating periods.",
+      "id": "S12",
+      "levels": "sudden,gradual,recurring",
       "validation": "Predict then learn. Report rolling error and recovery delay."
     },
     {
-      "id": "S13",
       "family": "Vector search",
-      "levels": "64,128,256,512,768,1024,4096",
       "generator": "Generate unit vectors and disjoint queries. Compute blocked exact cosine neighbours.",
+      "id": "S13",
+      "levels": "64,128,256,512,768,1024,4096",
       "validation": "Report recall at 10, p95 latency, index bytes and build seconds."
     },
     {
-      "id": "S14",
       "family": "Thread scaling",
-      "levels": "1,2,4,8,physical maximum",
       "generator": "Reuse fixed S01 inputs. Vary one thread pool at a time, cap at machine capacity.",
+      "id": "S14",
+      "levels": "1,2,4,8,physical maximum",
       "validation": "Record actual workers, speed-up, efficiency and output parity."
     },
     {
-      "id": "S15",
       "family": "Memory pressure",
-      "levels": "in-memory,chunked,memory-mapped",
       "generator": "Reuse identical rows and order with varying batch sizes under a preflight memory budget.",
+      "id": "S15",
+      "levels": "in-memory,chunked,memory-mapped",
       "validation": "Check sample counts, numerical equivalence and peak RSS. Skip unsafe allocations."
     }
-  ]
+  ],
+  "version": "0.3.0"
 }

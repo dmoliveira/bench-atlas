@@ -1,0 +1,74 @@
+{
+  "id": "cover",
+  "name": "Forest CoverType",
+  "domain": "Environment",
+  "task": "Multiclass",
+  "size": "581,012",
+  "difficulty": "Medium",
+  "metric": "Accuracy ↑",
+  "protocol": "Stratified split across seven cover types. Measure tree throughput.",
+  "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "phase": "P1",
+  "download": {
+    "rank": 5,
+    "phase": "P1",
+    "split": "464,809 train / 116,203 test",
+    "shape": "54 predictors, 7 classes",
+    "stat": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
+    "transfer": "11.251 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py cover --export",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "links": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_covtype.html"
+    ],
+    "baseline": "Random forest, LightGBM",
+    "status": "measured baseline",
+    "bytes": 11251206,
+    "missing": 0,
+    "duplicates": 0,
+    "dist": {
+      "1": 211840,
+      "2": 283301,
+      "3": 35754,
+      "4": 2747,
+      "5": 9493,
+      "6": 17367,
+      "7": 20510
+    }
+  },
+  "result": {
+    "id": "cover",
+    "train": 464809,
+    "test": 116203,
+    "features": 54,
+    "missing": 0,
+    "model": "Extra Trees",
+    "metric": "Accuracy",
+    "score": 0.75941240759705,
+    "seconds": 16.297,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-31",
+    "terms": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "files": {
+      "cover.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip",
+        "bytes": 11251206,
+        "sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d"
+      }
+    }
+  },
+  "research": {
+    "steward": "Jock Blackard, Denis Dean and Charles Anderson · Colorado State University",
+    "overview": "Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators.",
+    "design": "Preserve the labels 1–7 and verify one selected soil and wilderness area per cell. Nearby cells can be similar. For a transfer experiment leave out an area and report class support alongside per-class recall.",
+    "reading": "Covertype · scikit-learn dataset loader",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_covtype.html"
+  }
+}

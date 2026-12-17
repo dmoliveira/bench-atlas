@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "mol",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 2062527,
+  "protocol": "Use the scaffold split. Compare fingerprint and graph models separately.",
+  "repeated_rows": null,
+  "size": "41,127 molecules",
+  "source": "https://ogb.stanford.edu/docs/graphprop/",
+  "split": "32,901 train / 4,113 valid / 4,113 test",
+  "statistics": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
+  "structure": "41,127 molecular graphs"
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>M5 Forecasting dataset: Forecasting benchmark, splits and WRMSSE | Bench Atlas</title>
+  <meta name="description" content="Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals. 1,913 days + 28 validation + 28 evaluation. Use the official hierarchy, weights and 28-day horizon.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;m5&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="M5 Forecasting dataset: Forecasting benchmark, splits and WRMSSE | Bench Atlas">
+  <meta property="og:description" content="Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals. 1,913 days + 28 validation + 28 evaluation. Use the official hierarchy, weights and 28-day horizon.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;m5&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/Mcompetitions/M5-methods","creator":{"@type":"Organization","name":"M Competitions and Walmart"},"description":"Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals. Use the official hierarchy, weights and 28-day horizon.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/Mcompetitions/M5-methods","keywords":["Retail","Forecasting","M5 Forecasting","machine learning benchmark"],"name":"M5 Forecasting","url":"https://dmoliveira.github.io/bench-atlas/datasets/m5/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Retail / Forecasting · P3</div>
+    <h1>M5 Forecasting</h1>
+    <div class="pills"><span>30,490 series</span><span>WRMSSE ↓</span><span>Extreme</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Forecast unit demand for product-store combinations across three US states. The same forecasts contribute to store, category, state and overall totals.</p>
+<p><strong>Steward &amp; edition:</strong> M Competitions and Walmart · <a href="https://github.com/Mcompetitions/M5-methods">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Retail · Forecasting</td></tr>
+<tr><td>Scale</td><td>30,490 series</td></tr>
+<tr><td>Structure</td><td>3,049 products × 10 stores</td></tr>
+<tr><td>Split</td><td>1,913 days + 28 validation + 28 evaluation</td></tr>
+<tr><td>Primary metric</td><td>WRMSSE ↓ · lower is better</td></tr>
+<tr><td>Source evidence</td><td>Reported • sign-in required</td></tr>
+</tbody></table>
+<p>30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use the official hierarchy, weights and 28-day horizon.</p>
+<p>Use 28-day rolling origins and recompute scale denominators and dollar-sales weights using the appropriate history at each origin. Reconcile bottom forecasts to the official hierarchy before computing WRMSSE.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Seasonal naive, pooled LightGBM. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://github.com/Mcompetitions/M5-methods">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
+<pre><code class="language-sh">kaggle competitions files m5-forecasting-accuracy --page-size 100
+kaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/Mcompetitions/M5-methods">M5 organisers · winning methods, forecasts, scoring and benchmarks</a></li>
+<li><a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">Related resource · www.kaggle.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · m5</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;Mcompetitions&#x2f;M5-methods">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;Mcompetitions&#x2f;M5-methods">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/m5">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

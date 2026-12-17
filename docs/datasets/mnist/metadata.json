@@ -1,0 +1,39 @@
+{
+  "id": "mnist",
+  "name": "MNIST",
+  "domain": "Vision",
+  "task": "Dimensionality reduction",
+  "size": "70,000",
+  "difficulty": "Medium",
+  "metric": "ARI ↑",
+  "protocol": "Fit PCA and clustering on training only. Use labels solely for scoring.",
+  "source": "https://www.openml.org/d/554",
+  "phase": "P4",
+  "download": {
+    "rank": 39,
+    "phase": "P4",
+    "split": "First 60,000 train / last 10,000 test",
+    "shape": "784 pixels, ten digits",
+    "stat": "Compare cluster assignments with and without PCA. Record reconstruction error and runtime.",
+    "transfer": "Cache dependent",
+    "access": "scikit-learn",
+    "command": "python -c \"from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)\"",
+    "evidence": "Published",
+    "reference": "https://www.openml.org/d/554",
+    "links": [
+      "https://huggingface.co/datasets/ylecun/mnist"
+    ],
+    "baseline": "PCA + K-means",
+    "status": "acquisition recipe",
+    "mode": "sklearn"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition",
+    "overview": "Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy.",
+    "design": "Fit centring, PCA and K-means on training images. Predict cluster membership on held-out images. Choose the component count without looking at test labels and compare against clustering raw pixels at the same restart budget.",
+    "reading": "MNIST · OpenML data record 554",
+    "url": "https://www.openml.org/d/554"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "ieee",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Join identity data by transaction and reserve future events.",
+  "repeated_rows": null,
+  "size": "591k train",
+  "source": "https://www.kaggle.com/competitions/ieee-fraud-detection",
+  "split": "590,540 train / 506,691 blind",
+  "statistics": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
+  "structure": "394 train transaction columns"
+}

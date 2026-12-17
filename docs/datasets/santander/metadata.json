@@ -1,0 +1,38 @@
+{
+  "id": "santander",
+  "name": "Santander Transactions",
+  "domain": "Banking",
+  "task": "Classification",
+  "size": "200k train",
+  "difficulty": "Hard",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Stratify folds and fit distribution features within each fold.",
+  "source": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+  "phase": "P2",
+  "download": {
+    "rank": 16,
+    "phase": "P2",
+    "split": "200,000 labelled / 200,000 blind",
+    "shape": "200 numerical predictors",
+    "stat": "202 training columns including ID_code and target. Exclude ID_code from features.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files santander-customer-transaction-prediction --page-size 100\nkaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+    "links": [
+      "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard"
+    ],
+    "baseline": "Logistic regression, LightGBM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Santander · Kaggle",
+    "overview": "Predict whether an anonymised customer will make a transaction. The competition supplies numerical variables without their business meanings, making it a test of distribution modelling and validation design.",
+    "design": "Remove the identifier. Create count or density features inside each training fold, then apply the learned statistics to validation rows. Using the full test feature distribution changes the setting to a transductive competition experiment.",
+    "reading": "Santander Customer Transaction Prediction · leaderboard",
+    "url": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "adult",
+  "name": "Adult Census Income",
+  "domain": "Demographics",
+  "task": "Classification",
+  "size": "48,842",
+  "difficulty": "Medium",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Report calibration and subgroup error rates with counts. Avoid individual decisions.",
+  "source": "https://archive.ics.uci.edu/dataset/2/adult",
+  "phase": "P4",
+  "download": {
+    "rank": 35,
+    "phase": "P4",
+    "split": "32,561 train / 16,281 test",
+    "shape": "14 inputs, two income bands",
+    "stat": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
+    "transfer": "0.620 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/2/adult",
+    "links": [
+      "https://github.com/fairlearn/fairlearn"
+    ],
+    "baseline": "Logistic regression, CatBoost",
+    "status": "acquisition recipe",
+    "bytes": 620237,
+    "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-2",
+    "terms": "https://archive.ics.uci.edu/dataset/2/adult",
+    "files": {
+      "adult.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+        "bytes": 620237,
+        "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb"
+      }
+    }
+  },
+  "research": {
+    "steward": "Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI",
+    "overview": "Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values.",
+    "design": "Preserve the original files and document the role of fnlwgt. Report unweighted and weighted estimates separately if both are used. Include subgroup support, uncertainty, calibration and error rates. This study does not validate individual decisions.",
+    "reading": "Fairlearn · assessment and mitigation examples",
+    "url": "https://github.com/fairlearn/fairlearn"
+  }
+}

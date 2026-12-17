@@ -1,0 +1,40 @@
+{
+  "id": "cam",
+  "name": "Camelyon17",
+  "domain": "Health",
+  "task": "Vision",
+  "size": "455k+ patches",
+  "difficulty": "Extreme",
+  "metric": "OOD accuracy ↑",
+  "protocol": "Evaluate on held-out hospitals. Declare pretraining.",
+  "source": "https://wilds.stanford.edu/leaderboard/",
+  "phase": "P3",
+  "download": {
+    "rank": 30,
+    "phase": "P3",
+    "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
+    "shape": "455,954 patches of 96 × 96 pixels",
+    "stat": "Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.",
+    "transfer": "≈10.66 GB",
+    "access": "WILDS v1.0 data",
+    "command": "python -m pip install wilds\npython -c \"from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))\"",
+    "evidence": "Published",
+    "reference": "https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py",
+    "links": [
+      "https://arxiv.org/abs/2012.07421",
+      "https://github.com/p-lambda/wilds",
+      "https://huggingface.co/datasets/pangwei/wilds-camelyon17"
+    ],
+    "baseline": "DenseNet121",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "WILDS team · CAMELYON17 challenge data",
+    "overview": "Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift.",
+    "design": "Keep hospital and slide groupings intact. Tune on the designated validation domains. WILDS reports 82.0% test accuracy for an augmented DenseNet121 and 96.5% for a pretrained CLIP ViT-L; training resources differ.",
+    "reading": "WILDS · official out-of-distribution leaderboard",
+    "url": "https://wilds.stanford.edu/leaderboard/"
+  }
+}

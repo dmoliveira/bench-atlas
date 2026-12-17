@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digits dataset: Clustering benchmark, splits and ARI | Bench Atlas</title>
+  <meta name="description" content="Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;digits&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Digits dataset: Clustering benchmark, splits and ARI | Bench Atlas">
+  <meta property="og:description" content="Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;digits&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html","creator":{"@type":"Organization","name":"Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset"},"description":"Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Use labels only for scoring. Repeat clustering across seeds.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html","keywords":["Vision","Clustering","Digits","machine learning benchmark"],"name":"Digits","url":"https://dmoliveira.github.io/bench-atlas/datasets/digits/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Vision / Clustering · P3</div>
+    <h1>Digits</h1>
+    <div class="pills"><span>1,797</span><span>ARI ↑</span><span>Easy</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.</p>
+<p><strong>Steward &amp; edition:</strong> Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset · <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Vision · Clustering</td></tr>
+<tr><td>Scale</td><td>1,797</td></tr>
+<tr><td>Structure</td><td>1,797 images × 64 features</td></tr>
+<tr><td>Split</td><td>Full set for clustering</td></tr>
+<tr><td>Primary metric</td><td>ARI ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>8 × 8 greyscale, ten classes. Use labels only for scoring.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use labels only for scoring. Repeat clustering across seeds.</p>
+<p>Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> K-means++. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>scikit-learn built in</strong> · Bundled. Review the <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -c "from sklearn.datasets import load_digits; print(load_digits().data.shape)"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">scikit-learn · benchmarking K-means on handwritten digits</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Statistics and edition reference · scikit-learn.org</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · digits</span>
+      <a class="primary" href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;cluster&#x2f;plot_kmeans_digits.html">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;cluster&#x2f;plot_kmeans_digits.html">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/digits">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

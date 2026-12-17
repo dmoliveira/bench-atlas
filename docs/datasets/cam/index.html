@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camelyon17 dataset: Vision benchmark, splits and OOD accuracy | Bench Atlas</title>
+  <meta name="description" content="Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. 302,436 train &#x2f; 33,560 ID validation &#x2f; 34,904 OOD validation &#x2f; 85,054 test. Evaluate on held-out hospitals. Declare pretraining.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cam&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Camelyon17 dataset: Vision benchmark, splits and OOD accuracy | Bench Atlas">
+  <meta property="og:description" content="Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. 302,436 train &#x2f; 33,560 ID validation &#x2f; 34,904 OOD validation &#x2f; 85,054 test. Evaluate on held-out hospitals. Declare pretraining.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cam&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://wilds.stanford.edu/leaderboard/","creator":{"@type":"Organization","name":"WILDS team · CAMELYON17 challenge data"},"description":"Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. Evaluate on held-out hospitals. Declare pretraining.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://wilds.stanford.edu/leaderboard/","keywords":["Health","Vision","Camelyon17","machine learning benchmark"],"name":"Camelyon17","url":"https://dmoliveira.github.io/bench-atlas/datasets/cam/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Health / Vision · P3</div>
+    <h1>Camelyon17</h1>
+    <div class="pills"><span>455k+ patches</span><span>OOD accuracy ↑</span><span>Extreme</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift.</p>
+<p><strong>Steward &amp; edition:</strong> WILDS team · CAMELYON17 challenge data · <a href="https://wilds.stanford.edu/leaderboard/">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Health · Vision</td></tr>
+<tr><td>Scale</td><td>455k+ patches</td></tr>
+<tr><td>Structure</td><td>455,954 patches of 96 × 96 pixels</td></tr>
+<tr><td>Split</td><td>302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test</td></tr>
+<tr><td>Primary metric</td><td>OOD accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Evaluate on held-out hospitals. Declare pretraining.</p>
+<p>Keep hospital and slide groupings intact. Tune on the designated validation domains. WILDS reports 82.0% test accuracy for an augmented DenseNet121 and 96.5% for a pretrained CLIP ViT-L; training resources differ.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> DenseNet121. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>WILDS v1.0 data</strong> · ≈10.66 GB. Review the <a href="https://wilds.stanford.edu/leaderboard/">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -m pip install wilds
+python -c "from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://wilds.stanford.edu/leaderboard/">WILDS · official out-of-distribution leaderboard</a></li>
+<li><a href="https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py">Statistics and edition reference · github.com</a></li>
+<li><a href="https://arxiv.org/abs/2012.07421">Related resource · arxiv.org</a></li>
+<li><a href="https://github.com/p-lambda/wilds">Related resource · github.com</a></li>
+<li><a href="https://huggingface.co/datasets/pangwei/wilds-camelyon17">Related resource · huggingface.co</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · cam</span>
+      <a class="primary" href="https:&#x2f;&#x2f;wilds.stanford.edu&#x2f;leaderboard&#x2f;">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;wilds.stanford.edu&#x2f;leaderboard&#x2f;">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cam">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

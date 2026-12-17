@@ -1,0 +1,52 @@
+{
+  "id": "energy",
+  "name": "Energy Efficiency",
+  "domain": "Property",
+  "task": "Multi-output",
+  "size": "768",
+  "difficulty": "Easy",
+  "metric": "Per-target RMSE ↓",
+  "protocol": "Group by building geometry. Preserve both outputs.",
+  "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+  "phase": "P4",
+  "download": {
+    "rank": 32,
+    "phase": "P4",
+    "split": "Proposed 5 grouped folds",
+    "shape": "8 features and 2 responses",
+    "stat": "Heating and cooling loads. Remove empty spreadsheet padding only.",
+    "transfer": "0.076 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+    "links": [
+      "https://doi.org/10.1016/j.enbuild.2012.03.003"
+    ],
+    "baseline": "Multi-output ridge, forest",
+    "status": "acquisition recipe",
+    "bytes": 76321,
+    "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-242",
+    "terms": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+    "files": {
+      "energy.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip",
+        "bytes": 76321,
+        "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351"
+      }
+    }
+  },
+  "research": {
+    "steward": "Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository",
+    "overview": "Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution.",
+    "design": "Construct geometry groups from compactness, surface, wall and roof areas and height. Hold whole shapes out. Fit preprocessing on training groups and report two RMSE values, one per load.",
+    "reading": "Tsanas and Xifara · Accurate quantitative estimation of energy performance of residential buildings",
+    "url": "https://doi.org/10.1016/j.enbuild.2012.03.003"
+  }
+}

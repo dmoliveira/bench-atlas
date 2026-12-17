@@ -1,0 +1,46 @@
+{
+  "distribution": {
+    "0": 357,
+    "1": 212
+  },
+  "evidence": "Measured",
+  "id": "cancer",
+  "linux_reference": {
+    "features": 30,
+    "id": "cancer",
+    "machine": "x86_64",
+    "metric": "ROC-AUC",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.9970238095238095,
+    "seconds": 0.061,
+    "sklearn": "1.8.0",
+    "test": 114,
+    "train": 455
+  },
+  "macos_reproduction": {
+    "features": 30,
+    "id": "cancer",
+    "machine": "arm64",
+    "metric": "ROC-AUC",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.9970238095238095,
+    "seconds": 0.048,
+    "sklearn": "1.8.0",
+    "test": 114,
+    "train": 455
+  },
+  "metric": "ROC-AUC ↑",
+  "missing_cells": 0,
+  "native_archive_bytes": 51284,
+  "protocol": "Stratified split. Malignant is positive. Check probability estimates.",
+  "repeated_rows": 0,
+  "size": "569",
+  "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+  "split": "455 train / 114 test",
+  "statistics": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
+  "structure": "30 numeric features"
+}

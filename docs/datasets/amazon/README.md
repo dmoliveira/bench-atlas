@@ -1,0 +1,45 @@
+# Amazon Reviews 2023
+
+[Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/amazon/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)
+
+Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus.
+
+**Steward & edition:** McAuley Lab · University of California San Diego · [Original source](https://amazon-reviews-2023.github.io/)
+
+## 📊 Dataset profile
+
+| Property | Details |
+|---|---|
+| Domain | Commerce · Recommendation |
+| Scale | 571M+ reviews |
+| Structure | 571.54M reviews across 33 categories |
+| Split | Choose temporal splits by category |
+| Primary metric | NDCG@10 ↑ · higher is better |
+| Source evidence | Header checked |
+
+Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.
+
+## 🔬 How to evaluate
+
+Start with one category and freeze time cut-offs and candidate sets.
+
+Specify whether items are individual ASINs or parent products. Freeze the candidate universe at each cutoff. Report cold-start users, repeat purchases and negative sampling rules with ranking results.
+
+No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.
+
+**Suggested comparison:** Popularity, item similarity. Select hyperparameters without using the final evaluation labels.
+
+## 📦 Access and preparation
+
+**Direct download** · 94.44 MB subset. Review the [provider's access conditions](https://amazon-reviews-2023.github.io/) before following this recipe.
+
+```sh
+mkdir -p data/amazon
+curl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'
+```
+
+## 📚 Sources and related work
+
+- [Hou et al. · Bridging Language and Items for Retrieval and Recommendation](https://arxiv.org/abs/2403.03952)
+- [Related resource · huggingface.co](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)
+- [SDK, access notes and troubleshooting](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md)

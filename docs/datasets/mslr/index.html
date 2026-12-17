@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MSLR-WEB10K dataset: Ranking benchmark, splits and NDCG@10 | Bench Atlas</title>
+  <meta name="description" content="Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family. Five folds with train &#x2f; validation &#x2f; test. Use provided folds and keep each query intact.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;mslr&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="MSLR-WEB10K dataset: Ranking benchmark, splits and NDCG@10 | Bench Atlas">
+  <meta property="og:description" content="Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family. Five folds with train &#x2f; validation &#x2f; test. Use provided folds and keep each query intact.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;mslr&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank","creator":{"@type":"Organization","name":"Microsoft Research"},"description":"Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family. Use provided folds and keep each query intact.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.microsoft.com/en-us/research/project/mslr/","keywords":["Search","Ranking","MSLR-WEB10K","machine learning benchmark"],"name":"MSLR-WEB10K","url":"https://dmoliveira.github.io/bench-atlas/datasets/mslr/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Search / Ranking · P2</div>
+    <h1>MSLR-WEB10K</h1>
+    <div class="pills"><span>10k queries</span><span>NDCG@10 ↑</span><span>Hard</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family.</p>
+<p><strong>Steward &amp; edition:</strong> Microsoft Research · <a href="https://www.microsoft.com/en-us/research/project/mslr/">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Search · Ranking</td></tr>
+<tr><td>Scale</td><td>10k queries</td></tr>
+<tr><td>Structure</td><td>136 features per query–URL pair</td></tr>
+<tr><td>Split</td><td>Five folds with train / validation / test</td></tr>
+<tr><td>Primary metric</td><td>NDCG@10 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use provided folds and keep each query intact.</p>
+<p>Parse the qid field separately from the 136 features. Score each query at depth ten, document treatment of queries with zero ideal gain and average across queries. Repeat on the supplied folds.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> LambdaMART. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Microsoft • manual</strong> · ≈1.2 GB. Review the <a href="https://www.microsoft.com/en-us/research/project/mslr/">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-text">Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank">LightGBM · LambdaRank example</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · mslr</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.microsoft.com&#x2f;en-us&#x2f;research&#x2f;project&#x2f;mslr&#x2f;">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.microsoft.com&#x2f;en-us&#x2f;research&#x2f;project&#x2f;mslr&#x2f;">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/mslr">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

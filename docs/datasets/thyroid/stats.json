@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "thyroid",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "AP ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 66547,
+  "protocol": "Keep labels hidden during unsupervised fitting.",
+  "repeated_rows": null,
+  "size": "7,200",
+  "source": "https://github.com/Minqi824/ADBench",
+  "split": "No fixed split in NPZ",
+  "statistics": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
+  "structure": "7,200 examples × 6 features"
+}

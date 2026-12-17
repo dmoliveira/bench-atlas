@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MNIST dataset: Dimensionality reduction benchmark, splits and ARI | Bench Atlas</title>
+  <meta name="description" content="Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. First 60,000 train &#x2f; last 10,000 test. Fit PCA and clustering on training only. Use labels solely for scoring.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;mnist&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="MNIST dataset: Dimensionality reduction benchmark, splits and ARI | Bench Atlas">
+  <meta property="og:description" content="Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. First 60,000 train &#x2f; last 10,000 test. Fit PCA and clustering on training only. Use labels solely for scoring.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;mnist&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.openml.org/d/554","creator":{"@type":"Organization","name":"Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition"},"description":"Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. Fit PCA and clustering on training only. Use labels solely for scoring.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/554","keywords":["Vision","Dimensionality reduction","MNIST","machine learning benchmark"],"name":"MNIST","url":"https://dmoliveira.github.io/bench-atlas/datasets/mnist/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Vision / Dimensionality reduction · P4</div>
+    <h1>MNIST</h1>
+    <div class="pills"><span>70,000</span><span>ARI ↑</span><span>Medium</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy.</p>
+<p><strong>Steward &amp; edition:</strong> Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition · <a href="https://www.openml.org/d/554">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Vision · Dimensionality reduction</td></tr>
+<tr><td>Scale</td><td>70,000</td></tr>
+<tr><td>Structure</td><td>784 pixels, ten digits</td></tr>
+<tr><td>Split</td><td>First 60,000 train / last 10,000 test</td></tr>
+<tr><td>Primary metric</td><td>ARI ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>Compare cluster assignments with and without PCA. Record reconstruction error and runtime.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Fit PCA and clustering on training only. Use labels solely for scoring.</p>
+<p>Fit centring, PCA and K-means on training images. Predict cluster membership on held-out images. Choose the component count without looking at test labels and compare against clustering raw pixels at the same restart budget.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> PCA + K-means. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>scikit-learn</strong> · Cache dependent. Review the <a href="https://www.openml.org/d/554">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://www.openml.org/d/554">MNIST · OpenML data record 554</a></li>
+<li><a href="https://huggingface.co/datasets/ylecun/mnist">Related resource · huggingface.co</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · mnist</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.openml.org&#x2f;d&#x2f;554">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.openml.org&#x2f;d&#x2f;554">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/mnist">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

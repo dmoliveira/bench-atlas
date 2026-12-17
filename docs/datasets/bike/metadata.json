@@ -1,0 +1,70 @@
+{
+  "id": "bike",
+  "name": "Bike Sharing",
+  "domain": "Transport",
+  "task": "Forecasting",
+  "size": "17,379 hours",
+  "difficulty": "Medium",
+  "metric": "MAE ↓",
+  "protocol": "Time order. Calendar features only. Exclude realised weather and component counts.",
+  "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+  "phase": "P1",
+  "download": {
+    "rank": 9,
+    "phase": "P1",
+    "split": "13,903 train / 3,476 test",
+    "shape": "7 calendar features",
+    "stat": "Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.",
+    "transfer": "0.280 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py bike --export",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "links": [
+      "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
+    ],
+    "baseline": "Seasonal naive, histogram boosting",
+    "status": "measured baseline",
+    "bytes": 279992,
+    "missing": 0,
+    "duplicates": 541,
+    "dist": {
+      "max": 977.0,
+      "mean": 189.46308763450142,
+      "min": 1.0
+    }
+  },
+  "result": {
+    "id": "bike",
+    "train": 13903,
+    "test": 3476,
+    "features": 7,
+    "missing": 0,
+    "model": "Extra Trees",
+    "metric": "MAE",
+    "score": 71.67563231047232,
+    "seconds": 0.418,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "hour-2011-2012",
+    "terms": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "files": {
+      "bike.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+        "bytes": 279992,
+        "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401"
+      }
+    }
+  },
+  "research": {
+    "steward": "Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository",
+    "overview": "Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload.",
+    "design": "Reserve the latest observations by instant. The target equals casual plus registered, so those counts reveal the answer. Realised weather would also change the prediction scenario. For rolling validation, use past-only folds and account for missing hours before adding lags.",
+    "reading": "scikit-learn · lagged features for time series forecasting",
+    "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
+  }
+}

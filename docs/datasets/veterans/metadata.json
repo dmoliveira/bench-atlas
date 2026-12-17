@@ -1,0 +1,39 @@
+{
+  "id": "veterans",
+  "name": "Veterans Lung Cancer",
+  "domain": "Health",
+  "task": "Survival",
+  "size": "137",
+  "difficulty": "Medium",
+  "metric": "C-index ↑",
+  "protocol": "Preserve censoring. Fit encoders inside folds.",
+  "source": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+  "phase": "P4",
+  "download": {
+    "rank": 38,
+    "phase": "P4",
+    "split": "Proposed 5 folds stratified by event",
+    "shape": "6 features, event flag and time",
+    "stat": "128 observed events, 9 censored. Small-sample software test only.",
+    "transfer": "Bundled with scikit-survival",
+    "access": "Optional Python package",
+    "command": "python -m pip install scikit-survival && python -c \"from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)\"",
+    "evidence": "Published",
+    "reference": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+    "links": [
+      "https://github.com/sebp/scikit-survival"
+    ],
+    "baseline": "Cox proportional hazards",
+    "status": "acquisition recipe",
+    "mode": "special"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Veterans Administration lung cancer trial · scikit-survival distribution",
+    "overview": "Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed.",
+    "design": "Preserve right censoring. Treat shorter event times as higher risk when computing concordance. Report the estimator, comparable-pair count and fold variability. The sample is too small to support individual treatment guidance.",
+    "reading": "scikit-survival · Veterans’ Administration Lung Cancer Trial loader",
+    "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html"
+  }
+}

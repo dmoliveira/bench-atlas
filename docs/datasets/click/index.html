@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Criteo Click Logs dataset: Click prediction benchmark, splits and Log loss | Bench Atlas</title>
+  <meta name="description" content="Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Proposed days 1–22 train, 23 validation, 24 test. Stream partitions in order. Fit categorical dictionaries on training only.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;click&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Criteo Click Logs dataset: Click prediction benchmark, splits and Log loss | Bench Atlas">
+  <meta property="og:description" content="Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Proposed days 1–22 train, 23 validation, 24 test. Stream partitions in order. Fit categorical dictionaries on training only.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;click&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/facebookresearch/dlrm","creator":{"@type":"Organization","name":"Criteo AI Lab · Terabyte Click Logs"},"description":"Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Stream partitions in order. Fit categorical dictionaries on training only.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/","keywords":["Advertising","Click prediction","Criteo Click Logs","machine learning benchmark"],"name":"Criteo Click Logs","url":"https://dmoliveira.github.io/bench-atlas/datasets/click/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Advertising / Click prediction · P5</div>
+    <h1>Criteo Click Logs</h1>
+    <div class="pills"><span>24 days</span><span>Log loss ↓</span><span>Extreme</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard.</p>
+<p><strong>Steward &amp; edition:</strong> Criteo AI Lab · Terabyte Click Logs · <a href="https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Advertising · Click prediction</td></tr>
+<tr><td>Scale</td><td>24 days</td></tr>
+<tr><td>Structure</td><td>13 numerical and 26 categorical features</td></tr>
+<tr><td>Split</td><td>Proposed days 1–22 train, 23 validation, 24 test</td></tr>
+<tr><td>Primary metric</td><td>Log loss ↓ · lower is better</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
+</tbody></table>
+<p>Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Stream partitions in order. Fit categorical dictionaries on training only.</p>
+<p>Use the shard for parser and memory checks. For the full protocol stream days in order and freeze the training vocabulary before validation. Report hashing width, missing-value rules and probability clipping alongside log loss.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Hashed logistic regression, DLRM. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Hugging Face</strong> · ~315 GB repository storage, subset varies. Review the <a href="https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -m pip install huggingface_hub &amp;&amp; python -c "from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/facebookresearch/dlrm">DLRM · reference recommendation and click prediction implementation</a></li>
+<li><a href="https://huggingface.co/datasets/criteo/CriteoClickLogs">Related resource · huggingface.co</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · click</span>
+      <a class="primary" href="https:&#x2f;&#x2f;ailab.criteo.com&#x2f;download-criteo-1tb-click-logs-dataset&#x2f;">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;ailab.criteo.com&#x2f;download-criteo-1tb-click-logs-dataset&#x2f;">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/click">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

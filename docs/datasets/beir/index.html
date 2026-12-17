@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BEIR &#x2f; SciFact dataset: Retrieval benchmark, splits and NDCG@10 | Bench Atlas</title>
+  <meta name="description" content="Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself. 809 train &#x2f; 300 test queries. Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;beir&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="BEIR &#x2f; SciFact dataset: Retrieval benchmark, splits and NDCG@10 | Bench Atlas">
+  <meta property="og:description" content="Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself. 809 train &#x2f; 300 test queries. Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;beir&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2104.08663","creator":{"@type":"Organization","name":"Allen Institute for AI · SciFact as packaged by BEIR"},"description":"Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself. Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.","distribution":[{"@type":"DataDownload","contentSize":"2816079 bytes","contentUrl":"https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip","name":"scifact.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/beir-cellar/beir","keywords":["Search","Retrieval","BEIR / SciFact","machine learning benchmark"],"name":"BEIR / SciFact","url":"https://dmoliveira.github.io/bench-atlas/datasets/beir/","version":"scifact"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Search / Retrieval · P5</div>
+    <h1>BEIR &#x2f; SciFact</h1>
+    <div class="pills"><span>5,183 documents</span><span>NDCG@10 ↑</span><span>Hard</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself.</p>
+<p><strong>Steward &amp; edition:</strong> Allen Institute for AI · SciFact as packaged by BEIR · <a href="https://github.com/beir-cellar/beir">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Search · Retrieval</td></tr>
+<tr><td>Scale</td><td>5,183 documents</td></tr>
+<tr><td>Structure</td><td>1,109 queries in total</td></tr>
+<tr><td>Split</td><td>809 train / 300 test queries</td></tr>
+<tr><td>Primary metric</td><td>NDCG@10 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.</p>
+<p>Keep document identifiers as strings and evaluate the test qrels against the full corpus. Establish a BM25 baseline with documented tokenisation. A system fine-tuned on SciFact is not zero-shot on SciFact.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> BM25, dense retrieval. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://github.com/beir-cellar/beir">BEIR · UKP Lab, TU Darmstadt · terms and attribution</a> · 2.82 MB before extraction. Revision: <code>scifact</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=beir
+make download ID=beir
+make verify ID=beir
+</code></pre>
+<p>Cache directory: <code>data/raw/beir/scifact/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip">scifact.zip</a> · 2816079 bytes · SHA-256 <code>536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2104.08663">Thakur et al. · BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</a></li>
+<li><a href="https://arxiv.org/abs/2004.14974">Related resource · arxiv.org</a></li>
+<li><a href="https://huggingface.co/datasets/BeIR/scifact">Related resource · huggingface.co</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · beir</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;beir-cellar&#x2f;beir">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;beir-cellar&#x2f;beir">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/beir">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

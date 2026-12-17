@@ -12,6 +12,8 @@ Find a research dataset, check which split a published score used, and reproduce
 
 **[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
+Each [dataset folder](docs/datasets/) has a report, machine-readable metadata and statistics. Start with [Bike Sharing](docs/datasets/bike/) for hourly forecasting, [MovieLens](docs/datasets/movies/) for recommendation, [MolHIV](docs/datasets/mol/) for graph learning or [SciFact](docs/datasets/beir/) for scientific retrieval.
+
 ## 🧭 Download your first dataset
 
 With stable Rust, Git and Make, start with the 280 KB Bike Sharing archive from UCI:
@@ -106,5 +108,7 @@ P2 through P5 have a mix of verified downloads and provider recipes. See the [ra
 ## 🛠 Contribute
 
 Run `make check` for Rust tests, formatting and linting. `make test-reference` checks the Python reference after setup. Public CI uses fixtures and bundled data. Run `make preview` to serve the site at `http://127.0.0.1:8000`.
+
+Edit [workloads](catalogue.psv), [research notes](research.psv), [download recipes](downloads.json), [reviewed native sources](sources.json) and [synthetic specifications](synthetic.psv). The Rust generator reads those files and the frozen result snapshots. `make site` rebuilds the public reports, Markdown guides, [manifest](docs/manifest.json) and [sitemap](docs/sitemap.xml). `make check-site` detects stale output.
 
 [Report a source change](https://github.com/dmoliveira/bench-atlas/issues) · [Release notes](CHANGELOG.md) · [Offline explorer](docs/index.html)

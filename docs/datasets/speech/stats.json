@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "speech",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use the TensorFlow Datasets split and its label mapping.",
+  "repeated_rows": null,
+  "size": "100,503 TFDS examples",
+  "source": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+  "split": "85,511 train / 10,102 validation / 4,890 test",
+  "statistics": "This adapter differs from the original 35-word archive. Keep their scores separate.",
+  "structure": "12 TFDS labels including silence and unknown"
+}

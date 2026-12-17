@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "File manifest checked",
+  "id": "rel",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Begin with user churn and enforce point-in-time joins.",
+  "repeated_rows": null,
+  "size": "Multiple tables",
+  "source": "https://github.com/stanford-star/relbench",
+  "split": "Task-specific temporal tables",
+  "statistics": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
+  "structure": "3 tables, about 15M rows in total"
+}

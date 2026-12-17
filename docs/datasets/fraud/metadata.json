@@ -1,0 +1,69 @@
+{
+  "id": "fraud",
+  "name": "Credit Card Fraud",
+  "domain": "Finance",
+  "task": "Classification",
+  "size": "284,807",
+  "difficulty": "Medium",
+  "metric": "AP ↑",
+  "protocol": "Chronological holdout with timestamp ties kept together. Estimate rare-event precision.",
+  "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+  "phase": "P1",
+  "download": {
+    "rank": 6,
+    "phase": "P1",
+    "split": "227,845 train / 56,962 test",
+    "shape": "30 predictors including Time and Amount",
+    "stat": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
+    "transfer": "69.156 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py fraud --export",
+    "evidence": "Measured",
+    "reference": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "links": [
+      "https://doi.org/10.1109/SSCI.2015.33"
+    ],
+    "baseline": "Class-weighted logistic regression",
+    "status": "measured baseline",
+    "bytes": 69155672,
+    "missing": 0,
+    "duplicates": 1081,
+    "dist": {
+      "0": 284315,
+      "1": 492
+    }
+  },
+  "result": {
+    "id": "fraud",
+    "train": 227845,
+    "test": 56962,
+    "features": 30,
+    "missing": 0,
+    "model": "Extra Trees",
+    "metric": "AP",
+    "score": 0.7951048637885483,
+    "seconds": 3.948,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "Machine Learning Group, Université libre de Bruxelles · Kaggle",
+    "revision": "mlg-ulb-2013",
+    "terms": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "files": {
+      "fraud.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud",
+        "bytes": 69155672,
+        "sha256": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a"
+      }
+    }
+  },
+  "research": {
+    "steward": "Worldline and the Machine Learning Group at Université libre de Bruxelles",
+    "overview": "Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount.",
+    "design": "Sort stably on Time. If the 80% boundary divides a timestamp, move the boundary left to the start of that group. Fit any resampling on training only. At this prevalence a high accuracy can coexist with zero fraud recall.",
+    "reading": "Dal Pozzolo et al. · Calibrating probability with undersampling for unbalanced classification",
+    "url": "https://doi.org/10.1109/SSCI.2015.33"
+  }
+}

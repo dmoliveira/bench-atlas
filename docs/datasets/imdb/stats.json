@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Header checked",
+  "id": "imdb",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
+  "repeated_rows": null,
+  "size": "50k labelled",
+  "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+  "split": "25,000 train / 25,000 test",
+  "statistics": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+  "structure": "50,000 labelled reviews, binary"
+}

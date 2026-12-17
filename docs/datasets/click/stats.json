@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "File manifest checked",
+  "id": "click",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Log loss ↓",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Stream partitions in order. Fit categorical dictionaries on training only.",
+  "repeated_rows": null,
+  "size": "24 days",
+  "source": "https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/",
+  "split": "Proposed days 1–22 train, 23 validation, 24 test",
+  "statistics": "Hugging Face snapshot has 24 day partitions. Command gets one Parquet shard only. Use a separate full-scale track.",
+  "structure": "13 numerical and 26 categorical features"
+}

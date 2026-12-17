@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bike Sharing dataset: Forecasting benchmark, splits and MAE | Bench Atlas</title>
+  <meta name="description" content="Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. 13,903 train &#x2f; 3,476 test. Time order. Calendar features only. Exclude realised weather and component counts.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;bike&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Bike Sharing dataset: Forecasting benchmark, splits and MAE | Bench Atlas">
+  <meta property="og:description" content="Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. 13,903 train &#x2f; 3,476 test. Time order. Calendar features only. Exclude realised weather and component counts.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;bike&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html","creator":{"@type":"Organization","name":"Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository"},"description":"Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. Time order. Calendar features only. Exclude realised weather and component counts.","distribution":[{"@type":"DataDownload","contentSize":"279992 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip","name":"bike.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset","keywords":["Transport","Forecasting","Bike Sharing","machine learning benchmark"],"name":"Bike Sharing","url":"https://dmoliveira.github.io/bench-atlas/datasets/bike/","version":"hour-2011-2012"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Transport / Forecasting · P1</div>
+    <h1>Bike Sharing</h1>
+    <div class="pills"><span>17,379 hours</span><span>MAE ↓</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload.</p>
+<p><strong>Steward &amp; edition:</strong> Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository · <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Transport · Forecasting</td></tr>
+<tr><td>Scale</td><td>17,379 hours</td></tr>
+<tr><td>Structure</td><td>7 calendar features</td></tr>
+<tr><td>Split</td><td>13,903 train / 3,476 test</td></tr>
+<tr><td>Primary metric</td><td>MAE ↓ · lower is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>541</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Time order. Calendar features only. Exclude realised weather and component counts.</p>
+<p>Reserve the latest observations by instant. The target equals casual plus registered, so those counts reveal the answer. Realised weather would also change the prediction scenario. For rolling validation, use past-only folds and account for missing hours before adding lags.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">MAE</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">13903</td><td style="text-align: right">3476</td><td style="text-align: right">71.675632</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">13903</td><td style="text-align: right">3476</td><td style="text-align: right">71.675632</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Chronological holdout, first 80% for training subject to the ordering constraints above.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Seasonal naive, histogram boosting. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">UCI Machine Learning Repository · terms and attribution</a> · 280.0 kB before extraction. Revision: <code>hour-2011-2012</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=bike
+make download ID=bike
+make verify ID=bike
+</code></pre>
+<p>Cache directory: <code>data/raw/bike/hour-2011-2012/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">bike.zip</a> · 279992 bytes · SHA-256 <code>b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=bike
+make compare GROUP=bike
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/bike/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html">scikit-learn · lagged features for time series forecasting</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · bike</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;275&#x2f;bike+sharing+dataset">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;275&#x2f;bike+sharing+dataset">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/bike">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

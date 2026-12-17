@@ -6,7 +6,7 @@ MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example setup-reference reference compare test test-reference fmt lint check preview
+.PHONY: help build install list inspect plan download verify example setup-reference reference compare test test-reference fmt lint check site check-site preview
 
 help:
 	@printf '%s\n' \
@@ -30,9 +30,13 @@ help:
 	  '🛠  Develop' \
 	  '  build / install  Release binary / install atlas into Cargo bin' \
 	  '  test / lint      Offline dataset tests / format and Clippy checks' \
-	  '  check            Run Rust tests and lint' \
+	  '  check            Run Rust tests, lint and check generated files' \
 	  '  test-reference   Run optional offline reference tests' \
 	  '  fmt              Format Rust sources' \
+	  '' \
+	  '📚  Publish' \
+	  '  site             Regenerate reports, manifest, guides, Pages and sitemap' \
+	  '  check-site       Check for stale generated files without modifying them' \
 	  '  preview          Serve docs on http://127.0.0.1:8000'
 
 build:
@@ -70,6 +74,11 @@ fmt:
 lint:
 	cargo fmt --all --check
 	cargo clippy --locked --all-targets -- -D warnings
-check: lint test
+check: lint test check-site
+
+site:
+	cargo run --quiet --locked --example site
+check-site:
+	cargo run --quiet --locked --example site -- --check
 preview:
 	python3 -m http.server 8000 -d docs --bind 127.0.0.1

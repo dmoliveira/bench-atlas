@@ -1,0 +1,40 @@
+{
+  "id": "otto",
+  "name": "OTTO",
+  "domain": "Commerce",
+  "task": "Recommendation",
+  "size": "12M+ sessions",
+  "difficulty": "Extreme",
+  "metric": "Weighted Recall@20 ↑",
+  "protocol": "Hold out session suffixes and score clicks, carts and orders.",
+  "source": "https://github.com/otto-de/recsys-dataset",
+  "phase": "P3",
+  "download": {
+    "rank": 23,
+    "phase": "P3",
+    "split": "12,899,779 train / 1,671,803 test sessions",
+    "shape": "1,855,603 training items",
+    "stat": "216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files otto-recommender-system --page-size 100\nkaggle competitions download otto-recommender-system -p data/otto --unzip\n# Alternative research release, separate directory\nkaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/otto-de/recsys-dataset/blob/main/KAGGLE.md",
+    "links": [
+      "https://www.kaggle.com/competitions/otto-recommender-system",
+      "https://github.com/otto-de/recsys-dataset",
+      "https://www.kaggle.com/competitions/otto-recommender-system/writeups/nikhilmishra-6th-place-solution"
+    ],
+    "baseline": "Co-visitation + ranker",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "OTTO · RecSys and Kaggle",
+    "overview": "Recommend products for the remainder of a shopping session. The three event types are clicks, cart additions and orders, each with a distinct ranking target.",
+    "design": "Recreate prefix and suffix boundaries without placing later interactions into co-visitation counts. Evaluate up to 20 items per type. The competition weights click, cart and order recall by 0.10, 0.30 and 0.60.",
+    "reading": "OTTO · multi-objective recommender system research release",
+    "url": "https://github.com/otto-de/recsys-dataset"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "File manifest checked",
+  "id": "uplift",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "AUUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
+  "repeated_rows": null,
+  "size": "13,979,592",
+  "source": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+  "split": "Proposed 80/10/10",
+  "statistics": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
+  "structure": "12 covariates, treatment, exposure, visit, conversion"
+}

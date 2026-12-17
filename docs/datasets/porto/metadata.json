@@ -1,0 +1,38 @@
+{
+  "id": "porto",
+  "name": "Porto Seguro",
+  "domain": "Insurance",
+  "task": "Classification",
+  "size": "595k train",
+  "difficulty": "Hard",
+  "metric": "Gini ↑",
+  "protocol": "Track normalised Gini and handle missing-value codes.",
+  "source": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction",
+  "phase": "P2",
+  "download": {
+    "rank": 17,
+    "phase": "P2",
+    "split": "595,212 labelled / 892,816 blind",
+    "shape": "57 features plus id and target",
+    "stat": "Binary claim outcome. Review the -1 missing-value code before encoding.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100\nkaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/MSK-237/porto-seguro-safe-driver-prediction",
+    "links": [
+      "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
+    ],
+    "baseline": "LightGBM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Porto Seguro · Kaggle",
+    "overview": "Rank drivers by the likelihood of filing an insurance claim in the following year. Anonymised fields mix binary indicators, categories and continuous quantities.",
+    "design": "Reserve distinct policy IDs for validation. Inventory the −1 missing code by column before encoding. Use the competition normalised Gini calculation and document tie handling. Ranking quality alone says little about calibration of absolute risk.",
+    "reading": "Porto Seguro Safe Driver Prediction · leaderboard",
+    "url": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
+  }
+}

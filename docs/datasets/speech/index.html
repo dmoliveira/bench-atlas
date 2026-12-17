@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Speech Commands dataset: Keyword spotting benchmark, splits and Accuracy | Bench Atlas</title>
+  <meta name="description" content="Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. 85,511 train &#x2f; 10,102 validation &#x2f; 4,890 test. Use the TensorFlow Datasets split and its label mapping.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;speech&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Speech Commands dataset: Keyword spotting benchmark, splits and Accuracy | Bench Atlas">
+  <meta property="og:description" content="Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. 85,511 train &#x2f; 10,102 validation &#x2f; 4,890 test. Use the TensorFlow Datasets split and its label mapping.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;speech&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1804.03209","creator":{"@type":"Organization","name":"Pete Warden and contributors · TensorFlow Datasets edition"},"description":"Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Use the TensorFlow Datasets split and its label mapping.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.tensorflow.org/datasets/catalog/speech_commands","keywords":["Audio","Keyword spotting","Speech Commands","machine learning benchmark"],"name":"Speech Commands","url":"https://dmoliveira.github.io/bench-atlas/datasets/speech/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Audio / Keyword spotting · P5</div>
+    <h1>Speech Commands</h1>
+    <div class="pills"><span>100,503 TFDS examples</span><span>Accuracy ↑</span><span>Hard</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands.</p>
+<p><strong>Steward &amp; edition:</strong> Pete Warden and contributors · TensorFlow Datasets edition · <a href="https://www.tensorflow.org/datasets/catalog/speech_commands">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Audio · Keyword spotting</td></tr>
+<tr><td>Scale</td><td>100,503 TFDS examples</td></tr>
+<tr><td>Structure</td><td>12 TFDS labels including silence and unknown</td></tr>
+<tr><td>Split</td><td>85,511 train / 10,102 validation / 4,890 test</td></tr>
+<tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>This adapter differs from the original 35-word archive. Keep their scores separate.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use the TensorFlow Datasets split and its label mapping.</p>
+<p>Keep speaker partitions and the TFDS class mapping. Generate augmented variants only after splitting. For streaming deployment add false activations per hour and detection latency to isolated-clip accuracy.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Log-mel + CNN. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Optional Python package</strong> · 2.37 GiB transfer, 8.17 GiB prepared. Review the <a href="https://www.tensorflow.org/datasets/catalog/speech_commands">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -m pip install tensorflow tensorflow-datasets &amp;&amp; python -c "import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1804.03209">Warden · Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · speech</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.tensorflow.org&#x2f;datasets&#x2f;catalog&#x2f;speech_commands">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.tensorflow.org&#x2f;datasets&#x2f;catalog&#x2f;speech_commands">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/speech">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

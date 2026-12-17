@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Electricity dataset: Online learning benchmark, splits and Rolling accuracy | Bench Atlas</title>
+  <meta name="description" content="Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. Proposed 1,000 warm-up &#x2f; 44,312 streamed. Preserve row order. Predict before updating each time.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;electricity&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Electricity dataset: Online learning benchmark, splits and Rolling accuracy | Bench Atlas">
+  <meta property="og:description" content="Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. Proposed 1,000 warm-up &#x2f; 44,312 streamed. Preserve row order. Predict before updating each time.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;electricity&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/online-ml/river","creator":{"@type":"Organization","name":"NSW electricity market data · OpenML Electricity dataset 151"},"description":"Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. Preserve row order. Predict before updating each time.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/151","keywords":["Australian energy","Online learning","Electricity","machine learning benchmark"],"name":"Electricity","url":"https://dmoliveira.github.io/bench-atlas/datasets/electricity/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Australian energy / Online learning · P4</div>
+    <h1>Electricity</h1>
+    <div class="pills"><span>45,312</span><span>Rolling accuracy ↑</span><span>Medium</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market.</p>
+<p><strong>Steward &amp; edition:</strong> NSW electricity market data · OpenML Electricity dataset 151 · <a href="https://www.openml.org/d/151">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Australian energy · Online learning</td></tr>
+<tr><td>Scale</td><td>45,312</td></tr>
+<tr><td>Structure</td><td>8 inputs and binary price movement</td></tr>
+<tr><td>Split</td><td>Proposed 1,000 warm-up / 44,312 streamed</td></tr>
+<tr><td>Primary metric</td><td>Rolling accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
+</tbody></table>
+<p>NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Preserve row order. Predict before updating each time.</p>
+<p>Use the first 1,000 examples only for warm-up. Predict before applying each update and report the rolling window size. Compare with persistence, which is informative when neighbouring labels repeat.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Persistence, incremental SGD. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>scikit-learn</strong> · Cache dependent. Review the <a href="https://www.openml.org/d/151">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/online-ml/river">River · online learning implementations</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · electricity</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.openml.org&#x2f;d&#x2f;151">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.openml.org&#x2f;d&#x2f;151">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/electricity">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Energy Efficiency dataset: Multi-output benchmark, splits and Per-target RMSE | Bench Atlas</title>
+  <meta name="description" content="Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution. Proposed 5 grouped folds. Group by building geometry. Preserve both outputs.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;energy&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Energy Efficiency dataset: Multi-output benchmark, splits and Per-target RMSE | Bench Atlas">
+  <meta property="og:description" content="Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution. Proposed 5 grouped folds. Group by building geometry. Preserve both outputs.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;energy&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1016/j.enbuild.2012.03.003","creator":{"@type":"Organization","name":"Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository"},"description":"Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution. Group by building geometry. Preserve both outputs.","distribution":[{"@type":"DataDownload","contentSize":"76321 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip","name":"energy.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/242/energy+efficiency","keywords":["Property","Multi-output","Energy Efficiency","machine learning benchmark"],"name":"Energy Efficiency","url":"https://dmoliveira.github.io/bench-atlas/datasets/energy/","version":"uci-242"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Property / Multi-output · P4</div>
+    <h1>Energy Efficiency</h1>
+    <div class="pills"><span>768</span><span>Per-target RMSE ↓</span><span>Easy</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution.</p>
+<p><strong>Steward &amp; edition:</strong> Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository · <a href="https://archive.ics.uci.edu/dataset/242/energy+efficiency">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Property · Multi-output</td></tr>
+<tr><td>Scale</td><td>768</td></tr>
+<tr><td>Structure</td><td>8 features and 2 responses</td></tr>
+<tr><td>Split</td><td>Proposed 5 grouped folds</td></tr>
+<tr><td>Primary metric</td><td>Per-target RMSE ↓ · lower is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Heating and cooling loads. Remove empty spreadsheet padding only.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Group by building geometry. Preserve both outputs.</p>
+<p>Construct geometry groups from compactness, surface, wall and roof areas and height. Hold whole shapes out. Fit preprocessing on training groups and report two RMSE values, one per load.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Multi-output ridge, forest. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/242/energy+efficiency">UCI Machine Learning Repository · terms and attribution</a> · 76.3 kB before extraction. Revision: <code>uci-242</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=energy
+make download ID=energy
+make verify ID=energy
+</code></pre>
+<p>Cache directory: <code>data/raw/energy/uci-242/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip">energy.zip</a> · 76321 bytes · SHA-256 <code>499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.1016/j.enbuild.2012.03.003">Tsanas and Xifara · Accurate quantitative estimation of energy performance of residential buildings</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · energy</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;242&#x2f;energy+efficiency">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;242&#x2f;energy+efficiency">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/energy">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "veterans",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "C-index ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Preserve censoring. Fit encoders inside folds.",
+  "repeated_rows": null,
+  "size": "137",
+  "source": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
+  "split": "Proposed 5 folds stratified by event",
+  "statistics": "128 observed events, 9 censored. Small-sample software test only.",
+  "structure": "6 features, event flag and time"
+}

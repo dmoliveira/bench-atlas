@@ -25,5 +25,9 @@ sha2 = "0.10"
 tempfile = "3"
 time = { version = "0.3", features = ["formatting"] }
 
+[dev-dependencies]
+minijinja = "2.24"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+
 [profile.dev]
 debug = 1
