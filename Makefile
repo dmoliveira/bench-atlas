@@ -7,12 +7,14 @@ else
 ID ?= cancer
 endif
 GROUP ?= all
+DATA_DIR ?= data
+REFERENCE_DIR ?=
 JOBS ?= 3
 MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce setup-reference reference compare test test-reference fmt lint check site check-site preview
+.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site check-site preview
 
 help:
 	@printf '%s\n' \
@@ -38,6 +40,8 @@ help:
 	  '🦀  Rust experiments (offline)' \
 	  '  benchmark        Fit baselines (ID=movies, har, news, imdb or all)' \
 	  '  reproduce        Also check the published splits and scores' \
+	  '  audit            Rebuild evidence from cache (GROUP=all, p1–p5 or ID)' \
+	  '                   Optional DATA_DIR=data, REFERENCE_DIR=out for Mac parity' \
 	  '' \
 	  '🔬  Reference experiments (optional Python 3.12)' \
 	  '  setup-reference  Install pinned dependencies into .venv' \
@@ -90,6 +94,9 @@ benchmark:
 	@$(ATLAS) benchmark "$(ID)"
 reproduce:
 	@$(ATLAS) benchmark "$(ID)" --check-snapshot
+audit: export CARGO_NET_OFFLINE := true
+audit: check-site
+	@cargo run --locked --quiet --release --example audit -- "$(GROUP)" --data-dir "$(DATA_DIR)" $(if $(REFERENCE_DIR),--reference-dir "$(REFERENCE_DIR)")
 
 setup-reference:
 	python3.12 -m venv .venv

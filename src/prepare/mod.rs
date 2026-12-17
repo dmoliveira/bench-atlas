@@ -368,42 +368,48 @@ impl Prepared {
         ]
     }
 
+    /// Check a saved export against this preparation without creating or replacing files.
+    pub fn verify_saved(&self, destination: impl AsRef<Path>) -> Result<()> {
+        let dest = destination.as_ref();
+        for (name, _, stats) in self.partitions() {
+            for (ext, expected) in [("csv", &stats.csv_sha256), ("ids", &stats.ids_sha256)] {
+                let path = dest.join(format!("{name}.{ext}"));
+                ensure!(
+                    digest(&path)? == *expected,
+                    "modified split: {}",
+                    path.display()
+                );
+            }
+            if let Some(expected) = &stats.groups_sha256 {
+                ensure!(
+                    digest(&dest.join(format!("{name}.groups")))? == *expected,
+                    "modified {name} group IDs"
+                );
+            }
+        }
+        let saved: serde_json::Value =
+            serde_json::from_reader(File::open(dest.join("schema.json"))?)?;
+        ensure!(
+            saved == serde_json::to_value(self.schema())?,
+            "modified schema"
+        );
+        if !self.profile.class_names.is_empty() {
+            let labels: BTreeMap<u8, String> =
+                serde_json::from_reader(File::open(dest.join("labels.json"))?)?;
+            ensure!(
+                labels == self.profile.class_names,
+                "modified label dictionary"
+            );
+        }
+        Ok(())
+    }
+
     /// Export CSV and row IDs together. Repeated calls verify an existing
     /// export rather than silently replacing modified training data.
     pub fn save(&self, destination: impl AsRef<Path>) -> Result<()> {
         let dest = destination.as_ref();
         if dest.try_exists()? {
-            for (name, _, stats) in self.partitions() {
-                for (ext, expected) in [("csv", &stats.csv_sha256), ("ids", &stats.ids_sha256)] {
-                    let path = dest.join(format!("{name}.{ext}"));
-                    ensure!(
-                        digest(&path)? == *expected,
-                        "modified split: {}",
-                        path.display()
-                    );
-                }
-                if let Some(expected) = &stats.groups_sha256 {
-                    ensure!(
-                        digest(&dest.join(format!("{name}.groups")))? == *expected,
-                        "modified {name} group IDs"
-                    );
-                }
-            }
-            let saved: serde_json::Value =
-                serde_json::from_reader(File::open(dest.join("schema.json"))?)?;
-            ensure!(
-                saved == serde_json::to_value(self.schema())?,
-                "modified schema"
-            );
-            if !self.profile.class_names.is_empty() {
-                let labels: BTreeMap<u8, String> =
-                    serde_json::from_reader(File::open(dest.join("labels.json"))?)?;
-                ensure!(
-                    labels == self.profile.class_names,
-                    "modified label dictionary"
-                );
-            }
-            return Ok(());
+            return self.verify_saved(dest);
         }
         let parent = dest
             .parent()
@@ -558,8 +564,11 @@ mod tests {
         let dataset = fixture()?;
         let root = tempfile::tempdir()?;
         let path = root.path().join("splits");
+        assert!(dataset.verify_saved(&path).is_err());
+        assert!(!path.exists());
         dataset.save(&path)?;
         dataset.save(&path)?;
+        dataset.verify_saved(&path)?;
         assert_eq!(fs::read_to_string(path.join("train.ids"))?, "0\n1\n");
         assert_eq!(fs::read_to_string(path.join("test.ids"))?, "2\n");
         assert_eq!(dataset.profile().missing_by_column["value"], 1);
@@ -567,6 +576,7 @@ mod tests {
         assert_eq!(dataset.profile().train.target.standard_deviation, 0.5);
         assert_eq!(dataset.compare_csv(&path)?.cells, 9);
         fs::write(path.join("test.ids"), "0\n")?;
+        assert!(dataset.verify_saved(&path).is_err());
         assert!(dataset.save(&path).is_err());
         assert_eq!(fs::read_to_string(path.join("test.ids"))?, "0\n");
         Ok(())
