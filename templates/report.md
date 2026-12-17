@@ -19,7 +19,11 @@
 
 {{ d.download.stat }}
 {% if d.download.missing is defined %}
+{% if d.id in ['news','imdb'] -%}
+Repeated rows count additional copies of an identical **text and target** pair in the labelled splits. {% if d.id == 'news' %}A cleaned post with no text is an observed empty string. It stays in the evaluation.{% else %}The 50,000 unlabelled reviews are excluded from this count and all model fitting.{% endif %}
+{% else -%}
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
+{% endif -%}
 {% endif %}
 {% if inventory -%}
 ### Measured source inventory
@@ -53,7 +57,7 @@ The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implem
 {% for label,n in parts.all.counts|items -%}
 | {{ label }} | {{ n|integer }} |
 {% endfor %}
-{% else -%}
+{% elif not profile -%}
 | Class | Training | Test |
 |---|---:|---:|
 {% for label,n in parts.train.counts|items -%}
@@ -62,6 +66,10 @@ The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implem
 {% endif -%}
 {% endif -%}
 {% if profile -%}
+{% if profile.class_names is defined -%}
+**Prepared splits:** {{ profile.split }}. The splits share no source row IDs. {% if d.id == 'news' %}Of the {{ matched }} test posts matching a cleaned training input, {{ profile.test_rows_matching_training }} also match its topic label.{% else %}All {{ profile.test_rows_matching_training }} test reviews matching training text also match its label.{% endif %} [Split fingerprints](stats.json).
+
+{% else -%}
 ### Measured train and test partitions
 
 **{{ profile.split }}{% if profile.seed %} · seed {{ profile.seed }}{% endif %}.** Response: {{ profile.target_unit }}.
@@ -92,6 +100,7 @@ The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implem
 **Split checks:** {{ profile.shared_row_ids }} shared source row IDs · {% if profile.groups is defined %}{{ profile.groups.shared }} shared participants · {% endif %}{{ profile.test_rows_matching_training }} test rows with an identical training row after projection. {% if profile.reference_check is defined %}[Compared {{ profile.reference_check.cells }} ordered cells against the Mac reference]({{ repo }}/blob/main/BENCHMARKS.md#native-split-audit). {% endif %}[Statistics and split fingerprints](stats.json).
 
 {% endif -%}
+{% endif -%}
 ## 🔬 How to evaluate
 
 {{ d.protocol }}
@@ -107,7 +116,34 @@ The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implem
 {% if scores %}
 ### Rust baseline results
 
-{% if d.id == 'har' -%}
+{% if d.id in ['news','imdb'] -%}
+{% set linear = scores.models[-1] -%}
+{% set news = d.id == 'news' -%}
+We scored all {{ scores.test_rows|integer }} test {% if news %}posts across 20 topics{% else %}reviews{% endif %}. The last column rescores the same predictions on {{ linear.sensitivity.rows|integer }} {% if news %}posts that are nonblank after cleaning{% else %}reviews without an exact text match in labelled training{% endif %}.
+
+| Model | Correct | {{ scores.metric }} ↑ | {% if news %}Nonblank macro-F1{% else %}Unmatched accuracy{% endif %} ↑ |
+|---|---:|---:|---:|
+{% for m in scores.models -%}
+| {{ m.model }} | {{ m.correct|integer }} | {{ m.score|score }} | {% if news %}{{ m.sensitivity.macro_f1|score }}{% else %}{{ m.sensitivity.accuracy|score }}{% endif %} |
+{% endfor %}
+{% if news -%}
+{% set raw = linear.unfiltered -%}
+**What did cleaning change?** With headers, signatures and quotes retained, the same linear SVM procedure scored {{ raw.macro_f1|score }} macro-F1. We refitted the vocabulary and classifier on the same training posts. The unfiltered model alone got {{ raw.correct_only_unfiltered|integer }} posts right, while the cleaned model alone got {{ raw.correct_only_cleaned }} right. Metadata and quoted replies can identify a topic.
+
+**Do blank posts explain the gap?** On the same {{ linear.sensitivity.rows|integer }} nonblank posts, the unfiltered model still scored {{ raw.sensitivity.macro_f1|score }} versus {{ linear.sensitivity.macro_f1|score }} after cleaning. Of {{ linear.vocabulary.zero_test }} test posts with no terms in the cleaned {{ linear.vocabulary.terms|integer }}-term vocabulary, {{ inventory.after_cleaning.blank_test }} were blank. The other {{ linear.vocabulary.zero_test - inventory.after_cleaning.blank_test }} stay in the nonblank comparison.
+{% else -%}
+**How much did exact matches matter?** Logistic regression got {{ linear.correct - linear.sensitivity.correct }} of {{ inventory.content.overlap.test_records_matching_train }} matching reviews right. Removing these reviews from scoring reduced accuracy by {{ ((linear.accuracy - linear.sensitivity.accuracy) * 100)|score }} percentage points. We kept the model and its {{ linear.vocabulary.terms|integer }}-term training vocabulary fixed. Retraining on deduplicated data would answer a different question.
+{% endif %}
+**{{ linear.model }} by class** · labels are assigned alphabetically from training directories, starting at 1.
+
+| ID | Class | Train | Test | Precision | Recall | F1 |
+|---:|---|---:|---:|---:|---:|---:|
+{% for c in linear.classes -%}
+{% set key = c.label|string -%}
+| {{ c.label }} | {{ profile.class_names[key] }} | {{ profile.train.target.counts[key]|integer }} | {{ c.support|integer }} | {{ c.precision|decimal }} | {{ c.recall|decimal }} | {{ c.f1|decimal }} |
+{% endfor %}
+We independently checked the ordered predictions, retained test IDs and both confusion matrices for each model against a scikit-learn 1.8.0 run. [Verification hashes](../../text-crosscheck.json) · [Fitting and scoring rules]({{ repo }}/blob/main/BENCHMARKS.md#text-classification).
+{% elif d.id == 'har' -%}
 We scored all 2,947 windows from nine unseen participants. The primary score pools windows before computing macro-F1. The last column gives each participant equal weight by averaging their six-class macro-F1 scores.
 
 | Model | Macro-F1 ↑ | Accuracy ↑ | Mean per participant ↑ |
@@ -157,8 +193,13 @@ These are single reference runs. See the [comparison protocol and reproduction l
 {% elif not scores %}
 No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.
 {% endif %}
+{% if d.id == 'news' -%}
+**Next comparison:** Strip headers, footers and quotations one at a time. Use the same posts and classifier settings to isolate the effect of each rule.
+{% elif d.id == 'imdb' -%}
+**Next comparison:** Add bigrams to the training vocabulary. Keep the labelled split and classifier fixed to isolate the effect of the features.
+{% else -%}
 **Suggested comparison:** {{ d.download.baseline }}. Select hyperparameters without using the final evaluation labels.
-
+{% endif %}
 ## 📦 Access and preparation
 {% if d.native %}
 {% set size = d.native.files|total_bytes %}
@@ -193,6 +234,10 @@ Cache directory: `data/raw/{{ d.id }}/{{ d.native.revision }}/`. Verify the orig
 {% if profile -%}
 The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/{{ d.id }}/{{ d.native.revision }}/`. `make profile ID={{ d.id }}` computes statistics without exporting data.
 
+{% if profile.class_names is defined -%}
+Use a CSV reader that preserves multiline UTF-8 fields. The columns are `text,target`, with the target dictionary in `labels.json`. {% if d.id == 'news' %}Only cleaned text is exported. Preserve empty strings instead of interpreting them as missing values.{% else %}The text preserves the provider's original markup. Filenames, ratings and film URLs are excluded.{% endif %}
+
+{% endif -%}
 {% if profile.groups is defined -%}
 `train.groups` and `test.groups` align one participant ID per window with the CSVs. Use these files for grouping and diagnostics only.
 

@@ -669,6 +669,72 @@
     }
   },
   {
+    "class_names": {
+      "1": "negative",
+      "2": "positive"
+    },
+    "feature_types": {
+      "text": 1
+    },
+    "features": 1,
+    "id": "imdb",
+    "inputs": [
+      {
+        "bytes": 84125825,
+        "retrieved_at": "2026-12-17T07:17:56.643911Z",
+        "sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+        "url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "Andrew Maas and collaborators · Stanford AI Lab",
+    "repeated_rows": 418,
+    "revision": "acl-imdb-v1",
+    "rows": 50000,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "split": "official labelled reviews · unlabelled pool excluded",
+    "target_unit": "sentiment (1 negative, 2 positive)",
+    "terms": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "test": {
+      "csv_bytes": 32540148,
+      "csv_sha256": "94d35d02a889caf68e9efee8acbfe35ffba9a8269199ab865d106d71237ef1c9",
+      "ids_sha256": "04470fba8d5217a43d263e9615e73d1ae30ee9a75455b4193a1dd3127091d5bb",
+      "target": {
+        "counts": {
+          "1": 12500,
+          "2": 12500
+        },
+        "max": 2.0,
+        "mean": 1.4999999999999987,
+        "min": 1.0,
+        "rows": 25000,
+        "standard_deviation": 0.5000000000000012
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 123,
+    "train": {
+      "csv_bytes": 33322168,
+      "csv_sha256": "015330f7cad54a84260751792c2bc5a8b300f8eb9a996d687a17305e495c1a21",
+      "ids_sha256": "bb2d800214e65741acb4f70ff9a8a47ed8839d0ede4006cc32a54f34c34af33e",
+      "target": {
+        "counts": {
+          "1": 12500,
+          "2": 12500
+        },
+        "max": 2.0,
+        "mean": 1.4999999999999987,
+        "min": 1.0,
+        "rows": 25000,
+        "standard_deviation": 0.5000000000000012
+      },
+      "window": null
+    }
+  },
+  {
     "feature_types": {
       "integer": 2
     },
@@ -741,6 +807,126 @@
         "min": 1.0,
         "rows": 80000,
         "standard_deviation": 1.118557677323794
+      },
+      "window": null
+    }
+  },
+  {
+    "class_names": {
+      "1": "alt.atheism",
+      "10": "rec.sport.baseball",
+      "11": "rec.sport.hockey",
+      "12": "sci.crypt",
+      "13": "sci.electronics",
+      "14": "sci.med",
+      "15": "sci.space",
+      "16": "soc.religion.christian",
+      "17": "talk.politics.guns",
+      "18": "talk.politics.mideast",
+      "19": "talk.politics.misc",
+      "2": "comp.graphics",
+      "20": "talk.religion.misc",
+      "3": "comp.os.ms-windows.misc",
+      "4": "comp.sys.ibm.pc.hardware",
+      "5": "comp.sys.mac.hardware",
+      "6": "comp.windows.x",
+      "7": "misc.forsale",
+      "8": "rec.autos",
+      "9": "rec.motorcycles"
+    },
+    "feature_types": {
+      "text": 1
+    },
+    "features": 1,
+    "id": "news",
+    "inputs": [
+      {
+        "bytes": 14464277,
+        "retrieved_at": "2026-12-17T07:17:12.97778Z",
+        "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+        "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "20 Newsgroups · Jason Rennie, MIT CSAIL",
+    "repeated_rows": 475,
+    "revision": "20news-bydate",
+    "rows": 18846,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+    "split": "official by-date split · headers, footers and quotes removed",
+    "target_unit": "topic (1–20)",
+    "terms": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+    "test": {
+      "csv_bytes": 8323485,
+      "csv_sha256": "49bba90825e281c012be7910ce8be4edb64099d580444372c9684becb5d30882",
+      "ids_sha256": "610aa974a17a85a8f99dfc1796bacec719289f0afb1cfb78c1e1c104bd98fbba",
+      "target": {
+        "counts": {
+          "1": 319,
+          "10": 397,
+          "11": 399,
+          "12": 396,
+          "13": 393,
+          "14": 396,
+          "15": 394,
+          "16": 398,
+          "17": 364,
+          "18": 376,
+          "19": 310,
+          "2": 389,
+          "20": 251,
+          "3": 394,
+          "4": 392,
+          "5": 385,
+          "6": 395,
+          "7": 390,
+          "8": 396,
+          "9": 398
+        },
+        "max": 20.0,
+        "mean": 10.293414763674964,
+        "min": 1.0,
+        "rows": 7532,
+        "standard_deviation": 5.562916263697896
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 206,
+    "train": {
+      "csv_bytes": 13884272,
+      "csv_sha256": "a3eb769c1d9e54947d046853d2c58dacaf8048791e1057110d8cdc9dbf1fa1e7",
+      "ids_sha256": "75009e416c972ea796cbc7097674da4121805acabf9d334b434f5d2220f1c8f5",
+      "target": {
+        "counts": {
+          "1": 480,
+          "10": 597,
+          "11": 600,
+          "12": 595,
+          "13": 591,
+          "14": 594,
+          "15": 593,
+          "16": 599,
+          "17": 546,
+          "18": 564,
+          "19": 465,
+          "2": 584,
+          "20": 377,
+          "3": 591,
+          "4": 590,
+          "5": 578,
+          "6": 593,
+          "7": 585,
+          "8": 594,
+          "9": 598
+        },
+        "max": 20.0,
+        "mean": 10.292999823227799,
+        "min": 1.0,
+        "rows": 11314,
+        "standard_deviation": 5.562473267805142
       },
       "window": null
     }

@@ -43,9 +43,12 @@
 <tr><td>Structure</td><td>50,000 labelled reviews, binary</td></tr>
 <tr><td>Split</td><td>25,000 train / 25,000 test</td></tr>
 <tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>418</td></tr>
 <tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.</p>
+<p>Repeated rows count additional copies of an identical <strong>text and target</strong> pair in the labelled splits. The 50,000 unlabelled reviews are excluded from this count and all model fitting.</p>
 <h3>Measured source inventory</h3>
 <table><thead><tr><th>Partition</th><th style="text-align: right">Records</th><th style="text-align: right">Distinct inputs</th><th style="text-align: right">Uncompressed bytes</th></tr></thead><tbody>
 <tr><td>Train</td><td style="text-align: right">25,000</td><td style="text-align: right">24,904</td><td style="text-align: right">33,132,823</td></tr>
@@ -54,16 +57,27 @@
 </tbody></table>
 <p>We compared SHA-256 digests of the original text bytes before cleaning, excluding labels. Across all partitions, 1,531 records repeat an input. No identical inputs have conflicting labels. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#source-inventories">Audit method</a> · <a href="stats.json">Full counts</a>.</p>
 <p><strong>Two kinds of overlap.</strong> 123 of the 25,000 test texts also occur in labelled training, and 269 occur in the unlabelled pool. No test text matches both. The release README describes disjoint movies, but the supplied URL lists share one film ID: 2 training and 23 test reviews. A common film need not imply a common review.</p>
-<table><thead><tr><th>Class</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
-<tr><td>negative</td><td style="text-align: right">12,500</td><td style="text-align: right">12,500</td></tr>
-<tr><td>positive</td><td style="text-align: right">12,500</td><td style="text-align: right">12,500</td></tr>
-</tbody></table>
+<p><strong>Prepared splits:</strong> official labelled reviews · unlabelled pool excluded. The splits share no source row IDs. All 123 test reviews matching training text also match its label. <a href="stats.json">Split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Use the supplied split. Fit vocabulary on training reviews.</p>
 <p>Derive the target from the pos or neg directory. Exclude filenames, ratings and URL lists from the features. Fit the vocabulary on labelled training data and declare any use of the separate unlabelled corpus. Report official accuracy first and add a sensitivity check excluding repeated test inputs. Keep the two denominators separate.</p>
 <p><strong>Published comparisons:</strong> <a href="https://aclanthology.org/P11-1015/">Maas et al., Table 2</a> report 87.80% accuracy with binary bag-of-words features and 88.89% with their full model, additional unlabelled reviews and bag-of-words features. <a href="https://aclanthology.org/P12-2018/">Wang and Manning, Table 3</a> report 91.22% with NB-SVM and bigrams. Match the feature and supervision choices before comparing scores.</p>
-<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
-<p><strong>Suggested comparison:</strong> TF-IDF + logistic regression. Select hyperparameters without using the final evaluation labels.</p>
+<h3>Rust baseline results</h3>
+<p>We scored all 25,000 test reviews. The last column rescores the same predictions on 24,877 reviews without an exact text match in labelled training.</p>
+<table><thead><tr><th>Model</th><th style="text-align: right">Correct</th><th style="text-align: right">Accuracy ↑</th><th style="text-align: right">Unmatched accuracy ↑</th></tr></thead><tbody>
+<tr><td>Training majority</td><td style="text-align: right">12,500</td><td style="text-align: right">0.500000</td><td style="text-align: right">0.498653</td></tr>
+<tr><td>Multinomial NB</td><td style="text-align: right">20,346</td><td style="text-align: right">0.813840</td><td style="text-align: right">0.813523</td></tr>
+<tr><td>TF-IDF + logistic regression</td><td style="text-align: right">22,214</td><td style="text-align: right">0.888560</td><td style="text-align: right">0.888532</td></tr>
+</tbody></table>
+<p><strong>How much did exact matches matter?</strong> Logistic regression got 110 of 123 matching reviews right. Removing these reviews from scoring reduced accuracy by 0.002842 percentage points. We kept the model and its 44,770-term training vocabulary fixed. Retraining on deduplicated data would answer a different question.</p>
+<p><strong>TF-IDF + logistic regression by class</strong> · labels are assigned alphabetically from training directories, starting at 1.</p>
+<table><thead><tr><th style="text-align: right">ID</th><th>Class</th><th style="text-align: right">Train</th><th style="text-align: right">Test</th><th style="text-align: right">Precision</th><th style="text-align: right">Recall</th><th style="text-align: right">F1</th></tr></thead><tbody>
+<tr><td style="text-align: right">1</td><td>negative</td><td style="text-align: right">12,500</td><td style="text-align: right">12,500</td><td style="text-align: right">0.890</td><td style="text-align: right">0.886</td><td style="text-align: right">0.888</td></tr>
+<tr><td style="text-align: right">2</td><td>positive</td><td style="text-align: right">12,500</td><td style="text-align: right">12,500</td><td style="text-align: right">0.887</td><td style="text-align: right">0.891</td><td style="text-align: right">0.889</td></tr>
+</tbody></table>
+<p>We independently checked the ordered predictions, retained test IDs and both confusion matrices for each model against a scikit-learn 1.8.0 run. <a href="../../text-crosscheck.json">Verification hashes</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#text-classification">Fitting and scoring rules</a>.</p>
+<p>Run <code>make reproduce ID=imdb</code> to check the split hashes and scores against this macos-aarch64 run. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#rust-baselines">Methods and limits</a> · <a href="stats.json">Full diagnostics</a>.</p>
+<p><strong>Next comparison:</strong> Add bigrams to the training vocabulary. Keep the labelled split and classifier fixed to isolate the effect of the features.</p>
 <h2>📦 Access and preparation</h2>
 <p><a href="https://ai.stanford.edu/~amaas/data/sentiment/">Andrew Maas and collaborators · Stanford AI Lab · terms and attribution</a> · 84.13 MB before extraction. Revision: <code>acl-imdb-v1</code>.</p>
 <p>From the repository root with Rust and Make:</p>
@@ -71,12 +85,16 @@
 make download ID=imdb
 make verify ID=imdb
 make inventory ID=imdb
+make prepare ID=imdb
+make reproduce ID=imdb
 </code></pre>
 <p>Cache directory: <code>data/raw/imdb/acl-imdb-v1/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz">aclImdb_v1.tar.gz</a> · 84125825 bytes · SHA-256 <code>c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe</code></li>
 </ul>
 <p><strong>Integrity check:</strong> The Stanford archive matches the TensorFlow Datasets size and SHA-256 for IMDb Reviews v1. <a href="https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/imdb_reviews/checksums.tsv">Verification source</a>.</p>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/imdb/acl-imdb-v1/</code>. <code>make profile ID=imdb</code> computes statistics without exporting data.</p>
+<p>Use a CSV reader that preserves multiline UTF-8 fields. The columns are <code>text,target</code>, with the target dictionary in <code>labels.json</code>. The text preserves the provider's original markup. Filenames, ratings and film URLs are excluded.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://aclanthology.org/P11-1015/">Maas et al. · Learning Word Vectors for Sentiment Analysis (ACL 2011, §4.3.2 and Table 2)</a></li>
@@ -92,7 +110,7 @@ make inventory ID=imdb
       <a href="https:&#x2f;&#x2f;ai.stanford.edu&#x2f;~amaas&#x2f;data&#x2f;sentiment&#x2f;">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="../../source-inventories.json">Source inventories</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/imdb">GitHub folder ↗</a>
+      <a href="../../source-inventories.json">Source inventories</a><a href="../../rust-results.json">Rust benchmark results</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/imdb">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>
