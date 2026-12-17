@@ -1,0 +1,217 @@
+{
+  "cancer": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "wdbc-1995",
+    "terms": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "files": {
+      "wdbc.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip",
+        "bytes": 51284,
+        "sha256": "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af"
+      }
+    }
+  },
+  "housing": {
+    "provider": "Aurélien Géron · Hands-On Machine Learning",
+    "revision": "handson-ml2",
+    "terms": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "files": {
+      "housing.csv": {
+        "url": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv"
+      }
+    }
+  },
+  "concrete": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-165",
+    "terms": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "files": {
+      "concrete.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip"
+      }
+    }
+  },
+  "bank": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "bank-full",
+    "terms": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "files": {
+      "bank.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+      }
+    }
+  },
+  "cover": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-31",
+    "terms": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "files": {
+      "cover.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip"
+      }
+    }
+  },
+  "fraud": {
+    "provider": "Machine Learning Group, Université libre de Bruxelles · Kaggle",
+    "revision": "mlg-ulb-2013",
+    "terms": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "files": {
+      "fraud.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud"
+      }
+    }
+  },
+  "fashion": {
+    "provider": "Zalando Research",
+    "revision": "fashion-mnist-2017",
+    "terms": "https://github.com/zalandoresearch/fashion-mnist",
+    "files": {
+      "train-images-idx3-ubyte.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz",
+        "bytes": 26421880
+      },
+      "train-labels-idx1-ubyte.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz",
+        "bytes": 29515
+      },
+      "t10k-images-idx3-ubyte.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz",
+        "bytes": 4422102
+      },
+      "t10k-labels-idx1-ubyte.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz",
+        "bytes": 5148
+      }
+    }
+  },
+  "movies": {
+    "provider": "GroupLens Research, University of Minnesota",
+    "revision": "ml-100k",
+    "terms": "https://files.grouplens.org/datasets/movielens/ml-100k-README.txt",
+    "files": {
+      "movies.zip": {
+        "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
+      }
+    }
+  },
+  "bike": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "hour-2011-2012",
+    "terms": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "files": {
+      "bike.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+      }
+    }
+  },
+  "har": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-har-v1",
+    "terms": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "files": {
+      "har.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+      }
+    }
+  },
+  "thyroid": {
+    "provider": "ADBench",
+    "revision": "adbench-classical-2",
+    "terms": "https://github.com/Minqi824/ADBench",
+    "files": {
+      "2_annthyroid.npz": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz"
+      }
+    }
+  },
+  "ecg": {
+    "provider": "Time Series Classification Archive",
+    "revision": "ecg5000",
+    "terms": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
+    "files": {
+      "ECG5000.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip"
+      }
+    }
+  },
+  "mol": {
+    "provider": "Open Graph Benchmark",
+    "revision": "ogbg-molhiv",
+    "terms": "https://ogb.stanford.edu/docs/graphprop/",
+    "files": {
+      "hiv.zip": {
+        "url": "https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip"
+      }
+    }
+  },
+  "energy": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-242",
+    "terms": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+    "files": {
+      "energy.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip"
+      }
+    }
+  },
+  "adult": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-2",
+    "terms": "https://archive.ics.uci.edu/dataset/2/adult",
+    "files": {
+      "adult.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/2/adult.zip"
+      }
+    }
+  },
+  "shuttle": {
+    "provider": "ADBench",
+    "revision": "adbench-classical-32",
+    "terms": "https://github.com/Minqi824/ADBench",
+    "files": {
+      "32_shuttle.npz": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz"
+      }
+    }
+  },
+  "taxi": {
+    "provider": "New York City Taxi and Limousine Commission",
+    "revision": "yellow-2024-01",
+    "terms": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "files": {
+      "yellow_tripdata_2024-01.parquet": {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+      }
+    }
+  },
+  "olist": {
+    "provider": "Olist · Kaggle",
+    "revision": "brazilian-ecommerce",
+    "terms": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "files": {
+      "olist.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce"
+      }
+    }
+  },
+  "rocket": {
+    "provider": "Retail Rocket · Kaggle",
+    "revision": "ecommerce-dataset",
+    "terms": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
+    "files": {
+      "rocket.zip": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset"
+      }
+    }
+  },
+  "beir": {
+    "provider": "BEIR · UKP Lab, TU Darmstadt",
+    "revision": "scifact",
+    "terms": "https://github.com/beir-cellar/beir",
+    "files": {
+      "scifact.zip": {
+        "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
+      }
+    }
+  }
+}

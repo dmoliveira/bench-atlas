@@ -1,0 +1,16 @@
+//! Browse the Bench Atlas research catalogue without a network connection.
+//!
+//! ```
+//! use bench_atlas::Catalog;
+//! let catalog = Catalog::load()?;
+//! let dataset = catalog.get("bike")?;
+//! assert_eq!(dataset.info.metric, "MAE ↓");
+//! # Ok::<(), anyhow::Error>(())
+//! ```
+
+mod catalog;
+mod download;
+mod transfer;
+
+pub use catalog::{Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Source};
+pub use download::{Cache, FileRecord, Plan, Receipt, State};
