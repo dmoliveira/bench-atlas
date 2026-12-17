@@ -154,3 +154,16 @@ make compare GROUP=bike
 The optional Python reference produces `out/bike/train.csv`, `out/bike/test.csv` and `out/bike/result.json`. `make parity` compares Rust to these local CSVs in row order and saves the checked profile to `out/bike/parity.json`. This keeps the comparison available when `make profile` updates `profile.json`. `make compare` checks the model run against the Linux snapshot. Train on the first CSV, use `target` as the response, and reserve the second CSV for final evaluation. For Bike, the newest 3,476 observations form the test set. Evaluate mean absolute error in rentals per hour. A random split answers a different question.
 
 To use the SDK in another Rust project, add `bench-atlas` from Git, recording the exact revision in your lockfile. See the [minimal example](examples/download.rs) and run `cargo doc --locked --no-deps --open` inside this repository for the API.
+
+## 7. Audit published results offline
+
+With the locked Rust dependencies already cached, choose a workload you have downloaded:
+
+```sh
+make download ID=bike
+make audit GROUP=bike
+```
+
+`make audit` checks the generated site, verifies original files, rebuilds supported profiles and inventories, checks any existing split exports, and refits available Rust baselines. It reads the data and results in place. A missing pinned source fails the check. Entries without a native pin are listed separately and never count as passes. Use `DATA_DIR=/path/to/cache` to select a different cache.
+
+Use `GROUP=p1` for a phase or omit `GROUP` for the entire catalogue. Add `REFERENCE_DIR=out` to also compare P1 cells and require the recorded Mac CSV hashes and rounding counts. For an independent Python run with different CSV formatting, use `make parity ID=p1` to check values and order instead. The [dated audit](AUDIT.md) explains the scope of each result.

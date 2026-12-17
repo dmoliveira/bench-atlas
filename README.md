@@ -14,6 +14,8 @@ Find a research dataset, check which split a published score used, and reproduce
 
 **[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
+**[Evidence audit](AUDIT.md)** · Check what has been downloaded, prepared and benchmarked, and what is still pending for v1. Run `make audit GROUP=bike` after downloading Bike Sharing to verify its local data against the published report.
+
 Each [dataset folder](docs/datasets/) has a report, machine-readable metadata and statistics. Start with [Bike Sharing](docs/datasets/bike/) for hourly forecasting, [MovieLens](docs/datasets/movies/) for recommendation, [MolHIV](docs/datasets/mol/) for graph learning or [SciFact](docs/datasets/beir/) for scientific retrieval.
 
 ## 🧭 Download your first dataset
