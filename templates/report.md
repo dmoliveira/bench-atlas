@@ -295,6 +295,9 @@ The labelled CSV splits and score are written to `out/{{ d.id }}/`.
 ```
 
 The Rust downloader keeps the original ZIP in `data/raw/{{ d.id }}/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/{{ d.id }}/{{ d.download.competition }}.zip` before running `make download ID={{ d.id }}`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
+{% if d.id == 'ames' %}
+For the optional Python reference, `make ames-train` checks the labelled and blind feature columns, row counts, IDs and positive prices. It saves only the original labelled `train.csv` in `data/ames/`. Run `make reference ID=ames` after [setting up the reference environment]({{ repo }}/blob/main/START_HERE.md#6-compare-with-the-python-reference).
+{% endif -%}
 {% else %}
 **{{ d.download.access }}** · {{ d.download.transfer }}. Review the [Microsoft agreement and file list]({{ d.source }}). Once authorised, set `MSLR_WEB10K_URL` locally to a direct OneDrive download link or save the original ZIP to `data/mslr/MSLR-WEB10K.zip`.
 

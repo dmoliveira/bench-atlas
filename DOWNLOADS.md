@@ -184,6 +184,7 @@ make prepare ID=bike
 - **Summary:** Atlas uses 1,168 / 292 from train.csv. The blind test is separate.
 - **Evaluation:** Log RMSE ↓ · Local holdout on labelled train.csv only. Drop Id. Requires competition access.
 - **Account:** [Competition rules](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/rules) · `KAGGLE_API_TOKEN`
+- **Optional reference export:** `make ames-train` checks both partitions and saves only the labelled `train.csv` for the [Python reference](START_HERE.md#kaggle-competitions).
 
 ```sh
 make check-access GROUP=ames

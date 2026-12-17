@@ -73,7 +73,9 @@ make verify ID=ames
 
 If a probe reports more than 128 MiB, set `MAX_MIB` to the displayed value on the individual download command. To use Kaggle's own CLI or website, place the unmodified `<competition-slug>.zip` under `data/<id>/`, then run the same download and verify commands. No credential is needed for local import or offline verification. The download does not unpack private files.
 
-Kaggle's original ZIP is stored in `data/raw/<id>/kaggle/`. Atlas checks the ZIP paths, file list and CRCs before publishing the archive and its receipt together. The first SHA-256 is recorded **locally**, not an independent public pin. A changed archive fails offline verification. `Cache::access(id, false)` plans these transfers in Rust; `Cache::download` and `Cache::verify` handle both kinds of source. `Cache::plan` is for fixed public pins.
+Kaggle's original ZIP is stored in `data/raw/<id>/kaggle/`. Atlas checks member paths, required files, CRCs and distinguishing CSV headers or JSONL fields before accepting an archive. Some competitions wrap individual CSVs in their own ZIPs. Checking those needs temporary space for the largest such ZIP. The first SHA-256 is recorded **locally**, not an independent public pin. A changed archive fails offline verification. `Cache::access(id, false)` plans these transfers in Rust; `Cache::download` and `Cache::verify` handle both kinds of source. `Cache::plan` is for fixed public pins.
+
+**House Prices reference:** after downloading `ames`, run `make ames-train` to export the original labelled CSV for `make reference ID=ames`. The Rust reader checks 79 matching predictors, 1,460 positive finite prices, 1,459 blind rows and disjoint, unique IDs. It copies only the labelled file to `data/ames/train.csv` and refuses to replace a different local file. The SDK method is `Cache::export_ames_train()`. With a custom cache the destination is `<DATA_DIR>/ames/train.csv`; the handover Python loader expects the default `data/` location.
 
 ### Microsoft Research
 
@@ -104,7 +106,7 @@ In Rust, `cache.inventory("imdb")?` returns the partitions, class counts and con
 
 ## 3. Access and failure recovery
 
-- **Competition files:** use `atlas inspect ames` and the [Kaggle guide](DOWNLOADS.md). Sign in through the provider and obtain access before downloading. For the reference experiment, put the original labelled `train.csv` in `data/ames/`. Do not use hidden-test targets as local ground truth.
+- **Competition files:** use `atlas inspect ames` and the [Kaggle guide](DOWNLOADS.md). Sign in through the provider and obtain access before downloading. If a ZIP fails validation, confirm the selected competition and edition. The blind test stays separate from any local holdout.
 - **Sign-in page or access denied:** follow the provider's instructions. For a pinned dataset obtained manually, place the exact original archive under the filename shown by `atlas inspect ID` in the planned directory, then use `atlas verify ID`. Verification does not establish permission to redistribute.
 - **Interrupted connection:** repeat `download`. A valid partial response resumes the file; a full response starts from zero. If a server keeps returning an incompatible range, move the partial file aside before retrying.
 - **Incorrect digest:** check the edition, filename, provider release and archive format. Save a suspect cached file elsewhere for investigation before downloading again. A new pin requires reviewing the source. Hash the outer ZIP for HAR, Olist and RetailRocket, before extraction.

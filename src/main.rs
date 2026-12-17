@@ -58,6 +58,11 @@ enum Command {
     },
     /// Recompute local SHA-256 digests offline
     Verify(Batch),
+    /// Check the House Prices archive and export its labelled CSV for the Python reference
+    AmesTrain {
+        #[arg(long, default_value = "data")]
+        data_dir: PathBuf,
+    },
     /// Count raw records and classes inside verified text and vision archives
     Inventory(tables::Inventory),
     /// Prepare train/test CSVs, source IDs, schema and aggregate profile offline
@@ -288,6 +293,13 @@ fn main() -> Result<()> {
             max_mib,
         } => run(batch, offline, dry_run, max_mib)?,
         Command::Verify(batch) => run(batch, true, false, 0)?,
+        Command::AmesTrain { data_dir } => {
+            let output = Cache::new(data_dir)?.export_ames_train()?;
+            println!(
+                "OK   ames · 1,460 labelled rows · 79 predictors · {}",
+                output.display()
+            );
+        }
         Command::Inventory(t) => t.run()?,
         Command::Prepare(t) => t.run(true)?,
         Command::Profile(t) => t.run(false)?,

@@ -6,12 +6,10 @@ use crate::{
 use anyhow::{Context, Result, bail, ensure};
 use md5::Md5;
 use sha2::{Digest, Sha256};
-use std::collections::HashSet;
 use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
-use zip::ZipArchive;
 
 const MSLR_MD5: &str = "97c5d4e7c171e475c91d7031e4fd8e79";
 
@@ -182,7 +180,7 @@ impl<'a> Archive<'a> {
             )?;
             (bytes, sha, State::Imported, None)
         };
-        validate_zip(&path, self.id)?;
+        crate::competition::validate(&path, self.id)?;
         let receipt = Receipt {
             id: self.id.into(),
             revision: self.revision.into(),
@@ -272,79 +270,6 @@ fn stage_zip(
     Ok((bytes, format!("{:x}", sha.finalize())))
 }
 
-// Inspect members without extracting them. Some older Kaggle competitions
-// package individual CSVs as nested ZIPs inside the download-all archive.
-fn validate_zip(path: &Path, id: &str) -> Result<()> {
-    let mut archive = ZipArchive::new(File::open(path)?).context("expected an original ZIP")?;
-    let required: &[&str] = match id {
-        "ames" | "santander" | "porto" => &["train.csv", "test.csv"],
-        "credit" => &[
-            "application_train.csv",
-            "application_test.csv",
-            "bureau.csv",
-        ],
-        "rossmann" => &["train.csv", "test.csv", "store.csv"],
-        "ieee" => &[
-            "train_transaction.csv",
-            "test_transaction.csv",
-            "train_identity.csv",
-            "test_identity.csv",
-        ],
-        "m5" => &[
-            "calendar.csv",
-            "sell_prices.csv",
-            "sales_train_validation.csv",
-            "sales_train_evaluation.csv",
-        ],
-        "otto" => &["train.jsonl", "test.jsonl"],
-        "mslr" => &["train.txt", "vali.txt", "test.txt"],
-        _ => bail!("unsupported archive layout: {id}"),
-    };
-    let mut names = HashSet::new();
-    let mut expanded = 0u64;
-    for index in 0..archive.len() {
-        let mut entry = archive.by_index(index)?;
-        let name = entry.name()?;
-        ensure!(
-            entry.enclosed_name().is_some()
-                && !entry.is_symlink()
-                && !name.contains(['\\', ':'])
-                && !name.split('/').any(|s| s == ".."),
-            "unsafe archive member"
-        );
-        if entry.is_dir() {
-            continue;
-        }
-        let base = name.rsplit('/').next().unwrap().to_ascii_lowercase();
-        if entry.size() > 0 {
-            names.insert(base);
-        }
-        expanded = expanded
-            .checked_add(entry.size())
-            .context("ZIP size overflow")?;
-        ensure!(
-            expanded <= 64 * 1024 * MIB,
-            "unexpectedly large expanded archive"
-        );
-        // Reading to EOF checks every member's CRC, including unselected files.
-        let size = entry.size();
-        ensure!(
-            io::copy(&mut entry.by_ref().take(size + 1), &mut io::sink())? == size,
-            "unexpected decompressed size"
-        );
-    }
-    for &name in required {
-        let stem = name.split('.').next().unwrap();
-        ensure!(
-            names.contains(name)
-                || names.contains(&format!("{name}.zip"))
-                || names.contains(&format!("{stem}.zip")),
-            "missing {name} in the {id} archive"
-        );
-    }
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -355,7 +280,11 @@ mod tests {
         let mut writer = ZipWriter::new(File::create(path)?);
         for &name in names {
             writer.start_file(name, SimpleFileOptions::default())?;
-            writer.write_all(b"example")?;
+            writer.write_all(match name {
+                "train.csv" => b"id,target,ps_ind_01,ps_car_01_cat\n1,0,1,4\n",
+                "test.csv" => b"id,ps_ind_01,ps_car_01_cat\n2,0,1\n",
+                _ => b"example",
+            })?;
         }
         writer.finish()?;
         Ok(())
@@ -366,20 +295,20 @@ mod tests {
         let temp = tempfile::tempdir()?;
         let cache = Cache::new(temp.path())?;
         let catalog = cache.catalog();
-        let ames = Archive::for_dataset(catalog.get("ames")?, temp.path()).unwrap();
+        let source = Archive::for_dataset(catalog.get("porto")?, temp.path()).unwrap();
         for names in [&["../train.csv", "test.csv"], &["train.csv", "other.csv"]] {
-            zip_at(&ames.original, names)?;
-            assert!(cache.download("ames").is_err());
-            assert!(!ames.directory.exists());
+            zip_at(&source.original, names)?;
+            assert!(cache.download("porto").is_err());
+            assert!(!source.directory.exists());
         }
-        zip_at(&ames.original, &["train.csv", "test.csv"])?;
-        assert_eq!(cache.access("ames", false)?.status, "local ZIP");
-        let saved = cache.download("ames")?;
+        zip_at(&source.original, &["train.csv", "test.csv"])?;
+        assert_eq!(cache.access("porto", false)?.status, "local ZIP");
+        let saved = cache.download("porto")?;
         assert_eq!(saved.files[0].state, State::Imported);
-        fs::remove_file(ames.original)?;
-        assert_eq!(cache.verify("ames")?.files[0].state, State::Cached);
+        fs::remove_file(source.original)?;
+        assert_eq!(cache.verify("porto")?.files[0].state, State::Cached);
         assert_eq!(
-            cache.download("ames")?.files[0].sha256,
+            cache.download("porto")?.files[0].sha256,
             saved.files[0].sha256
         );
         let file = &saved.files[0].path;
@@ -388,12 +317,12 @@ mod tests {
         fs::write(file, &data)?;
         assert!(
             cache
-                .verify("ames")
+                .verify("porto")
                 .unwrap_err()
                 .to_string()
                 .contains("SHA-256")
         );
-        assert!(cache.download("ames").is_err());
+        assert!(cache.download("porto").is_err());
         assert_eq!(fs::read(file)?, data);
         Ok(())
     }

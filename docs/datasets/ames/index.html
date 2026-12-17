@@ -66,6 +66,7 @@ make download ID=ames
 make verify ID=ames
 </code></pre>
 <p>The Rust downloader keeps the original ZIP in <code>data/raw/ames/kaggle/</code>. To import a ZIP you already obtained from Kaggle, put it in <code>data/ames/house-prices-advanced-regression-techniques.zip</code> before running <code>make download ID=ames</code>. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.</p>
+<p>For the optional Python reference, <code>make ames-train</code> checks the labelled and blind feature columns, row counts, IDs and positive prices. It saves only the original labelled <code>train.csv</code> in <code>data/ames/</code>. Run <code>make reference ID=ames</code> after <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#6-compare-with-the-python-reference">setting up the reference environment</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://jse.amstat.org/v19n3/decock.pdf">De Cock · Ames, Iowa: Alternative to the Boston Housing Data</a></li>

@@ -29,7 +29,8 @@ For [MSLR-WEB10K](START_HERE.md#microsoft-research), review the Microsoft licenc
 - **Split:** {{ d.download.split }}
 - **Summary:** {{ d.download.stat }}
 - **Evaluation:** {{ d.metric }} · {{ d.protocol }}{% if d.download.competition is defined %}
-- **Account:** [Competition rules](https://www.kaggle.com/competitions/{{ d.download.competition }}/rules) · `KAGGLE_API_TOKEN`{% endif %}
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/{{ d.download.competition }}/rules) · `KAGGLE_API_TOKEN`{% endif %}{% if d.id == 'ames' %}
+- **Optional reference export:** `make ames-train` checks both partitions and saves only the labelled `train.csv` for the [Python reference](START_HERE.md#kaggle-competitions).{% endif %}
 
 ```sh
 {% if d.native -%}

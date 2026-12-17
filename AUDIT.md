@@ -53,7 +53,7 @@ make compare GROUP=p1             # Compare local Python scores to Linux
 
 The audit runs offline, checks the generated reports first and never replaces data or local results. It recomputes profiles from verified originals, ignoring local retrieval times. It checks saved exports when present and reports their count. The aggregate audit requires every published full download. Absent registry-only and account archives are listed separately. An incomplete or damaged cache entry fails the audit. A single ID always requires that dataset, and `GROUP=kaggle` requires all eight competitions. Use `make check-access GROUP=all` for live probes.
 
-**Negative checks:** isolated copies of the Cancer workload failed on a one-byte archive change, swapped row IDs, a missing archive and a reference CSV with changed line endings in strict Mac mode. A public cache without a receipt or saved export still reproduced the profile. Account fixtures rejected unsafe paths, absent required members, a changed archive and the wrong Microsoft MD5.
+**Negative checks:** isolated copies of the Cancer workload failed on a one-byte archive change, swapped row IDs, a missing archive and a reference CSV with changed line endings in strict Mac mode. A public cache without a receipt or saved export still reproduced the profile. Account fixtures rejected unsafe nested paths, a different competition's CSV columns, absent required members, a changed archive and the wrong Microsoft MD5. House Prices fixtures also rejected overlapping IDs, invalid prices, extra blind labels and an incomplete split.
 
 ## What remains for v1
 
