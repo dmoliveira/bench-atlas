@@ -27,7 +27,7 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Direct download | Pending |
 | 22 | P3 | [M5 Forecasting](docs/datasets/m5/) | Seasonal naive, pooled LightGBM | Kaggle competition | Pending |
 | 23 | P3 | [OTTO](docs/datasets/otto/) | Co-visitation + ranker | Kaggle competition | Pending |
-| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ | Rust | Pending |
+| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ and random initialisation | Rust | 2 Rust baselines |
 | 25 | P3 | [AnnThyroid](docs/datasets/thyroid/) | Isolation Forest | Rust | Pending |
 | 26 | P3 | [ECG5000](docs/datasets/ecg/) | 1-NN with DTW | Rust | Pending |
 | 27 | P3 | [OGBG-MolHIV](docs/datasets/mol/) | Fingerprint forest, GIN | Rust | Pending |

@@ -74,8 +74,22 @@
 <h2>🔬 How to evaluate</h2>
 <p>Use labels only for scoring. Repeat clustering across seeds.</p>
 <p>Read the headerless compressed CSV. Cluster the first 64 columns only. Treat the final digit labels as external evaluation data. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits. The scikit-learn 1.8 example reports ARI 0.469 with k-means++ and 0.574 with random initialisation, using standardised columns, ten clusters, four restarts and random state 0. Repeat across seeds before ranking either method.</p>
-<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
-<p><strong>Suggested comparison:</strong> K-means++. Select hyperparameters without using the final evaluation labels.</p>
+<h3>Rust baseline results</h3>
+<p><strong>Does the choice of starting centres matter?</strong> We standardised the 64 pixel columns across all 1,797 images. For each method and seed, we kept the fit with the lowest inertia (sum of squared distances to the nearest centre) out of 4 restarts. Only then did we compare clusters with digit labels using adjusted Rand index (ARI). This measures agreement on the images being clustered, not prediction on new writers.</p>
+<table tabindex="0"><thead><tr><th>Initialisation</th><th style="text-align: right">Seed 0 ARI</th><th style="text-align: right">Mean ARI ↑</th><th style="text-align: right">SD across seeds</th><th style="text-align: right">Mean inertia ↓</th></tr></thead><tbody>
+<tr><td>k-means++</td><td style="text-align: right">0.469343</td><td style="text-align: right">0.517545</td><td style="text-align: right">0.037521</td><td style="text-align: right">69788.380</td></tr>
+<tr><td>random</td><td style="text-align: right">0.574099</td><td style="text-align: right">0.513054</td><td style="text-align: right">0.043278</td><td style="text-align: right">69957.416</td></tr>
+</tbody></table>
+<p>Random initialisation won at seed 0. Across 30 paired seeds, k-means++ scored higher on 17 and random on 13. The mean ARI difference (k-means++ minus random) was 0.004491, with a population SD of 0.053101. This small average advantage varied substantially by seed.</p>
+<p><img src="ari.svg" alt="Paired ARI scores for seeds 0–29. Random leads at seed zero; k-means++ leads on 17 seeds." /></p>
+<p><strong>Does lower inertia mean better digit agreement?</strong> The methods ranked in opposite orders on 20 of 30 seeds. Even within a method, allowing four starts instead of taking the first sometimes reduced ARI.</p>
+<table tabindex="0"><thead><tr><th>Initialisation</th><th style="text-align: right">First fit mean ARI</th><th style="text-align: right">Selected mean ARI</th><th style="text-align: right">Higher / lower / equal vs first</th></tr></thead><tbody>
+<tr><td>k-means++</td><td style="text-align: right">0.513696</td><td style="text-align: right">0.517545</td><td style="text-align: right">10 / 13 / 7</td></tr>
+<tr><td>random</td><td style="text-align: right">0.501610</td><td style="text-align: right">0.513054</td><td style="text-align: right">14 / 12 / 4</td></tr>
+</tbody></table>
+<p>All 240 partitions matched an independent scikit-learn 1.8.0 run after renumbering clusters by first appearance. <a href="../../digits-crosscheck.json">Verification hashes</a> · <a href="stats.json">Per-restart scores</a> · <a href="ari.svg">Open the chart</a>.</p>
+<p>Run <code>make reproduce ID=digits</code> to check all seeds, restarts, scores and assignment hashes against this macos-aarch64 run. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#digits-clustering">Clustering protocol</a>.</p>
+<p><strong>Next comparison:</strong> Repeat the same seeds and restart budget on unscaled intensities to isolate the effect of standardisation.</p>
 <h2>📦 Access and preparation</h2>
 <p><a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">scikit-learn 1.8.0 · UCI optical digit recognition test set · terms and attribution</a> · 57.5 kB before extraction. Revision: <code>sklearn-1.8.0</code>.</p>
 <p>From the repository root with Rust and Make:</p>
@@ -83,6 +97,7 @@
 make download ID=digits
 make verify ID=digits
 make inventory ID=digits
+make reproduce ID=digits
 </code></pre>
 <p>Cache directory: <code>data/raw/digits/sklearn-1.8.0/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
@@ -104,7 +119,7 @@ make inventory ID=digits
       <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;80&#x2f;optical+recognition+of+handwritten+digits">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="../../source-inventories.json">Source inventories</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/digits">GitHub folder ↗</a>
+      <a href="../../source-inventories.json">Source inventories</a><a href="../../rust-results.json">Rust benchmark results</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/digits">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>

@@ -116,7 +116,29 @@ The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implem
 {% if scores %}
 ### Rust baseline results
 
-{% if d.id in ['news','imdb'] -%}
+{% if d.id == 'digits' -%}
+{% set paired = scores.paired -%}
+**Does the choice of starting centres matter?** We standardised the 64 pixel columns across all {{ scores.rows|integer }} images. For each method and seed, we kept the fit with the lowest inertia (sum of squared distances to the nearest centre) out of {{ scores.restarts }} restarts. Only then did we compare clusters with digit labels using adjusted Rand index (ARI). This measures agreement on the images being clustered, not prediction on new writers.
+
+| Initialisation | Seed 0 ARI | Mean ARI ↑ | SD across seeds | Mean inertia ↓ |
+|---|---:|---:|---:|---:|
+{% for m in scores.models -%}
+{% set first = m.runs[0] -%}
+| {{ m.model }} | {{ first.restarts[first.winner - 1].ari|score }} | {{ m.score|score }} | {{ m.population_sd|score }} | {{ m.mean_inertia|decimal }} |
+{% endfor %}
+Random initialisation won at seed 0. Across {{ scores.seeds }} paired seeds, k-means++ scored higher on {{ paired.plus_plus_higher_ari }} and random on {{ paired.random_higher_ari }}. The mean ARI difference (k-means++ minus random) was {{ paired.mean_ari_difference|score }}, with a population SD of {{ paired.population_sd|score }}. This small average advantage varied substantially by seed.
+
+![Paired ARI scores for seeds 0–29. Random leads at seed zero; k-means++ leads on 17 seeds.](ari.svg)
+
+**Does lower inertia mean better digit agreement?** The methods ranked in opposite orders on {{ paired.opposite_rankings }} of {{ scores.seeds }} seeds. Even within a method, allowing four starts instead of taking the first sometimes reduced ARI.
+
+| Initialisation | First fit mean ARI | Selected mean ARI | Higher / lower / equal vs first |
+|---|---:|---:|---:|
+{% for m in scores.models -%}
+| {{ m.model }} | {{ m.first_mean_ari|score }} | {{ m.score|score }} | {{ m.improved_over_first }} / {{ m.worse_than_first }} / {{ scores.seeds - m.improved_over_first - m.worse_than_first }} |
+{% endfor %}
+All {{ scores.seeds * scores.restarts * 2 }} partitions matched an independent scikit-learn 1.8.0 run after renumbering clusters by first appearance. [Verification hashes](../../digits-crosscheck.json) · [Per-restart scores](stats.json) · [Open the chart](ari.svg).
+{% elif d.id in ['news','imdb'] -%}
 {% set linear = scores.models[-1] -%}
 {% set news = d.id == 'news' -%}
 We scored all {{ scores.test_rows|integer }} test {% if news %}posts across 20 topics{% else %}reviews{% endif %}. The last column rescores the same predictions on {{ linear.sensitivity.rows|integer }} {% if news %}posts that are nonblank after cleaning{% else %}reviews without an exact text match in labelled training{% endif %}.
@@ -172,7 +194,11 @@ Rows are the true activities. Columns 1–6 are the predictions, in the same ord
 {% endfor %}
 The training set contains ratings for {{ scores.models[1].training_items }} films. The item-mean model used the training global mean for {{ scores.models[1].unseen_item_ratings }} test ratings of unseen films. It reduced RMSE by 10.42% relative to predicting the same mean for every rating. Its RMSE agrees with both Python reference scores within 3 × 10⁻¹⁵.
 {% endif %}
+{% if d.id == 'digits' -%}
+Run `make reproduce ID=digits` to check all seeds, restarts, scores and assignment hashes against this {{ scores.platform }} run. [Clustering protocol]({{ repo }}/blob/main/BENCHMARKS.md#digits-clustering).
+{% else -%}
 Run `make reproduce ID={{ d.id }}` to check the split hashes and scores against this {{ scores.platform }} run. [Methods and limits]({{ repo }}/blob/main/BENCHMARKS.md#rust-baselines) · [Full diagnostics](stats.json).
+{% endif -%}
 {% endif -%}
 {% if d.result %}
 ### Reference results
@@ -197,6 +223,8 @@ No local reference score is published for this workload. External numbers, where
 **Next comparison:** Strip headers, footers and quotations one at a time. Use the same posts and classifier settings to isolate the effect of each rule.
 {% elif d.id == 'imdb' -%}
 **Next comparison:** Add bigrams to the training vocabulary. Keep the labelled split and classifier fixed to isolate the effect of the features.
+{% elif d.id == 'digits' -%}
+**Next comparison:** Repeat the same seeds and restart budget on unscaled intensities to isolate the effect of standardisation.
 {% else -%}
 **Suggested comparison:** {{ d.download.baseline }}. Select hyperparameters without using the final evaluation labels.
 {% endif %}

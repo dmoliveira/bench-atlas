@@ -1351,7 +1351,7 @@
       "domain": "Vision",
       "download": {
         "access": "Direct download",
-        "baseline": "K-means++",
+        "baseline": "K-means++ and random initialisation",
         "bytes": 57523,
         "command": "make download ID=digits\nmake inventory ID=digits",
         "evidence": "Measured",
@@ -1366,7 +1366,7 @@
         "shape": "1,797 images × 64 features",
         "split": "Full set for clustering",
         "stat": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
-        "status": "verified download",
+        "status": "measured Rust baselines",
         "transfer": "57.52 kB"
       },
       "id": "digits",
@@ -2557,8 +2557,15 @@
       "task": "Click prediction"
     }
   ],
+  "digits_crosscheck": {
+    "datasets": [
+      "digits"
+    ],
+    "results": "digits-crosscheck.json"
+  },
   "rust_benchmarks": {
     "datasets": [
+      "digits",
       "har",
       "imdb",
       "movies",

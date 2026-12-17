@@ -44,6 +44,14 @@ The cleaner decodes Latin-1 and applies the three heuristics in order. After cle
 - **Digits:** the compressed file matches scikit-learn 1.8.0 byte for byte. Its 264,712 decompressed bytes are identical to `optdigits.tes` in the [UCI archive](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) (SHA-256 `6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8`). All 1,797 images are distinct. The clustering track uses the whole set, with labels reserved for scoring.
 - **CIFAR-10:** all 60,000 images have distinct pixel arrays. A separate comparison of the decompressed arrays confirmed the digest counts and RGB channel sums. The binary edition uses one label byte per image and three row-major planes. The inventory checks the label dictionary and batch dimensions. Pixel sums over the full archive are descriptive; normalise models using training statistics only. [Barz and Denzler](https://arxiv.org/abs/1902.00423) show why exact matches alone cannot establish visual independence.
 
+## Digits clustering
+
+`make download ID=digits` followed by `make reproduce ID=digits` runs both initialisations on all 1,797 images. Column 65 is reserved for scoring. Standardise each pixel using its population mean and SD; the three constant columns become zero. Fit ten clusters with Lloyd updates (300 iterations maximum, squared centre movement threshold `1e-4 × 61/64`). Each seed from 0 to 29 starts one NumPy-compatible RandomState stream per method. Draw ten different images uniformly or use greedy k-means++ with four candidates per new centre. Keep the first minimum-inertia fit among four consecutive restarts, then compute adjusted Rand index (ARI) against the labels.
+
+The [paired results](docs/datasets/digits/) describe sensitivity to initialisation on this one sample. They do not measure prediction on new writers. K-means++ averaged 0.517545 ARI and random initialisation 0.513054. The paired difference had population SD 0.053101. The lower-inertia method agreed less with the labels in 20 of 30 pairs.
+
+For the [independent check](docs/digits-crosscheck.json), use scikit-learn 1.8.0 and NumPy 2.3.5 with one thread. Apply `StandardScaler` to the first 64 columns. Fit `KMeans(n_clusters=10, init=method, n_init=1, random_state=rng, algorithm="lloyd", max_iter=300, tol=1e-4)` four times with the same `RandomState(seed)` instance. Compute `adjusted_rand_score` separately. Renumber each partition in order of first occurrence, starting at zero, and hash the 1,797 single-byte IDs in file order. The reference stores SHA-256 of the four concatenated binary digests per seed. All 240 partitions, iteration counts and ARIs matched. Maximum absolute inertia difference was 4.37 × 10⁻¹¹. `make check-site` requires exact digests, iteration counts and winning indices, ARI within 10⁻¹² and inertia within 10⁻⁷.
+
 ## Rust baselines
 
 The [frozen Rust runs](docs/rust-results.json) cover four of the [twelve prepared datasets](docs/profiles.json). We ran 12 deterministic baselines on an Apple M5 Pro, macOS 26.4.1 arm64, with Rust 1.100.1 in release mode and [locked dependencies](Cargo.lock). All aggregate outputs matched on a repeat run. These single-split experiments measure predictive quality; they do not estimate training speed or uncertainty across new samples.
@@ -53,6 +61,7 @@ make download ID=movies
 make download ID=har
 make download ID=news
 make download ID=imdb
+make download ID=digits
 make reproduce ID=all
 ```
 

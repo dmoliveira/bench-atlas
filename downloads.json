@@ -658,14 +658,14 @@
     "bytes": 57523,
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
     "rank": 24,
-    "baseline": "K-means++",
+    "baseline": "K-means++ and random initialisation",
     "links": [
       "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
       "https://doi.org/10.24432/C50P49",
       "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
     ],
     "phase": "P3",
-    "status": "verified download"
+    "status": "measured Rust baselines"
   },
   "rcv1": {
     "split": "23,149 train / 781,265 test",
