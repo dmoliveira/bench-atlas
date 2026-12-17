@@ -743,7 +743,7 @@
         "baseline": "Seasonal naive, entity embeddings",
         "command": "make check-access GROUP=rossmann\nmake download ID=rossmann\nmake verify ID=rossmann",
         "competition": "rossmann-store-sales",
-        "evidence": "Reported • sign-in required",
+        "evidence": "Measured • sign-in required",
         "links": [
           "https://arxiv.org/abs/1604.06737",
           "https://www.kaggle.com/competitions/rossmann-store-sales/writeups/neokami-inc-code-sharing-3rd-place-category-embedd"
@@ -753,9 +753,9 @@
         "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
         "shape": "1,115 stores, daily sales",
         "split": "1,017,209 train / 41,088 blind",
-        "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
+        "stat": "The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
         "status": "competition access required",
-        "transfer": "Check live file list"
+        "transfer": "7.33 MB ZIP at inspection"
       },
       "id": "rossmann",
       "metric": "RMSPE ↓",

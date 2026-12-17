@@ -17,9 +17,9 @@ Forecast daily store sales using promotions, holidays, competition and shop attr
 | Structure | 1,115 stores, daily sales |
 | Split | 1,017,209 train / 41,088 blind |
 | Primary metric | RMSPE ↓ · lower is better |
-| Source evidence | Reported • sign-in required |
+| Source evidence | Measured • sign-in required |
 
-Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
+The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
 
 ## 🔬 How to evaluate
 

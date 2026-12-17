@@ -210,12 +210,12 @@ make verify ID=credit
 
 ## 12 · [Rossmann Store Sales](docs/datasets/rossmann/) (`rossmann`)
 
-[Source](https://www.kaggle.com/competitions/rossmann-store-sales) · [Statistics](docs/datasets/rossmann/stats.json) · Reported • sign-in required
+[Source](https://www.kaggle.com/competitions/rossmann-store-sales) · [Statistics](docs/datasets/rossmann/stats.json) · Measured • sign-in required
 
-- **Access:** Kaggle competition · Check live file list
+- **Access:** Kaggle competition · 7.33 MB ZIP at inspection
 - **Structure:** 1,115 stores, daily sales
 - **Split:** 1,017,209 train / 41,088 blind
-- **Summary:** Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
+- **Summary:** The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
 - **Evaluation:** RMSPE ↓ · Backtest the final six weeks. Exclude zero sales when scoring.
 - **Account:** [Competition rules](https://www.kaggle.com/competitions/rossmann-store-sales/rules) · `KAGGLE_API_TOKEN`
 

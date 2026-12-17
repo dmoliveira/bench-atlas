@@ -1,6 +1,6 @@
 {
   "distribution": null,
-  "evidence": "Reported • sign-in required",
+  "evidence": "Measured • sign-in required",
   "id": "rossmann",
   "linux_reference": null,
   "macos_reproduction": null,
@@ -12,6 +12,6 @@
   "size": "1M rows",
   "source": "https://www.kaggle.com/competitions/rossmann-store-sales",
   "split": "1,017,209 train / 41,088 blind",
-  "statistics": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
+  "statistics": "The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
   "structure": "1,115 stores, daily sales"
 }

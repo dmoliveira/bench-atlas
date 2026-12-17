@@ -149,6 +149,8 @@ fn main() -> Result<()> {
                 match cache.verify(id) {
                     Ok(r) => {
                         local += 1;
+                        totals.files += r.files.len();
+                        totals.bytes += r.files.iter().map(|f| f.bytes).sum::<u64>();
                         println!(
                             "PASS {id:12} {} B · local SHA-256 receipt",
                             r.files[0].bytes
@@ -188,12 +190,9 @@ fn main() -> Result<()> {
     }
     ensure!(checked > 0, "no available source in this selection");
     ensure!(failed == 0, "{failed} of {checked} workload checks failed");
-    if local > 0 {
-        println!("Local receipts checked separately: {local}");
-    }
     let pinned = checked - local;
     println!(
-        "Verified workloads: {pinned} · files: {} · bytes: {}",
+        "Verified workloads: {checked} ({pinned} public pins, {local} local receipts) · files: {} · bytes: {}",
         totals.files, totals.bytes
     );
     if totals.inventories > 0 {

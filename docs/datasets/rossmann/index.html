@@ -51,9 +51,9 @@
 <tr><td>Structure</td><td>1,115 stores, daily sales</td></tr>
 <tr><td>Split</td><td>1,017,209 train / 41,088 blind</td></tr>
 <tr><td>Primary metric</td><td>RMSPE ↓ · lower is better</td></tr>
-<tr><td>Source evidence</td><td>Reported • sign-in required</td></tr>
+<tr><td>Source evidence</td><td>Measured • sign-in required</td></tr>
 </tbody></table>
-<p>Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.</p>
+<p>The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Backtest the final six weeks. Exclude zero sales when scoring.</p>
 <p>Split all stores on the same dates. Use prior sales only where the lag is available at the forecast origin. Validate store closures separately and apply the competition rule for zero-sales days in RMSPE.</p>
