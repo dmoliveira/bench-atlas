@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "har",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Macro-F1 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 61005872,
+  "protocol": "Keep the official participant split.",
+  "repeated_rows": null,
+  "size": "10.3k windows",
+  "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+  "split": "7,352 train / 2,947 test",
+  "statistics": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
+  "structure": "561 features per window"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "rcv1",
+  "name": "RCV1-v2",
+  "domain": "News",
+  "task": "Multi-label",
+  "size": "804,414 docs",
+  "difficulty": "Hard",
+  "metric": "Micro-F1 ↑",
+  "protocol": "Tune thresholds on training folds. Never densify.",
+  "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+  "phase": "P4",
+  "download": {
+    "rank": 31,
+    "phase": "P4",
+    "split": "23,149 train / 781,265 test",
+    "shape": "47,236 sparse predictors, 103 topics",
+    "stat": "One document may have multiple labels. Add macro-F1 for rare topics.",
+    "transfer": "Cache dependent",
+    "access": "scikit-learn",
+    "command": "python -c \"from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)\"",
+    "evidence": "Published",
+    "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
+    "links": [
+      "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
+    ],
+    "baseline": "One-vs-rest SGD",
+    "status": "acquisition recipe",
+    "mode": "sklearn"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Reuters and the RCV1-v2 research team · scikit-learn distribution",
+    "overview": "Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions.",
+    "design": "Preserve the chronological LYRL2004 split and sparse representation. Optimise thresholds on training folds, then report micro-F1 over all decisions and macro-F1 over topics. Document whether hierarchy constraints are applied.",
+    "reading": "Lewis et al. · RCV1: A New Benchmark Collection for Text Categorization Research",
+    "url": "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
+  }
+}

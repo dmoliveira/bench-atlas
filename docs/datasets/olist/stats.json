@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "olist",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "AP ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 44717580,
+  "protocol": "Predict late delivery at purchase. Use known-at-order features and completed historical labels only.",
+  "repeated_rows": null,
+  "size": "99,441 orders",
+  "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "split": "Proposed time-based 80/10/10",
+  "statistics": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
+  "structure": "9 CSV tables, 112,650 order items"
+}

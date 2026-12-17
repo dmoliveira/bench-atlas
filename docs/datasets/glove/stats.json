@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Header checked",
+  "id": "glove",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Recall@10 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use angular distance and supplied ground truth. Record QPS and build time.",
+  "repeated_rows": null,
+  "size": "1,183,514 base",
+  "source": "https://ann-benchmarks.com/",
+  "split": "1,183,514 base / 10,000 queries",
+  "statistics": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
+  "structure": "100 dimensions"
+}

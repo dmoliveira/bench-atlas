@@ -1,0 +1,70 @@
+{
+  "id": "housing",
+  "name": "California Housing",
+  "domain": "Property",
+  "task": "Regression",
+  "size": "20,640",
+  "difficulty": "Easy",
+  "metric": "RMSE ↓",
+  "protocol": "Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.",
+  "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+  "phase": "P1",
+  "download": {
+    "rank": 2,
+    "phase": "P1",
+    "split": "16,512 train / 4,128 test",
+    "shape": "9 features including ocean proximity",
+    "stat": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
+    "transfer": "1.424 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py housing --export",
+    "evidence": "Measured",
+    "reference": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "links": [
+      "https://github.com/ageron/handson-ml2"
+    ],
+    "baseline": "Extra Trees",
+    "status": "measured baseline",
+    "bytes": 1423529,
+    "missing": 207,
+    "duplicates": 0,
+    "dist": {
+      "max": 500001.0,
+      "mean": 206855.81690891474,
+      "min": 14999.0
+    }
+  },
+  "result": {
+    "id": "housing",
+    "train": 16512,
+    "test": 4128,
+    "features": 9,
+    "missing": 207,
+    "model": "Extra Trees",
+    "metric": "RMSE",
+    "score": 54986.045386661,
+    "seconds": 0.849,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "Aurélien Géron · Hands-On Machine Learning",
+    "revision": "handson-ml2",
+    "terms": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "files": {
+      "housing.csv": {
+        "url": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv",
+        "bytes": 1423529,
+        "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e"
+      }
+    }
+  },
+  "research": {
+    "steward": "R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron",
+    "overview": "Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale.",
+    "design": "Fit bedroom imputation and category encoding on training rows. The upper price cap compresses errors in expensive areas. For a spatial transfer study, hold out geographic blocks and label that as a separate protocol.",
+    "reading": "Hands-On Machine Learning · end-to-end housing project",
+    "url": "https://github.com/ageron/handson-ml2/blob/master/02_end_to_end_machine_learning_project.ipynb"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "esc",
+  "name": "ESC-50",
+  "domain": "Audio",
+  "task": "Sound classification",
+  "size": "2,000 clips",
+  "difficulty": "Medium",
+  "metric": "Accuracy ↑",
+  "protocol": "Use five supplied folds to avoid source recording overlap.",
+  "source": "https://github.com/karolpiczak/ESC-50",
+  "phase": "P5",
+  "download": {
+    "rank": 46,
+    "phase": "P5",
+    "split": "5 folds of 400 clips",
+    "shape": "50 classes, 40 examples each",
+    "stat": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
+    "transfer": "Audio size unverified",
+    "access": "GitHub",
+    "command": "mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc",
+    "evidence": "File manifest checked",
+    "reference": "https://github.com/karolpiczak/ESC-50",
+    "links": [
+      "https://doi.org/10.1145/2733373.2806390"
+    ],
+    "baseline": "Log-mel + linear SVM",
+    "status": "acquisition recipe",
+    "mode": "git"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Karol J. Piczak · Freesound contributors",
+    "overview": "Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings.",
+    "design": "Respect the provided folds, which group clips from the same source recording. Report the mean and spread over all five folds. Review the licence of each original recording and the ESC-50 collection before sharing clips.",
+    "reading": "Piczak · ESC: Dataset for Environmental Sound Classification",
+    "url": "https://doi.org/10.1145/2733373.2806390"
+  }
+}

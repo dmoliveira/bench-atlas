@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "shuttle",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "AP ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 332929,
+  "protocol": "Hide labels while fitting. Repeat across seeds.",
+  "repeated_rows": null,
+  "size": "49,097",
+  "source": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+  "split": "No predefined split in NPZ",
+  "statistics": "3,511 anomalies (7.15%). Use ADBench binary variant.",
+  "structure": "9 numerical features"
+}

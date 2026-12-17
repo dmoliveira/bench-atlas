@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "digits",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ARI ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
+  "repeated_rows": null,
+  "size": "1,797",
+  "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+  "split": "Full set for clustering",
+  "statistics": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
+  "structure": "1,797 images × 64 features"
+}

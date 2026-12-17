@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ECG5000 dataset: Signals benchmark, splits and Macro-F1 | Bench Atlas</title>
+  <meta name="description" content="Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length. 500 train &#x2f; 4,500 test. Preserve supplied split and report per-class recall.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;ecg&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="ECG5000 dataset: Signals benchmark, splits and Macro-F1 | Bench Atlas">
+  <meta property="og:description" content="Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length. 500 train &#x2f; 4,500 test. Preserve supplied split and report per-class recall.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;ecg&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1810.07758","creator":{"@type":"Organization","name":"UCR and UEA time series archive · ECG5000"},"description":"Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length. Preserve supplied split and report per-class recall.","distribution":[{"@type":"DataDownload","contentSize":"10614407 bytes","contentUrl":"https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip","name":"ECG5000.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.timeseriesclassification.com/description.php?Dataset=ECG5000","keywords":["Health","Signals","ECG5000","machine learning benchmark"],"name":"ECG5000","url":"https://dmoliveira.github.io/bench-atlas/datasets/ecg/","version":"ecg5000"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Health / Signals · P3</div>
+    <h1>ECG5000</h1>
+    <div class="pills"><span>5,000 beats</span><span>Macro-F1 ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length.</p>
+<p><strong>Steward &amp; edition:</strong> UCR and UEA time series archive · ECG5000 · <a href="https://www.timeseriesclassification.com/description.php?Dataset=ECG5000">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Health · Signals</td></tr>
+<tr><td>Scale</td><td>5,000 beats</td></tr>
+<tr><td>Structure</td><td>140 time steps per beat</td></tr>
+<tr><td>Split</td><td>500 train / 4,500 test</td></tr>
+<tr><td>Primary metric</td><td>Macro-F1 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Preserve supplied split and report per-class recall.</p>
+<p>Do not concatenate the TXT, ARFF and other encodings of the same observations. Tune distance and warping-window choices on training beats only. The provided split does not establish generalisation across patients.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> 1-NN with DTW. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://www.timeseriesclassification.com/description.php?Dataset=ECG5000">Time Series Classification Archive · terms and attribution</a> · 10.61 MB before extraction. Revision: <code>ecg5000</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=ecg
+make download ID=ecg
+make verify ID=ecg
+</code></pre>
+<p>Cache directory: <code>data/raw/ecg/ecg5000/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip">ECG5000.zip</a> · 10614407 bytes · SHA-256 <code>41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1810.07758">Dau et al. · The UCR Time Series Archive</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · ecg</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.timeseriesclassification.com&#x2f;description.php?Dataset=ECG5000">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.timeseriesclassification.com&#x2f;description.php?Dataset=ECG5000">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/ecg">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

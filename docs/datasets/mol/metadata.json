@@ -1,0 +1,52 @@
+{
+  "id": "mol",
+  "name": "OGBG-MolHIV",
+  "domain": "Chemistry",
+  "task": "Graphs",
+  "size": "41,127 molecules",
+  "difficulty": "Hard",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Use the scaffold split. Compare fingerprint and graph models separately.",
+  "source": "https://ogb.stanford.edu/docs/graphprop/",
+  "phase": "P3",
+  "download": {
+    "rank": 27,
+    "phase": "P3",
+    "split": "32,901 train / 4,113 valid / 4,113 test",
+    "shape": "41,127 molecular graphs",
+    "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
+    "transfer": "2.063 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/mol\ncurl -fL --retry 3 -o data/mol/hiv.zip 'https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip'",
+    "evidence": "Measured",
+    "reference": "https://ogb.stanford.edu/docs/graphprop/",
+    "links": [
+      "https://arxiv.org/abs/2005.00687",
+      "https://ogb.stanford.edu/docs/leader_graphprop/"
+    ],
+    "baseline": "Fingerprint forest, GIN",
+    "status": "acquisition recipe",
+    "bytes": 2062527,
+    "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b"
+  },
+  "result": null,
+  "native": {
+    "provider": "Open Graph Benchmark",
+    "revision": "ogbg-molhiv",
+    "terms": "https://ogb.stanford.edu/docs/graphprop/",
+    "files": {
+      "hiv.zip": {
+        "url": "https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip",
+        "bytes": 2062527,
+        "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b"
+      }
+    }
+  },
+  "research": {
+    "steward": "Open Graph Benchmark · MoleculeNet HIV screen",
+    "overview": "Predict whether a compound is active in an HIV replication assay. Atoms are graph nodes and bonds are edges. A scaffold split tests transfer to different chemical structures.",
+    "design": "Use the official train, validation and test indices and the OGB evaluator. Match atom features, bond handling and ensembling when interpreting the published Multi-RF Fusion + Multi-GNN test ROC-AUC of 0.8476. A screen label does not imply clinical efficacy.",
+    "reading": "Open Graph Benchmark · graph property prediction leaderboard",
+    "url": "https://ogb.stanford.edu/docs/leader_graphprop/"
+  }
+}

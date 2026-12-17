@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "cam",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "OOD accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Evaluate on held-out hospitals. Declare pretraining.",
+  "repeated_rows": null,
+  "size": "455k+ patches",
+  "source": "https://wilds.stanford.edu/leaderboard/",
+  "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
+  "statistics": "Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.",
+  "structure": "455,954 patches of 96 × 96 pixels"
+}

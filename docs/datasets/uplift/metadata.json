@@ -1,0 +1,39 @@
+{
+  "id": "uplift",
+  "name": "Criteo Uplift v2.1",
+  "domain": "Advertising",
+  "task": "Causal inference",
+  "size": "13,979,592",
+  "difficulty": "Extreme",
+  "metric": "AUUC ↑",
+  "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
+  "source": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+  "phase": "P4",
+  "download": {
+    "rank": 40,
+    "phase": "P4",
+    "split": "Proposed 80/10/10",
+    "shape": "12 covariates, treatment, exposure, visit, conversion",
+    "stat": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
+    "transfer": "~297 MB CSV.gz",
+    "access": "Direct download",
+    "command": "mkdir -p data/uplift\ncurl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'",
+    "evidence": "File manifest checked",
+    "reference": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "links": [
+      "https://huggingface.co/datasets/criteo/criteo-uplift"
+    ],
+    "baseline": "Two-model logistic regression",
+    "status": "acquisition recipe",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Criteo AI Lab · corrected uplift modelling release",
+    "overview": "Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables.",
+    "design": "Use the v2.1 file only. Exclude exposure and all outcomes from pretreatment features. Define the response, treatment fraction and uplift-curve normalisation. Compare with a random ranking under the same convention.",
+    "reading": "Criteo · uplift prediction dataset and correction notice",
+    "url": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/"
+  }
+}

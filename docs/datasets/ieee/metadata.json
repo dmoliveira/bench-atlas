@@ -1,0 +1,38 @@
+{
+  "id": "ieee",
+  "name": "IEEE-CIS Fraud",
+  "domain": "Commerce",
+  "task": "Classification",
+  "size": "591k train",
+  "difficulty": "Hard",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Join identity data by transaction and reserve future events.",
+  "source": "https://www.kaggle.com/competitions/ieee-fraud-detection",
+  "phase": "P2",
+  "download": {
+    "rank": 14,
+    "phase": "P2",
+    "split": "590,540 train / 506,691 blind",
+    "shape": "394 train transaction columns",
+    "stat": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files ieee-fraud-detection --page-size 100\nkaggle competitions download ieee-fraud-detection -p data/ieee --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/peyamikenanoglu/ieee-fraud-detection/blob/main/notebooks/dataset_notes.md",
+    "links": [
+      "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
+    ],
+    "baseline": "Time-aware LightGBM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "IEEE Computational Intelligence Society and Vesta · Kaggle",
+    "overview": "Identify fraudulent e-commerce payments from transaction records with optional device and identity attributes. TransactionDT is a relative time offset.",
+    "design": "Ensure identity keys do not multiply transactions. Backtest in increasing TransactionDT, and fit card-frequency and historical chargeback features without future records. Report the positive rate for each period.",
+    "reading": "IEEE-CIS · competition solution discussions",
+    "url": "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
+  }
+}

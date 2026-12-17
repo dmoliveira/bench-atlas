@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "m5",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "WRMSSE ↓",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use the official hierarchy, weights and 28-day horizon.",
+  "repeated_rows": null,
+  "size": "30,490 series",
+  "source": "https://github.com/Mcompetitions/M5-methods",
+  "split": "1,913 days + 28 validation + 28 evaluation",
+  "statistics": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
+  "structure": "3,049 products × 10 stores"
+}

@@ -1,0 +1,47 @@
+{
+  "distribution": {
+    "max": 82.5992248,
+    "mean": 35.81783582611361,
+    "min": 2.331807832
+  },
+  "evidence": "Measured",
+  "id": "concrete",
+  "linux_reference": {
+    "features": 8,
+    "id": "concrete",
+    "machine": "x86_64",
+    "metric": "RMSE",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 5.464562400414841,
+    "seconds": 0.083,
+    "sklearn": "1.8.0",
+    "test": 206,
+    "train": 824
+  },
+  "macos_reproduction": {
+    "features": 8,
+    "id": "concrete",
+    "machine": "arm64",
+    "metric": "RMSE",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 5.424042227576321,
+    "seconds": 0.064,
+    "sklearn": "1.8.0",
+    "test": 206,
+    "train": 824
+  },
+  "metric": "RMSE ↓",
+  "missing_cells": 0,
+  "native_archive_bytes": 34444,
+  "protocol": "Random split. Predict compressive strength in MPa from mix and age.",
+  "repeated_rows": 25,
+  "size": "1,030",
+  "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+  "split": "824 train / 206 test",
+  "statistics": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
+  "structure": "8 numeric features"
+}

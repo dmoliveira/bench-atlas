@@ -1,0 +1,52 @@
+{
+  "id": "thyroid",
+  "name": "AnnThyroid",
+  "domain": "Health",
+  "task": "Anomaly detection",
+  "size": "7,200",
+  "difficulty": "Medium",
+  "metric": "AP ↑",
+  "protocol": "Keep labels hidden during unsupervised fitting.",
+  "source": "https://github.com/Minqi824/ADBench",
+  "phase": "P3",
+  "download": {
+    "rank": 25,
+    "phase": "P3",
+    "split": "No fixed split in NPZ",
+    "shape": "7,200 examples × 6 features",
+    "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
+    "transfer": "66.55 kB",
+    "access": "Direct download",
+    "command": "mkdir -p data/thyroid\ncurl -fL --retry 3 -o data/thyroid/2_annthyroid.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz'",
+    "evidence": "Measured",
+    "reference": "https://github.com/Minqi824/ADBench",
+    "links": [
+      "https://arxiv.org/abs/2206.09426",
+      "https://github.com/Minqi824/ADBench"
+    ],
+    "baseline": "Isolation Forest",
+    "status": "acquisition recipe",
+    "bytes": 66547,
+    "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b"
+  },
+  "result": null,
+  "native": {
+    "provider": "ADBench",
+    "revision": "adbench-classical-2",
+    "terms": "https://github.com/Minqi824/ADBench",
+    "files": {
+      "2_annthyroid.npz": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz",
+        "bytes": 66547,
+        "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b"
+      }
+    }
+  },
+  "research": {
+    "steward": "ADBench maintainers · AnnThyroid variant",
+    "overview": "Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem.",
+    "design": "Declare whether unlabelled training data include anomalies. Fit scaling without the test partition. Report the prevalence and average precision for several fixed seeds. This is an anomaly benchmark, not a diagnostic threshold study.",
+    "reading": "Han et al. · ADBench: Anomaly Detection Benchmark",
+    "url": "https://arxiv.org/abs/2206.09426"
+  }
+}

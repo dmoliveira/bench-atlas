@@ -1,0 +1,53 @@
+{
+  "id": "shuttle",
+  "name": "Shuttle",
+  "domain": "Aerospace",
+  "task": "Anomaly detection",
+  "size": "49,097",
+  "difficulty": "Medium",
+  "metric": "AP ↑",
+  "protocol": "Hide labels while fitting. Repeat across seeds.",
+  "source": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+  "phase": "P4",
+  "download": {
+    "rank": 37,
+    "phase": "P4",
+    "split": "No predefined split in NPZ",
+    "shape": "9 numerical features",
+    "stat": "3,511 anomalies (7.15%). Use ADBench binary variant.",
+    "transfer": "0.333 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
+    "evidence": "Measured",
+    "reference": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
+    "links": [
+      "https://arxiv.org/abs/2206.09426",
+      "https://github.com/Minqi824/ADBench"
+    ],
+    "baseline": "Isolation Forest",
+    "status": "acquisition recipe",
+    "bytes": 332929,
+    "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": {
+    "provider": "ADBench",
+    "revision": "adbench-classical-32",
+    "terms": "https://github.com/Minqi824/ADBench",
+    "files": {
+      "32_shuttle.npz": {
+        "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz",
+        "bytes": 332929,
+        "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1"
+      }
+    }
+  },
+  "research": {
+    "steward": "ADBench maintainers · Statlog Shuttle variant",
+    "overview": "Detect uncommon operating states from numerical space shuttle measurements. The ADBench edition converts the original multiclass problem to a binary anomaly task.",
+    "design": "Read X and y separately and keep labels out of unsupervised fitting. Fix the contamination policy and check for repeated feature vectors between partitions. Report variation over repeat splits.",
+    "reading": "ADBench · benchmark data and evaluation code",
+    "url": "https://github.com/Minqi824/ADBench"
+  }
+}

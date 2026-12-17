@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "santander",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Stratify folds and fit distribution features within each fold.",
+  "repeated_rows": null,
+  "size": "200k train",
+  "source": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
+  "split": "200,000 labelled / 200,000 blind",
+  "statistics": "202 training columns including ID_code and target. Exclude ID_code from features.",
+  "structure": "200 numerical predictors"
+}

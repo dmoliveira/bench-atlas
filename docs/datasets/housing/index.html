@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>California Housing dataset: Regression benchmark, splits and RMSE | Bench Atlas</title>
+  <meta name="description" content="Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. 16,512 train &#x2f; 4,128 test. Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;housing&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="California Housing dataset: Regression benchmark, splits and RMSE | Bench Atlas">
+  <meta property="og:description" content="Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. 16,512 train &#x2f; 4,128 test. Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;housing&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/ageron/handson-ml2/blob/master/02_end_to_end_machine_learning_project.ipynb","creator":{"@type":"Organization","name":"R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron"},"description":"Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.","distribution":[{"@type":"DataDownload","contentSize":"1423529 bytes","contentUrl":"https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv","name":"housing.csv"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/ageron/handson-ml2/tree/master/datasets/housing","keywords":["Property","Regression","California Housing","machine learning benchmark"],"name":"California Housing","url":"https://dmoliveira.github.io/bench-atlas/datasets/housing/","version":"handson-ml2"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Property / Regression · P1</div>
+    <h1>California Housing</h1>
+    <div class="pills"><span>20,640</span><span>RMSE ↓</span><span>Easy</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale.</p>
+<p><strong>Steward &amp; edition:</strong> R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron · <a href="https://github.com/ageron/handson-ml2/tree/master/datasets/housing">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Property · Regression</td></tr>
+<tr><td>Scale</td><td>20,640</td></tr>
+<tr><td>Structure</td><td>9 features including ocean proximity</td></tr>
+<tr><td>Split</td><td>16,512 train / 4,128 test</td></tr>
+<tr><td>Primary metric</td><td>RMSE ↓ · lower is better</td></tr>
+<tr><td>Missing cells</td><td>207</td></tr>
+<tr><td>Repeated rows</td><td>0</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.</p>
+<p>Fit bedroom imputation and category encoding on training rows. The upper price cap compresses errors in expensive areas. For a spatial transfer study, hold out geographic blocks and label that as a separate protocol.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">RMSE</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">16512</td><td style="text-align: right">4128</td><td style="text-align: right">54986.045387</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">16512</td><td style="text-align: right">4128</td><td style="text-align: right">54986.045387</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Random 80/20 holdout with seed 42.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Extra Trees. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://github.com/ageron/handson-ml2/tree/master/datasets/housing">Aurélien Géron · Hands-On Machine Learning · terms and attribution</a> · 1.42 MB before extraction. Revision: <code>handson-ml2</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=housing
+make download ID=housing
+make verify ID=housing
+</code></pre>
+<p>Cache directory: <code>data/raw/housing/handson-ml2/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv">housing.csv</a> · 1423529 bytes · SHA-256 <code>8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=housing
+make compare GROUP=housing
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/housing/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://github.com/ageron/handson-ml2/blob/master/02_end_to_end_machine_learning_project.ipynb">Hands-On Machine Learning · end-to-end housing project</a></li>
+<li><a href="https://github.com/ageron/handson-ml2">Related resource · github.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · housing</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;ageron&#x2f;handson-ml2&#x2f;tree&#x2f;master&#x2f;datasets&#x2f;housing">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;ageron&#x2f;handson-ml2&#x2f;tree&#x2f;master&#x2f;datasets&#x2f;housing">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/housing">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

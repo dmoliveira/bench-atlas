@@ -1,0 +1,38 @@
+{
+  "id": "news",
+  "name": "20 Newsgroups",
+  "domain": "Media",
+  "task": "Text",
+  "size": "18.8k documents",
+  "difficulty": "Medium",
+  "metric": "Macro-F1 ↑",
+  "protocol": "Use official split and strip headers, footers and quotes.",
+  "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+  "phase": "P2",
+  "download": {
+    "rank": 15,
+    "phase": "P2",
+    "split": "11,314 train / 7,532 test",
+    "shape": "18,846 documents, 20 topics",
+    "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
+    "transfer": "Unverified",
+    "access": "scikit-learn download",
+    "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
+    "evidence": "Reported • host blocked",
+    "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+    "links": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
+    ],
+    "baseline": "TF-IDF + linear SVM",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn",
+    "overview": "Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems.",
+    "design": "Use the date-based split. Header fields, signatures and repeated quotations can name the group or author directly. Fit the vocabulary and inverse document frequencies on cleaned training posts. Inspect per-topic F1.",
+    "reading": "scikit-learn · classification of text documents using sparse features",
+    "url": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+  }
+}

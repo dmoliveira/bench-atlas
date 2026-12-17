@@ -1,0 +1,39 @@
+{
+  "id": "imdb",
+  "name": "IMDb Reviews",
+  "domain": "Media",
+  "task": "Text",
+  "size": "50k labelled",
+  "difficulty": "Medium",
+  "metric": "Accuracy ↑",
+  "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
+  "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+  "phase": "P2",
+  "download": {
+    "rank": 19,
+    "phase": "P2",
+    "split": "25,000 train / 25,000 test",
+    "shape": "50,000 labelled reviews, binary",
+    "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+    "transfer": "84.13 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
+    "evidence": "Header checked",
+    "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "links": [
+      "https://aclanthology.org/P11-1015/",
+      "https://huggingface.co/datasets/stanfordnlp/imdb"
+    ],
+    "baseline": "TF-IDF + logistic regression",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Andrew Maas and collaborators · Stanford AI Lab",
+    "overview": "Classify positive and negative movie reviews. The labelled corpus uses polarised reviews and controls film overlap across the train and test partitions.",
+    "design": "Read the label from the directory, never from the file name or numeric rating. Use the separate unlabelled corpus only in a declared semi-supervised track. Keep tokenisation and truncation rules fixed across models.",
+    "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis",
+    "url": "https://aclanthology.org/P11-1015/"
+  }
+}

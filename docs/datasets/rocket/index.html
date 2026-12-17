@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RetailRocket dataset: Sequential recommendation benchmark, splits and Recall@20 | Bench Atlas</title>
+  <meta name="description" content="Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period. Proposed last 14 days test, preceding 14 validation. Use time-aware item properties and a fixed candidate universe.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;rocket&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="RetailRocket dataset: Sequential recommendation benchmark, splits and Recall@20 | Bench Atlas">
+  <meta property="og:description" content="Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period. Proposed last 14 days test, preceding 14 validation. Use time-aware item properties and a fixed candidate universe.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;rocket&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data","creator":{"@type":"Organization","name":"Retail Rocket · e-commerce event logs"},"description":"Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period. Use time-aware item properties and a fixed candidate universe.","distribution":[{"@type":"DataDownload","contentSize":"304719974 bytes","contentUrl":"https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset","name":"rocket.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset","keywords":["Commerce","Sequential recommendation","RetailRocket","machine learning benchmark"],"name":"RetailRocket","url":"https://dmoliveira.github.io/bench-atlas/datasets/rocket/","version":"ecommerce-dataset"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Commerce / Sequential recommendation · P5</div>
+    <h1>RetailRocket</h1>
+    <div class="pills"><span>2,756,101 events</span><span>Recall@20 ↑</span><span>Hard</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period.</p>
+<p><strong>Steward &amp; edition:</strong> Retail Rocket · e-commerce event logs · <a href="https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Commerce · Sequential recommendation</td></tr>
+<tr><td>Scale</td><td>2,756,101 events</td></tr>
+<tr><td>Structure</td><td>4 CSVs covering events, categories and item properties</td></tr>
+<tr><td>Split</td><td>Proposed last 14 days test, preceding 14 validation</td></tr>
+<tr><td>Primary metric</td><td>Recall@20 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use time-aware item properties and a fixed candidate universe.</p>
+<p>Join an event to the latest property value already available. Use the preceding 14 days to select hyperparameters and hold out the final 14 days. State the session gap and whether repeated purchases are eligible.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Popularity, item co-visitation. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset">Retail Rocket · Kaggle · terms and attribution</a> · 304.72 MB before extraction. Revision: <code>ecommerce-dataset</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=rocket
+make download ID=rocket MAX_MIB=291
+make verify ID=rocket
+</code></pre>
+<p>Cache directory: <code>data/raw/rocket/ecommerce-dataset/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset">rocket.zip</a> · 304719974 bytes · SHA-256 <code>5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data">Retail Rocket · event and property dictionaries</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · rocket</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;datasets&#x2f;retailrocket&#x2f;ecommerce-dataset">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;datasets&#x2f;retailrocket&#x2f;ecommerce-dataset">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/rocket">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "distribution": {
+    "0": 39922,
+    "1": 5289
+  },
+  "evidence": "Measured",
+  "id": "bank",
+  "linux_reference": {
+    "features": 15,
+    "id": "bank",
+    "machine": "x86_64",
+    "metric": "AP",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.4254850808937053,
+    "seconds": 0.676,
+    "sklearn": "1.8.0",
+    "test": 9043,
+    "train": 36168
+  },
+  "macos_reproduction": {
+    "features": 15,
+    "id": "bank",
+    "machine": "arm64",
+    "metric": "AP",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.42687747651672947,
+    "seconds": 0.549,
+    "sklearn": "1.8.0",
+    "test": 9043,
+    "train": 36168
+  },
+  "metric": "AP ↑",
+  "missing_cells": 0,
+  "native_archive_bytes": 1023843,
+  "protocol": "Stratified split. Exclude call duration because it is unknown before a call.",
+  "repeated_rows": 16,
+  "size": "45,211",
+  "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+  "split": "36,168 train / 9,043 test",
+  "statistics": "5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.",
+  "structure": "15 features after removing duration"
+}

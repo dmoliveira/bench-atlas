@@ -1,0 +1,70 @@
+{
+  "id": "concrete",
+  "name": "Concrete Strength",
+  "domain": "Engineering",
+  "task": "Regression",
+  "size": "1,030",
+  "difficulty": "Easy",
+  "metric": "RMSE ↓",
+  "protocol": "Random split. Predict compressive strength in MPa from mix and age.",
+  "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+  "phase": "P1",
+  "download": {
+    "rank": 3,
+    "phase": "P1",
+    "split": "824 train / 206 test",
+    "shape": "8 numeric features",
+    "stat": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
+    "transfer": "0.034 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py concrete --export",
+    "evidence": "Measured",
+    "reference": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "links": [
+      "https://doi.org/10.1016/S0008-8846(98)00165-3"
+    ],
+    "baseline": "Ridge, Extra Trees",
+    "status": "measured baseline",
+    "bytes": 34444,
+    "missing": 0,
+    "duplicates": 25,
+    "dist": {
+      "max": 82.5992248,
+      "mean": 35.81783582611361,
+      "min": 2.331807832
+    }
+  },
+  "result": {
+    "id": "concrete",
+    "train": 824,
+    "test": 206,
+    "features": 8,
+    "missing": 0,
+    "model": "Extra Trees",
+    "metric": "RMSE",
+    "score": 5.464562400414841,
+    "seconds": 0.083,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-165",
+    "terms": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "files": {
+      "concrete.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+        "bytes": 34444,
+        "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7"
+      }
+    }
+  },
+  "research": {
+    "steward": "I-Cheng Yeh · UCI Machine Learning Repository",
+    "overview": "Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals.",
+    "design": "Mixtures can recur at several ages. Group on the seven constituent amounts, excluding age, to test a new formulation. Keep that result separate from the random holdout; repeated measurements make it easier to interpolate.",
+    "reading": "Yeh · Modeling of strength of high-performance concrete using artificial neural networks",
+    "url": "https://doi.org/10.1016/S0008-8846(98)00165-3"
+  }
+}

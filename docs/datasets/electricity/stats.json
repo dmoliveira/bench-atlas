@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "File manifest checked",
+  "id": "electricity",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Rolling accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Preserve row order. Predict before updating each time.",
+  "repeated_rows": null,
+  "size": "45,312",
+  "source": "https://www.openml.org/d/151",
+  "split": "Proposed 1,000 warm-up / 44,312 streamed",
+  "statistics": "NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.",
+  "structure": "8 inputs and binary price movement"
+}

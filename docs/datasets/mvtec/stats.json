@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "mvtec",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Image AUROC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Fit on normal training images only. Report pixel AUROC separately.",
+  "repeated_rows": null,
+  "size": "5,354 images",
+  "source": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+  "split": "3,629 train / 1,725 test",
+  "statistics": "Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.",
+  "structure": "15 categories with defect masks"
+}

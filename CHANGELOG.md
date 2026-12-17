@@ -6,6 +6,7 @@
 - Validated 23 upstream files for 20 datasets (596,016,758 bytes). Versioned local storage, SHA-256 checks, size limits and P1 cache compatibility.
 - Reran nine Python reference experiments on Apple Silicon. [Paired results and limitations](BENCHMARKS.md).
 - Grouped Make commands, offline transfer fixtures and Rust CI.
+- Research notes and individual folders for all 50 workloads. Rust now generates the searchable site, JSON-LD, sitemap, reports and machine-readable catalogue.
 
 # v0.2.1 · Research handover
 

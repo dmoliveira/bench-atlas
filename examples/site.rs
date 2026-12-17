@@ -1,0 +1,253 @@
+//! Offline, deterministic publication of the same records used by the SDK.
+use anyhow::{Context, Result, ensure};
+use bench_atlas::{Catalog, Dataset};
+use minijinja::{Environment, UndefinedBehavior, context};
+use pulldown_cmark::{Event, Options, Parser, html};
+use serde_json::{Value, json};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+const BASE: &str = "https://dmoliveira.github.io/bench-atlas/";
+const REPO: &str = "https://github.com/dmoliveira/bench-atlas";
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+struct Output {
+    check: bool,
+    count: usize,
+}
+
+impl Output {
+    fn write(&mut self, path: impl AsRef<Path>, text: &str) -> Result<()> {
+        let path = path.as_ref();
+        let mut text = text
+            .lines()
+            .map(str::trim_end)
+            .collect::<Vec<_>>()
+            .join("\n");
+        text.truncate(text.trim_end().len());
+        text.push('\n');
+        if !fs::read_to_string(path).is_ok_and(|existing| existing == text) {
+            ensure!(!self.check, "{} is stale; run make site", path.display());
+            if let Some(parent) = path.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::write(path, text)?;
+        }
+        self.count += 1;
+        Ok(())
+    }
+
+    fn json(&mut self, path: impl AsRef<Path>, payload: &impl serde::Serialize) -> Result<()> {
+        self.write(path, &serde_json::to_string_pretty(payload)?)
+    }
+}
+
+fn markdown(body: &str) -> String {
+    let parser = Parser::new_ext(body, Options::ENABLE_TABLES).map(|event| match event {
+        Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
+        other => other,
+    });
+    let mut html = String::new();
+    html::push_html(&mut html, parser);
+    html
+}
+
+fn templates() -> Result<Environment<'static>> {
+    let mut env = Environment::new();
+    env.set_undefined_behavior(UndefinedBehavior::Strict);
+    env.add_filter("score", |s: f64| format!("{s:.6}"));
+    env.add_filter(
+        "total_bytes",
+        |files: minijinja::value::ViaDeserialize<BTreeMap<String, bench_atlas::Artifact>>| {
+            files.0.values().map(|f| f.bytes).sum::<u64>()
+        },
+    );
+    env.add_filter("bytes", |bytes: u64| {
+        if bytes >= 1_000_000 {
+            format!("{:.2} MB", bytes as f64 / 1_000_000.)
+        } else {
+            format!("{:.1} kB", bytes as f64 / 1_000.)
+        }
+    });
+    env.add_filter("host", |url: &str| {
+        url.split('/').nth(2).unwrap_or(url).to_string()
+    });
+    for (name, source) in [
+        ("guide.md", include_str!("../templates/guide.md")),
+        ("downloads.md", include_str!("../templates/downloads.md")),
+        ("priorities.md", include_str!("../templates/priorities.md")),
+        ("report.md", include_str!("../templates/report.md")),
+        ("base.html", include_str!("../templates/base.html")),
+        ("index.html", include_str!("../templates/index.html")),
+        ("dataset.html", include_str!("../templates/dataset.html")),
+    ] {
+        env.add_template(name, source)?;
+    }
+    Ok(env)
+}
+
+fn structured(data: &Value) -> Result<String> {
+    Ok(serde_json::to_string(data)?.replace('<', "\\u003c"))
+}
+
+fn dataset_schema(dataset: &Dataset, url: &str) -> Value {
+    let info = &dataset.info;
+    let mut schema = json!({
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": info.name,
+        "description": format!("{} {}", dataset.research.overview, info.protocol),
+        "url": url, "isBasedOn": info.source,
+        "citation": dataset.research.url,
+        "keywords": [&info.domain, &info.task, &info.name, "machine learning benchmark"],
+        "creator": {"@type":"Organization", "name":dataset.research.steward},
+        "includedInDataCatalog": { "@type":"DataCatalog", "name":"Bench Atlas", "url":BASE }
+    });
+    if let Some(source) = &dataset.native {
+        schema["version"] = json!(source.revision);
+        schema["distribution"] = Value::Array(source.files.iter().map(|(name, file)| {
+            json!({"@type":"DataDownload","name":name, "contentUrl":file.url,"contentSize":format!("{} bytes",file.bytes)})
+        }).collect());
+    }
+    schema
+}
+
+fn publish_dataset(
+    env: &Environment<'_>,
+    out: &mut Output,
+    d: &Dataset,
+    mac: Option<&Value>,
+    url: &str,
+) -> Result<()> {
+    let id = &d.info.id;
+    let dir = Path::new("docs/datasets").join(id);
+    let guide = &d.download;
+    let stats = json!({
+        "id": id, "size": d.info.size, "structure": guide.shape, "statistics": guide.stat,
+        "evidence": guide.evidence, "source":d.info.source, "split": guide.split,
+        "metric": d.info.metric, "protocol": d.info.protocol, "distribution": guide.extra.get("dist"),
+        "missing_cells":guide.missing, "repeated_rows":guide.duplicates,
+        "native_archive_bytes": d.native.as_ref().map(|s|s.bytes()),
+        "linux_reference": d.result, "macos_reproduction": mac,
+    });
+    out.json(dir.join("metadata.json"), d)?;
+    out.json(dir.join("stats.json"), &stats)?;
+    let body = env
+        .get_template("report.md")?
+        .render(context! { d, mac, repo => REPO })?;
+    out.write(dir.join("README.md"), &format!(
+        "# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
+        d.info.name
+    ))?;
+    let terms = d.native.as_ref().map_or(&d.info.source, |s| &s.terms);
+    let title = format!(
+        "{} dataset: {} benchmark, splits and {} | Bench Atlas",
+        d.info.name,
+        d.info.task,
+        d.info.metric.trim_end_matches(['↑', '↓']).trim()
+    );
+    let description = format!(
+        "{} {}. {}",
+        d.research.overview, guide.split, d.info.protocol
+    );
+    let page = env.get_template("dataset.html")?.render(context! {
+        d, terms, title, description, url, body => markdown(&body),
+        base => BASE, repo => REPO, root => "../../", version => VERSION,
+        schema => structured(&dataset_schema(d, url))?,
+    })?;
+    out.write(dir.join("index.html"), &page)
+}
+
+fn main() -> Result<()> {
+    let mut out = Output {
+        check: std::env::args().any(|arg| arg == "--check"),
+        count: 0,
+    };
+    let env = templates()?;
+    let catalog = Catalog::load()?;
+    let datasets = catalog.datasets();
+    let ids: BTreeSet<_> = datasets.iter().map(|d| d.info.id.as_str()).collect();
+    let synthetic = csv::ReaderBuilder::new()
+        .delimiter(b'|')
+        .from_path("synthetic.psv")?
+        .deserialize::<BTreeMap<String, String>>()
+        .collect::<Result<Vec<_>, _>>()?;
+    ensure!(synthetic.len() == 15, "unexpected synthetic study count");
+    let pairs: Vec<Value> =
+        serde_json::from_str(include_str!("../docs/reproduction-macos-arm64.json"))?;
+    let mut observed = BTreeMap::new();
+    for pair in &pairs {
+        let id = pair["observed"]["id"]
+            .as_str()
+            .context("missing replication ID")?;
+        ensure!(
+            serde_json::to_value(&catalog.get(id)?.result)? == pair["reference"],
+            "stale reference for {id}"
+        );
+        ensure!(
+            observed.insert(id, &pair["observed"]).is_none(),
+            "duplicate replication for {id}"
+        );
+    }
+    let native = datasets.iter().filter(|d| d.native.is_some()).count();
+    let runs = datasets.iter().filter(|d| d.result.is_some()).count();
+    let domains: BTreeSet<_> = datasets.iter().map(|d| &d.info.domain).collect();
+    let tasks: BTreeSet<_> = datasets.iter().map(|d| &d.info.task).collect();
+    out.json(
+        "docs/manifest.json",
+        &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic}),
+    )?;
+    for (template, path) in [
+        ("guide.md", "DATASETS.md"),
+        ("downloads.md", "DOWNLOADS.md"),
+        ("priorities.md", "PRIORITIES.md"),
+    ] {
+        let text = env
+            .get_template(template)?
+            .render(context! {datasets, native, runs, synthetic, base => BASE})?;
+        out.write(path, &text)?;
+    }
+    let mut sitemap = format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>{BASE}</loc></url>\n"
+    );
+    let mut entries = Vec::new();
+    for d in datasets {
+        let id = d.info.id.as_str();
+        let url = format!("{BASE}datasets/{id}/");
+        entries.push(json!({"@type":"Dataset", "name": d.info.name, "description":d.research.overview, "url":url}));
+        sitemap.push_str(&format!("  <url><loc>{url}</loc></url>\n"));
+        publish_dataset(&env, &mut out, d, observed.get(id).copied(), &url)
+            .with_context(|| format!("publishing {id}"))?;
+    }
+    sitemap.push_str("</urlset>");
+    out.write("docs/sitemap.xml", &sitemap)?;
+    for entry in fs::read_dir("docs/datasets")? {
+        let entry = entry?;
+        if entry.file_type()?.is_dir() {
+            ensure!(
+                ids.contains(entry.file_name().to_string_lossy().as_ref()),
+                "orphaned dataset directory: {:?}",
+                entry.path()
+            );
+        }
+    }
+    let description = format!(
+        "Explore {} machine learning datasets across {} domains. Find source files, Rust downloads, train/test splits, metrics, papers and reproducible baseline scores.",
+        datasets.len(),
+        domains.len()
+    );
+    let schema = json!({"@context":"https://schema.org","@type":"DataCatalog","name":"Bench Atlas","url":BASE,"description":description,"dataset":entries});
+    let page = env.get_template("index.html")?.render(context! {
+        title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
+        description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
+        datasets, tasks, domains, runs, native, schema => structured(&schema)?,
+    })?;
+    out.write("docs/index.html", &page)?;
+    println!(
+        "{} files · {} dataset reports · {native} native sources · {runs} reference runs",
+        out.count,
+        datasets.len()
+    );
+    Ok(())
+}

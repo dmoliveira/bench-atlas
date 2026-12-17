@@ -1,0 +1,39 @@
+{
+  "id": "speech",
+  "name": "Speech Commands",
+  "domain": "Audio",
+  "task": "Keyword spotting",
+  "size": "100,503 TFDS examples",
+  "difficulty": "Hard",
+  "metric": "Accuracy ↑",
+  "protocol": "Use the TensorFlow Datasets split and its label mapping.",
+  "source": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+  "phase": "P5",
+  "download": {
+    "rank": 47,
+    "phase": "P5",
+    "split": "85,511 train / 10,102 validation / 4,890 test",
+    "shape": "12 TFDS labels including silence and unknown",
+    "stat": "This adapter differs from the original 35-word archive. Keep their scores separate.",
+    "transfer": "2.37 GiB transfer, 8.17 GiB prepared",
+    "access": "Optional Python package",
+    "command": "python -m pip install tensorflow tensorflow-datasets && python -c \"import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)\"",
+    "evidence": "Published",
+    "reference": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+    "links": [
+      "https://arxiv.org/abs/1804.03209"
+    ],
+    "baseline": "Log-mel + CNN",
+    "status": "acquisition recipe",
+    "mode": "special"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Pete Warden and contributors · TensorFlow Datasets edition",
+    "overview": "Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands.",
+    "design": "Keep speaker partitions and the TFDS class mapping. Generate augmented variants only after splitting. For streaming deployment add false activations per hour and detection latency to isolated-clip accuracy.",
+    "reading": "Warden · Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition",
+    "url": "https://arxiv.org/abs/1804.03209"
+  }
+}

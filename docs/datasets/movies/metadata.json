@@ -1,0 +1,73 @@
+{
+  "id": "movies",
+  "name": "MovieLens 100K",
+  "domain": "Media",
+  "task": "Recommendation",
+  "size": "100,000 ratings",
+  "difficulty": "Medium",
+  "metric": "RMSE ↓",
+  "protocol": "Official u1 split. Predict explicit ratings using training item means.",
+  "source": "https://grouplens.org/datasets/movielens/100k/",
+  "phase": "P1",
+  "download": {
+    "rank": 8,
+    "phase": "P1",
+    "split": "80,000 train / 20,000 test",
+    "shape": "943 users, 1,682 films",
+    "stat": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
+    "transfer": "4.924 MB",
+    "access": "Atlas • on demand",
+    "command": "python atlas.py movies --export",
+    "evidence": "Measured",
+    "reference": "https://grouplens.org/datasets/movielens/100k/",
+    "links": [
+      "https://doi.org/10.1145/2827872",
+      "https://surpriselib.com/"
+    ],
+    "baseline": "Item mean, biased SVD",
+    "status": "measured baseline",
+    "bytes": 4924029,
+    "missing": 0,
+    "duplicates": 0,
+    "dist": {
+      "1": 6110,
+      "2": 11370,
+      "3": 27145,
+      "4": 34174,
+      "5": 21201
+    }
+  },
+  "result": {
+    "id": "movies",
+    "train": 80000,
+    "test": 20000,
+    "features": 2,
+    "missing": 0,
+    "model": "Item mean",
+    "metric": "RMSE",
+    "score": 1.0334113714152895,
+    "seconds": 0.006,
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "machine": "x86_64"
+  },
+  "native": {
+    "provider": "GroupLens Research, University of Minnesota",
+    "revision": "ml-100k",
+    "terms": "https://files.grouplens.org/datasets/movielens/ml-100k-README.txt",
+    "files": {
+      "movies.zip": {
+        "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+        "bytes": 4924029,
+        "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
+      }
+    }
+  },
+  "research": {
+    "steward": "GroupLens Research · University of Minnesota",
+    "overview": "Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings.",
+    "design": "Use u1.base and u1.test. Estimate each movie mean on training ratings only; use the training global mean for unseen items. Report the fallback count. Surprise reports five-fold SVD RMSE 0.934 and SVD++ 0.919, which use a different protocol from u1. GroupLens requires attribution and separate permission for redistribution or commercial use.",
+    "reading": "Harper and Konstan · The MovieLens Datasets: History and Context",
+    "url": "https://doi.org/10.1145/2827872"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "taxi",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "MAE ↓",
+  "missing_cells": null,
+  "native_archive_bytes": 49961641,
+  "protocol": "Predict duration at pickup. Remove drop-off time and all post-trip values from features.",
+  "repeated_rows": null,
+  "size": "2,964,624 trips",
+  "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "split": "January 2024, proposed last 7 days held out",
+  "statistics": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
+  "structure": "19 raw columns"
+}

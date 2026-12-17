@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rossmann Store Sales dataset: Forecasting benchmark, splits and RMSPE | Bench Atlas</title>
+  <meta name="description" content="Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores. 1,017,209 train &#x2f; 41,088 blind. Backtest the final six weeks. Exclude zero sales when scoring.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;rossmann&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Rossmann Store Sales dataset: Forecasting benchmark, splits and RMSPE | Bench Atlas">
+  <meta property="og:description" content="Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores. 1,017,209 train &#x2f; 41,088 blind. Backtest the final six weeks. Exclude zero sales when scoring.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;rossmann&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1604.06737","creator":{"@type":"Organization","name":"Rossmann · Kaggle"},"description":"Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores. Backtest the final six weeks. Exclude zero sales when scoring.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.kaggle.com/competitions/rossmann-store-sales","keywords":["Retail","Forecasting","Rossmann Store Sales","machine learning benchmark"],"name":"Rossmann Store Sales","url":"https://dmoliveira.github.io/bench-atlas/datasets/rossmann/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Retail / Forecasting · P2</div>
+    <h1>Rossmann Store Sales</h1>
+    <div class="pills"><span>1M rows</span><span>RMSPE ↓</span><span>Hard</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores.</p>
+<p><strong>Steward &amp; edition:</strong> Rossmann · Kaggle · <a href="https://www.kaggle.com/competitions/rossmann-store-sales">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Retail · Forecasting</td></tr>
+<tr><td>Scale</td><td>1M rows</td></tr>
+<tr><td>Structure</td><td>1,115 stores, daily sales</td></tr>
+<tr><td>Split</td><td>1,017,209 train / 41,088 blind</td></tr>
+<tr><td>Primary metric</td><td>RMSPE ↓ · lower is better</td></tr>
+<tr><td>Source evidence</td><td>Reported • sign-in required</td></tr>
+</tbody></table>
+<p>Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Backtest the final six weeks. Exclude zero sales when scoring.</p>
+<p>Split all stores on the same dates. Use prior sales only where the lag is available at the forecast origin. Validate store closures separately and apply the competition rule for zero-sales days in RMSPE.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Seasonal naive, entity embeddings. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://www.kaggle.com/competitions/rossmann-store-sales">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
+<pre><code class="language-sh">kaggle competitions files rossmann-store-sales --page-size 100
+kaggle competitions download rossmann-store-sales -p data/rossmann --unzip
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1604.06737">Guo and Berkhahn · Entity Embeddings of Categorical Variables</a></li>
+<li><a href="https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md">Statistics and edition reference · github.com</a></li>
+<li><a href="https://www.kaggle.com/competitions/rossmann-store-sales/writeups/neokami-inc-code-sharing-3rd-place-category-embedd">Related resource · www.kaggle.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · rossmann</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;competitions&#x2f;rossmann-store-sales">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;competitions&#x2f;rossmann-store-sales">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/rossmann">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

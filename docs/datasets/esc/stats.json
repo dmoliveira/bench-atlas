@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "File manifest checked",
+  "id": "esc",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use five supplied folds to avoid source recording overlap.",
+  "repeated_rows": null,
+  "size": "2,000 clips",
+  "source": "https://github.com/karolpiczak/ESC-50",
+  "split": "5 folds of 400 clips",
+  "statistics": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
+  "structure": "50 classes, 40 examples each"
+}

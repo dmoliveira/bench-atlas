@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>COCO 2017 dataset: Detection benchmark, splits and COCO AP | Bench Atlas</title>
+  <meta name="description" content="Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. 118,287 train &#x2f; 5,000 validation. Use COCOeval for bounding boxes and masks separately.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;coco&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="COCO 2017 dataset: Detection benchmark, splits and COCO AP | Bench Atlas">
+  <meta property="og:description" content="Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. 118,287 train &#x2f; 5,000 validation. Use COCOeval for bounding boxes and masks separately.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;coco&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1405.0312","creator":{"@type":"Organization","name":"COCO Consortium · 2017 release"},"description":"Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Use COCOeval for bounding boxes and masks separately.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://cocodataset.org/#download","keywords":["Vision","Detection","COCO 2017","machine learning benchmark"],"name":"COCO 2017","url":"https://dmoliveira.github.io/bench-atlas/datasets/coco/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Vision / Detection · P5</div>
+    <h1>COCO 2017</h1>
+    <div class="pills"><span>118,287 train</span><span>COCO AP ↑</span><span>Extreme</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations.</p>
+<p><strong>Steward &amp; edition:</strong> COCO Consortium · 2017 release · <a href="https://cocodataset.org/#download">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Vision · Detection</td></tr>
+<tr><td>Scale</td><td>118,287 train</td></tr>
+<tr><td>Structure</td><td>80 object categories</td></tr>
+<tr><td>Split</td><td>118,287 train / 5,000 validation</td></tr>
+<tr><td>Primary metric</td><td>COCO AP ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use COCOeval for bounding boxes and masks separately.</p>
+<p>Check image IDs and category mappings against the matching 2017 annotations. Use the COCO evaluator to average precision over IoU thresholds 0.50 to 0.95. Declare the split, image resolution and pretraining data. Image rights vary by source.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Faster R-CNN. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Provider page</strong> · ~18 GB train + ~1 GB validation plus annotations. Review the <a href="https://cocodataset.org/#download">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-text">Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1405.0312">Lin et al. · Microsoft COCO: Common Objects in Context</a></li>
+<li><a href="https://github.com/cocodataset/cocoapi">Related resource · github.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · coco</span>
+      <a class="primary" href="https:&#x2f;&#x2f;cocodataset.org&#x2f;#download">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;cocodataset.org&#x2f;#download">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/coco">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

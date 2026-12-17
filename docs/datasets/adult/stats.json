@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "adult",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 620237,
+  "protocol": "Report calibration and subgroup error rates with counts. Avoid individual decisions.",
+  "repeated_rows": null,
+  "size": "48,842",
+  "source": "https://archive.ics.uci.edu/dataset/2/adult",
+  "split": "32,561 train / 16,281 test",
+  "statistics": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
+  "structure": "14 inputs, two income bands"
+}

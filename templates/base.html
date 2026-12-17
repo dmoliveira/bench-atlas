@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="{{ url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ base }}hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ root }}peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="{{ root }}manifest.json">
+  <script type="application/ld+json">{{ schema|safe }}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="{{ root }}index.html" class="brand"><img alt="" width="34" height="34" src="{{ root }}peak.svg">Bench Atlas</a>
+    <div><a href="{{ root }}index.html#catalogue">Datasets</a><a href="{{ repo }}/blob/main/START_HERE.md">Quickstart</a><a href="{{ root }}manifest.json">JSON</a><a href="{{ repo }}">GitHub ↗</a></div>
+  </nav>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v{{ version }}<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="{{ repo }}/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="{{ root }}results.json">Reference runs</a><a href="{{ repo }}/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

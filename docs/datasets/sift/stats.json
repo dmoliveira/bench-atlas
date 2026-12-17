@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Header checked",
+  "id": "sift",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Recall@10 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.",
+  "repeated_rows": null,
+  "size": "1M vectors",
+  "source": "https://ann-benchmarks.com/",
+  "split": "1M base / 10,000 queries",
+  "statistics": "Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.",
+  "structure": "128 dimensions"
+}

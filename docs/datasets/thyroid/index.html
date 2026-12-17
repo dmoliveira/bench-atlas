@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AnnThyroid dataset: Anomaly detection benchmark, splits and AP | Bench Atlas</title>
+  <meta name="description" content="Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem. No fixed split in NPZ. Keep labels hidden during unsupervised fitting.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;thyroid&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="AnnThyroid dataset: Anomaly detection benchmark, splits and AP | Bench Atlas">
+  <meta property="og:description" content="Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem. No fixed split in NPZ. Keep labels hidden during unsupervised fitting.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;thyroid&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2206.09426","creator":{"@type":"Organization","name":"ADBench maintainers · AnnThyroid variant"},"description":"Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem. Keep labels hidden during unsupervised fitting.","distribution":[{"@type":"DataDownload","contentSize":"66547 bytes","contentUrl":"https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz","name":"2_annthyroid.npz"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/Minqi824/ADBench","keywords":["Health","Anomaly detection","AnnThyroid","machine learning benchmark"],"name":"AnnThyroid","url":"https://dmoliveira.github.io/bench-atlas/datasets/thyroid/","version":"adbench-classical-2"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Health / Anomaly detection · P3</div>
+    <h1>AnnThyroid</h1>
+    <div class="pills"><span>7,200</span><span>AP ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem.</p>
+<p><strong>Steward &amp; edition:</strong> ADBench maintainers · AnnThyroid variant · <a href="https://github.com/Minqi824/ADBench">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Health · Anomaly detection</td></tr>
+<tr><td>Scale</td><td>7,200</td></tr>
+<tr><td>Structure</td><td>7,200 examples × 6 features</td></tr>
+<tr><td>Split</td><td>No fixed split in NPZ</td></tr>
+<tr><td>Primary metric</td><td>AP ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Keep labels hidden during unsupervised fitting.</p>
+<p>Declare whether unlabelled training data include anomalies. Fit scaling without the test partition. Report the prevalence and average precision for several fixed seeds. This is an anomaly benchmark, not a diagnostic threshold study.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Isolation Forest. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://github.com/Minqi824/ADBench">ADBench · terms and attribution</a> · 66.5 kB before extraction. Revision: <code>adbench-classical-2</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=thyroid
+make download ID=thyroid
+make verify ID=thyroid
+</code></pre>
+<p>Cache directory: <code>data/raw/thyroid/adbench-classical-2/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz">2_annthyroid.npz</a> · 66547 bytes · SHA-256 <code>e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2206.09426">Han et al. · ADBench: Anomaly Detection Benchmark</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · thyroid</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;Minqi824&#x2f;ADBench">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;Minqi824&#x2f;ADBench">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/thyroid">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

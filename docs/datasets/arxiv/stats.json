@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "arxiv",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Accuracy ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use official temporal splits and record graph direction.",
+  "repeated_rows": null,
+  "size": "169,343 papers",
+  "source": "https://ogb.stanford.edu/docs/nodeprop/",
+  "split": "90,941 train / 29,799 valid / 48,603 test",
+  "statistics": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
+  "structure": "128 features, 40 topics"
+}

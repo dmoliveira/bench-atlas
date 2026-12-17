@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MovieLens 100K dataset: Recommendation benchmark, splits and RMSE | Bench Atlas</title>
+  <meta name="description" content="Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. 80,000 train &#x2f; 20,000 test. Official u1 split. Predict explicit ratings using training item means.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;movies&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="MovieLens 100K dataset: Recommendation benchmark, splits and RMSE | Bench Atlas">
+  <meta property="og:description" content="Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. 80,000 train &#x2f; 20,000 test. Official u1 split. Predict explicit ratings using training item means.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;movies&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1145/2827872","creator":{"@type":"Organization","name":"GroupLens Research · University of Minnesota"},"description":"Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. Official u1 split. Predict explicit ratings using training item means.","distribution":[{"@type":"DataDownload","contentSize":"4924029 bytes","contentUrl":"https://files.grouplens.org/datasets/movielens/ml-100k.zip","name":"movies.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://grouplens.org/datasets/movielens/100k/","keywords":["Media","Recommendation","MovieLens 100K","machine learning benchmark"],"name":"MovieLens 100K","url":"https://dmoliveira.github.io/bench-atlas/datasets/movies/","version":"ml-100k"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Media / Recommendation · P1</div>
+    <h1>MovieLens 100K</h1>
+    <div class="pills"><span>100,000 ratings</span><span>RMSE ↓</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings.</p>
+<p><strong>Steward &amp; edition:</strong> GroupLens Research · University of Minnesota · <a href="https://grouplens.org/datasets/movielens/100k/">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Media · Recommendation</td></tr>
+<tr><td>Scale</td><td>100,000 ratings</td></tr>
+<tr><td>Structure</td><td>943 users, 1,682 films</td></tr>
+<tr><td>Split</td><td>80,000 train / 20,000 test</td></tr>
+<tr><td>Primary metric</td><td>RMSE ↓ · lower is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>0</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Official u1 split. Predict explicit ratings using training item means.</p>
+<p>Use u1.base and u1.test. Estimate each movie mean on training ratings only; use the training global mean for unseen items. Report the fallback count. Surprise reports five-fold SVD RMSE 0.934 and SVD++ 0.919, which use a different protocol from u1. GroupLens requires attribution and separate permission for redistribution or commercial use.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">RMSE</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Item mean</td><td style="text-align: right">80000</td><td style="text-align: right">20000</td><td style="text-align: right">1.033411</td></tr>
+<tr><td>macOS arm64</td><td>Item mean</td><td style="text-align: right">80000</td><td style="text-align: right">20000</td><td style="text-align: right">1.033411</td></tr>
+</tbody></table>
+<p>Deterministic item means with a global fallback on the official u1 partition.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Item mean, biased SVD. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://files.grouplens.org/datasets/movielens/ml-100k-README.txt">GroupLens Research, University of Minnesota · terms and attribution</a> · 4.92 MB before extraction. Revision: <code>ml-100k</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=movies
+make download ID=movies
+make verify ID=movies
+</code></pre>
+<p>Cache directory: <code>data/raw/movies/ml-100k/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://files.grouplens.org/datasets/movielens/ml-100k.zip">movies.zip</a> · 4924029 bytes · SHA-256 <code>50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=movies
+make compare GROUP=movies
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/movies/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.1145/2827872">Harper and Konstan · The MovieLens Datasets: History and Context</a></li>
+<li><a href="https://surpriselib.com/">Related resource · surpriselib.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · movies</span>
+      <a class="primary" href="https:&#x2f;&#x2f;grouplens.org&#x2f;datasets&#x2f;movielens&#x2f;100k&#x2f;">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;files.grouplens.org&#x2f;datasets&#x2f;movielens&#x2f;ml-100k-README.txt">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/movies">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Credit Card Fraud dataset: Classification benchmark, splits and AP | Bench Atlas</title>
+  <meta name="description" content="Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. 227,845 train &#x2f; 56,962 test. Chronological holdout with timestamp ties kept together. Estimate rare-event precision.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;fraud&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Credit Card Fraud dataset: Classification benchmark, splits and AP | Bench Atlas">
+  <meta property="og:description" content="Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. 227,845 train &#x2f; 56,962 test. Chronological holdout with timestamp ties kept together. Estimate rare-event precision.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;fraud&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1109/SSCI.2015.33","creator":{"@type":"Organization","name":"Worldline and the Machine Learning Group at Université libre de Bruxelles"},"description":"Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. Chronological holdout with timestamp ties kept together. Estimate rare-event precision.","distribution":[{"@type":"DataDownload","contentSize":"69155672 bytes","contentUrl":"https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud","name":"fraud.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud","keywords":["Finance","Classification","Credit Card Fraud","machine learning benchmark"],"name":"Credit Card Fraud","url":"https://dmoliveira.github.io/bench-atlas/datasets/fraud/","version":"mlg-ulb-2013"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Finance / Classification · P1</div>
+    <h1>Credit Card Fraud</h1>
+    <div class="pills"><span>284,807</span><span>AP ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount.</p>
+<p><strong>Steward &amp; edition:</strong> Worldline and the Machine Learning Group at Université libre de Bruxelles · <a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Finance · Classification</td></tr>
+<tr><td>Scale</td><td>284,807</td></tr>
+<tr><td>Structure</td><td>30 predictors including Time and Amount</td></tr>
+<tr><td>Split</td><td>227,845 train / 56,962 test</td></tr>
+<tr><td>Primary metric</td><td>AP ↑ · higher is better</td></tr>
+<tr><td>Missing cells</td><td>0</td></tr>
+<tr><td>Repeated rows</td><td>1081</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.</p>
+<p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Chronological holdout with timestamp ties kept together. Estimate rare-event precision.</p>
+<p>Sort stably on Time. If the 80% boundary divides a timestamp, move the boundary left to the start of that group. Fit any resampling on training only. At this prevalence a high accuracy can coexist with zero fraud recall.</p>
+<h3>Reference results</h3>
+<table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">AP</th></tr></thead><tbody>
+<tr><td>Linux x86_64</td><td>Extra Trees</td><td style="text-align: right">227845</td><td style="text-align: right">56962</td><td style="text-align: right">0.795105</td></tr>
+<tr><td>macOS arm64</td><td>Extra Trees</td><td style="text-align: right">227845</td><td style="text-align: right">56962</td><td style="text-align: right">0.795105</td></tr>
+</tbody></table>
+<p>scikit-learn 1.8.0 · 32 Extra Trees · depth 16 · one worker · seed 42. Fit preprocessing on training only. Chronological holdout, first 80% for training subject to the ordering constraints above.</p>
+<p>These are single reference runs. See the <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md">comparison protocol and reproduction limits</a> before comparing results across environments.</p>
+<p><strong>Suggested comparison:</strong> Class-weighted logistic regression. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Machine Learning Group, Université libre de Bruxelles · Kaggle · terms and attribution</a> · 69.16 MB before extraction. Revision: <code>mlg-ulb-2013</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=fraud
+make download ID=fraud
+make verify ID=fraud
+</code></pre>
+<p>Cache directory: <code>data/raw/fraud/mlg-ulb-2013/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud">fraud.zip</a> · 69155672 bytes · SHA-256 <code>a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a</code></li>
+</ul>
+<p>For the optional Python reference:</p>
+<pre><code class="language-sh">make setup-reference
+make reference ID=fraud
+make compare GROUP=fraud
+</code></pre>
+<p>The labelled CSV splits and score are written to <code>out/fraud/</code>.</p>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/SSCI.2015.33">Dal Pozzolo et al. · Calibrating probability with undersampling for unbalanced classification</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · fraud</span>
+      <a class="primary" href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;datasets&#x2f;mlg-ulb&#x2f;creditcardfraud">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;www.kaggle.com&#x2f;datasets&#x2f;mlg-ulb&#x2f;creditcardfraud">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/fraud">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

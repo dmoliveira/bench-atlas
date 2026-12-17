@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>20 Newsgroups dataset: Text benchmark, splits and Macro-F1 | Bench Atlas</title>
+  <meta name="description" content="Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems. 11,314 train &#x2f; 7,532 test. Use official split and strip headers, footers and quotes.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;news&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="20 Newsgroups dataset: Text benchmark, splits and Macro-F1 | Bench Atlas">
+  <meta property="og:description" content="Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems. 11,314 train &#x2f; 7,532 test. Use official split and strip headers, footers and quotes.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;news&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html","creator":{"@type":"Organization","name":"20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn"},"description":"Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems. Use official split and strip headers, footers and quotes.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html","keywords":["Media","Text","20 Newsgroups","machine learning benchmark"],"name":"20 Newsgroups","url":"https://dmoliveira.github.io/bench-atlas/datasets/news/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Media / Text · P2</div>
+    <h1>20 Newsgroups</h1>
+    <div class="pills"><span>18.8k documents</span><span>Macro-F1 ↑</span><span>Medium</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems.</p>
+<p><strong>Steward &amp; edition:</strong> 20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn · <a href="https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Media · Text</td></tr>
+<tr><td>Scale</td><td>18.8k documents</td></tr>
+<tr><td>Structure</td><td>18,846 documents, 20 topics</td></tr>
+<tr><td>Split</td><td>11,314 train / 7,532 test</td></tr>
+<tr><td>Primary metric</td><td>Macro-F1 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Reported • host blocked</td></tr>
+</tbody></table>
+<p>Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use official split and strip headers, footers and quotes.</p>
+<p>Use the date-based split. Header fields, signatures and repeated quotations can name the group or author directly. Fit the vocabulary and inverse document frequencies on cleaned training posts. Inspect per-topic F1.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> TF-IDF + linear SVM. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>scikit-learn download</strong> · Unverified. Review the <a href="https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html">scikit-learn · classification of text documents using sparse features</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html">Statistics and edition reference · scikit-learn.org</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · news</span>
+      <a class="primary" href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;text&#x2f;plot_document_classification_20newsgroups.html">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;text&#x2f;plot_document_classification_20newsgroups.html">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/news">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

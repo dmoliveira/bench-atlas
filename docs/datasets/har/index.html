@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Human Activity Recognition dataset: Multiclass benchmark, splits and Macro-F1 | Bench Atlas</title>
+  <meta name="description" content="Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows. 7,352 train &#x2f; 2,947 test. Keep the official participant split.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;har&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="Human Activity Recognition dataset: Multiclass benchmark, splits and Macro-F1 | Bench Atlas">
+  <meta property="og:description" content="Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows. 7,352 train &#x2f; 2,947 test. Keep the official participant split.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;har&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.24432/C54S4K","creator":{"@type":"Organization","name":"Davide Anguita and collaborators · UCI HAR project"},"description":"Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows. Keep the official participant split.","distribution":[{"@type":"DataDownload","contentSize":"61005872 bytes","contentUrl":"https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip","name":"har.zip"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones","keywords":["Wearables","Multiclass","Human Activity Recognition","machine learning benchmark"],"name":"Human Activity Recognition","url":"https://dmoliveira.github.io/bench-atlas/datasets/har/","version":"uci-har-v1"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Wearables / Multiclass · P2</div>
+    <h1>Human Activity Recognition</h1>
+    <div class="pills"><span>10.3k windows</span><span>Macro-F1 ↑</span><span>Medium</span><span>Rust download</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Recognise walking, stair use and static postures using waist-mounted smartphone accelerometer and gyroscope signals. The supplied feature vectors summarise overlapping 2.56-second windows.</p>
+<p><strong>Steward &amp; edition:</strong> Davide Anguita and collaborators · UCI HAR project · <a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Wearables · Multiclass</td></tr>
+<tr><td>Scale</td><td>10.3k windows</td></tr>
+<tr><td>Structure</td><td>561 features per window</td></tr>
+<tr><td>Split</td><td>7,352 train / 2,947 test</td></tr>
+<tr><td>Primary metric</td><td>Macro-F1 ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
+</tbody></table>
+<p>30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Keep the official participant split.</p>
+<p>Read subject_train.txt and subject_test.txt and check zero participant overlap. Randomly splitting neighbouring windows would reuse measurements. Distinguish the published feature-vector task from raw-signal modelling.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Standardised SVM. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones">UCI Machine Learning Repository · terms and attribution</a> · 61.01 MB before extraction. Revision: <code>uci-har-v1</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=har
+make download ID=har
+make verify ID=har
+</code></pre>
+<p>Cache directory: <code>data/raw/har/uci-har-v1/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip">har.zip</a> · 61005872 bytes · SHA-256 <code>c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031</code></li>
+</ul>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.24432/C54S4K">Human Activity Recognition Using Smartphones · UCI data record</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · har</span>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;240&#x2f;human+activity+recognition+using+smartphones">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;240&#x2f;human+activity+recognition+using+smartphones">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/har">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

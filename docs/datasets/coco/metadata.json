@@ -1,0 +1,40 @@
+{
+  "id": "coco",
+  "name": "COCO 2017",
+  "domain": "Vision",
+  "task": "Detection",
+  "size": "118,287 train",
+  "difficulty": "Extreme",
+  "metric": "COCO AP ↑",
+  "protocol": "Use COCOeval for bounding boxes and masks separately.",
+  "source": "https://cocodataset.org/#download",
+  "phase": "P5",
+  "download": {
+    "rank": 49,
+    "phase": "P5",
+    "split": "118,287 train / 5,000 validation",
+    "shape": "80 object categories",
+    "stat": "Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.",
+    "transfer": "~18 GB train + ~1 GB validation plus annotations",
+    "access": "Provider page",
+    "command": "Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.",
+    "evidence": "Published",
+    "reference": "https://cocodataset.org/#download",
+    "links": [
+      "https://arxiv.org/abs/1405.0312",
+      "https://github.com/cocodataset/cocoapi"
+    ],
+    "baseline": "Faster R-CNN",
+    "status": "acquisition recipe",
+    "mode": "manual"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "COCO Consortium · 2017 release",
+    "overview": "Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations.",
+    "design": "Check image IDs and category mappings against the matching 2017 annotations. Use the COCO evaluator to average precision over IoU thresholds 0.50 to 0.95. Declare the split, image resolution and pretraining data. Image rights vary by source.",
+    "reading": "Lin et al. · Microsoft COCO: Common Objects in Context",
+    "url": "https://arxiv.org/abs/1405.0312"
+  }
+}

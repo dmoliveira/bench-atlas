@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "mslr",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "NDCG@10 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use provided folds and keep each query intact.",
+  "repeated_rows": null,
+  "size": "10k queries",
+  "source": "https://www.microsoft.com/en-us/research/project/mslr/",
+  "split": "Five folds with train / validation / test",
+  "statistics": "1,200,192 pairs, 10,000 queries, grades 0 to 4. Do not concatenate folds.",
+  "structure": "136 features per query–URL pair"
+}

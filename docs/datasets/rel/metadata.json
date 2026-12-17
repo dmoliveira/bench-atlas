@@ -1,0 +1,39 @@
+{
+  "id": "rel",
+  "name": "RelBench Amazon",
+  "domain": "Commerce",
+  "task": "Relational",
+  "size": "Multiple tables",
+  "difficulty": "Hard",
+  "metric": "ROC-AUC ↑",
+  "protocol": "Begin with user churn and enforce point-in-time joins.",
+  "source": "https://github.com/stanford-star/relbench",
+  "phase": "P3",
+  "download": {
+    "rank": 28,
+    "phase": "P3",
+    "split": "Task-specific temporal tables",
+    "shape": "3 tables, about 15M rows in total",
+    "stat": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
+    "transfer": "7.44 GB database + 24.68 MB churn",
+    "access": "RelBench v3",
+    "command": "python -m pip install 'relbench>=3,<4'\npython -c \"import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})\"",
+    "evidence": "File manifest checked",
+    "reference": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon",
+    "links": [
+      "https://arxiv.org/abs/2407.20060",
+      "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon"
+    ],
+    "baseline": "Point-in-time features + GBDT",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "RelBench team · Amazon review database",
+    "overview": "Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs.",
+    "design": "Construct histories strictly before each query timestamp. A review can be a label at one cutoff and a historical feature later. Record the RelBench version, task name and official temporal partitions.",
+    "reading": "Robinson et al. · RelBench: A Benchmark for Deep Learning on Relational Databases",
+    "url": "https://arxiv.org/abs/2407.20060"
+  }
+}

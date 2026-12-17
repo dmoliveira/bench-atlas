@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Measured",
+  "id": "beir",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "NDCG@10 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": 2816079,
+  "protocol": "Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.",
+  "repeated_rows": null,
+  "size": "5,183 documents",
+  "source": "https://github.com/beir-cellar/beir",
+  "split": "809 train / 300 test queries",
+  "statistics": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
+  "structure": "1,109 queries in total"
+}

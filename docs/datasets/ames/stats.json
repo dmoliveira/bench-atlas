@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "ames",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Log RMSE ↓",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Local holdout on labelled train.csv only. Drop Id. Requires competition access.",
+  "repeated_rows": null,
+  "size": "1,460",
+  "source": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+  "split": "1,460 labelled / 1,459 blind",
+  "statistics": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
+  "structure": "79 predictors plus Id and SalePrice"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ESC-50 dataset: Sound classification benchmark, splits and Accuracy | Bench Atlas</title>
+  <meta name="description" content="Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. 5 folds of 400 clips. Use five supplied folds to avoid source recording overlap.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;esc&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="ESC-50 dataset: Sound classification benchmark, splits and Accuracy | Bench Atlas">
+  <meta property="og:description" content="Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. 5 folds of 400 clips. Use five supplied folds to avoid source recording overlap.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;esc&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://doi.org/10.1145/2733373.2806390","creator":{"@type":"Organization","name":"Karol J. Piczak · Freesound contributors"},"description":"Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. Use five supplied folds to avoid source recording overlap.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/karolpiczak/ESC-50","keywords":["Audio","Sound classification","ESC-50","machine learning benchmark"],"name":"ESC-50","url":"https://dmoliveira.github.io/bench-atlas/datasets/esc/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Audio / Sound classification · P5</div>
+    <h1>ESC-50</h1>
+    <div class="pills"><span>2,000 clips</span><span>Accuracy ↑</span><span>Medium</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings.</p>
+<p><strong>Steward &amp; edition:</strong> Karol J. Piczak · Freesound contributors · <a href="https://github.com/karolpiczak/ESC-50">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Audio · Sound classification</td></tr>
+<tr><td>Scale</td><td>2,000 clips</td></tr>
+<tr><td>Structure</td><td>50 classes, 40 examples each</td></tr>
+<tr><td>Split</td><td>5 folds of 400 clips</td></tr>
+<tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
+</tbody></table>
+<p>Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use five supplied folds to avoid source recording overlap.</p>
+<p>Respect the provided folds, which group clips from the same source recording. Report the mean and spread over all five folds. Review the licence of each original recording and the ESC-50 collection before sharing clips.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> Log-mel + linear SVM. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>GitHub</strong> · Audio size unverified. Review the <a href="https://github.com/karolpiczak/ESC-50">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">mkdir -p data &amp;&amp; git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://doi.org/10.1145/2733373.2806390">Piczak · ESC: Dataset for Environmental Sound Classification</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · esc</span>
+      <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;karolpiczak&#x2f;ESC-50">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;karolpiczak&#x2f;ESC-50">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/esc">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

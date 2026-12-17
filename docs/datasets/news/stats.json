@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • host blocked",
+  "id": "news",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "Macro-F1 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use official split and strip headers, footers and quotes.",
+  "repeated_rows": null,
+  "size": "18.8k documents",
+  "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+  "split": "11,314 train / 7,532 test",
+  "statistics": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
+  "structure": "18,846 documents, 20 topics"
+}

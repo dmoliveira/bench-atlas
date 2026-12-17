@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Header checked",
+  "id": "amazon",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "NDCG@10 ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Start with one category and freeze time cut-offs and candidate sets.",
+  "repeated_rows": null,
+  "size": "571M+ reviews",
+  "source": "https://amazon-reviews-2023.github.io/",
+  "split": "Choose temporal splits by category",
+  "statistics": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
+  "structure": "571.54M reviews across 33 categories"
+}

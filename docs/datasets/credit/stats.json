@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Reported • sign-in required",
+  "id": "credit",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "ROC-AUC ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Split by applicant before joining credit histories.",
+  "repeated_rows": null,
+  "size": "308k applicants",
+  "source": "https://www.kaggle.com/competitions/home-credit-default-risk",
+  "split": "307,511 labelled / 48,744 blind",
+  "statistics": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
+  "structure": "122 columns in application_train.csv"
+}

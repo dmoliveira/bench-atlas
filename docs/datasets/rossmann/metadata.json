@@ -1,0 +1,39 @@
+{
+  "id": "rossmann",
+  "name": "Rossmann Store Sales",
+  "domain": "Retail",
+  "task": "Forecasting",
+  "size": "1M rows",
+  "difficulty": "Hard",
+  "metric": "RMSPE ↓",
+  "protocol": "Backtest the final six weeks. Exclude zero sales when scoring.",
+  "source": "https://www.kaggle.com/competitions/rossmann-store-sales",
+  "phase": "P2",
+  "download": {
+    "rank": 12,
+    "phase": "P2",
+    "split": "1,017,209 train / 41,088 blind",
+    "shape": "1,115 stores, daily sales",
+    "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
+    "transfer": "Check live file list",
+    "access": "Kaggle competition",
+    "command": "kaggle competitions files rossmann-store-sales --page-size 100\nkaggle competitions download rossmann-store-sales -p data/rossmann --unzip",
+    "evidence": "Reported • sign-in required",
+    "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
+    "links": [
+      "https://arxiv.org/abs/1604.06737",
+      "https://www.kaggle.com/competitions/rossmann-store-sales/writeups/neokami-inc-code-sharing-3rd-place-category-embedd"
+    ],
+    "baseline": "Seasonal naive, entity embeddings",
+    "status": "acquisition recipe"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Rossmann · Kaggle",
+    "overview": "Forecast daily store sales using promotions, holidays, competition and shop attributes. The challenge asks for up to six weeks ahead across a network of German stores.",
+    "design": "Split all stores on the same dates. Use prior sales only where the lag is available at the forecast origin. Validate store closures separately and apply the competition rule for zero-sales days in RMSPE.",
+    "reading": "Guo and Berkhahn · Entity Embeddings of Categorical Variables",
+    "url": "https://arxiv.org/abs/1604.06737"
+  }
+}

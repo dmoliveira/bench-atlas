@@ -1,0 +1,47 @@
+{
+  "distribution": {
+    "max": 500001.0,
+    "mean": 206855.81690891474,
+    "min": 14999.0
+  },
+  "evidence": "Measured",
+  "id": "housing",
+  "linux_reference": {
+    "features": 9,
+    "id": "housing",
+    "machine": "x86_64",
+    "metric": "RMSE",
+    "missing": 207,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 54986.045386661,
+    "seconds": 0.849,
+    "sklearn": "1.8.0",
+    "test": 4128,
+    "train": 16512
+  },
+  "macos_reproduction": {
+    "features": 9,
+    "id": "housing",
+    "machine": "arm64",
+    "metric": "RMSE",
+    "missing": 207,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 54986.045386661,
+    "seconds": 0.644,
+    "sklearn": "1.8.0",
+    "test": 4128,
+    "train": 16512
+  },
+  "metric": "RMSE ↓",
+  "missing_cells": 207,
+  "native_archive_bytes": 1423529,
+  "protocol": "Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.",
+  "repeated_rows": 0,
+  "size": "20,640",
+  "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+  "split": "16,512 train / 4,128 test",
+  "statistics": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
+  "structure": "9 features including ocean proximity"
+}

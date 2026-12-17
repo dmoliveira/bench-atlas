@@ -1,0 +1,41 @@
+{
+  "id": "arxiv",
+  "name": "OGBN-Arxiv",
+  "domain": "Science",
+  "task": "Node classification",
+  "size": "169,343 papers",
+  "difficulty": "Hard",
+  "metric": "Accuracy ↑",
+  "protocol": "Use official temporal splits and record graph direction.",
+  "source": "https://ogb.stanford.edu/docs/nodeprop/",
+  "phase": "P5",
+  "download": {
+    "rank": 45,
+    "phase": "P5",
+    "split": "90,941 train / 29,799 valid / 48,603 test",
+    "shape": "128 features, 40 topics",
+    "stat": "1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.",
+    "transfer": "OGB archive, check before fetching",
+    "access": "Optional Python package",
+    "command": "python -m pip install ogb && python -c \"from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())\"",
+    "evidence": "Published",
+    "reference": "https://ogb.stanford.edu/docs/nodeprop/",
+    "links": [
+      "https://arxiv.org/abs/2005.00687",
+      "https://ogb.stanford.edu/docs/leader_nodeprop/",
+      "https://github.com/snap-stanford/ogb"
+    ],
+    "baseline": "MLP, GraphSAGE",
+    "status": "acquisition recipe",
+    "mode": "special"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Open Graph Benchmark · Microsoft Academic Graph subset",
+    "overview": "Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions.",
+    "design": "Keep the published node indices fixed. Report whether the entire graph is visible during training, whether reverse edges are added and how self-loops are handled. A feature-only MLP isolates the gain from message passing.",
+    "reading": "Open Graph Benchmark · node property leaderboard",
+    "url": "https://ogb.stanford.edu/docs/leader_nodeprop/"
+  }
+}

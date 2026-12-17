@@ -1,0 +1,40 @@
+{
+  "id": "glove",
+  "name": "GloVe-100",
+  "domain": "Language",
+  "task": "Vector retrieval",
+  "size": "1,183,514 base",
+  "difficulty": "Hard",
+  "metric": "Recall@10 ↑",
+  "protocol": "Use angular distance and supplied ground truth. Record QPS and build time.",
+  "source": "https://ann-benchmarks.com/",
+  "phase": "P4",
+  "download": {
+    "rank": 36,
+    "phase": "P4",
+    "split": "1,183,514 base / 10,000 queries",
+    "shape": "100 dimensions",
+    "stat": "The ANN edition reserves queries from the vocabulary. Handle zero norms explicitly.",
+    "transfer": "485.41 MB",
+    "access": "Direct download",
+    "command": "mkdir -p data/glove\ncurl -fL --retry 3 -o data/glove/glove-100-angular.hdf5 'https://ann-benchmarks.com/glove-100-angular.hdf5'",
+    "evidence": "Header checked",
+    "reference": "https://ann-benchmarks.com/",
+    "links": [
+      "https://aclanthology.org/D14-1162/",
+      "https://github.com/erikbern/ann-benchmarks"
+    ],
+    "baseline": "Exact cosine vs HNSW",
+    "status": "acquisition recipe",
+    "mode": "direct"
+  },
+  "result": null,
+  "native": null,
+  "research": {
+    "steward": "Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition",
+    "overview": "Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels.",
+    "design": "Check vector norms and the library's angular-distance convention. Normalised inner product can yield the same ranking while returning different distances. Preserve the query partition and state whether queries are batched.",
+    "reading": "Pennington, Socher and Manning · GloVe: Global Vectors for Word Representation",
+    "url": "https://aclanthology.org/D14-1162/"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "distribution": null,
+  "evidence": "Published",
+  "id": "coco",
+  "linux_reference": null,
+  "macos_reproduction": null,
+  "metric": "COCO AP ↑",
+  "missing_cells": null,
+  "native_archive_bytes": null,
+  "protocol": "Use COCOeval for bounding boxes and masks separately.",
+  "repeated_rows": null,
+  "size": "118,287 train",
+  "source": "https://cocodataset.org/#download",
+  "split": "118,287 train / 5,000 validation",
+  "statistics": "Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.",
+  "structure": "80 object categories"
+}

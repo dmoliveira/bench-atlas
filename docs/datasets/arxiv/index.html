@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OGBN-Arxiv dataset: Node classification benchmark, splits and Accuracy | Bench Atlas</title>
+  <meta name="description" content="Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. 90,941 train &#x2f; 29,799 valid &#x2f; 48,603 test. Use official temporal splits and record graph direction.">
+  <meta name="theme-color" content="#092c38">
+  <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;arxiv&#x2f;">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bench Atlas">
+  <meta property="og:title" content="OGBN-Arxiv dataset: Node classification benchmark, splits and Accuracy | Bench Atlas">
+  <meta property="og:description" content="Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. 90,941 train &#x2f; 29,799 valid &#x2f; 48,603 test. Use official temporal splits and record graph direction.">
+  <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;arxiv&#x2f;">
+  <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
+  <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
+  <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://ogb.stanford.edu/docs/leader_nodeprop/","creator":{"@type":"Organization","name":"Open Graph Benchmark · Microsoft Academic Graph subset"},"description":"Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. Use official temporal splits and record graph direction.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ogb.stanford.edu/docs/nodeprop/","keywords":["Science","Node classification","OGBN-Arxiv","machine learning benchmark"],"name":"OGBN-Arxiv","url":"https://dmoliveira.github.io/bench-atlas/datasets/arxiv/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="..&#x2f;..&#x2f;index.html" class="brand"><img alt="" width="34" height="34" src="..&#x2f;..&#x2f;peak.svg">Bench Atlas</a>
+    <div><a href="..&#x2f;..&#x2f;index.html#catalogue">Datasets</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">Quickstart</a><a href="..&#x2f;..&#x2f;manifest.json">JSON</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">GitHub ↗</a></div>
+  </nav>
+  <main id="main">
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">Science / Node classification · P5</div>
+    <h1>OGBN-Arxiv</h1>
+    <div class="pills"><span>169,343 papers</span><span>Accuracy ↑</span><span>Hard</span></div>
+  </header>
+  <div class="layout">
+    <article class="report"><p>Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions.</p>
+<p><strong>Steward &amp; edition:</strong> Open Graph Benchmark · Microsoft Academic Graph subset · <a href="https://ogb.stanford.edu/docs/nodeprop/">Original source</a></p>
+<h2>📊 Dataset profile</h2>
+<table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
+<tr><td>Domain</td><td>Science · Node classification</td></tr>
+<tr><td>Scale</td><td>169,343 papers</td></tr>
+<tr><td>Structure</td><td>128 features, 40 topics</td></tr>
+<tr><td>Split</td><td>90,941 train / 29,799 valid / 48,603 test</td></tr>
+<tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
+<tr><td>Source evidence</td><td>Published</td></tr>
+</tbody></table>
+<p>1,166,243 directed citations. Train through 2017, validate 2018, test 2019 onward. Keep transductive results separate.</p>
+<h2>🔬 How to evaluate</h2>
+<p>Use official temporal splits and record graph direction.</p>
+<p>Keep the published node indices fixed. Report whether the entire graph is visible during training, whether reverse edges are added and how self-loops are handled. A feature-only MLP isolates the gain from message passing.</p>
+<p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
+<p><strong>Suggested comparison:</strong> MLP, GraphSAGE. Select hyperparameters without using the final evaluation labels.</p>
+<h2>📦 Access and preparation</h2>
+<p><strong>Optional Python package</strong> · OGB archive, check before fetching. Review the <a href="https://ogb.stanford.edu/docs/nodeprop/">provider's access conditions</a> before following this recipe.</p>
+<pre><code class="language-sh">python -m pip install ogb &amp;&amp; python -c "from ogb.nodeproppred import NodePropPredDataset; d=NodePropPredDataset(name='ogbn-arxiv',root='data/arxiv'); print(d.get_idx_split().keys())"
+</code></pre>
+<h2>📚 Sources and related work</h2>
+<ul>
+<li><a href="https://ogb.stanford.edu/docs/leader_nodeprop/">Open Graph Benchmark · node property leaderboard</a></li>
+<li><a href="https://arxiv.org/abs/2005.00687">Related resource · arxiv.org</a></li>
+<li><a href="https://github.com/snap-stanford/ogb">Related resource · github.com</a></li>
+<li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
+</ul>
+</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · arxiv</span>
+      <a class="primary" href="https:&#x2f;&#x2f;ogb.stanford.edu&#x2f;docs&#x2f;nodeprop&#x2f;">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;ogb.stanford.edu&#x2f;docs&#x2f;nodeprop&#x2f;">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/arxiv">GitHub folder ↗</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+</main>
+  <footer>
+    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
+  </footer>
+</body>
+</html>

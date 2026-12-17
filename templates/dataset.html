@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="mast">
+    <a href="../../index.html#catalogue">← All datasets</a>
+    <div class="kicker">{{ d.domain }} / {{ d.task }} · {{ d.phase }}</div>
+    <h1>{{ d.name }}</h1>
+    <div class="pills"><span>{{ d.size }}</span><span>{{ d.metric }}</span><span>{{ d.difficulty }}</span>{% if d.native %}<span>Rust download</span>{% endif %}</div>
+  </header>
+  <div class="layout">
+    <article class="report">{{ body|safe }}</article>
+    <aside aria-label="Dataset resources">
+      <span class="kicker">Dataset ID · {{ d.id }}</span>
+      <a class="primary" href="{{ d.source }}">Original source ↗</a>
+      <a href="{{ terms }}">Provider terms & access</a>
+      <a href="metadata.json">Metadata JSON</a>
+      <a href="stats.json">Statistics JSON</a>
+      <a href="{{ repo }}/tree/main/docs/datasets/{{ d.id }}">GitHub folder ↗</a>
+      <a href="{{ repo }}/blob/main/START_HERE.md">SDK quickstart ↗</a>
+    </aside>
+  </div>
+{% endblock %}

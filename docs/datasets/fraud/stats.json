@@ -1,0 +1,46 @@
+{
+  "distribution": {
+    "0": 284315,
+    "1": 492
+  },
+  "evidence": "Measured",
+  "id": "fraud",
+  "linux_reference": {
+    "features": 30,
+    "id": "fraud",
+    "machine": "x86_64",
+    "metric": "AP",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.7951048637885483,
+    "seconds": 3.948,
+    "sklearn": "1.8.0",
+    "test": 56962,
+    "train": 227845
+  },
+  "macos_reproduction": {
+    "features": 30,
+    "id": "fraud",
+    "machine": "arm64",
+    "metric": "AP",
+    "missing": 0,
+    "model": "Extra Trees",
+    "python": "3.12.16",
+    "score": 0.7951048637885483,
+    "seconds": 2.994,
+    "sklearn": "1.8.0",
+    "test": 56962,
+    "train": 227845
+  },
+  "metric": "AP ↑",
+  "missing_cells": 0,
+  "native_archive_bytes": 69155672,
+  "protocol": "Chronological holdout with timestamp ties kept together. Estimate rare-event precision.",
+  "repeated_rows": 1081,
+  "size": "284,807",
+  "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+  "split": "227,845 train / 56,962 test",
+  "statistics": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
+  "structure": "30 predictors including Time and Amount"
+}

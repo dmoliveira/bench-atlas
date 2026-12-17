@@ -1,0 +1,49 @@
+{
+  "distribution": {
+    "1": 6110,
+    "2": 11370,
+    "3": 27145,
+    "4": 34174,
+    "5": 21201
+  },
+  "evidence": "Measured",
+  "id": "movies",
+  "linux_reference": {
+    "features": 2,
+    "id": "movies",
+    "machine": "x86_64",
+    "metric": "RMSE",
+    "missing": 0,
+    "model": "Item mean",
+    "python": "3.12.16",
+    "score": 1.0334113714152895,
+    "seconds": 0.006,
+    "sklearn": "1.8.0",
+    "test": 20000,
+    "train": 80000
+  },
+  "macos_reproduction": {
+    "features": 2,
+    "id": "movies",
+    "machine": "arm64",
+    "metric": "RMSE",
+    "missing": 0,
+    "model": "Item mean",
+    "python": "3.12.16",
+    "score": 1.0334113714152895,
+    "seconds": 0.004,
+    "sklearn": "1.8.0",
+    "test": 20000,
+    "train": 80000
+  },
+  "metric": "RMSE ↓",
+  "missing_cells": 0,
+  "native_archive_bytes": 4924029,
+  "protocol": "Official u1 split. Predict explicit ratings using training item means.",
+  "repeated_rows": 0,
+  "size": "100,000 ratings",
+  "source": "https://grouplens.org/datasets/movielens/100k/",
+  "split": "80,000 train / 20,000 test",
+  "statistics": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
+  "structure": "943 users, 1,682 films"
+}
