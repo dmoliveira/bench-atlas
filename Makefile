@@ -14,7 +14,7 @@ MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect access check-access plan download download-all verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
+.PHONY: help build install list inspect access check-access plan download download-all verify example inventory check-inventory prepare profile read-split ames-train parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
 
 help:
 	@printf '%s\n' \
@@ -39,6 +39,7 @@ help:
 	  '  prepare          Write train/test CSVs, row IDs, schema and profile' \
 	  '  profile          Calculate the aggregate profile only' \
 	  '  read-split       Read the Bike training set with the Rust SDK' \
+	  '  ames-train       Export only the checked House Prices training CSV' \
 	  '' \
 	  '🦀  Rust experiments (offline)' \
 	  '  benchmark        Fit baselines (ID=movies, har, news, imdb, digits or all)' \
@@ -99,6 +100,8 @@ profile:
 	@$(ATLAS) profile "$(ID)" --data-dir "$(DATA_DIR)"
 read-split:
 	@cargo run --locked --quiet --release --example read_split -- "$(DATA_DIR)"
+ames-train:
+	@$(ATLAS) ames-train --data-dir "$(DATA_DIR)"
 
 benchmark:
 	@$(ATLAS) benchmark "$(ID)" --data-dir "$(DATA_DIR)"

@@ -4,7 +4,7 @@ use zip::ZipArchive;
 
 /// Only exact, reviewed members are read. Nothing from an archive becomes a path
 /// on disk. Reject unsafe names anywhere, including in a nested ZIP.
-pub(super) fn archive<R: Read + Seek>(reader: R) -> Result<ZipArchive<R>> {
+pub(crate) fn archive<R: Read + Seek>(reader: R) -> Result<ZipArchive<R>> {
     let mut zip = ZipArchive::new(reader)?;
     for i in 0..zip.len() {
         let entry = zip.by_index_raw(i)?;
@@ -20,7 +20,7 @@ pub(super) fn archive<R: Read + Seek>(reader: R) -> Result<ZipArchive<R>> {
     Ok(zip)
 }
 
-pub(super) fn member<'a, R: Read + Seek>(
+pub(crate) fn member<'a, R: Read + Seek>(
     archive: &'a mut ZipArchive<R>,
     name: &str,
     limit: u64,

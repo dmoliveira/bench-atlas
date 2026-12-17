@@ -1,6 +1,6 @@
 //! Native table preparation. Source rows remain local. Only aggregate
 //! summaries and hashes of ordered splits belong in the public guide.
-mod archive;
+use crate::archive;
 mod har;
 mod p1;
 mod split;

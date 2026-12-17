@@ -16,6 +16,7 @@
 - Added ranked access checks, authenticated Rust downloads for eight Kaggle competitions and licensed OneDrive or ZIP import for Microsoft WEB10K. [Account setup](START_HERE.md#kaggle-competitions) · [Environment template](.env.example).
 - Pinned 59 files across all 41 public workloads. Verified 43 complete files on disk for 35 workloads. The six remaining public releases have published checksums and live probes. Filter the catalogue by verification status.
 - `make access` estimates missing bytes on the selected cache volume. `make download-all` tries every rank in order and reports incomplete batches. `make verify ID=all` checks all 50 offline.
+- Check Kaggle archive contents, including individually zipped tables. `make ames-train` validates House Prices partitions and exports the authorised labelled table for the handover reference.
 
 # v0.3.0 · Verified dataset acquisition
 

@@ -155,7 +155,7 @@ make compare GROUP=p1
 Train on `out/cancer/train.csv` with `target` as the response. Evaluate once on `out/cancer/test.csv` using the probability of malignancy. CSVs can be used from Rust, Python or another runtime.
 
 > [!IMPORTANT]
-> Download [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) through your own competition account. Place the original labelled train.csv in `data/ames/`. The local log RMSE uses a holdout from this file. It cannot be compared directly with the private leaderboard.
+> With [House Prices access](START_HERE.md#kaggle-competitions), run `make download ID=ames`, `make ames-train` and `make reference ID=ames`. The Rust export checks both partitions and copies only the labelled `train.csv` into `data/ames/`. The local log RMSE uses a holdout from this file. It cannot be compared directly with the private leaderboard.
 
 The other loaders use scikit-learn's bundled data or download on demand. The first network run requires access to UCI, GroupLens, Kaggle and GitHub. Downloads are checked against [SHA-256 hashes](checksums.json). If a provider changes an archive, verify its version before updating a hash. If Kaggle requires sign-in for fraud data, place the original unmodified dataset ZIP at `data/fraud.zip`. The checksum must match. Raw data, splits and local results stay out of Git. Each provider retains its own terms, including GroupLens usage restrictions. Review the [source links](DATASETS.md) before use or redistribution.
 

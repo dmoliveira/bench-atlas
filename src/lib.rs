@@ -10,8 +10,10 @@
 
 mod access;
 mod account;
+mod archive;
 pub mod benchmark;
 mod catalog;
+mod competition;
 mod download;
 pub mod inventory;
 mod local;
