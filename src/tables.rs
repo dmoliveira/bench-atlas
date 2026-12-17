@@ -1,14 +1,97 @@
 use anyhow::{Result, ensure};
-use bench_atlas::{Cache, prepare};
+use bench_atlas::{Cache, benchmark, prepare};
 use clap::Args;
 use serde_json::json;
 use std::fs;
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+fn write_record(path: &Path, record: &impl serde::Serialize) -> Result<()> {
+    let dir = path.parent().expect("record has dataset directory");
+    fs::create_dir_all(dir)?;
+    let mut temp = tempfile::NamedTempFile::new_in(dir)?;
+    serde_json::to_writer_pretty(&mut temp, record)?;
+    writeln!(temp)?;
+    temp.persist(path)?;
+    Ok(())
+}
+
+#[derive(Args)]
+pub struct Benchmark {
+    /// Workload ID, phase, or all native baselines
+    selection: String,
+    #[arg(long, default_value = "data")]
+    data_dir: PathBuf,
+    #[arg(long, default_value = "out")]
+    out_dir: PathBuf,
+    /// Print the planned tasks without opening any upstream data
+    #[arg(long)]
+    dry_run: bool,
+    /// Emit one aggregate result per workload
+    #[arg(long)]
+    json: bool,
+}
+
+impl Benchmark {
+    pub fn run(&self) -> Result<()> {
+        let cache = Cache::new(&self.data_dir)?;
+        let tasks: Vec<_> = cache
+            .catalog()
+            .select(&self.selection)?
+            .into_iter()
+            .filter(|d| benchmark::supported(&d.info.id))
+            .collect();
+        ensure!(
+            !tasks.is_empty(),
+            "no native benchmarks in this selection; try atlas benchmark all --dry-run"
+        );
+        let mut failed = 0;
+        for d in &tasks {
+            let id = &d.info.id;
+            let output = self.out_dir.join(id).join("benchmark.json");
+            if self.dry_run {
+                println!(
+                    "{}",
+                    json!({"id":id,"offline":true,"metric":d.info.metric,"split":d.download.split,"output":output})
+                );
+                continue;
+            }
+            match cache.prepare(id).and_then(|p| benchmark::run(&p)) {
+                Ok(scores) => {
+                    write_record(&output, &scores)?;
+                    if self.json {
+                        println!("{}", serde_json::to_string(&scores)?);
+                    } else {
+                        println!(
+                            "{} · {} train / {} test · {}",
+                            scores.id,
+                            scores.train_rows,
+                            scores.test_rows,
+                            output.display()
+                        );
+                        for m in scores.models {
+                            println!("  {:34} {} {:.8}", m.model, scores.metric, m.score);
+                        }
+                    }
+                }
+                Err(e) => {
+                    failed += 1;
+                    eprintln!("FAIL {id}: {e:#}");
+                }
+            }
+        }
+        ensure!(
+            failed == 0,
+            "{failed} of {} native benchmarks failed",
+            tasks.len()
+        );
+        Ok(())
+    }
+}
 
 #[derive(Args)]
 pub struct Tables {
-    /// Dataset ID or p1. Workloads are processed one at a time.
+    /// Dataset ID or phase. Workloads are processed one at a time.
     selection: String,
     #[arg(long, default_value = "data")]
     data_dir: PathBuf,
@@ -71,11 +154,7 @@ impl Tables {
         if let Some(parity) = &comparison {
             record["reference_check"] = serde_json::to_value(parity)?;
         }
-        fs::create_dir_all(&dir)?;
-        let mut temp = tempfile::NamedTempFile::new_in(&dir)?;
-        serde_json::to_writer_pretty(&mut temp, &record)?;
-        writeln!(temp)?;
-        temp.persist(&profile)?;
+        write_record(&profile, &record)?;
         if self.json {
             println!("{record}");
         } else {
