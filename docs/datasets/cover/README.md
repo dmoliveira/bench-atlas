@@ -23,6 +23,24 @@ Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**stratified 80/20 · seed 42.** Response: cover type (1–7).
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 464809 | 116203 |
+| Class 1 | 169472 | 42368 |
+| Class 2 | 226640 | 56661 |
+| Class 3 | 28603 | 7151 |
+| Class 4 | 2198 | 549 |
+| Class 5 | 7594 | 1899 |
+| Class 6 | 13894 | 3473 |
+| Class 7 | 16408 | 4102 |
+| CSV bytes | 60136010 | 15033733 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 31955660 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Stratified split across seven cover types. Measure tree throughput.
@@ -53,17 +71,21 @@ From the repository root with Rust and Make:
 make plan ID=cover
 make download ID=cover
 make verify ID=cover
+make prepare ID=cover
 ```
 
 Cache directory: `data/raw/cover/uci-31/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [cover.zip](https://archive.ics.uci.edu/static/public/31/covertype.zip) · 11251206 bytes · SHA-256 `89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/cover/uci-31/`. `make profile ID=cover` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=cover
+make parity ID=cover
 make compare GROUP=cover
 ```
 

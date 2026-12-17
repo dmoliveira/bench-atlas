@@ -38,6 +38,78 @@
   "native_archive_bytes": 1023843,
   "protocol": "Stratified split. Exclude call duration because it is unknown before a call.",
   "repeated_rows": 16,
+  "rust_profile": {
+    "feature_types": {
+      "category": 9,
+      "integer": 6
+    },
+    "features": 15,
+    "id": "bank",
+    "inputs": [
+      {
+        "bytes": 1023843,
+        "retrieved_at": "2026-12-17T06:12:49.544884Z",
+        "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+        "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 723376,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "0acdc40a479d4e00200afd3bc7012447a5d7af2b2c8844de78e05396e421cf0c",
+        "train": "9ca6c7069b0ab2122110632df96fbc817683153dabd77ac375ff49eee5c4c822"
+      }
+    },
+    "repeated_rows": 16,
+    "revision": "bank-full",
+    "rows": 45211,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "split": "stratified 80/20",
+    "target_unit": "subscription = 1",
+    "terms": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "test": {
+      "csv_bytes": 697178,
+      "csv_sha256": "0acdc40a479d4e00200afd3bc7012447a5d7af2b2c8844de78e05396e421cf0c",
+      "ids_sha256": "1f69192ae35e7c505f14fbdc19e36a28984b76a299660fc31fd92d62c878331e",
+      "target": {
+        "counts": {
+          "0": 7985,
+          "1": 1058
+        },
+        "max": 1.0,
+        "mean": 0.11699657193409246,
+        "min": 0.0,
+        "rows": 9043,
+        "standard_deviation": 0.3214162007269757
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 5,
+    "train": {
+      "csv_bytes": 2787684,
+      "csv_sha256": "9ca6c7069b0ab2122110632df96fbc817683153dabd77ac375ff49eee5c4c822",
+      "ids_sha256": "de0a6913ef15533ee038d7b16ed3b7a8cbda3e7b3aaa9675dd6b7e2baea8b600",
+      "target": {
+        "counts": {
+          "0": 31937,
+          "1": 4231
+        },
+        "max": 1.0,
+        "mean": 0.1169818624198181,
+        "min": 0.0,
+        "rows": 36168,
+        "standard_deviation": 0.3213986718774828
+      },
+      "window": null
+    }
+  },
   "size": "45,211",
   "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
   "split": "36,168 train / 9,043 test",

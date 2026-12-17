@@ -41,6 +41,83 @@
   "native_archive_bytes": 4924029,
   "protocol": "Official u1 split. Predict explicit ratings using training item means.",
   "repeated_rows": 0,
+  "rust_profile": {
+    "feature_types": {
+      "integer": 2
+    },
+    "features": 2,
+    "id": "movies",
+    "inputs": [
+      {
+        "bytes": 4924029,
+        "retrieved_at": "2026-12-17T06:12:53.782863Z",
+        "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+        "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "GroupLens Research, University of Minnesota",
+    "reference_check": {
+      "cells": 300000,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+        "train": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "ml-100k",
+    "rows": 100000,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://grouplens.org/datasets/movielens/100k/",
+    "split": "official u1.base / u1.test (source ordinals concatenated)",
+    "target_unit": "rating (1–5)",
+    "terms": "https://files.grouplens.org/datasets/movielens/ml-100k-README.txt",
+    "test": {
+      "csv_bytes": 192646,
+      "csv_sha256": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+      "ids_sha256": "df2aea23f363047c57feed27d5eccd906480edea4db8f04cee5e17a0b93004af",
+      "target": {
+        "counts": {
+          "1": 1391,
+          "2": 2192,
+          "3": 5182,
+          "4": 6778,
+          "5": 4457
+        },
+        "max": 5.0,
+        "mean": 3.535900000000003,
+        "min": 1.0,
+        "rows": 20000,
+        "standard_deviation": 1.1536512427939358
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 786561,
+      "csv_sha256": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e",
+      "ids_sha256": "bc8ef3353c2e6335b2aa316661aec449fa1f32f5e7b38ba8295dc0049c352061",
+      "target": {
+        "counts": {
+          "1": 4719,
+          "2": 9178,
+          "3": 21963,
+          "4": 27396,
+          "5": 16744
+        },
+        "max": 5.0,
+        "mean": 3.528349999999995,
+        "min": 1.0,
+        "rows": 80000,
+        "standard_deviation": 1.118557677323794
+      },
+      "window": null
+    }
+  },
   "size": "100,000 ratings",
   "source": "https://grouplens.org/datasets/movielens/100k/",
   "split": "80,000 train / 20,000 test",

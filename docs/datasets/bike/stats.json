@@ -39,6 +39,69 @@
   "native_archive_bytes": 279992,
   "protocol": "Time order. Calendar features only. Exclude realised weather and component counts.",
   "repeated_rows": 541,
+  "rust_profile": {
+    "feature_types": {
+      "integer": 7
+    },
+    "features": 7,
+    "id": "bike",
+    "inputs": [
+      {
+        "bytes": 279992,
+        "retrieved_at": "2026-12-17T06:12:56.463119Z",
+        "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+        "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 139032,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "d65a05e525d0532841478ce8e1d26d5781a0107056b500b13f93fd82e8155652",
+        "train": "63efcb4492b28258f840fe8333f872b21a685bb2a0682e93993160fd27497506"
+      }
+    },
+    "repeated_rows": 541,
+    "revision": "hour-2011-2012",
+    "rows": 17379,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "split": "chronological 80/20 · stable order, boundary ties in test",
+    "target_unit": "rentals per hour",
+    "terms": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "test": {
+      "csv_bytes": 65440,
+      "csv_sha256": "d65a05e525d0532841478ce8e1d26d5781a0107056b500b13f93fd82e8155652",
+      "ids_sha256": "7023bdea0db3be221a680c9a3df098f6251fa57b5b133e0accb2cedd3ea58fb7",
+      "target": {
+        "max": 977.0,
+        "mean": 248.75460299194484,
+        "min": 1.0,
+        "rows": 3476,
+        "standard_deviation": 220.48481709047456
+      },
+      "window": "2012-08-07 12:00 – 2012-12-31 23:00"
+    },
+    "test_rows_matching_training": 15,
+    "train": {
+      "csv_bytes": 253219,
+      "csv_sha256": "63efcb4492b28258f840fe8333f872b21a685bb2a0682e93993160fd27497506",
+      "ids_sha256": "e44284748d2bdc26d68fba7d5c3fd80fe8718bbcd564d3dd8d041514008454bb",
+      "target": {
+        "max": 957.0,
+        "mean": 174.6391426310877,
+        "min": 1.0,
+        "rows": 13903,
+        "standard_deviation": 166.9494090998102
+      },
+      "window": "2011-01-01 00:00 – 2012-08-07 11:00"
+    }
+  },
   "size": "17,379 hours",
   "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
   "split": "13,903 train / 3,476 test",

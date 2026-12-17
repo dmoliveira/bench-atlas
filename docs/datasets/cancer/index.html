@@ -49,6 +49,15 @@
 </tbody></table>
 <p>212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>stratified 80/20 · seed 42.</strong> Response: malignant = 1.</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">455</td><td style="text-align: right">114</td></tr>
+<tr><td>Positive cases</td><td style="text-align: right">170</td><td style="text-align: right">42</td></tr>
+<tr><td>Positive rate</td><td style="text-align: right">37.363%</td><td style="text-align: right">36.842%</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">96322</td><td style="text-align: right">24551</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 0 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 17639 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Stratified split. Malignant is positive. Check probability estimates.</p>
 <p>Exclude the case identifier. Map malignant to 1 before selecting a probability column: the bundled scikit-learn labels use the opposite convention. A stratified sample preserves class proportions but cannot establish clinical performance at another hospital.</p>
@@ -66,14 +75,17 @@
 <pre><code class="language-sh">make plan ID=cancer
 make download ID=cancer
 make verify ID=cancer
+make prepare ID=cancer
 </code></pre>
 <p>Cache directory: <code>data/raw/cancer/wdbc-1995/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip">wdbc.zip</a> · 51284 bytes · SHA-256 <code>bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/cancer/wdbc-1995/</code>. <code>make profile ID=cancer</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference (uses scikit-learn's bundled copy):</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=cancer
+make parity ID=cancer
 make compare GROUP=cancer
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/cancer/</code>.</p>
@@ -96,7 +108,7 @@ make compare GROUP=cancer
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

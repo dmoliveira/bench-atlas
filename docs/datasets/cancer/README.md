@@ -23,6 +23,19 @@ Can measurements of cell nuclei distinguish benign from malignant breast masses?
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**stratified 80/20 · seed 42.** Response: malignant = 1.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 455 | 114 |
+| Positive cases | 170 | 42 |
+| Positive rate | 37.363% | 36.842% |
+| CSV bytes | 96322 | 24551 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 17639 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Stratified split. Malignant is positive. Check probability estimates.
@@ -53,17 +66,21 @@ From the repository root with Rust and Make:
 make plan ID=cancer
 make download ID=cancer
 make verify ID=cancer
+make prepare ID=cancer
 ```
 
 Cache directory: `data/raw/cancer/wdbc-1995/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [wdbc.zip](https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip) · 51284 bytes · SHA-256 `bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/cancer/wdbc-1995/`. `make profile ID=cancer` computes statistics without exporting data.
+
 For the optional Python reference (uses scikit-learn's bundled copy):
 
 ```sh
 make setup-reference
 make reference ID=cancer
+make parity ID=cancer
 make compare GROUP=cancer
 ```
 

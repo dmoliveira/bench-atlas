@@ -23,6 +23,20 @@ Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 20
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**random 80/20 · seed 42.** Response: USD.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 16512 | 4128 |
+| Target mean | 207194.694 | 205500.310 |
+| Population standard deviation | 115619.125 | 114473.096 |
+| Target range | 14999.000 – 500001.000 | 14999.000 – 500001.000 |
+| CSV bytes | 1139811 | 283830 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 206400 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.
@@ -53,17 +67,21 @@ From the repository root with Rust and Make:
 make plan ID=housing
 make download ID=housing
 make verify ID=housing
+make prepare ID=housing
 ```
 
 Cache directory: `data/raw/housing/handson-ml2/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [housing.csv](https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv) · 1423529 bytes · SHA-256 `8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/housing/handson-ml2/`. `make profile ID=housing` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=housing
+make parity ID=housing
 make compare GROUP=housing
 ```
 

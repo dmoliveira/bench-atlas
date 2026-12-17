@@ -48,7 +48,9 @@
       <p>Try Bike Sharing, a 280 KB hourly forecasting dataset. From a clone of <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas">Bench Atlas</a> with Rust and Make installed:</p>
       <pre><code>make plan ID=bike
 make download ID=bike
-make verify ID=bike</code></pre>
+make verify ID=bike
+make prepare ID=bike</code></pre>
+      <p>The <a href="p1-profiles.json">9 prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>The Rust SDK verifies source files. Only records labelled “Reference run” have a local score. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
@@ -58,7 +60,7 @@ make verify ID=bike</code></pre>
       </label>
       <label>Task<select id="task"><option value="">All tasks</option><option>Anomaly detection</option><option>Anomaly localisation</option><option>Causal inference</option><option>Classification</option><option>Click prediction</option><option>Clustering</option><option>Detection</option><option>Dimensionality reduction</option><option>Forecasting</option><option>Geospatial regression</option><option>Graphs</option><option>Keyword spotting</option><option>Multi-label</option><option>Multi-output</option><option>Multiclass</option><option>Node classification</option><option>Online learning</option><option>Ranking</option><option>Recommendation</option><option>Regression</option><option>Relational</option><option>Relational classification</option><option>Retrieval</option><option>Sequential recommendation</option><option>Signals</option><option>Sound classification</option><option>Survival</option><option>Text</option><option>Vector retrieval</option><option>Vision</option></select></label>
       <label>Domain<select id="domain"><option value="">All domains</option><option>Advertising</option><option>Aerospace</option><option>Audio</option><option>Australian energy</option><option>Banking</option><option>Brazilian commerce</option><option>Chemistry</option><option>Commerce</option><option>Demographics</option><option>Engineering</option><option>Environment</option><option>Finance</option><option>Health</option><option>Insurance</option><option>Language</option><option>Lending</option><option>Manufacturing</option><option>Media</option><option>News</option><option>Physics</option><option>Property</option><option>Retail</option><option>Science</option><option>Search</option><option>Transport</option><option>Vision</option><option>Wearables</option></select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="prepared">Rust preparation</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
       <div class="filterbar">
         <div id="tabs" role="group" aria-label="Implementation phase">
@@ -71,7 +73,7 @@ make verify ID=bike</code></pre>
     <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
     <div class="grid" id="cards">
 
-      <article class="card" data-phase="P1" data-task="Classification" data-level="Easy" data-domain="Health" data-access="rust run" data-keywords="cancer W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. Atlas • built in Logistic regression">
+      <article class="card" data-phase="P1" data-task="Classification" data-level="Easy" data-domain="Health" data-access="rust run prepared" data-keywords="cancer W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. Atlas • built in Logistic regression">
         <div class="line"><span class="kicker">P1 · Easy</span>
           <span class="label">Rust · 51.3 kB</span>
         </div>
@@ -82,7 +84,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>0.997024</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Regression" data-level="Easy" data-domain="Property" data-access="rust run" data-keywords="housing R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. Atlas • on demand Extra Trees">
+      <article class="card" data-phase="P1" data-task="Regression" data-level="Easy" data-domain="Property" data-access="rust run prepared" data-keywords="housing R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. Atlas • on demand Extra Trees">
         <div class="line"><span class="kicker">P1 · Easy</span>
           <span class="label">Rust · 1.42 MB</span>
         </div>
@@ -93,7 +95,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>54986.045387</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Regression" data-level="Easy" data-domain="Engineering" data-access="rust run" data-keywords="concrete I-Cheng Yeh · UCI Machine Learning Repository Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals. Atlas • on demand Ridge, Extra Trees">
+      <article class="card" data-phase="P1" data-task="Regression" data-level="Easy" data-domain="Engineering" data-access="rust run prepared" data-keywords="concrete I-Cheng Yeh · UCI Machine Learning Repository Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals. Atlas • on demand Ridge, Extra Trees">
         <div class="line"><span class="kicker">P1 · Easy</span>
           <span class="label">Rust · 34.4 kB</span>
         </div>
@@ -104,7 +106,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>5.464562</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Classification" data-level="Medium" data-domain="Banking" data-access="rust run" data-keywords="bank Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. Atlas • on demand Logistic regression, CatBoost">
+      <article class="card" data-phase="P1" data-task="Classification" data-level="Medium" data-domain="Banking" data-access="rust run prepared" data-keywords="bank Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. Atlas • on demand Logistic regression, CatBoost">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 1.02 MB</span>
         </div>
@@ -115,7 +117,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>0.425485</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Multiclass" data-level="Medium" data-domain="Environment" data-access="rust run" data-keywords="cover Jock Blackard, Denis Dean and Charles Anderson · Colorado State University Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators. Atlas • on demand Random forest, LightGBM">
+      <article class="card" data-phase="P1" data-task="Multiclass" data-level="Medium" data-domain="Environment" data-access="rust run prepared" data-keywords="cover Jock Blackard, Denis Dean and Charles Anderson · Colorado State University Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators. Atlas • on demand Random forest, LightGBM">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 11.25 MB</span>
         </div>
@@ -126,7 +128,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>0.759412</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Classification" data-level="Medium" data-domain="Finance" data-access="rust run" data-keywords="fraud Worldline and the Machine Learning Group at Université libre de Bruxelles Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. Atlas • on demand Class-weighted logistic regression">
+      <article class="card" data-phase="P1" data-task="Classification" data-level="Medium" data-domain="Finance" data-access="rust run prepared" data-keywords="fraud Worldline and the Machine Learning Group at Université libre de Bruxelles Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. Atlas • on demand Class-weighted logistic regression">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 69.16 MB</span>
         </div>
@@ -137,7 +139,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>0.795105</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Vision" data-level="Medium" data-domain="Retail" data-access="rust run" data-keywords="fashion Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. Atlas • on demand Extra Trees, small CNN">
+      <article class="card" data-phase="P1" data-task="Vision" data-level="Medium" data-domain="Retail" data-access="rust run prepared" data-keywords="fashion Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. Atlas • on demand Extra Trees, small CNN">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 30.88 MB</span>
         </div>
@@ -148,7 +150,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Extra Trees</span><b>0.860200</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Recommendation" data-level="Medium" data-domain="Media" data-access="rust run" data-keywords="movies GroupLens Research · University of Minnesota Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. Atlas • on demand Item mean, biased SVD">
+      <article class="card" data-phase="P1" data-task="Recommendation" data-level="Medium" data-domain="Media" data-access="rust run prepared" data-keywords="movies GroupLens Research · University of Minnesota Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. Atlas • on demand Item mean, biased SVD">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 4.92 MB</span>
         </div>
@@ -159,7 +161,7 @@ make verify ID=bike</code></pre>
         <div class="line run"><span>Reference run · Item mean</span><b>1.033411</b></div>
       </article>
 
-      <article class="card" data-phase="P1" data-task="Forecasting" data-level="Medium" data-domain="Transport" data-access="rust run" data-keywords="bike Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. Atlas • on demand Seasonal naive, histogram boosting">
+      <article class="card" data-phase="P1" data-task="Forecasting" data-level="Medium" data-domain="Transport" data-access="rust run prepared" data-keywords="bike Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. Atlas • on demand Seasonal naive, histogram boosting">
         <div class="line"><span class="kicker">P1 · Medium</span>
           <span class="label">Rust · 280.0 kB</span>
         </div>
@@ -653,7 +655,7 @@ make verify ID=bike</code></pre>
   </script>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

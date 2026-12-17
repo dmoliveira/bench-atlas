@@ -38,6 +38,77 @@
   "native_archive_bytes": 69155672,
   "protocol": "Chronological holdout with timestamp ties kept together. Estimate rare-event precision.",
   "repeated_rows": 1081,
+  "rust_profile": {
+    "feature_types": {
+      "float": 30
+    },
+    "features": 30,
+    "id": "fraud",
+    "inputs": [
+      {
+        "bytes": 69155672,
+        "retrieved_at": "2026-12-17T06:13:02.616976Z",
+        "sha256": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "Machine Learning Group, Université libre de Bruxelles · Kaggle",
+    "reference_check": {
+      "cells": 8829017,
+      "float_rounding": 127152,
+      "max_abs_difference": 9.90960785651751e-17,
+      "reference_csv_sha256": {
+        "test": "e78d8c345c3bbb93e2fdc4c9493c0057953afeb6c31e9c0b438ae17413a60024",
+        "train": "a239c9d306708167ffe4982d1155bdf98cce9863c8a06ac6f16e445274d73dd0"
+      }
+    },
+    "repeated_rows": 1081,
+    "revision": "mlg-ulb-2013",
+    "rows": 284807,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "split": "chronological 80/20 · stable order, boundary ties in test",
+    "target_unit": "fraud = 1",
+    "terms": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "test": {
+      "csv_bytes": 30110631,
+      "csv_sha256": "0f5e508f42bf3f2d2525aee443c2c77fbabe9c39328151946f6fdf2f7cd6fb2e",
+      "ids_sha256": "b5038810351d8c5e38cffcc69ccdd7e7f5e3c1847e6c25bb09edc0853df771d5",
+      "target": {
+        "counts": {
+          "0": 56887,
+          "1": 75
+        },
+        "max": 1.0,
+        "mean": 0.0013166672518521124,
+        "min": 0.0,
+        "rows": 56962,
+        "standard_deviation": 0.036262013722351584
+      },
+      "window": "145248–172792 s"
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 120148568,
+      "csv_sha256": "a11b5121c085bb188f92b3a038c012ff2db80b3d2fb22ed012e9bcef309ada47",
+      "ids_sha256": "83dac64b5f6280e1f2480dfdc8da08308d0137a97b9314fb23b77b9739c5efb1",
+      "target": {
+        "counts": {
+          "0": 227428,
+          "1": 417
+        },
+        "max": 1.0,
+        "mean": 0.001830191577607587,
+        "min": 0.0,
+        "rows": 227845,
+        "standard_deviation": 0.04274157199257982
+      },
+      "window": "0–145247 s"
+    }
+  },
   "size": "284,807",
   "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
   "split": "227,845 train / 56,962 test",

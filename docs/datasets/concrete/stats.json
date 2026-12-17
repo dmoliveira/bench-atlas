@@ -39,6 +39,69 @@
   "native_archive_bytes": 34444,
   "protocol": "Random split. Predict compressive strength in MPa from mix and age.",
   "repeated_rows": 25,
+  "rust_profile": {
+    "feature_types": {
+      "float": 8
+    },
+    "features": 8,
+    "id": "concrete",
+    "inputs": [
+      {
+        "bytes": 34444,
+        "retrieved_at": "2026-12-17T06:12:48.405602Z",
+        "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+        "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 9270,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "abe3403a53e1d5cf777b5dcb0788bea11c48f50bdda373f07c678339539b6502",
+        "train": "9e42f4fe45117ece8d05ebeb62e7d512dec5c51d7e0d7933851399a1a36805d0"
+      }
+    },
+    "repeated_rows": 25,
+    "revision": "uci-165",
+    "rows": 1030,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "split": "random 80/20",
+    "target_unit": "MPa",
+    "terms": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "test": {
+      "csv_bytes": 10006,
+      "csv_sha256": "bdd7d7ddf608c1fe95729a8be51d6a70f63c4ba84856e164b9fd31c6165279fb",
+      "ids_sha256": "a22f027d961a2a4561d4dd7d818a3b2b7ffad830844a4270dc7550920362958e",
+      "target": {
+        "max": 75.49762199999999,
+        "mean": 35.658306858398646,
+        "min": 4.827710952,
+        "rows": 206,
+        "standard_deviation": 16.052448040526592
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 6,
+    "train": {
+      "csv_bytes": 39977,
+      "csv_sha256": "95bcb3d39451bdbd6c7667bd71c2e5901193922ac58fb342c1fa5271217c300e",
+      "ids_sha256": "ff9de6b5690c0215df1f68e09aab60114fbdb5b4b2065dbef7418a1496ddcdde",
+      "target": {
+        "max": 82.5992248,
+        "mean": 35.85771806804232,
+        "min": 2.331807832,
+        "rows": 824,
+        "standard_deviation": 16.854753985178565
+      },
+      "window": null
+    }
+  },
   "size": "1,030",
   "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
   "split": "824 train / 206 test",

@@ -23,6 +23,20 @@ Predict an explicit film rating from user and item identifiers. The 100K release
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**official u1.base / u1.test (source ordinals concatenated).** Response: rating (1–5).
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 80000 | 20000 |
+| Target mean | 3.528 | 3.536 |
+| Population standard deviation | 1.119 | 1.154 |
+| Target range | 1.000 – 5.000 | 1.000 – 5.000 |
+| CSV bytes | 786561 | 192646 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 300000 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Official u1 split. Predict explicit ratings using training item means.
@@ -53,17 +67,21 @@ From the repository root with Rust and Make:
 make plan ID=movies
 make download ID=movies
 make verify ID=movies
+make prepare ID=movies
 ```
 
 Cache directory: `data/raw/movies/ml-100k/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [movies.zip](https://files.grouplens.org/datasets/movielens/ml-100k.zip) · 4924029 bytes · SHA-256 `50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/movies/ml-100k/`. `make profile ID=movies` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=movies
+make parity ID=movies
 make compare GROUP=movies
 ```
 

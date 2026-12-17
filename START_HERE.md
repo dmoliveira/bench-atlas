@@ -34,6 +34,8 @@ atlas download bike --offline --json
 | `download ID --dry-run` | Prints the size of the original files, terms URL, revision and local destination. No cache changes. |
 | `download ID` | Fetches only reviewed files over HTTPS. Checks available disk space, status, length and digest before promoting a partial file. |
 | `verify ID` or `download ID --offline` | Reads and hashes local files. Exits unsuccessfully on a missing or invalid artifact. |
+| `profile ID` | Verifies and parses the local cache, then writes aggregate statistics to `out/ID/profile.json`. |
+| `prepare ID` | Also saves training and test CSVs, source ordinals and a feature schema. |
 | `compare ID` | Compares an existing local reference run with its Linux snapshot. [Interpretation](BENCHMARKS.md). |
 
 By default, `bike` lands at `data/raw/bike/hour-2011-2012/bike.zip`. Its `receipt.json` records the provider, URLs, digests, paths, revision and retrieval times. Use `--data-dir /path/to/cache` for a shared cache. The original P1 reference code looks in `data/` at the project root; compatible artifacts are hard-linked there. Keep original files read-only in your own workflows.
@@ -60,14 +62,35 @@ The default limit is **128 MiB per dataset**, prior to decompression. A batch ca
 
 Repository examples use publicly reachable endpoints without credentials. Account authentication stays in the provider's own tools. Never commit API keys, raw observations, sample rows, derived splits or models.
 
-## 4. Run an experiment
+## 4. Prepare data for an experiment with Rust
+
+```sh
+make download ID=bike
+make prepare ID=bike
+make read-split
+```
+
+Preparation runs offline. `make prepare ID=p1` processes the nine public workloads sequentially. Allow about 400 MB for their splits in addition to the original files. Use `atlas prepare p1 --dry-run` to inspect paths first. Both `prepare` and `profile` accept `--data-dir` and `--out-dir`.
+
+| File in `data/prepared/bike/hour-2011-2012/` | Use |
+|---|---|
+| `train.csv`, `test.csv` | Labelled records. Identify the response by **name** (`target`); its position varies across datasets. |
+| `train.ids`, `test.ids` | One zero-based source row number per line, in CSV order, excluding headers. For official split files, count the training file first and then the test file. |
+| `schema.json` | Column order, storage type and missing cells. An integer may represent a category, such as weekday. |
+
+CSV fields are UTF-8. Empty fields denote missing data. No encoders, scaling or imputation have been fitted. Repeating `prepare` verifies existing splits against the original cache and stops if they changed. Keep transformed versions in a separate directory. `out/bike/profile.json` contains raw file hashes and retrieval dates, row counts, time boundaries, target distributions and output fingerprints.
+
+The [Rust SDK example](examples/read_split.rs) opens the training partition directly in memory. `Cache::prepare` first checks the cache; call `Cache::download` to populate it. `Prepared::train_csv()` and `test_csv()` implement `std::io::Read`. Use `Prepared::indices()` to align a second representation with these rows.
+
+## 5. Compare with the Python reference
 
 ```sh
 make setup-reference
 make reference ID=bike
+make parity ID=bike
 make compare GROUP=bike
 ```
 
-The optional Python reference produces `out/bike/train.csv`, `out/bike/test.csv` and `out/bike/result.json`. Train on the first CSV, use `target` as the response, and reserve the second CSV for final evaluation. For Bike, the newest 3,476 observations form the test set. Evaluate mean absolute error in rentals per hour. A random split answers a different question.
+The optional Python reference produces `out/bike/train.csv`, `out/bike/test.csv` and `out/bike/result.json`. `make parity` compares Rust to these local CSVs in row order. `make compare` checks the model run against the Linux snapshot. Train on the first CSV, use `target` as the response, and reserve the second CSV for final evaluation. For Bike, the newest 3,476 observations form the test set. Evaluate mean absolute error in rentals per hour. A random split answers a different question.
 
 To use the SDK in another Rust project, add `bench-atlas` from Git, recording the exact revision in your lockfile. See the [minimal example](examples/download.rs) and run `cargo doc --locked --no-deps --open` inside this repository for the API.

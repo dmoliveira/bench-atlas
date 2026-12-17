@@ -23,6 +23,27 @@ Recognise clothing categories from small monochrome product images. The IDX file
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**official train / t10k (source ordinals concatenated).** Response: clothing category (0–9).
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 60000 | 10000 |
+| Class 0 | 6000 | 1000 |
+| Class 1 | 6000 | 1000 |
+| Class 2 | 6000 | 1000 |
+| Class 3 | 6000 | 1000 |
+| Class 4 | 6000 | 1000 |
+| Class 5 | 6000 | 1000 |
+| Class 6 | 6000 | 1000 |
+| Class 7 | 6000 | 1000 |
+| Class 8 | 6000 | 1000 |
+| Class 9 | 6000 | 1000 |
+| CSV bytes | 133012690 | 22199888 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 54950000 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Official 60k / 10k split. Use 784 raw pixels per image.
@@ -53,6 +74,7 @@ From the repository root with Rust and Make:
 make plan ID=fashion
 make download ID=fashion
 make verify ID=fashion
+make prepare ID=fashion
 ```
 
 Cache directory: `data/raw/fashion/fashion-mnist-2017/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
@@ -62,11 +84,14 @@ Cache directory: `data/raw/fashion/fashion-mnist-2017/`. Verify the original byt
 - [train-images-idx3-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz) · 26421880 bytes · SHA-256 `3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84`
 - [train-labels-idx1-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz) · 29515 bytes · SHA-256 `a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/fashion/fashion-mnist-2017/`. `make profile ID=fashion` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=fashion
+make parity ID=fashion
 make compare GROUP=fashion
 ```
 

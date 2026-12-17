@@ -38,6 +38,77 @@
   "native_archive_bytes": 51284,
   "protocol": "Stratified split. Malignant is positive. Check probability estimates.",
   "repeated_rows": 0,
+  "rust_profile": {
+    "feature_types": {
+      "float": 30
+    },
+    "features": 30,
+    "id": "cancer",
+    "inputs": [
+      {
+        "bytes": 51284,
+        "retrieved_at": "2026-12-17T06:12:47.664466Z",
+        "sha256": "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af",
+        "url": "https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 17639,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "752f595f792d445d57e488a41eacda792043e4006de510b3a61e56ad7f2b2b89",
+        "train": "d9d3686131e502b69c7955788101ccd30fbc64bf6cb6326cfbc6770410d895b9"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "wdbc-1995",
+    "rows": 569,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "split": "stratified 80/20",
+    "target_unit": "malignant = 1",
+    "terms": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "test": {
+      "csv_bytes": 24551,
+      "csv_sha256": "bf0a894158a4db3b2a722fc0a7b0c04d8377ca5adc427a7d5693dfd81c19e621",
+      "ids_sha256": "3a7bf7608b5cbaa7d3e2a93dc1d6dedb8227b4f7f2ec1ef50cc051d11324cc40",
+      "target": {
+        "counts": {
+          "0": 72,
+          "1": 42
+        },
+        "max": 1.0,
+        "mean": 0.3684210526315789,
+        "min": 0.0,
+        "rows": 114,
+        "standard_deviation": 0.48237638894272
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 96322,
+      "csv_sha256": "fd0e17b28bb7feb6955d499bb51c327afe0a2a4989643f900efe8bd028927b50",
+      "ids_sha256": "6258d77b030faa593739036856575628e8f231647c780549c7d8a7997e8ae52e",
+      "target": {
+        "counts": {
+          "0": 285,
+          "1": 170
+        },
+        "max": 1.0,
+        "mean": 0.3736263736263737,
+        "min": 0.0,
+        "rows": 455,
+        "standard_deviation": 0.4837661692979154
+      },
+      "window": null
+    }
+  },
   "size": "569",
   "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
   "split": "455 train / 114 test",

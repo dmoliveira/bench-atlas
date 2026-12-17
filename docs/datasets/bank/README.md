@@ -23,6 +23,19 @@ Predict whether a Portuguese bank customer will subscribe to a term deposit. Thi
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**stratified 80/20 · seed 42.** Response: subscription = 1.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 36168 | 9043 |
+| Positive cases | 4231 | 1058 |
+| Positive rate | 11.698% | 11.700% |
+| CSV bytes | 2787684 | 697178 |
+
+**Split checks:** 0 shared source row IDs · 5 test rows with an identical training row after projection. [Compared 723376 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Stratified split. Exclude call duration because it is unknown before a call.
@@ -53,17 +66,21 @@ From the repository root with Rust and Make:
 make plan ID=bank
 make download ID=bank
 make verify ID=bank
+make prepare ID=bank
 ```
 
 Cache directory: `data/raw/bank/bank-full/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [bank.zip](https://archive.ics.uci.edu/static/public/222/bank+marketing.zip) · 1023843 bytes · SHA-256 `e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/bank/bank-full/`. `make profile ID=bank` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=bank
+make parity ID=bank
 make compare GROUP=bank
 ```
 

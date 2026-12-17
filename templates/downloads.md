@@ -4,6 +4,8 @@
 
 `make help` lists the commands. The {{ native }} **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
 
+The {{ profiles|length }} public P1 workloads support `make prepare ID=bike` for local CSVs, schema and ordered split IDs. [Native profiles and split fingerprints](docs/p1-profiles.json).
+
 ## Account and provider access
 
 Use the official Kaggle CLI with `kaggle auth login` locally and check each competition's terms. Inspect the file list first. Account access and permission to redistribute are distinct. If verifying a pinned archive manually, keep the outer ZIP. Never publish credentials or private test labels.
@@ -26,7 +28,8 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 {% if d.native -%}
 make plan ID={{ d.id }}
 make download ID={{ d.id }}{% if d.native.files|total_bytes > 134217728 %} MAX_MIB={{ (d.native.files|total_bytes + 1048575) // 1048576 }}{% endif %}
-make verify ID={{ d.id }}
+make verify ID={{ d.id }}{% if d.id in profiles %}
+make prepare ID={{ d.id }}{% endif %}
 {%- else -%}
 {{ d.download.command }}
 {%- endif %}

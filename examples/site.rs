@@ -1,6 +1,6 @@
 //! Offline, deterministic publication of the same records used by the SDK.
 use anyhow::{Context, Result, ensure};
-use bench_atlas::{Catalog, Dataset};
+use bench_atlas::{Catalog, Dataset, prepare};
 use minijinja::{Environment, UndefinedBehavior, context};
 use pulldown_cmark::{Event, Options, Parser, html};
 use serde_json::{Value, json};
@@ -57,6 +57,8 @@ fn templates() -> Result<Environment<'static>> {
     let mut env = Environment::new();
     env.set_undefined_behavior(UndefinedBehavior::Strict);
     env.add_filter("score", |s: f64| format!("{s:.6}"));
+    env.add_filter("decimal", |s: f64| format!("{s:.3}"));
+    env.add_filter("percent", |s: f64| format!("{:.3}%", s * 100.));
     env.add_filter(
         "total_bytes",
         |files: minijinja::value::ViaDeserialize<BTreeMap<String, bench_atlas::Artifact>>| {
@@ -118,12 +120,13 @@ fn publish_dataset(
     out: &mut Output,
     d: &Dataset,
     mac: Option<&Value>,
+    profile: Option<&Value>,
     url: &str,
 ) -> Result<()> {
     let id = &d.info.id;
     let dir = Path::new("docs/datasets").join(id);
     let guide = &d.download;
-    let stats = json!({
+    let mut stats = json!({
         "id": id, "size": d.info.size, "structure": guide.shape, "statistics": guide.stat,
         "evidence": guide.evidence, "source":d.info.source, "split": guide.split,
         "metric": d.info.metric, "protocol": d.info.protocol, "distribution": guide.extra.get("dist"),
@@ -131,11 +134,14 @@ fn publish_dataset(
         "native_archive_bytes": d.native.as_ref().map(|s|s.bytes()),
         "linux_reference": d.result, "macos_reproduction": mac,
     });
+    if let Some(p) = profile {
+        stats["rust_profile"] = p.clone();
+    }
     out.json(dir.join("metadata.json"), d)?;
     out.json(dir.join("stats.json"), &stats)?;
     let body = env
         .get_template("report.md")?
-        .render(context! { d, mac, repo => REPO })?;
+        .render(context! { d, mac, profile, repo => REPO })?;
     out.write(dir.join("README.md"), &format!(
         "# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
         d.info.name
@@ -159,6 +165,55 @@ fn publish_dataset(
     out.write(dir.join("index.html"), &page)
 }
 
+// Publishing is entirely offline. A changed source pin, edition or reference
+// must invalidate old evidence rather than attach it to the new preparation.
+fn audited_profiles<'a>(
+    catalog: &Catalog,
+    profiles: &'a [Value],
+    pairs: &[Value],
+) -> Result<BTreeMap<&'a str, &'a Value>> {
+    let mut by_id = BTreeMap::new();
+    for p in profiles {
+        let id = p["id"].as_str().context("missing profile ID")?;
+        let d = catalog.get(id)?;
+        let source = d.source()?;
+        let r = d.result.as_ref().context("profile without reference")?;
+        ensure!(
+            prepare::supported(d) && by_id.insert(id, p).is_none(),
+            "unsupported or duplicate profile: {id}"
+        );
+        let inputs = p["inputs"].as_array().context("missing profile inputs")?;
+        ensure!(
+            p["revision"] == source.revision
+                && p["source"] == d.info.source
+                && inputs.len() == source.files.len()
+                && source.files.values().all(|file| inputs.iter().any(|v| {
+                    v["sha256"] == file.sha256 && v["url"] == file.url && v["bytes"] == file.bytes
+                })),
+            "source mismatch: {id}"
+        );
+        let check = &p["reference_check"];
+        let pair = pairs
+            .iter()
+            .find(|pair| pair["reference"]["id"] == id)
+            .context("missing reference fingerprints")?;
+        ensure!(
+            p["rows"] == r.train + r.test
+                && p["features"] == r.features
+                && p["train"]["target"]["rows"] == r.train
+                && p["test"]["target"]["rows"] == r.test
+                && p["shared_row_ids"] == 0
+                && p["missing_cells"] == r.missing
+                && p["repeated_rows"].as_u64() == d.download.duplicates
+                && check["cells"] == (r.train + r.test) * (r.features + 1)
+                && check["reference_csv_sha256"]["train"] == pair["train_csv_sha256"]
+                && check["reference_csv_sha256"]["test"] == pair["test_csv_sha256"],
+            "split or reference mismatch: {id}"
+        );
+    }
+    Ok(by_id)
+}
+
 fn main() -> Result<()> {
     let mut out = Output {
         check: std::env::args().any(|arg| arg == "--check"),
@@ -176,6 +231,9 @@ fn main() -> Result<()> {
     ensure!(synthetic.len() == 15, "unexpected synthetic study count");
     let pairs: Vec<Value> =
         serde_json::from_str(include_str!("../docs/reproduction-macos-arm64.json"))?;
+    let snapshots: Vec<Value> = serde_json::from_str(include_str!("../docs/p1-profiles.json"))?;
+    let profiles = audited_profiles(&catalog, &snapshots, &pairs)?;
+    ensure!(profiles.len() == 9, "incomplete P1 audit");
     let mut observed = BTreeMap::new();
     for pair in &pairs {
         let id = pair["observed"]["id"]
@@ -196,7 +254,8 @@ fn main() -> Result<()> {
     let tasks: BTreeSet<_> = datasets.iter().map(|d| &d.info.task).collect();
     out.json(
         "docs/manifest.json",
-        &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic}),
+        &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
+            "rust_preparation": {"profiles":"p1-profiles.json","datasets":profiles.keys().collect::<Vec<_>>()}}),
     )?;
     for (template, path) in [
         ("guide.md", "DATASETS.md"),
@@ -205,7 +264,7 @@ fn main() -> Result<()> {
     ] {
         let text = env
             .get_template(template)?
-            .render(context! {datasets, native, runs, synthetic, base => BASE})?;
+            .render(context! {datasets, native, runs, synthetic, profiles, base => BASE})?;
         out.write(path, &text)?;
     }
     let mut sitemap = format!(
@@ -217,8 +276,15 @@ fn main() -> Result<()> {
         let url = format!("{BASE}datasets/{id}/");
         entries.push(json!({"@type":"Dataset", "name": d.info.name, "description":d.research.overview, "url":url}));
         sitemap.push_str(&format!("  <url><loc>{url}</loc></url>\n"));
-        publish_dataset(&env, &mut out, d, observed.get(id).copied(), &url)
-            .with_context(|| format!("publishing {id}"))?;
+        publish_dataset(
+            &env,
+            &mut out,
+            d,
+            observed.get(id).copied(),
+            profiles.get(id).copied(),
+            &url,
+        )
+        .with_context(|| format!("publishing {id}"))?;
     }
     sitemap.push_str("</urlset>");
     out.write("docs/sitemap.xml", &sitemap)?;
@@ -241,7 +307,7 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, tasks, domains, runs, native, schema => structured(&schema)?,
+        datasets, tasks, domains, runs, native, profiles, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(

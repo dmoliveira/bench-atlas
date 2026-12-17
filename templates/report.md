@@ -21,6 +21,34 @@
 {% if d.download.missing is defined %}
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 {% endif %}
+{% if profile -%}
+### Measured train and test partitions
+
+**{{ profile.split }}{% if profile.seed %} · seed {{ profile.seed }}{% endif %}.** Response: {{ profile.target_unit }}.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | {{ profile.train.target.rows }} | {{ profile.test.target.rows }} |
+{% if profile.train.window -%}
+| Time window | {{ profile.train.window }} | {{ profile.test.window }} |
+{% endif -%}
+{% if d.id in ['cancer','bank','fraud'] -%}
+| Positive cases | {{ profile.train.target.counts['1'] }} | {{ profile.test.target.counts['1'] }} |
+| Positive rate | {{ profile.train.target.mean|percent }} | {{ profile.test.target.mean|percent }} |
+{% elif d.id in ['cover','fashion'] -%}
+{% for label,count in profile.train.target.counts|items -%}
+| Class {{ label }} | {{ count }} | {{ profile.test.target.counts[label] }} |
+{% endfor -%}
+{% else -%}
+| Target mean | {{ profile.train.target.mean|decimal }} | {{ profile.test.target.mean|decimal }} |
+| Population standard deviation | {{ profile.train.target.standard_deviation|decimal }} | {{ profile.test.target.standard_deviation|decimal }} |
+| Target range | {{ profile.train.target.min|decimal }} – {{ profile.train.target.max|decimal }} | {{ profile.test.target.min|decimal }} – {{ profile.test.target.max|decimal }} |
+{% endif -%}
+| CSV bytes | {{ profile.train.csv_bytes }} | {{ profile.test.csv_bytes }} |
+
+**Split checks:** {{ profile.shared_row_ids }} shared source row IDs · {{ profile.test_rows_matching_training }} test rows with an identical training row after projection. [Compared {{ profile.reference_check.cells }} ordered cells against the Mac reference]({{ repo }}/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
+{% endif -%}
 ## 🔬 How to evaluate
 
 {{ d.protocol }}
@@ -58,6 +86,9 @@ From the repository root with Rust and Make:
 make plan ID={{ d.id }}
 make download ID={{ d.id }}{% if size > 134217728 %} MAX_MIB={{ (size + 1048575) // 1048576 }}{% endif %}
 make verify ID={{ d.id }}
+{% if profile -%}
+make prepare ID={{ d.id }}
+{% endif -%}
 ```
 
 Cache directory: `data/raw/{{ d.id }}/{{ d.native.revision }}/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
@@ -65,12 +96,19 @@ Cache directory: `data/raw/{{ d.id }}/{{ d.native.revision }}/`. Verify the orig
 {% for name, file in d.native.files|items -%}
 - [{{ name }}]({{ file.url }}) · {{ file.bytes }} bytes · SHA-256 `{{ file.sha256 }}`
 {% endfor %}
+{% if profile -%}
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/{{ d.id }}/{{ d.native.revision }}/`. `make profile ID={{ d.id }}` computes statistics without exporting data.
+
+{% endif -%}
 {% if d.result -%}
 For the optional Python reference{% if d.id == 'cancer' %} (uses scikit-learn's bundled copy){% endif %}:
 
 ```sh
 make setup-reference
 make reference ID={{ d.id }}
+{% if profile -%}
+make parity ID={{ d.id }}
+{% endif -%}
 make compare GROUP={{ d.id }}
 ```
 

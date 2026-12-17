@@ -49,6 +49,17 @@
 </tbody></table>
 <p>Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>chronological 80/20 · stable order, boundary ties in test.</strong> Response: rentals per hour.</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">13903</td><td style="text-align: right">3476</td></tr>
+<tr><td>Time window</td><td style="text-align: right">2011-01-01 00:00 – 2012-08-07 11:00</td><td style="text-align: right">2012-08-07 12:00 – 2012-12-31 23:00</td></tr>
+<tr><td>Target mean</td><td style="text-align: right">174.639</td><td style="text-align: right">248.755</td></tr>
+<tr><td>Population standard deviation</td><td style="text-align: right">166.949</td><td style="text-align: right">220.485</td></tr>
+<tr><td>Target range</td><td style="text-align: right">1.000 – 957.000</td><td style="text-align: right">1.000 – 977.000</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">253219</td><td style="text-align: right">65440</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 15 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 139032 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Time order. Calendar features only. Exclude realised weather and component counts.</p>
 <p>Reserve the latest observations by instant. The target equals casual plus registered, so those counts reveal the answer. Realised weather would also change the prediction scenario. For rolling validation, use past-only folds and account for missing hours before adding lags.</p>
@@ -66,14 +77,17 @@
 <pre><code class="language-sh">make plan ID=bike
 make download ID=bike
 make verify ID=bike
+make prepare ID=bike
 </code></pre>
 <p>Cache directory: <code>data/raw/bike/hour-2011-2012/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">bike.zip</a> · 279992 bytes · SHA-256 <code>b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/bike/hour-2011-2012/</code>. <code>make profile ID=bike</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=bike
+make parity ID=bike
 make compare GROUP=bike
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/bike/</code>.</p>
@@ -95,7 +109,7 @@ make compare GROUP=bike
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>
