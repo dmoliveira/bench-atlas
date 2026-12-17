@@ -5,6 +5,7 @@ use rayon::prelude::*;
 use std::path::PathBuf;
 
 mod compare;
+mod tables;
 
 #[derive(Parser)]
 #[command(
@@ -43,6 +44,10 @@ enum Command {
     },
     /// Recompute local SHA-256 digests offline
     Verify(Batch),
+    /// Prepare train/test CSVs, source IDs, schema and aggregate profile offline
+    Prepare(tables::Tables),
+    /// Compute aggregate split and target statistics from the verified cache
+    Profile(tables::Tables),
     /// Compare existing local reference runs to the frozen Linux snapshot
     Compare {
         #[arg(default_value = "p1")]
@@ -181,6 +186,8 @@ fn main() -> Result<()> {
             max_mib,
         } => run(batch, offline, dry_run, max_mib)?,
         Command::Verify(batch) => run(batch, true, false, 0)?,
+        Command::Prepare(t) => t.run(true)?,
+        Command::Profile(t) => t.run(false)?,
         Command::Compare {
             selection,
             results_dir,

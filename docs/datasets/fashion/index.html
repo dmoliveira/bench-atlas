@@ -49,6 +49,23 @@
 </tbody></table>
 <p>7,000 images per class overall. Keep the official train and test archives separate.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>official train / t10k (source ordinals concatenated).</strong> Response: clothing category (0–9).</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">60000</td><td style="text-align: right">10000</td></tr>
+<tr><td>Class 0</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 1</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 2</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 3</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 4</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 5</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 6</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 7</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 8</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>Class 9</td><td style="text-align: right">6000</td><td style="text-align: right">1000</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">133012690</td><td style="text-align: right">22199888</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 0 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 54950000 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Official 60k / 10k split. Use 784 raw pixels per image.</p>
 <p>Keep image and label indices aligned within each official partition. Report raw-pixel, augmented and pretrained pipelines separately. Inspect confusion between shirts, T-shirts and pullovers before interpreting overall accuracy.</p>
@@ -66,6 +83,7 @@
 <pre><code class="language-sh">make plan ID=fashion
 make download ID=fashion
 make verify ID=fashion
+make prepare ID=fashion
 </code></pre>
 <p>Cache directory: <code>data/raw/fashion/fashion-mnist-2017/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
@@ -74,9 +92,11 @@ make verify ID=fashion
 <li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz">train-images-idx3-ubyte.gz</a> · 26421880 bytes · SHA-256 <code>3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84</code></li>
 <li><a href="https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz">train-labels-idx1-ubyte.gz</a> · 29515 bytes · SHA-256 <code>a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/fashion/fashion-mnist-2017/</code>. <code>make profile ID=fashion</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=fashion
+make parity ID=fashion
 make compare GROUP=fashion
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/fashion/</code>.</p>
@@ -98,7 +118,7 @@ make compare GROUP=fashion
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

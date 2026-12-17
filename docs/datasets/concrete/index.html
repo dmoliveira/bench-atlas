@@ -49,6 +49,16 @@
 </tbody></table>
 <p>Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>random 80/20 · seed 42.</strong> Response: MPa.</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">824</td><td style="text-align: right">206</td></tr>
+<tr><td>Target mean</td><td style="text-align: right">35.858</td><td style="text-align: right">35.658</td></tr>
+<tr><td>Population standard deviation</td><td style="text-align: right">16.855</td><td style="text-align: right">16.052</td></tr>
+<tr><td>Target range</td><td style="text-align: right">2.332 – 82.599</td><td style="text-align: right">4.828 – 75.498</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">39977</td><td style="text-align: right">10006</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 6 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 9270 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Random split. Predict compressive strength in MPa from mix and age.</p>
 <p>Mixtures can recur at several ages. Group on the seven constituent amounts, excluding age, to test a new formulation. Keep that result separate from the random holdout; repeated measurements make it easier to interpolate.</p>
@@ -66,14 +76,17 @@
 <pre><code class="language-sh">make plan ID=concrete
 make download ID=concrete
 make verify ID=concrete
+make prepare ID=concrete
 </code></pre>
 <p>Cache directory: <code>data/raw/concrete/uci-165/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip">concrete.zip</a> · 34444 bytes · SHA-256 <code>dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/concrete/uci-165/</code>. <code>make profile ID=concrete</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=concrete
+make parity ID=concrete
 make compare GROUP=concrete
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/concrete/</code>.</p>
@@ -95,7 +108,7 @@ make compare GROUP=concrete
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

@@ -6,7 +6,7 @@ MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example setup-reference reference compare test test-reference fmt lint check site check-site preview
+.PHONY: help build install list inspect plan download verify example prepare profile read-split parity setup-reference reference compare test test-reference fmt lint check site check-site preview
 
 help:
 	@printf '%s\n' \
@@ -21,6 +21,12 @@ help:
 	  '  download         Download pinned files for ID or phase; default cancer' \
 	  '  verify           Verify the local cache offline' \
 	  '  example          Use the Rust SDK to fetch a dataset' \
+	  '' \
+	  '📊  Prepare offline (after download)' \
+	  '  prepare          Write train/test CSVs, row IDs, schema and profile' \
+	  '  profile          Calculate the aggregate profile only' \
+	  '  read-split       Read the Bike training set with the Rust SDK' \
+	  '  parity           Compare Rust rows with local Python exports' \
 	  '' \
 	  '🔬  Reference experiments (optional Python 3.12)' \
 	  '  setup-reference  Install pinned dependencies into .venv' \
@@ -56,6 +62,15 @@ verify:
 	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)"
 example:
 	cargo run --locked --release --example download -- "$(ID)"
+
+prepare:
+	@$(ATLAS) prepare "$(ID)"
+profile:
+	@$(ATLAS) profile "$(ID)"
+read-split:
+	@cargo run --locked --quiet --release --example read_split
+parity:
+	@$(ATLAS) profile "$(ID)" --check-reference
 
 setup-reference:
 	python3.12 -m venv .venv

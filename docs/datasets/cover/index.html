@@ -49,6 +49,20 @@
 </tbody></table>
 <p>Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>stratified 80/20 · seed 42.</strong> Response: cover type (1–7).</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">464809</td><td style="text-align: right">116203</td></tr>
+<tr><td>Class 1</td><td style="text-align: right">169472</td><td style="text-align: right">42368</td></tr>
+<tr><td>Class 2</td><td style="text-align: right">226640</td><td style="text-align: right">56661</td></tr>
+<tr><td>Class 3</td><td style="text-align: right">28603</td><td style="text-align: right">7151</td></tr>
+<tr><td>Class 4</td><td style="text-align: right">2198</td><td style="text-align: right">549</td></tr>
+<tr><td>Class 5</td><td style="text-align: right">7594</td><td style="text-align: right">1899</td></tr>
+<tr><td>Class 6</td><td style="text-align: right">13894</td><td style="text-align: right">3473</td></tr>
+<tr><td>Class 7</td><td style="text-align: right">16408</td><td style="text-align: right">4102</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">60136010</td><td style="text-align: right">15033733</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 0 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 31955660 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Stratified split across seven cover types. Measure tree throughput.</p>
 <p>Preserve the labels 1–7 and verify one selected soil and wilderness area per cell. Nearby cells can be similar. For a transfer experiment leave out an area and report class support alongside per-class recall.</p>
@@ -66,14 +80,17 @@
 <pre><code class="language-sh">make plan ID=cover
 make download ID=cover
 make verify ID=cover
+make prepare ID=cover
 </code></pre>
 <p>Cache directory: <code>data/raw/cover/uci-31/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://archive.ics.uci.edu/static/public/31/covertype.zip">cover.zip</a> · 11251206 bytes · SHA-256 <code>89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/cover/uci-31/</code>. <code>make profile ID=cover</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=cover
+make parity ID=cover
 make compare GROUP=cover
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/cover/</code>.</p>
@@ -95,7 +112,7 @@ make compare GROUP=cover
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

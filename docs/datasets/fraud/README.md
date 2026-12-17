@@ -23,6 +23,20 @@ Detect fraud in two days of European card transactions from September 2013. Most
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**chronological 80/20 · stable order, boundary ties in test.** Response: fraud = 1.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 227845 | 56962 |
+| Time window | 0–145247 s | 145248–172792 s |
+| Positive cases | 417 | 75 |
+| Positive rate | 0.183% | 0.132% |
+| CSV bytes | 120148568 | 30110631 |
+
+**Split checks:** 0 shared source row IDs · 0 test rows with an identical training row after projection. [Compared 8829017 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Chronological holdout with timestamp ties kept together. Estimate rare-event precision.
@@ -53,17 +67,21 @@ From the repository root with Rust and Make:
 make plan ID=fraud
 make download ID=fraud
 make verify ID=fraud
+make prepare ID=fraud
 ```
 
 Cache directory: `data/raw/fraud/mlg-ulb-2013/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [fraud.zip](https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud) · 69155672 bytes · SHA-256 `a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/fraud/mlg-ulb-2013/`. `make profile ID=fraud` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=fraud
+make parity ID=fraud
 make compare GROUP=fraud
 ```
 

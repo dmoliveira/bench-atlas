@@ -39,6 +39,72 @@
   "native_archive_bytes": 1423529,
   "protocol": "Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.",
   "repeated_rows": 0,
+  "rust_profile": {
+    "feature_types": {
+      "category": 1,
+      "float": 8
+    },
+    "features": 9,
+    "id": "housing",
+    "inputs": [
+      {
+        "bytes": 1423529,
+        "retrieved_at": "2026-12-17T06:12:48.222889Z",
+        "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+        "url": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv"
+      }
+    ],
+    "missing_by_column": {
+      "total_bedrooms": 207
+    },
+    "missing_cells": 207,
+    "provider": "Aurélien Géron · Hands-On Machine Learning",
+    "reference_check": {
+      "cells": 206400,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "eafd731798f83058f5460c47bfcef79568b2e8c603a4115a7d661d5a52cc3d3d",
+        "train": "4a57f60a90a38e9658d214b363c12a30cdcdcd8bc2c7b300e5a60f127f8ff942"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "handson-ml2",
+    "rows": 20640,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "split": "random 80/20",
+    "target_unit": "USD",
+    "terms": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "test": {
+      "csv_bytes": 283830,
+      "csv_sha256": "eafd731798f83058f5460c47bfcef79568b2e8c603a4115a7d661d5a52cc3d3d",
+      "ids_sha256": "25a05fdf38b0a9fc0c707078026ebdee796b6716a2a8a0425b581376e153bcf7",
+      "target": {
+        "max": 500001.0,
+        "mean": 205500.30959302324,
+        "min": 14999.0,
+        "rows": 4128,
+        "standard_deviation": 114473.09632577006
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 1139811,
+      "csv_sha256": "4a57f60a90a38e9658d214b363c12a30cdcdcd8bc2c7b300e5a60f127f8ff942",
+      "ids_sha256": "6bc4f0d4d9bd71db73aab932928ea2897fa0a81cd50ae2c672ccd4ae3b960985",
+      "target": {
+        "max": 500001.0,
+        "mean": 207194.69373788836,
+        "min": 14999.0,
+        "rows": 16512,
+        "standard_deviation": 115619.12522543273
+      },
+      "window": null
+    }
+  },
   "size": "20,640",
   "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
   "split": "16,512 train / 4,128 test",

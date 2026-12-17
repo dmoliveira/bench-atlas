@@ -1,0 +1,103 @@
+use anyhow::{Result, ensure};
+use bench_atlas::{Cache, prepare};
+use clap::Args;
+use serde_json::json;
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+
+#[derive(Args)]
+pub struct Tables {
+    /// Dataset ID or p1. Workloads are processed one at a time.
+    selection: String,
+    #[arg(long, default_value = "data")]
+    data_dir: PathBuf,
+    /// Destination for aggregate profiles; also contains optional Python exports
+    #[arg(long, default_value = "out")]
+    out_dir: PathBuf,
+    /// No writes; show the planned paths and split
+    #[arg(long, conflicts_with = "check_reference")]
+    dry_run: bool,
+    /// Verify every projected value and its order against local Python exports
+    #[arg(long)]
+    check_reference: bool,
+    /// Print one aggregate record per successful dataset
+    #[arg(long)]
+    json: bool,
+}
+
+impl Tables {
+    pub fn run(&self, export: bool) -> Result<()> {
+        let cache = Cache::new(&self.data_dir)?;
+        let mut processed = 0;
+        let mut failed = 0;
+        for dataset in cache.catalog().select(&self.selection)? {
+            let id = &dataset.info.id;
+            if !prepare::supported(dataset) {
+                eprintln!("SKIP {id:12} no native preparation · atlas inspect {id}");
+                continue;
+            }
+            processed += 1;
+            if let Err(err) = self.process(&cache, id, export) {
+                eprintln!("FAIL {id:12} {err:#}");
+                failed += 1;
+            }
+        }
+        ensure!(processed > 0, "no native preparations in this selection");
+        ensure!(failed == 0, "{failed} of {processed} preparations failed");
+        Ok(())
+    }
+
+    fn process(&self, cache: &Cache, id: &str, export: bool) -> Result<()> {
+        let dir = self.out_dir.join(id);
+        let profile = dir.join("profile.json");
+        let destination = cache.prepared_path(id)?;
+        if self.dry_run {
+            let d = cache.catalog().get(id)?;
+            let plan = json!({"id":id,"offline":true,"split":d.download.split,"profile":profile,"prepared":export.then_some(destination)});
+            println!("{plan}");
+            return Ok(());
+        }
+        let prepared = cache.prepare(id)?;
+        let p = prepared.profile();
+        let comparison = self
+            .check_reference
+            .then(|| prepared.compare_csv(&dir))
+            .transpose()?;
+        if export {
+            prepared.save(&destination)?;
+        }
+        let mut record = serde_json::to_value(p)?;
+        if let Some(parity) = &comparison {
+            record["reference_check"] = serde_json::to_value(parity)?;
+        }
+        fs::create_dir_all(&dir)?;
+        let mut temp = tempfile::NamedTempFile::new_in(&dir)?;
+        serde_json::to_writer_pretty(&mut temp, &record)?;
+        writeln!(temp)?;
+        temp.persist(&profile)?;
+        if self.json {
+            println!("{record}");
+        } else {
+            println!(
+                "OK   {id:12} {} train / {} test · {} features · {} repeats · {} test matches · {}",
+                p.train.target.rows,
+                p.test.target.rows,
+                p.features,
+                p.repeated_rows,
+                p.test_rows_matching_training,
+                profile.display()
+            );
+            if export {
+                println!("     splits: {}", destination.display());
+            }
+            if let Some(check) = comparison {
+                println!(
+                    "     parity: {} cells · max |Δ| {:.3e}",
+                    check.cells, check.max_abs_difference
+                );
+            }
+        }
+        Ok(())
+    }
+}

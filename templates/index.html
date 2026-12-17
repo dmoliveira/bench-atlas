@@ -21,7 +21,9 @@
       <p>Try Bike Sharing, a 280 KB hourly forecasting dataset. From a clone of <a href="{{ repo }}">Bench Atlas</a> with Rust and Make installed:</p>
       <pre><code>make plan ID=bike
 make download ID=bike
-make verify ID=bike</code></pre>
+make verify ID=bike
+make prepare ID=bike</code></pre>
+      <p>The <a href="p1-profiles.json">{{ profiles|length }} prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>The Rust SDK verifies source files. Only records labelled “Reference run” have a local score. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
@@ -31,7 +33,7 @@ make verify ID=bike</code></pre>
       </label>
       <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
       <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="prepared">Rust preparation</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
       <div class="filterbar">
         <div id="tabs" role="group" aria-label="Implementation phase">
@@ -44,7 +46,7 @@ make verify ID=bike</code></pre>
     <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
     <div class="grid" id="cards">
     {% for d in datasets %}
-      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}">
+      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in profiles %} prepared{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}">
         <div class="line"><span class="kicker">{{ d.phase }} · {{ d.difficulty }}</span>
           {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
         </div>

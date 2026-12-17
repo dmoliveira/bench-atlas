@@ -1,5 +1,38 @@
 # Benchmark protocol
 
+## Native split audit
+
+The Rust SDK prepared all nine public P1 workloads directly from verified provider files. The [aggregate profiles](docs/p1-profiles.json) compare those rows with the [Apple Silicon Python exports](docs/reproduction-macos-arm64.json). Both checks cover **1,120,648 rows**. The original Linux run lacks split fingerprints and is outside this cell-level comparison.
+
+| Workload | Cells checked | Repeated rows | Test rows matching training | Python CSV bytes identical¹ |
+|---|---:|---:|---:|---|
+| cancer | 17,639 | 0 | 0 | No |
+| housing | 206,400 | 0 | 0 | Yes |
+| concrete | 9,270 | 25 | 6 | No |
+| bank | 723,376 | 16 | 5 | Yes |
+| cover | 31,955,660 | 0 | 0 | Yes |
+| fraud | 8,829,017 | 1,081 | 0 | No |
+| fashion | 54,950,000 | 0 | 0 | Yes |
+| movies | 300,000 | 0 | 0 | Yes |
+| bike | 139,032 | 541 | 15 | Yes |
+| **Total** | **97,130,394** | **1,663** | **26** | **6 of 9 pairs** |
+
+¹ Both CSV SHA-256 digests matched. The other pairs differ in numeric text formatting or rounding. Headers, dimensions, integer and categorical fields, and missing positions must match exactly. The per-cell float rule is `abs(rust − python) ≤ 1e−12 × (1 + abs(python))`. Cancer and Concrete matched after parsing; Fraud had 127,152 nonzero floating-point differences with maximum absolute error 9.91 × 10⁻¹⁷. All 18 Python export hashes matched the recorded Mac run.
+
+**No source ordinal crossed partitions.** Repeat counts are additional copies of complete projected CSV rows, including the target. A test match counts each test observation with at least one identical projected training row. These checks do not rule out entity leakage. For instance, unrelated Bike observations can share every calendar feature and count. For Concrete, a formulation-grouped split would instead test generalisation to unseen mixtures.
+
+Rust reproduces the seed-42 NumPy `RandomState` permutation for random partitions. Stratification allocates training counts using sklearn's fractional-remainder rule, shuffles within ordered classes and shuffles each partition. Time splits use stable ordering and move boundary ties into test. MovieLens and Fashion-MNIST retain the official files. Every profile records ordered split hashes and, where applicable, the actual time window.
+
+```sh
+make download ID=p1
+make prepare ID=p1
+make setup-reference
+make reference ID=public
+make parity ID=p1
+```
+
+For a clean comparison, generate Python exports and model results together. Check the input and output hashes before interpreting a score difference. `make profile ID=p1` computes profiles without Python and omits the optional reference check.
+
 ## 🔁 Reproduction log · P1 · 17 December 2026
 
 The [Linux x86_64 snapshot](docs/results.json) came with the project. We reran its Python reference estimators on an Apple M5 Pro (arm64, 64 GiB, macOS 26.4.1) after checking the source files with the Rust SDK. Both runs used Python 3.12.16 and scikit-learn 1.8.0. The Mac environment also used NumPy 2.3.5, pandas 2.2.3, SciPy 1.18.1 and xlrd 2.0.1. The cancer reference uses scikit-learn's bundled copy; the Rust download is the UCI archive.

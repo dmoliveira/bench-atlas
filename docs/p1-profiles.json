@@ -1,0 +1,671 @@
+[
+  {
+    "feature_types": {
+      "category": 9,
+      "integer": 6
+    },
+    "features": 15,
+    "id": "bank",
+    "inputs": [
+      {
+        "bytes": 1023843,
+        "retrieved_at": "2026-12-17T06:12:49.544884Z",
+        "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+        "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 723376,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "0acdc40a479d4e00200afd3bc7012447a5d7af2b2c8844de78e05396e421cf0c",
+        "train": "9ca6c7069b0ab2122110632df96fbc817683153dabd77ac375ff49eee5c4c822"
+      }
+    },
+    "repeated_rows": 16,
+    "revision": "bank-full",
+    "rows": 45211,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "split": "stratified 80/20",
+    "target_unit": "subscription = 1",
+    "terms": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "test": {
+      "csv_bytes": 697178,
+      "csv_sha256": "0acdc40a479d4e00200afd3bc7012447a5d7af2b2c8844de78e05396e421cf0c",
+      "ids_sha256": "1f69192ae35e7c505f14fbdc19e36a28984b76a299660fc31fd92d62c878331e",
+      "target": {
+        "counts": {
+          "0": 7985,
+          "1": 1058
+        },
+        "max": 1.0,
+        "mean": 0.11699657193409246,
+        "min": 0.0,
+        "rows": 9043,
+        "standard_deviation": 0.3214162007269757
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 5,
+    "train": {
+      "csv_bytes": 2787684,
+      "csv_sha256": "9ca6c7069b0ab2122110632df96fbc817683153dabd77ac375ff49eee5c4c822",
+      "ids_sha256": "de0a6913ef15533ee038d7b16ed3b7a8cbda3e7b3aaa9675dd6b7e2baea8b600",
+      "target": {
+        "counts": {
+          "0": 31937,
+          "1": 4231
+        },
+        "max": 1.0,
+        "mean": 0.1169818624198181,
+        "min": 0.0,
+        "rows": 36168,
+        "standard_deviation": 0.3213986718774828
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "integer": 7
+    },
+    "features": 7,
+    "id": "bike",
+    "inputs": [
+      {
+        "bytes": 279992,
+        "retrieved_at": "2026-12-17T06:12:56.463119Z",
+        "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+        "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 139032,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "d65a05e525d0532841478ce8e1d26d5781a0107056b500b13f93fd82e8155652",
+        "train": "63efcb4492b28258f840fe8333f872b21a685bb2a0682e93993160fd27497506"
+      }
+    },
+    "repeated_rows": 541,
+    "revision": "hour-2011-2012",
+    "rows": 17379,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "split": "chronological 80/20 · stable order, boundary ties in test",
+    "target_unit": "rentals per hour",
+    "terms": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "test": {
+      "csv_bytes": 65440,
+      "csv_sha256": "d65a05e525d0532841478ce8e1d26d5781a0107056b500b13f93fd82e8155652",
+      "ids_sha256": "7023bdea0db3be221a680c9a3df098f6251fa57b5b133e0accb2cedd3ea58fb7",
+      "target": {
+        "max": 977.0,
+        "mean": 248.75460299194484,
+        "min": 1.0,
+        "rows": 3476,
+        "standard_deviation": 220.48481709047456
+      },
+      "window": "2012-08-07 12:00 – 2012-12-31 23:00"
+    },
+    "test_rows_matching_training": 15,
+    "train": {
+      "csv_bytes": 253219,
+      "csv_sha256": "63efcb4492b28258f840fe8333f872b21a685bb2a0682e93993160fd27497506",
+      "ids_sha256": "e44284748d2bdc26d68fba7d5c3fd80fe8718bbcd564d3dd8d041514008454bb",
+      "target": {
+        "max": 957.0,
+        "mean": 174.6391426310877,
+        "min": 1.0,
+        "rows": 13903,
+        "standard_deviation": 166.9494090998102
+      },
+      "window": "2011-01-01 00:00 – 2012-08-07 11:00"
+    }
+  },
+  {
+    "feature_types": {
+      "float": 30
+    },
+    "features": 30,
+    "id": "cancer",
+    "inputs": [
+      {
+        "bytes": 51284,
+        "retrieved_at": "2026-12-17T06:12:47.664466Z",
+        "sha256": "bc154869ef13f753f9e2b5a17e248cfe1ba4b6721db7c4da9f4880e40b05d3af",
+        "url": "https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 17639,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "752f595f792d445d57e488a41eacda792043e4006de510b3a61e56ad7f2b2b89",
+        "train": "d9d3686131e502b69c7955788101ccd30fbc64bf6cb6326cfbc6770410d895b9"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "wdbc-1995",
+    "rows": 569,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "split": "stratified 80/20",
+    "target_unit": "malignant = 1",
+    "terms": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "test": {
+      "csv_bytes": 24551,
+      "csv_sha256": "bf0a894158a4db3b2a722fc0a7b0c04d8377ca5adc427a7d5693dfd81c19e621",
+      "ids_sha256": "3a7bf7608b5cbaa7d3e2a93dc1d6dedb8227b4f7f2ec1ef50cc051d11324cc40",
+      "target": {
+        "counts": {
+          "0": 72,
+          "1": 42
+        },
+        "max": 1.0,
+        "mean": 0.3684210526315789,
+        "min": 0.0,
+        "rows": 114,
+        "standard_deviation": 0.48237638894272
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 96322,
+      "csv_sha256": "fd0e17b28bb7feb6955d499bb51c327afe0a2a4989643f900efe8bd028927b50",
+      "ids_sha256": "6258d77b030faa593739036856575628e8f231647c780549c7d8a7997e8ae52e",
+      "target": {
+        "counts": {
+          "0": 285,
+          "1": 170
+        },
+        "max": 1.0,
+        "mean": 0.3736263736263737,
+        "min": 0.0,
+        "rows": 455,
+        "standard_deviation": 0.4837661692979154
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "float": 8
+    },
+    "features": 8,
+    "id": "concrete",
+    "inputs": [
+      {
+        "bytes": 34444,
+        "retrieved_at": "2026-12-17T06:12:48.405602Z",
+        "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+        "url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 9270,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "abe3403a53e1d5cf777b5dcb0788bea11c48f50bdda373f07c678339539b6502",
+        "train": "9e42f4fe45117ece8d05ebeb62e7d512dec5c51d7e0d7933851399a1a36805d0"
+      }
+    },
+    "repeated_rows": 25,
+    "revision": "uci-165",
+    "rows": 1030,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "split": "random 80/20",
+    "target_unit": "MPa",
+    "terms": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "test": {
+      "csv_bytes": 10006,
+      "csv_sha256": "bdd7d7ddf608c1fe95729a8be51d6a70f63c4ba84856e164b9fd31c6165279fb",
+      "ids_sha256": "a22f027d961a2a4561d4dd7d818a3b2b7ffad830844a4270dc7550920362958e",
+      "target": {
+        "max": 75.49762199999999,
+        "mean": 35.658306858398646,
+        "min": 4.827710952,
+        "rows": 206,
+        "standard_deviation": 16.052448040526592
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 6,
+    "train": {
+      "csv_bytes": 39977,
+      "csv_sha256": "95bcb3d39451bdbd6c7667bd71c2e5901193922ac58fb342c1fa5271217c300e",
+      "ids_sha256": "ff9de6b5690c0215df1f68e09aab60114fbdb5b4b2065dbef7418a1496ddcdde",
+      "target": {
+        "max": 82.5992248,
+        "mean": 35.85771806804232,
+        "min": 2.331807832,
+        "rows": 824,
+        "standard_deviation": 16.854753985178565
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "integer": 54
+    },
+    "features": 54,
+    "id": "cover",
+    "inputs": [
+      {
+        "bytes": 11251206,
+        "retrieved_at": "2026-12-17T06:12:52.823608Z",
+        "sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d",
+        "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 31955660,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "e4deea94e682c0fe03456ffc6eaa5b43d55fbb917d42ff09ea6317ff08163f87",
+        "train": "3538db8d57937bb2238c676ddf78b59d3737d8fdaee3ceb8e9c187d47b5415bc"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "uci-31",
+    "rows": 581012,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "split": "stratified 80/20",
+    "target_unit": "cover type (1–7)",
+    "terms": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "test": {
+      "csv_bytes": 15033733,
+      "csv_sha256": "e4deea94e682c0fe03456ffc6eaa5b43d55fbb917d42ff09ea6317ff08163f87",
+      "ids_sha256": "b51906040f6fb92e8f25bb65198c5bf22439e647290428e4481abdc511d69ea8",
+      "target": {
+        "counts": {
+          "1": 42368,
+          "2": 56661,
+          "3": 7151,
+          "4": 549,
+          "5": 1899,
+          "6": 3473,
+          "7": 4102
+        },
+        "max": 7.0,
+        "mean": 2.0514616662220204,
+        "min": 1.0,
+        "rows": 116203,
+        "standard_deviation": 1.3964868901387895
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 60136010,
+      "csv_sha256": "3538db8d57937bb2238c676ddf78b59d3737d8fdaee3ceb8e9c187d47b5415bc",
+      "ids_sha256": "2db641240b890d93b2987ba371a0315d21fb35debe8b2c8daf001cd8ffd0a868",
+      "target": {
+        "counts": {
+          "1": 169472,
+          "2": 226640,
+          "3": 28603,
+          "4": 2198,
+          "5": 7594,
+          "6": 13894,
+          "7": 16408
+        },
+        "max": 7.0,
+        "mean": 2.0514727554759724,
+        "min": 1.0,
+        "rows": 464809,
+        "standard_deviation": 1.3965071703192065
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "integer": 784
+    },
+    "features": 784,
+    "id": "fashion",
+    "inputs": [
+      {
+        "bytes": 4422102,
+        "retrieved_at": "2026-12-17T06:12:47.864771Z",
+        "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz"
+      },
+      {
+        "bytes": 5148,
+        "retrieved_at": "2026-12-17T06:12:48.107465Z",
+        "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz"
+      },
+      {
+        "bytes": 26421880,
+        "retrieved_at": "2026-12-17T06:12:53.562863Z",
+        "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz"
+      },
+      {
+        "bytes": 29515,
+        "retrieved_at": "2026-12-17T06:12:53.808658Z",
+        "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "Zalando Research",
+    "reference_check": {
+      "cells": 54950000,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "8175db5d30f9469aa2a6d9bed224596fc4a91ad174503b0c770d5e1a62835a8d",
+        "train": "e4bf5c9c3ba0b27c8a8ad3aaf4c76fa6ab75d8c111d39afa258f44c9f87d16a3"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "fashion-mnist-2017",
+    "rows": 70000,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://github.com/zalandoresearch/fashion-mnist",
+    "split": "official train / t10k (source ordinals concatenated)",
+    "target_unit": "clothing category (0–9)",
+    "terms": "https://github.com/zalandoresearch/fashion-mnist",
+    "test": {
+      "csv_bytes": 22199888,
+      "csv_sha256": "8175db5d30f9469aa2a6d9bed224596fc4a91ad174503b0c770d5e1a62835a8d",
+      "ids_sha256": "242deafc4f297feffb17aa1893b55bd5320829d20e3185d0f9460bdf813e0ff2",
+      "target": {
+        "counts": {
+          "0": 1000,
+          "1": 1000,
+          "2": 1000,
+          "3": 1000,
+          "4": 1000,
+          "5": 1000,
+          "6": 1000,
+          "7": 1000,
+          "8": 1000,
+          "9": 1000
+        },
+        "max": 9.0,
+        "mean": 4.499999999999996,
+        "min": 0.0,
+        "rows": 10000,
+        "standard_deviation": 2.872281323269013
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 133012690,
+      "csv_sha256": "e4bf5c9c3ba0b27c8a8ad3aaf4c76fa6ab75d8c111d39afa258f44c9f87d16a3",
+      "ids_sha256": "aaaf8d3891038dd85c2f2a0478b12dc3ca0e58989f058252a3ba55007e193b6f",
+      "target": {
+        "counts": {
+          "0": 6000,
+          "1": 6000,
+          "2": 6000,
+          "3": 6000,
+          "4": 6000,
+          "5": 6000,
+          "6": 6000,
+          "7": 6000,
+          "8": 6000,
+          "9": 6000
+        },
+        "max": 9.0,
+        "mean": 4.500000000000065,
+        "min": 0.0,
+        "rows": 60000,
+        "standard_deviation": 2.8722813232690005
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "float": 30
+    },
+    "features": 30,
+    "id": "fraud",
+    "inputs": [
+      {
+        "bytes": 69155672,
+        "retrieved_at": "2026-12-17T06:13:02.616976Z",
+        "sha256": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "Machine Learning Group, Université libre de Bruxelles · Kaggle",
+    "reference_check": {
+      "cells": 8829017,
+      "float_rounding": 127152,
+      "max_abs_difference": 9.90960785651751E-17,
+      "reference_csv_sha256": {
+        "test": "e78d8c345c3bbb93e2fdc4c9493c0057953afeb6c31e9c0b438ae17413a60024",
+        "train": "a239c9d306708167ffe4982d1155bdf98cce9863c8a06ac6f16e445274d73dd0"
+      }
+    },
+    "repeated_rows": 1081,
+    "revision": "mlg-ulb-2013",
+    "rows": 284807,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "split": "chronological 80/20 · stable order, boundary ties in test",
+    "target_unit": "fraud = 1",
+    "terms": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "test": {
+      "csv_bytes": 30110631,
+      "csv_sha256": "0f5e508f42bf3f2d2525aee443c2c77fbabe9c39328151946f6fdf2f7cd6fb2e",
+      "ids_sha256": "b5038810351d8c5e38cffcc69ccdd7e7f5e3c1847e6c25bb09edc0853df771d5",
+      "target": {
+        "counts": {
+          "0": 56887,
+          "1": 75
+        },
+        "max": 1.0,
+        "mean": 0.0013166672518521124,
+        "min": 0.0,
+        "rows": 56962,
+        "standard_deviation": 0.036262013722351584
+      },
+      "window": "145248–172792 s"
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 120148568,
+      "csv_sha256": "a11b5121c085bb188f92b3a038c012ff2db80b3d2fb22ed012e9bcef309ada47",
+      "ids_sha256": "83dac64b5f6280e1f2480dfdc8da08308d0137a97b9314fb23b77b9739c5efb1",
+      "target": {
+        "counts": {
+          "0": 227428,
+          "1": 417
+        },
+        "max": 1.0,
+        "mean": 0.001830191577607587,
+        "min": 0.0,
+        "rows": 227845,
+        "standard_deviation": 0.04274157199257982
+      },
+      "window": "0–145247 s"
+    }
+  },
+  {
+    "feature_types": {
+      "category": 1,
+      "float": 8
+    },
+    "features": 9,
+    "id": "housing",
+    "inputs": [
+      {
+        "bytes": 1423529,
+        "retrieved_at": "2026-12-17T06:12:48.222889Z",
+        "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+        "url": "https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv"
+      }
+    ],
+    "missing_by_column": {
+      "total_bedrooms": 207
+    },
+    "missing_cells": 207,
+    "provider": "Aurélien Géron · Hands-On Machine Learning",
+    "reference_check": {
+      "cells": 206400,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "eafd731798f83058f5460c47bfcef79568b2e8c603a4115a7d661d5a52cc3d3d",
+        "train": "4a57f60a90a38e9658d214b363c12a30cdcdcd8bc2c7b300e5a60f127f8ff942"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "handson-ml2",
+    "rows": 20640,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "split": "random 80/20",
+    "target_unit": "USD",
+    "terms": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
+    "test": {
+      "csv_bytes": 283830,
+      "csv_sha256": "eafd731798f83058f5460c47bfcef79568b2e8c603a4115a7d661d5a52cc3d3d",
+      "ids_sha256": "25a05fdf38b0a9fc0c707078026ebdee796b6716a2a8a0425b581376e153bcf7",
+      "target": {
+        "max": 500001.0,
+        "mean": 205500.30959302324,
+        "min": 14999.0,
+        "rows": 4128,
+        "standard_deviation": 114473.09632577006
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 1139811,
+      "csv_sha256": "4a57f60a90a38e9658d214b363c12a30cdcdcd8bc2c7b300e5a60f127f8ff942",
+      "ids_sha256": "6bc4f0d4d9bd71db73aab932928ea2897fa0a81cd50ae2c672ccd4ae3b960985",
+      "target": {
+        "max": 500001.0,
+        "mean": 207194.69373788836,
+        "min": 14999.0,
+        "rows": 16512,
+        "standard_deviation": 115619.12522543273
+      },
+      "window": null
+    }
+  },
+  {
+    "feature_types": {
+      "integer": 2
+    },
+    "features": 2,
+    "id": "movies",
+    "inputs": [
+      {
+        "bytes": 4924029,
+        "retrieved_at": "2026-12-17T06:12:53.782863Z",
+        "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+        "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "GroupLens Research, University of Minnesota",
+    "reference_check": {
+      "cells": 300000,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+        "train": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "ml-100k",
+    "rows": 100000,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://grouplens.org/datasets/movielens/100k/",
+    "split": "official u1.base / u1.test (source ordinals concatenated)",
+    "target_unit": "rating (1–5)",
+    "terms": "https://files.grouplens.org/datasets/movielens/ml-100k-README.txt",
+    "test": {
+      "csv_bytes": 192646,
+      "csv_sha256": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+      "ids_sha256": "df2aea23f363047c57feed27d5eccd906480edea4db8f04cee5e17a0b93004af",
+      "target": {
+        "counts": {
+          "1": 1391,
+          "2": 2192,
+          "3": 5182,
+          "4": 6778,
+          "5": 4457
+        },
+        "max": 5.0,
+        "mean": 3.535900000000003,
+        "min": 1.0,
+        "rows": 20000,
+        "standard_deviation": 1.1536512427939358
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 786561,
+      "csv_sha256": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e",
+      "ids_sha256": "bc8ef3353c2e6335b2aa316661aec449fa1f32f5e7b38ba8295dc0049c352061",
+      "target": {
+        "counts": {
+          "1": 4719,
+          "2": 9178,
+          "3": 21963,
+          "4": 27396,
+          "5": 16744
+        },
+        "max": 5.0,
+        "mean": 3.528349999999995,
+        "min": 1.0,
+        "rows": 80000,
+        "standard_deviation": 1.118557677323794
+      },
+      "window": null
+    }
+  }
+]

@@ -49,6 +49,15 @@
 </tbody></table>
 <p>5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>stratified 80/20 · seed 42.</strong> Response: subscription = 1.</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">36168</td><td style="text-align: right">9043</td></tr>
+<tr><td>Positive cases</td><td style="text-align: right">4231</td><td style="text-align: right">1058</td></tr>
+<tr><td>Positive rate</td><td style="text-align: right">11.698%</td><td style="text-align: right">11.700%</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">2787684</td><td style="text-align: right">697178</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 5 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 723376 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Stratified split. Exclude call duration because it is unknown before a call.</p>
 <p>Choose the moment of prediction before modelling. Duration is available only after the call. Treat the string unknown explicitly, and compare average precision with the test subscription rate. A random holdout does not simulate a later campaign.</p>
@@ -66,14 +75,17 @@
 <pre><code class="language-sh">make plan ID=bank
 make download ID=bank
 make verify ID=bank
+make prepare ID=bank
 </code></pre>
 <p>Cache directory: <code>data/raw/bank/bank-full/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://archive.ics.uci.edu/static/public/222/bank+marketing.zip">bank.zip</a> · 1023843 bytes · SHA-256 <code>e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/bank/bank-full/</code>. <code>make profile ID=bank</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=bank
+make parity ID=bank
 make compare GROUP=bank
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/bank/</code>.</p>
@@ -95,7 +107,7 @@ make compare GROUP=bank
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

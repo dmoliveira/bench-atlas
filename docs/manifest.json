@@ -2401,6 +2401,20 @@
       "task": "Click prediction"
     }
   ],
+  "rust_preparation": {
+    "datasets": [
+      "bank",
+      "bike",
+      "cancer",
+      "concrete",
+      "cover",
+      "fashion",
+      "fraud",
+      "housing",
+      "movies"
+    ],
+    "profiles": "p1-profiles.json"
+  },
   "synthetic": [
     {
       "family": "Row scaling",
@@ -2508,5 +2522,5 @@
       "validation": "Check sample counts, numerical equivalence and peak RSS. Skip unsafe allocations."
     }
   ],
-  "version": "0.3.0"
+  "version": "0.4.0-dev"
 }

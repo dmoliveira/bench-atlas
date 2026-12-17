@@ -23,6 +23,20 @@ Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Repor
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**random 80/20 · seed 42.** Response: MPa.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 824 | 206 |
+| Target mean | 35.858 | 35.658 |
+| Population standard deviation | 16.855 | 16.052 |
+| Target range | 2.332 – 82.599 | 4.828 – 75.498 |
+| CSV bytes | 39977 | 10006 |
+
+**Split checks:** 0 shared source row IDs · 6 test rows with an identical training row after projection. [Compared 9270 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Random split. Predict compressive strength in MPa from mix and age.
@@ -53,17 +67,21 @@ From the repository root with Rust and Make:
 make plan ID=concrete
 make download ID=concrete
 make verify ID=concrete
+make prepare ID=concrete
 ```
 
 Cache directory: `data/raw/concrete/uci-165/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [concrete.zip](https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip) · 34444 bytes · SHA-256 `dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/concrete/uci-165/`. `make profile ID=concrete` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=concrete
+make parity ID=concrete
 make compare GROUP=concrete
 ```
 

@@ -49,6 +49,16 @@
 </tbody></table>
 <p>492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.</p>
 <p>Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.</p>
+<h3>Measured train and test partitions</h3>
+<p><strong>chronological 80/20 · stable order, boundary ties in test.</strong> Response: fraud = 1.</p>
+<table><thead><tr><th>Statistic</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>Observations</td><td style="text-align: right">227845</td><td style="text-align: right">56962</td></tr>
+<tr><td>Time window</td><td style="text-align: right">0–145247 s</td><td style="text-align: right">145248–172792 s</td></tr>
+<tr><td>Positive cases</td><td style="text-align: right">417</td><td style="text-align: right">75</td></tr>
+<tr><td>Positive rate</td><td style="text-align: right">0.183%</td><td style="text-align: right">0.132%</td></tr>
+<tr><td>CSV bytes</td><td style="text-align: right">120148568</td><td style="text-align: right">30110631</td></tr>
+</tbody></table>
+<p><strong>Split checks:</strong> 0 shared source row IDs · 0 test rows with an identical training row after projection. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit">Compared 8829017 ordered cells against the Mac reference</a>. <a href="stats.json">Statistics and split fingerprints</a>.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Chronological holdout with timestamp ties kept together. Estimate rare-event precision.</p>
 <p>Sort stably on Time. If the 80% boundary divides a timestamp, move the boundary left to the start of that group. Fit any resampling on training only. At this prevalence a high accuracy can coexist with zero fraud recall.</p>
@@ -66,14 +76,17 @@
 <pre><code class="language-sh">make plan ID=fraud
 make download ID=fraud
 make verify ID=fraud
+make prepare ID=fraud
 </code></pre>
 <p>Cache directory: <code>data/raw/fraud/mlg-ulb-2013/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
 <li><a href="https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud">fraud.zip</a> · 69155672 bytes · SHA-256 <code>a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a</code></li>
 </ul>
+<p>The Rust preparation writes <code>train.csv</code>, <code>test.csv</code>, zero-based row IDs and <code>schema.json</code> under <code>data/prepared/fraud/mlg-ulb-2013/</code>. <code>make profile ID=fraud</code> computes statistics without exporting data.</p>
 <p>For the optional Python reference:</p>
 <pre><code class="language-sh">make setup-reference
 make reference ID=fraud
+make parity ID=fraud
 make compare GROUP=fraud
 </code></pre>
 <p>The labelled CSV splits and score are written to <code>out/fraud/</code>.</p>
@@ -95,7 +108,7 @@ make compare GROUP=fraud
   </div>
 </main>
   <footer>
-    <div><b>Bench Atlas</b> · v0.3.0<br>Data stays with its providers. Check each source for use and attribution terms.</div>
+    <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>
     <div><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="..&#x2f;..&#x2f;results.json">Reference runs</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/issues">Report a correction ↗</a></div>
   </footer>
 </body>

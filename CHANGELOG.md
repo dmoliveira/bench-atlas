@@ -1,3 +1,8 @@
+# v0.4.0-dev · Native P1 preparation
+
+- Nine offline Rust loaders and split readers. Export CSVs, ordered source positions, schema and aggregate train/test statistics.
+- Verified all 97,130,394 cells against the Python outputs within the documented tolerance. [Methods and results](BENCHMARKS.md#native-split-audit).
+
 # v0.3.0 · Verified dataset acquisition
 
 17 December 2026

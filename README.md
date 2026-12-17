@@ -5,6 +5,7 @@
 [![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
 [![Rust](https://img.shields.io/badge/Rust_SDK-20_downloads-a84912)](examples/download.rs)
+[![Splits](https://img.shields.io/badge/native_splits-9-0b696b)](docs/p1-profiles.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
 [![Integrity](https://img.shields.io/badge/integrity-SHA--256-684881)](sources.json)
 
@@ -24,9 +25,13 @@ cd bench-atlas
 make plan ID=bike
 make download ID=bike
 make verify ID=bike
+make prepare ID=bike
+make read-split
 ```
 
 `make help` lists the commands. `make install` puts `atlas` on your Cargo path. Try `atlas list native`, `atlas inspect bank` or `atlas download p1 --dry-run`. The Rust downloader checks lengths and SHA-256, resumes interrupted transfers and keeps upstream files in `data/raw/<id>/<revision>/`.
+
+**Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
 
 ## 🦀 Rust SDK
 
@@ -44,11 +49,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for file in cache.download("bike")?.files {
         println!("{}  {}", file.sha256, file.path.display());
     }
+    let data = cache.prepare("bike")?;
+    println!("{} held-out rows", data.profile().test.target.rows);
+    data.save(cache.prepared_path("bike")?)?;
     Ok(())
 }
 ```
 
 The first 20 pinned workloads cover 23 original files (596,016,758 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
+
+Nine public P1 datasets support **offline Rust preparation**, from nested ZIP archives and spreadsheets to raw IDX images. The [split audit](BENCHMARKS.md#native-split-audit) compares 97,130,394 ordered cells against the Mac reference exports. Run `make profile ID=p1` for statistics without writing the split files.
 
 ## 📊 P1 field results
 
@@ -76,6 +86,7 @@ make setup-reference
 make reference ID=cancer
 make compare GROUP=cancer
 make reference ID=public
+make parity ID=p1
 make compare GROUP=p1
 ```
 
@@ -96,7 +107,7 @@ The other loaders use scikit-learn's bundled data or download on demand. The fir
 
 ## 🗺️ Roadmap
 
-1. **P1 · Core**. Ten loaders. Validate Ames with competition data and add Rust parity results.
+1. **P1 · Core**. Nine native preparations with reference parity. Validate Ames with authorised competition data.
 2. **P2 · Industry**. Start with [Home Credit's winning solution](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR. Add leak checks and fixed evaluation folds before publishing scores.
 3. **P3 · Research**. Start with HIGGS, [M5 winning code](https://github.com/Mcompetitions/M5-methods) and [OTTO](https://github.com/otto-de/recsys-dataset). Record memory requirements and provide small development subsets where permitted.
 

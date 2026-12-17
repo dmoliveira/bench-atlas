@@ -23,6 +23,21 @@ Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training aft
 
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 
+### Measured train and test partitions
+
+**chronological 80/20 · stable order, boundary ties in test.** Response: rentals per hour.
+
+| Statistic | Training | Test |
+|---|---:|---:|
+| Observations | 13903 | 3476 |
+| Time window | 2011-01-01 00:00 – 2012-08-07 11:00 | 2012-08-07 12:00 – 2012-12-31 23:00 |
+| Target mean | 174.639 | 248.755 |
+| Population standard deviation | 166.949 | 220.485 |
+| Target range | 1.000 – 957.000 | 1.000 – 977.000 |
+| CSV bytes | 253219 | 65440 |
+
+**Split checks:** 0 shared source row IDs · 15 test rows with an identical training row after projection. [Compared 139032 ordered cells against the Mac reference](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#native-split-audit). [Statistics and split fingerprints](stats.json).
+
 ## 🔬 How to evaluate
 
 Time order. Calendar features only. Exclude realised weather and component counts.
@@ -53,17 +68,21 @@ From the repository root with Rust and Make:
 make plan ID=bike
 make download ID=bike
 make verify ID=bike
+make prepare ID=bike
 ```
 
 Cache directory: `data/raw/bike/hour-2011-2012/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
 
 - [bike.zip](https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip) · 279992 bytes · SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401`
 
+The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/bike/hour-2011-2012/`. `make profile ID=bike` computes statistics without exporting data.
+
 For the optional Python reference:
 
 ```sh
 make setup-reference
 make reference ID=bike
+make parity ID=bike
 make compare GROUP=bike
 ```
 

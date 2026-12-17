@@ -43,6 +43,87 @@
   "native_archive_bytes": 11251206,
   "protocol": "Stratified split across seven cover types. Measure tree throughput.",
   "repeated_rows": 0,
+  "rust_profile": {
+    "feature_types": {
+      "integer": 54
+    },
+    "features": 54,
+    "id": "cover",
+    "inputs": [
+      {
+        "bytes": 11251206,
+        "retrieved_at": "2026-12-17T06:12:52.823608Z",
+        "sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d",
+        "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "reference_check": {
+      "cells": 31955660,
+      "float_rounding": 0,
+      "max_abs_difference": 0.0,
+      "reference_csv_sha256": {
+        "test": "e4deea94e682c0fe03456ffc6eaa5b43d55fbb917d42ff09ea6317ff08163f87",
+        "train": "3538db8d57937bb2238c676ddf78b59d3737d8fdaee3ceb8e9c187d47b5415bc"
+      }
+    },
+    "repeated_rows": 0,
+    "revision": "uci-31",
+    "rows": 581012,
+    "seed": 42,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "split": "stratified 80/20",
+    "target_unit": "cover type (1–7)",
+    "terms": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "test": {
+      "csv_bytes": 15033733,
+      "csv_sha256": "e4deea94e682c0fe03456ffc6eaa5b43d55fbb917d42ff09ea6317ff08163f87",
+      "ids_sha256": "b51906040f6fb92e8f25bb65198c5bf22439e647290428e4481abdc511d69ea8",
+      "target": {
+        "counts": {
+          "1": 42368,
+          "2": 56661,
+          "3": 7151,
+          "4": 549,
+          "5": 1899,
+          "6": 3473,
+          "7": 4102
+        },
+        "max": 7.0,
+        "mean": 2.0514616662220204,
+        "min": 1.0,
+        "rows": 116203,
+        "standard_deviation": 1.3964868901387895
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 60136010,
+      "csv_sha256": "3538db8d57937bb2238c676ddf78b59d3737d8fdaee3ceb8e9c187d47b5415bc",
+      "ids_sha256": "2db641240b890d93b2987ba371a0315d21fb35debe8b2c8daf001cd8ffd0a868",
+      "target": {
+        "counts": {
+          "1": 169472,
+          "2": 226640,
+          "3": 28603,
+          "4": 2198,
+          "5": 7594,
+          "6": 13894,
+          "7": 16408
+        },
+        "max": 7.0,
+        "mean": 2.0514727554759724,
+        "min": 1.0,
+        "rows": 464809,
+        "standard_deviation": 1.3965071703192065
+      },
+      "window": null
+    }
+  },
   "size": "581,012",
   "source": "https://archive.ics.uci.edu/dataset/31/covertype",
   "split": "464,809 train / 116,203 test",

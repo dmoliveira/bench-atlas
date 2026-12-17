@@ -4,6 +4,8 @@
 
 `make help` lists the commands. The 20 **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
 
+The 9 public P1 workloads support `make prepare ID=bike` for local CSVs, schema and ordered split IDs. [Native profiles and split fingerprints](docs/p1-profiles.json).
+
 ## Account and provider access
 
 Use the official Kaggle CLI with `kaggle auth login` locally and check each competition's terms. Inspect the file list first. Account access and permission to redistribute are distinct. If verifying a pinned archive manually, keep the outer ZIP. Never publish credentials or private test labels.
@@ -26,6 +28,7 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 make plan ID=cancer
 make download ID=cancer
 make verify ID=cancer
+make prepare ID=cancer
 ```
 
 ## 2 · [California Housing](docs/datasets/housing/) (`housing`)
@@ -42,6 +45,7 @@ make verify ID=cancer
 make plan ID=housing
 make download ID=housing
 make verify ID=housing
+make prepare ID=housing
 ```
 
 ## 3 · [Concrete Strength](docs/datasets/concrete/) (`concrete`)
@@ -58,6 +62,7 @@ make verify ID=housing
 make plan ID=concrete
 make download ID=concrete
 make verify ID=concrete
+make prepare ID=concrete
 ```
 
 ## 4 · [Bank Marketing](docs/datasets/bank/) (`bank`)
@@ -74,6 +79,7 @@ make verify ID=concrete
 make plan ID=bank
 make download ID=bank
 make verify ID=bank
+make prepare ID=bank
 ```
 
 ## 5 · [Forest CoverType](docs/datasets/cover/) (`cover`)
@@ -90,6 +96,7 @@ make verify ID=bank
 make plan ID=cover
 make download ID=cover
 make verify ID=cover
+make prepare ID=cover
 ```
 
 ## 6 · [Credit Card Fraud](docs/datasets/fraud/) (`fraud`)
@@ -106,6 +113,7 @@ make verify ID=cover
 make plan ID=fraud
 make download ID=fraud
 make verify ID=fraud
+make prepare ID=fraud
 ```
 
 ## 7 · [Fashion-MNIST](docs/datasets/fashion/) (`fashion`)
@@ -122,6 +130,7 @@ make verify ID=fraud
 make plan ID=fashion
 make download ID=fashion
 make verify ID=fashion
+make prepare ID=fashion
 ```
 
 ## 8 · [MovieLens 100K](docs/datasets/movies/) (`movies`)
@@ -138,6 +147,7 @@ make verify ID=fashion
 make plan ID=movies
 make download ID=movies
 make verify ID=movies
+make prepare ID=movies
 ```
 
 ## 9 · [Bike Sharing](docs/datasets/bike/) (`bike`)
@@ -154,6 +164,7 @@ make verify ID=movies
 make plan ID=bike
 make download ID=bike
 make verify ID=bike
+make prepare ID=bike
 ```
 
 ## 10 · [House Prices](docs/datasets/ames/) (`ames`)
