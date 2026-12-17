@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 262.1 kB
+
+First 1,000 training rows in source order, no header. The label is followed by 28 features. This prefix is for testing CSV readers, not estimating accuracy.
+
+```sh
+make sample ID=higgs
+make verify-sample ID=higgs
+```
+
+Sample directory: `data/samples/higgs/uci-280-csv-gz/first-1000/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 2.82 GB
+
 From the repository root with Rust and Make:
 
 ```sh

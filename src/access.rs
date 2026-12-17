@@ -47,6 +47,14 @@ impl Cache {
             entry.terms.clone_from(&source.terms);
             entry.bytes = Some(plan.bytes);
             entry.remaining_bytes = Some(plan.missing_bytes());
+            if entry.remaining_bytes != Some(0)
+                && let Some(sample) = &source.sample
+            {
+                entry.hint = format!(
+                    "Small download: make sample ID={id} ({} B · {})",
+                    sample.bytes, sample.name
+                );
+            }
             entry.status = if probe {
                 for pin in source.files.values() {
                     let response = self

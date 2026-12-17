@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 6.53 MB
+
+Only instances_val2017.json: 36,781 annotations for 5,000 validation images and 80 categories. No images or training annotations.
+
+```sh
+make sample ID=coco
+make verify-sample ID=coco
+```
+
+Sample directory: `data/samples/coco/coco-2017-trainval/validation-instances/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 20.41 GB
+
 From the repository root with Rust and Make:
 
 ```sh

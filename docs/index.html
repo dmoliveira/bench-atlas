@@ -86,7 +86,7 @@
       <label>Island<select id="island"><option value="">All islands</option><option value="science">Science &amp; health</option><option value="money">Finance &amp; society</option><option value="places">Places &amp; energy</option><option value="commerce">Commerce &amp; media</option><option value="language">Text &amp; search</option><option value="vision">Vision &amp; audio</option></select></label>
       <label>Task<select id="task"><option value="">All tasks</option><option>Anomaly detection</option><option>Anomaly localisation</option><option>Causal inference</option><option>Classification</option><option>Click prediction</option><option>Clustering</option><option>Detection</option><option>Dimensionality reduction</option><option>Forecasting</option><option>Geospatial regression</option><option>Graphs</option><option>Keyword spotting</option><option>Multi-label</option><option>Multi-output</option><option>Multiclass</option><option>Node classification</option><option>Online learning</option><option>Ranking</option><option>Recommendation</option><option>Regression</option><option>Relational</option><option>Relational classification</option><option>Retrieval</option><option>Sequential recommendation</option><option>Signals</option><option>Sound classification</option><option>Survival</option><option>Text</option><option>Vector retrieval</option><option>Vision</option></select></label>
       <label>Domain<select id="domain"><option value="">All domains</option><option>Advertising</option><option>Aerospace</option><option>Audio</option><option>Australian energy</option><option>Banking</option><option>Brazilian commerce</option><option>Chemistry</option><option>Commerce</option><option>Demographics</option><option>Engineering</option><option>Environment</option><option>Finance</option><option>Health</option><option>Insurance</option><option>Language</option><option>Lending</option><option>Manufacturing</option><option>Media</option><option>News</option><option>Physics</option><option>Property</option><option>Retail</option><option>Science</option><option>Search</option><option>Transport</option><option>Vision</option><option>Wearables</option></select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download (41)</option><option value="verified">Verified public pin (35)</option><option value="registry">Registry pin (6)</option><option value="provider">Account or licence (9)</option><option value="kaggle">Kaggle competition (8)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (5)</option><option value="run">Python reference (9)</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download (41)</option><option value="sample">Small sample (6)</option><option value="verified">Verified public pin (35)</option><option value="registry">Registry pin (6)</option><option value="provider">Account or licence (9)</option><option value="kaggle">Kaggle competition (8)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (5)</option><option value="run">Python reference (9)</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
     </form>
     <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
@@ -104,6 +104,7 @@ make prepare ID=bike</code></pre>
       <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Run <code>make access</code> to see download requirements in order. For competitions, <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md#kaggle-competitions">configure a local Kaggle token</a> and run <code>make check-access</code>. Review the reported sizes before raising the transfer limit.</p>
+      <p>To try a large dataset, choose <strong>Small sample</strong> in the Access filter. For example, <code>make sample ID=higgs</code> reads the first 1,000 training rows. <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/DOWNLOADS.md#small-downloads">See all sample sizes and contents</a>.</p>
     </details>
     <div class="grid" id="cards">
 
@@ -144,7 +145,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Classification" data-level="Extreme" data-domain="Physics" data-access="rust registry" data-keywords="higgs Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Direct download Histogram boosting">
+      <article class="card" data-island="science" data-task="Classification" data-level="Extreme" data-domain="Physics" data-access="rust registry sample" data-keywords="higgs Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Direct download Histogram boosting">
         <div class="line">
           <img src="datasets/higgs/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -156,7 +157,7 @@ make prepare ID=bike</code></pre>
         <div class="category">Physics <span>/</span> Classification</div>
         <p>Reserve the last 500k observations as in the source study.</p>
         <div class="line measure"><span>11M rows</span><b>ROC-AUC ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>262.1 kB</b></div>
 
       </article>
 
@@ -212,7 +213,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Vision" data-level="Extreme" data-domain="Health" data-access="rust registry" data-keywords="cam WILDS team · CAMELYON17 challenge data Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. WILDS v1.0 data DenseNet121">
+      <article class="card" data-island="science" data-task="Vision" data-level="Extreme" data-domain="Health" data-access="rust registry sample" data-keywords="cam WILDS team · CAMELYON17 challenge data Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. WILDS v1.0 data DenseNet121">
         <div class="line">
           <img src="datasets/cam/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -224,7 +225,7 @@ make prepare ID=bike</code></pre>
         <div class="category">Health <span>/</span> Vision</div>
         <p>Evaluate on held-out hospitals. Declare pretraining.</p>
         <div class="line measure"><span>455k+ patches</span><b>OOD accuracy ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>4.19 MB</b></div>
 
       </article>
 
@@ -663,7 +664,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Relational" data-level="Hard" data-domain="Commerce" data-access="rust registry" data-keywords="rel RelBench team · Amazon review database Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. RelBench v3 Point-in-time features + GBDT">
+      <article class="card" data-island="commerce" data-task="Relational" data-level="Hard" data-domain="Commerce" data-access="rust registry sample" data-keywords="rel RelBench team · Amazon review database Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. RelBench v3 Point-in-time features + GBDT">
         <div class="line">
           <img src="datasets/rel/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -675,7 +676,7 @@ make prepare ID=bike</code></pre>
         <div class="category">Commerce <span>/</span> Relational</div>
         <p>Begin with user churn and enforce point-in-time joins.</p>
         <div class="line measure"><span>Multiple tables</span><b>ROC-AUC ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>24.68 MB</b></div>
 
       </article>
 
@@ -924,7 +925,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Keyword spotting" data-level="Hard" data-domain="Audio" data-access="rust registry" data-keywords="speech Pete Warden and contributors · TensorFlow Datasets edition Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Direct download Log-mel + CNN">
+      <article class="card" data-island="vision" data-task="Keyword spotting" data-level="Hard" data-domain="Audio" data-access="rust registry sample" data-keywords="speech Pete Warden and contributors · TensorFlow Datasets edition Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Direct download Log-mel + CNN">
         <div class="line">
           <img src="datasets/speech/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -936,12 +937,12 @@ make prepare ID=bike</code></pre>
         <div class="category">Audio <span>/</span> Keyword spotting</div>
         <p>Use the TensorFlow Datasets split and its label mapping.</p>
         <div class="line measure"><span>100,503 TFDS examples</span><b>Accuracy ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>112.56 MB</b></div>
 
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Anomaly localisation" data-level="Hard" data-domain="Manufacturing" data-access="rust registry" data-keywords="mvtec MVTec Software GmbH · original MVTec AD Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Direct download PatchCore">
+      <article class="card" data-island="vision" data-task="Anomaly localisation" data-level="Hard" data-domain="Manufacturing" data-access="rust registry sample" data-keywords="mvtec MVTec Software GmbH · original MVTec AD Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Direct download PatchCore">
         <div class="line">
           <img src="datasets/mvtec/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -953,12 +954,12 @@ make prepare ID=bike</code></pre>
         <div class="category">Manufacturing <span>/</span> Anomaly localisation</div>
         <p>Fit on normal training images only. Report pixel AUROC separately.</p>
         <div class="line measure"><span>5,354 images</span><b>Image AUROC ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>2.10 MB</b></div>
 
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Detection" data-level="Extreme" data-domain="Vision" data-access="rust registry" data-keywords="coco COCO Consortium · 2017 release Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Direct download Faster R-CNN">
+      <article class="card" data-island="vision" data-task="Detection" data-level="Extreme" data-domain="Vision" data-access="rust registry sample" data-keywords="coco COCO Consortium · 2017 release Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Direct download Faster R-CNN">
         <div class="line">
           <img src="datasets/coco/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -970,7 +971,7 @@ make prepare ID=bike</code></pre>
         <div class="category">Vision <span>/</span> Detection</div>
         <p>Use COCOeval for bounding boxes and masks separately.</p>
         <div class="line measure"><span>118,287 train</span><b>COCO AP ↑</b></div>
-
+        <div class="line run"><span>Small sample</span><b>6.53 MB</b></div>
 
       </article>
 

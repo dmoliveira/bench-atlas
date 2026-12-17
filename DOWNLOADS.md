@@ -8,6 +8,19 @@ Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There a
 
 Run `make inventory ID=imdb` to count classes and detect exact input matches before preprocessing. [4 source inventories](docs/source-inventories.json) cover text and vision archives.
 
+## Small downloads
+
+`make plan-sample ID=all` lists the [development samples](START_HERE.md#small-downloads). Use `make sample ID=higgs` and `make verify-sample ID=higgs` for the smallest. Full downloads and samples are verified separately.
+
+| Dataset | Input | Contents |
+|---|---:|---|
+| [HIGGS](docs/datasets/higgs/) · `higgs` | 262.1 kB | First 1,000 training rows in source order, no header. The label is followed by 28 features. This prefix is for testing CSV readers, not estimating accuracy. |
+| [RelBench Amazon](docs/datasets/rel/) · `rel` | 24.68 MB | Both manifests and the three official churn task tables. Use these to inspect temporal cutoffs and partitions. Building historical features requires the separate database tables. |
+| [Camelyon17](docs/datasets/cam/) · `cam` | 4.19 MB | The complete metadata.csv for 455,954 labelled patches. Inspect split assignments and hospital groups without fetching the images. |
+| [Speech Commands](docs/datasets/speech/) · `speech` | 112.56 MB | The original v0.02 test archive only. Use it to check audio decoding. Keep held-out examples out of fitting and tuning. |
+| [MVTec AD](docs/datasets/mvtec/) · `mvtec` | 2.10 MB | One broken_large test image (000.png), its segmentation mask, readme and licence. For non-commercial reader checks only; exclude this test image from training. |
+| [COCO 2017](docs/datasets/coco/) · `coco` | 6.53 MB | Only instances_val2017.json: 36,781 annotations for 5,000 validation images and 80 categories. No images or training annotations. |
+
 ## Account and provider access
 
 `make access` lists all 50 entries in rank order. `make check-access GROUP=kaggle` checks the eight competition downloads with a [local token](START_HERE.md#kaggle-competitions). Check the rules for each competition in your account. A token alone does not grant permission. The first download records a local SHA-256 after checking the archive; `make verify ID=ames` checks it offline. Keep the original ZIP, credentials and blind test data private.

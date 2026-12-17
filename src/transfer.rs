@@ -50,6 +50,49 @@ pub(crate) fn check(path: &Path, pin: &Artifact) -> Result<()> {
     Ok(())
 }
 
+/// Read a bounded, independently pinned range. A provider may ignore a prefix
+/// request (UCI does); never fall back to downloading a whole multi-GB file.
+pub(crate) fn range(client: &Client, pin: &Artifact, start: u64, len: u64) -> Result<Vec<u8>> {
+    let end = start.checked_add(len).context("range overflow")?;
+    ensure!(len > 0 && end <= pin.bytes, "invalid sample range");
+    let end = end - 1;
+    let response = client
+        .get(&pin.url)
+        .header(ACCEPT_ENCODING, "identity")
+        .header(RANGE, format!("bytes={start}-{end}"))
+        .timeout(Duration::from_secs(120))
+        .send()
+        .map_err(reqwest::Error::without_url)?;
+    match response.status() {
+        StatusCode::PARTIAL_CONTENT => {
+            let expected = format!("bytes {start}-{end}/{}", pin.bytes);
+            ensure!(
+                response
+                    .headers()
+                    .get(CONTENT_RANGE)
+                    .and_then(|v| v.to_str().ok())
+                    == Some(&expected)
+                    && response.content_length().is_none_or(|n| n == len),
+                "incorrect sample range; expected {expected}"
+            );
+        }
+        StatusCode::OK if start == 0 => {
+            ensure!(
+                response.content_length().is_none_or(|n| n == pin.bytes),
+                "source size changed"
+            );
+        }
+        status => bail!("sample range unavailable: HTTP {status}"),
+    }
+    let mut data = Vec::with_capacity(len.try_into()?);
+    response
+        .take(len)
+        .read_to_end(&mut data)
+        .map_err(|_| anyhow::anyhow!("sample transfer interrupted"))?;
+    ensure!(data.len() as u64 == len, "truncated sample range");
+    Ok(data)
+}
+
 // A full 200 response to a Range request is a restart, never an append.
 fn request(client: &Client, pin: &Artifact, part: &Path) -> Result<()> {
     let offset = if part.try_exists()? {
@@ -221,6 +264,28 @@ mod tests {
             lines.join("\n").to_ascii_lowercase()
         });
         Ok((pin, thread))
+    }
+
+    #[test]
+    fn prefix_stops_at_budget_and_nonzero_ranges_require_exact_offsets() -> Result<()> {
+        let client = Client::builder()
+            .no_proxy()
+            .timeout(Duration::from_secs(3))
+            .build()?;
+        let full = "HTTP/1.1 200 OK\r\nContent-Length: 6\r\n\r\nabcdef";
+        let (pin, server) = serve(full)?;
+        assert_eq!(range(&client, &pin, 0, 3)?, b"abc");
+        assert!(server.join().unwrap().contains("range: bytes=0-2"));
+        for response in [
+            full,
+            "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes 0-2/6\r\nContent-Length: 3\r\n\r\nabc",
+            "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes 3-5/6\r\nConnection: close\r\n\r\nde",
+        ] {
+            let (pin, server) = serve(response)?;
+            assert!(range(&client, &pin, 3, 3).is_err());
+            server.join().unwrap();
+        }
+        Ok(())
     }
 
     #[test]

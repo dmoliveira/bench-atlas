@@ -59,6 +59,20 @@ The default limit is **128 MiB per dataset**, prior to decompression. A batch ca
 
 `make access` totals known missing files, counts unknown sizes separately and checks the cache volume, leaving 256 MiB in reserve. A partial file is budgeted at full size in case its server restarts the transfer. Already cached files are rechecked without raising the limit. For a different cache, use e.g. `make access DATA_DIR=/Volumes/Research/bench-data`, then pass that same `DATA_DIR` to the Rust download, verification, preparation and benchmark commands.
 
+### Small downloads
+
+```sh
+make plan-sample ID=all
+make sample ID=higgs
+make verify-sample ID=higgs
+```
+
+The six [named samples](DOWNLOADS.md#small-downloads) exercise readers and schemas. Use `ID=all` to fetch them in rank order, or select `higgs`, `rel`, `cam`, `speech`, `mvtec` or `coco`. Together they need 150.33 MB of input and 173.57 MB of output before any further extraction. Check the dataset terms shown by `plan-sample`, including MVTec's non-commercial licence.
+
+Atlas reads a bounded range for HIGGS, Camelyon17, MVTec AD and COCO. It hashes the compressed bytes before decoding and checks each output's size and SHA-256. If a server ignores a prefix request, Atlas stops reading at the specified length. A nonzero range such as COCO's validation member requires an exact `Content-Range`. RelBench and Speech Commands use whole files selected from the original pins. A local copy of a required input takes precedence over the network.
+
+The SDK methods are `Cache::sample_plan`, `Cache::download_sample` and `Cache::verify_sample`. Samples and their receipts live under `data/samples/<id>/<revision>/<name>/`. They cannot satisfy `make verify ID=…`, which checks the full edition. Keep test examples out of training and tuning. Use full benchmark protocols for reporting scores.
+
 ### Kaggle competitions
 
 1. Generate a token at [Kaggle API settings](https://www.kaggle.com/settings/api). Set `KAGGLE_API_TOKEN` in your process environment or put a single `KAGGLE_API_TOKEN=…` line in `.env` at the project root. Alternatively, save the token alone in `~/.kaggle/access_token`. The Rust SDK checks those locations in that order and respects `KAGGLE_CONFIG_DIR`. Keep the token local. The downloader never sources `.env` as a script.

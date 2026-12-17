@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 112.56 MB
+
+The original v0.02 test archive only. Use it to check audio decoding. Keep held-out examples out of fitting and tuning.
+
+```sh
+make sample ID=speech
+make verify-sample ID=speech
+```
+
+Sample directory: `data/samples/speech/speech-commands-v0.02/test-archive/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 2.54 GB
+
 From the repository root with Rust and Make:
 
 ```sh

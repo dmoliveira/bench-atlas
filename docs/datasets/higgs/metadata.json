@@ -36,6 +36,23 @@
       "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt",
       "note": "TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest."
     },
+    "sample": {
+      "name": "first-1000",
+      "description": "First 1,000 training rows in source order, no header. The label is followed by 28 features. This prefix is for testing CSV readers, not estimating accuracy.",
+      "bytes": 262144,
+      "range": {
+        "file": "HIGGS.csv.gz",
+        "start": 0,
+        "sha256": "9aa209dc35c5751826935c4004d8330ed274b05dd77f6a9ac4f373db90036027",
+        "decoder": "gzip-prefix",
+        "outputs": {
+          "HIGGS-1000.csv": {
+            "bytes": 730526,
+            "sha256": "cfbcbe607c03b3bf801bbd65e07f39f36ff94eca51835408de68b3ca822b2e08"
+          }
+        }
+      }
+    },
     "files": {
       "HIGGS.csv.gz": {
         "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz",

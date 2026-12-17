@@ -165,6 +165,23 @@
   "higgs": {
     "provider": "UCI Machine Learning Repository",
     "revision": "uci-280-csv-gz",
+    "sample": {
+      "name": "first-1000",
+      "description": "First 1,000 training rows in source order, no header. The label is followed by 28 features. This prefix is for testing CSV readers, not estimating accuracy.",
+      "bytes": 262144,
+      "range": {
+        "file": "HIGGS.csv.gz",
+        "start": 0,
+        "sha256": "9aa209dc35c5751826935c4004d8330ed274b05dd77f6a9ac4f373db90036027",
+        "decoder": "gzip-prefix",
+        "outputs": {
+          "HIGGS-1000.csv": {
+            "bytes": 730526,
+            "sha256": "cfbcbe607c03b3bf801bbd65e07f39f36ff94eca51835408de68b3ca822b2e08"
+          }
+        }
+      }
+    },
     "terms": "https://archive.ics.uci.edu/dataset/280/higgs",
     "verification": {
       "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt",
@@ -226,6 +243,18 @@
   "rel": {
     "provider": "Stanford STAR Lab · RelBench",
     "revision": "rel-amazon-21d7284-user-churn",
+    "sample": {
+      "name": "user-churn-task",
+      "description": "Both manifests and the three official churn task tables. Use these to inspect temporal cutoffs and partitions. Building historical features requires the separate database tables.",
+      "bytes": 24682783,
+      "files": [
+        "manifest.yaml",
+        "user-churn-manifest.yaml",
+        "user-churn-train.parquet",
+        "user-churn-val.parquet",
+        "user-churn-test.parquet"
+      ]
+    },
     "terms": "https://huggingface.co/datasets/stanford-star/relbench-v1",
     "verification": {
       "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon",
@@ -288,6 +317,24 @@
   "cam": {
     "provider": "WILDS · Camelyon17",
     "revision": "wilds-labeled-v1.0",
+    "sample": {
+      "name": "patch-metadata",
+      "description": "The complete metadata.csv for 455,954 labelled patches. Inspect split assignments and hospital groups without fetching the images.",
+      "bytes": 4194304,
+      "range": {
+        "file": "camelyon17_v1.0.tar.gz",
+        "start": 0,
+        "sha256": "0912afdc7ff756a7c9d92d1bac2e39dc003819a751de5bc90f365ae1f01dfb69",
+        "decoder": "tar-gzip",
+        "outputs": {
+          "metadata.csv": {
+            "member": "metadata.csv",
+            "bytes": 15052571,
+            "sha256": "a6e3528cf47b59396817749cf40c664730814bbf107fa42ed37951280484ab58"
+          }
+        }
+      }
+    },
     "terms": "https://huggingface.co/datasets/pangwei/wilds-camelyon17",
     "verification": {
       "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS",
@@ -508,6 +555,12 @@
   "speech": {
     "provider": "TensorFlow · Speech Commands v0.02",
     "revision": "speech-commands-v0.02",
+    "sample": {
+      "name": "test-archive",
+      "description": "The original v0.02 test archive only. Use it to check audio decoding. Keep held-out examples out of fitting and tuning.",
+      "bytes": 112563277,
+      "files": ["speech_commands_test_set_v0.02.tar.gz"]
+    },
     "terms": "https://www.tensorflow.org/datasets/catalog/speech_commands",
     "verification": {
       "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv",
@@ -529,6 +582,39 @@
   "mvtec": {
     "provider": "MVTec Software · original AD",
     "revision": "mvtec-ad-original",
+    "sample": {
+      "name": "bottle-pair",
+      "description": "One broken_large test image (000.png), its segmentation mask, readme and licence. For non-commercial reader checks only; exclude this test image from training.",
+      "bytes": 2097152,
+      "range": {
+        "file": "mvtec_anomaly_detection.tar.xz",
+        "start": 0,
+        "sha256": "d53f7601193d695fb5af8e0772b0e013a82a29d7d2716ae71ef423c4122fcff3",
+        "decoder": "tar-xz",
+        "outputs": {
+          "license.txt": {
+            "member": "license.txt",
+            "bytes": 20845,
+            "sha256": "a355a57937552790ebd751f8a8026b23882160ab73f1c38f8030456dfcf1a330"
+          },
+          "readme.txt": {
+            "member": "readme.txt",
+            "bytes": 881,
+            "sha256": "60222d7e42a41e6e63ee6ed632d1149b76705fa49924b4c7594ebfc36f0a667c"
+          },
+          "000_mask.png": {
+            "member": "bottle/ground_truth/broken_large/000_mask.png",
+            "bytes": 4109,
+            "sha256": "e0c99ed15df25c67ad48505a3c50682172d49115650b8d0bdafa687e3c48c7c5"
+          },
+          "000.png": {
+            "member": "bottle/test/broken_large/000.png",
+            "bytes": 526002,
+            "sha256": "11a691a06a33dd78c5fcab6a822caa48c0d72f27f660e19f5abd9b5aa392b0eb"
+          }
+        }
+      }
+    },
     "terms": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
     "verification": {
       "url": "https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py",
@@ -544,6 +630,23 @@
   "coco": {
     "provider": "COCO Consortium · 2017 detection",
     "revision": "coco-2017-trainval",
+    "sample": {
+      "name": "validation-instances",
+      "description": "Only instances_val2017.json: 36,781 annotations for 5,000 validation images and 80 categories. No images or training annotations.",
+      "bytes": 6529031,
+      "range": {
+        "file": "annotations_trainval2017.zip",
+        "start": 152758015,
+        "sha256": "19f2ead9b7a118433f740caf613022a40f3283f894ca4510b41049467e45f453",
+        "decoder": "deflate",
+        "outputs": {
+          "instances_val2017.json": {
+            "bytes": 19987840,
+            "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+          }
+        }
+      }
+    },
     "terms": "https://cocodataset.org/#termsofuse",
     "verification": {
       "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/coco.txt",

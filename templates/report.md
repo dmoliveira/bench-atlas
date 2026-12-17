@@ -233,7 +233,20 @@ No local reference score is published for this workload. External numbers, where
 {% set size = d.native.files|total_bytes %}
 [{{ d.native.provider }} · terms and attribution]({{ d.native.terms }}) · {{ size|bytes }} before extraction. Revision: `{{ d.native.revision }}`.{% if d.download.status == 'registry pin' %}
 
-**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.{% endif %}
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.{% endif %}{% if d.native.sample is defined %}
+
+### Small download · {{ d.native.sample.bytes|bytes }}
+
+{{ d.native.sample.description }}
+
+```sh
+make sample ID={{ d.id }}
+make verify-sample ID={{ d.id }}
+```
+
+Sample directory: `data/samples/{{ d.id }}/{{ d.native.revision }}/{{ d.native.sample.name }}/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works]({{ repo }}/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · {{ size|bytes }}{% endif %}
 
 From the repository root with Rust and Make:
 

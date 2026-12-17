@@ -8,6 +8,15 @@ Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There a
 
 Run `make inventory ID=imdb` to count classes and detect exact input matches before preprocessing. [{{ inventories|length }} source inventories](docs/source-inventories.json) cover text and vision archives.
 
+## Small downloads
+
+`make plan-sample ID=all` lists the [development samples](START_HERE.md#small-downloads). Use `make sample ID=higgs` and `make verify-sample ID=higgs` for the smallest. Full downloads and samples are verified separately.
+
+| Dataset | Input | Contents |
+|---|---:|---|
+{% for d in datasets if d.native and d.native.sample is defined -%}
+| [{{ d.name }}](docs/datasets/{{ d.id }}/) · `{{ d.id }}` | {{ d.native.sample.bytes|bytes }} | {{ d.native.sample.description }} |
+{% endfor %}
 ## Account and provider access
 
 `make access` lists all 50 entries in rank order. `make check-access GROUP=kaggle` checks the eight competition downloads with a [local token](START_HERE.md#kaggle-competitions). Check the rules for each competition in your account. A token alone does not grant permission. The first download records a local SHA-256 after checking the archive; `make verify ID=ames` checks it offline. Keep the original ZIP, credentials and blind test data private.

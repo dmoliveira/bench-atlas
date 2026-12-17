@@ -81,7 +81,7 @@ struct ResearchRow {
 }
 
 /// Pins describe the original response body, before any decompression.
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Artifact {
     pub url: String,
@@ -108,6 +108,8 @@ pub struct Source {
     pub terms: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub verification: Option<Verification>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample: Option<crate::Sample>,
     pub files: BTreeMap<String, Artifact>,
 }
 
@@ -143,11 +145,18 @@ impl Dataset {
 #[derive(Debug)]
 pub struct Catalog(Vec<Dataset>);
 
-fn component(value: &str) -> bool {
+pub(crate) fn component(value: &str) -> bool {
     value.starts_with(|c: char| c.is_ascii_alphanumeric())
         && value
             .bytes()
             .all(|c| c.is_ascii_alphanumeric() || b".-_".contains(&c))
+}
+
+pub(crate) fn valid_digest(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
 }
 
 fn https(value: &str) -> Result<()> {
@@ -196,12 +205,7 @@ fn resolve(source: &mut Source, guide: &Guide, checksums: &BTreeMap<String, Stri
             file.sha256.clone_from(digest);
         }
         ensure!(
-            file.bytes != 0
-                && file.sha256.len() == 64
-                && file
-                    .sha256
-                    .bytes()
-                    .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()),
+            file.bytes != 0 && valid_digest(&file.sha256),
             "missing or invalid length or SHA-256 for {name}"
         );
         total = total.checked_add(file.bytes).context("size overflow")?;
@@ -210,6 +214,9 @@ fn resolve(source: &mut Source, guide: &Guide, checksums: &BTreeMap<String, Stri
         Some(total) == guide.bytes,
         "files total {total} bytes, expected a matching download size"
     );
+    if let Some(sample) = &source.sample {
+        sample.outputs(source)?;
+    }
     Ok(())
 }
 

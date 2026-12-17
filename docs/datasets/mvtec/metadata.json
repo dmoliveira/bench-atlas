@@ -38,6 +38,39 @@
       "url": "https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py",
       "note": "Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms."
     },
+    "sample": {
+      "name": "bottle-pair",
+      "description": "One broken_large test image (000.png), its segmentation mask, readme and licence. For non-commercial reader checks only; exclude this test image from training.",
+      "bytes": 2097152,
+      "range": {
+        "file": "mvtec_anomaly_detection.tar.xz",
+        "start": 0,
+        "sha256": "d53f7601193d695fb5af8e0772b0e013a82a29d7d2716ae71ef423c4122fcff3",
+        "decoder": "tar-xz",
+        "outputs": {
+          "000.png": {
+            "member": "bottle/test/broken_large/000.png",
+            "bytes": 526002,
+            "sha256": "11a691a06a33dd78c5fcab6a822caa48c0d72f27f660e19f5abd9b5aa392b0eb"
+          },
+          "000_mask.png": {
+            "member": "bottle/ground_truth/broken_large/000_mask.png",
+            "bytes": 4109,
+            "sha256": "e0c99ed15df25c67ad48505a3c50682172d49115650b8d0bdafa687e3c48c7c5"
+          },
+          "license.txt": {
+            "member": "license.txt",
+            "bytes": 20845,
+            "sha256": "a355a57937552790ebd751f8a8026b23882160ab73f1c38f8030456dfcf1a330"
+          },
+          "readme.txt": {
+            "member": "readme.txt",
+            "bytes": 881,
+            "sha256": "60222d7e42a41e6e63ee6ed632d1149b76705fa49924b4c7594ebfc36f0a667c"
+          }
+        }
+      }
+    },
     "files": {
       "mvtec_anomaly_detection.tar.xz": {
         "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz",

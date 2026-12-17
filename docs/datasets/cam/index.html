@@ -62,6 +62,13 @@
 <h2>📦 Access and preparation</h2>
 <p><a href="https://huggingface.co/datasets/pangwei/wilds-camelyon17">WILDS · Camelyon17 · terms and attribution</a> · 10.66 GB before extraction. Revision: <code>wilds-labeled-v1.0</code>.</p>
 <p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<h3>Small download · 4.19 MB</h3>
+<p>The complete metadata.csv for 455,954 labelled patches. Inspect split assignments and hospital groups without fetching the images.</p>
+<pre><code class="language-sh">make sample ID=cam
+make verify-sample ID=cam
+</code></pre>
+<p>Sample directory: <code>data/samples/cam/wilds-labeled-v1.0/patch-metadata/</code>. This check covers only the named sample. <a href="metadata.json">Sample pins and method</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads">How verification works</a>.</p>
+<h3>Full edition · 10.66 GB</h3>
 <p>From the repository root with Rust and Make:</p>
 <pre><code class="language-sh">make plan ID=cam
 make download ID=cam MAX_MIB=10166

@@ -21,6 +21,7 @@ MovieLens appears in both languages. The union is **13 distinct workloads with a
 
 - **Full public downloads:** `make audit REFERENCE_DIR=out` verified 43 public files totalling **3,893,150,687 bytes**. Lengths, SHA-256 hashes, URLs, provider terms and revisions matched 35 local receipts. Of 43 files, 41 had a retrieval timestamp. Two RCV1 shards were reused after an interrupted transfer before the first receipt was written.
 - **Endpoint checks:** `atlas access all --probe --json` returned all ranks 1–50 in order. It read a 16-byte prefix of each public file. Six releases with upstream checksums still need full transfers: HIGGS, RelBench Amazon, Camelyon17, Speech Commands, MVTec AD and COCO. Together they require **49,146,835,079 bytes** before extraction. The 41 public editions total **53,039,985,766 bytes**, including the specified NYC Taxi month, All_Beauty category and Criteo Click Logs shard.
+- **Bounded samples:** `make sample ID=all` read 150,328,691 input bytes across those six releases. An offline recheck matched all 13 outputs (**173,568,834 bytes**). Independent checks found 1,000 HIGGS rows, three churn Parquet files and two manifests, 455,954 Camelyon17 metadata rows, 4,890 WAVs, a 900 × 900 image and matching mask, and 36,781 COCO annotations for 5,000 images. These [samples](DOWNLOADS.md#small-downloads) are excluded from full download counts.
 - **Account checks:** the authenticated Rossmann transfer passed ZIP integrity checks and a separate SHA-256 recheck. The four CSVs contained 1,017,209 training rows, 41,088 blind-test rows, 1,115 stores and 41,088 submission rows. The other seven competitions and WEB10K still need authorised transfers. A local receipt detects changes since import; Microsoft also publishes an MD5 for WEB10K.
 - **Strict check:** `atlas verify all --json` returned **36 receipts, 44 files and 3,900,479,317 bytes**. It reported all 14 missing workloads and returned failure, as required for a partial cache.
 
@@ -47,6 +48,7 @@ make audit GROUP=bike             # One cached workload
 make audit GROUP=p2               # Published P2 downloads and available account files
 make audit                        # Published full downloads, profiles, inventories and Rust fits
 make audit REFERENCE_DIR=out      # Also require the recorded P1 Mac CSV exports
+make verify-sample ID=all         # Require all six named samples only
 make verify ID=all                # Require every dataset, including private archives
 make compare GROUP=p1             # Compare local Python scores to Linux
 ```

@@ -38,6 +38,19 @@ No local reference score is published for this workload. External numbers, where
 
 **Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
 
+### Small download · 4.19 MB
+
+The complete metadata.csv for 455,954 labelled patches. Inspect split assignments and hospital groups without fetching the images.
+
+```sh
+make sample ID=cam
+make verify-sample ID=cam
+```
+
+Sample directory: `data/samples/cam/wilds-labeled-v1.0/patch-metadata/`. This check covers only the named sample. [Sample pins and method](metadata.json) · [How verification works](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads).
+
+### Full edition · 10.66 GB
+
 From the repository root with Rust and Make:
 
 ```sh

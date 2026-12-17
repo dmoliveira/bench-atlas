@@ -62,6 +62,13 @@
 <h2>📦 Access and preparation</h2>
 <p><a href="https://cocodataset.org/#termsofuse">COCO Consortium · 2017 detection · terms and attribution</a> · 20.41 GB before extraction. Revision: <code>coco-2017-trainval</code>.</p>
 <p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<h3>Small download · 6.53 MB</h3>
+<p>Only instances_val2017.json: 36,781 annotations for 5,000 validation images and 80 categories. No images or training annotations.</p>
+<pre><code class="language-sh">make sample ID=coco
+make verify-sample ID=coco
+</code></pre>
+<p>Sample directory: <code>data/samples/coco/coco-2017-trainval/validation-instances/</code>. This check covers only the named sample. <a href="metadata.json">Sample pins and method</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads">How verification works</a>.</p>
+<h3>Full edition · 20.41 GB</h3>
 <p>From the repository root with Rust and Make:</p>
 <pre><code class="language-sh">make plan ID=coco
 make download ID=coco MAX_MIB=19461

@@ -38,6 +38,24 @@
       "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS",
       "note": "The WILDS data loader, checksum file and Hugging Face metadata identify this labelled archive. The separate unlabelled release is excluded."
     },
+    "sample": {
+      "name": "patch-metadata",
+      "description": "The complete metadata.csv for 455,954 labelled patches. Inspect split assignments and hospital groups without fetching the images.",
+      "bytes": 4194304,
+      "range": {
+        "file": "camelyon17_v1.0.tar.gz",
+        "start": 0,
+        "sha256": "0912afdc7ff756a7c9d92d1bac2e39dc003819a751de5bc90f365ae1f01dfb69",
+        "decoder": "tar-gzip",
+        "outputs": {
+          "metadata.csv": {
+            "member": "metadata.csv",
+            "bytes": 15052571,
+            "sha256": "a6e3528cf47b59396817749cf40c664730814bbf107fa42ed37951280484ab58"
+          }
+        }
+      }
+    },
     "files": {
       "camelyon17_v1.0.tar.gz": {
         "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz",

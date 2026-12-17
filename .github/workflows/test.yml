@@ -11,6 +11,7 @@ jobs:
           persist-credentials: false
       - run: make check
       - run: cargo run --locked -- download p1 --dry-run
+      - run: cargo run --locked -- sample all --dry-run
       - run: cargo run --locked -- prepare native --dry-run
       - run: cargo run --locked -- benchmark all --dry-run
   reference:

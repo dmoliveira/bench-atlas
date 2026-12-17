@@ -62,6 +62,13 @@
 <h2>📦 Access and preparation</h2>
 <p><a href="https://archive.ics.uci.edu/dataset/280/higgs">UCI Machine Learning Repository · terms and attribution</a> · 2.82 GB before extraction. Revision: <code>uci-280-csv-gz</code>.</p>
 <p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<h3>Small download · 262.1 kB</h3>
+<p>First 1,000 training rows in source order, no header. The label is followed by 28 features. This prefix is for testing CSV readers, not estimating accuracy.</p>
+<pre><code class="language-sh">make sample ID=higgs
+make verify-sample ID=higgs
+</code></pre>
+<p>Sample directory: <code>data/samples/higgs/uci-280-csv-gz/first-1000/</code>. This check covers only the named sample. <a href="metadata.json">Sample pins and method</a> · <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#small-downloads">How verification works</a>.</p>
+<h3>Full edition · 2.82 GB</h3>
 <p>From the repository root with Rust and Make:</p>
 <pre><code class="language-sh">make plan ID=higgs
 make download ID=higgs MAX_MIB=2686
