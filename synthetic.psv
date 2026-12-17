@@ -1,0 +1,16 @@
+id|family|levels|generator|validation
+S01|Row scaling|1000,10000,100000,1000000,10000000,100000000|Generate 32 float32 normal columns in seeded blocks with fixed logistic weights.|Match class balance and report rows/s, peak RSS and allocation failures.
+S02|Feature scaling|10,100,1000,10000,100000|Keep 10000 rows and 5 informative features, append independent noise.|Check feature count, fit time and AP degradation.
+S03|Sparse matrices|90,99,99.9,99.99,99.999 percent zeros|Generate CSR with unique sampled columns per row at 10000 by 10000.|Compare sparse dot with dense on a small slice. Log nonzero count and memory.
+S04|Imbalance|1:10,1:100,1:1000,1:10000,1:100000|Generate class-conditional normals with exact quotas. Scale rows for at least 100 positives.|Stratify before weighting. Record prevalence, AP and recall at fixed precision.
+S05|Missingness|0,10,30,50,70,90 percent|Mask cells after retaining a clean test copy. Start with missing completely at random.|Train-only imputation. Record masked-cell RMSE and downstream loss.
+S06|Multiclass|2,10,100,1000,10000|Sample equal classes around seeded 32D centroids. At least 20 samples per class.|Check probabilities sum to one, macro-F1 and batch memory.
+S07|Collinearity|0,0.9,0.99,0.9999,1|Mix independent Gaussian columns with a common factor. Add an exact duplicate at 1.|Record condition number, rank and relative prediction error versus SVD.
+S08|Precision|float32,float64,scale 1e-8 to 1e8|Rescale a fixed linear regression matrix by powers of ten and adjust known weights.|Compare residuals with float64 reference. Count NaN and Inf.
+S09|Label noise|0,5,10,20,30,50 percent|Flip exact quotas of binary train labels. Test labels stay clean.|Report accuracy loss against clean fit and actual flips.
+S10|Cardinality|10,100,1000,10000,100000,1000000|Generate categorical codes with uniform and Zipf frequencies. Reserve unseen categories.|Track vocabulary size, unknown handling and encoded bytes.
+S11|Cluster geometry|blobs,moons,rings,spirals|Use make_blobs, make_moons, make_circles and two noisy polar spirals.|Score ARI, NMI and runtime. Keep labels hidden while fitting.
+S12|Drift|sudden,gradual,recurring|Rotate a binary hyperplane at 50 percent, over 20 percent, or in alternating periods.|Predict then learn. Report rolling error and recovery delay.
+S13|Vector search|64,128,256,512,768,1024,4096|Generate unit vectors and disjoint queries. Compute blocked exact cosine neighbours.|Report recall at 10, p95 latency, index bytes and build seconds.
+S14|Thread scaling|1,2,4,8,physical maximum|Reuse fixed S01 inputs. Vary one thread pool at a time, cap at machine capacity.|Record actual workers, speed-up, efficiency and output parity.
+S15|Memory pressure|in-memory,chunked,memory-mapped|Reuse identical rows and order with varying batch sizes under a preflight memory budget.|Check sample counts, numerical equivalence and peak RSS. Skip unsafe allocations.

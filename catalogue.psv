@@ -1,0 +1,51 @@
+id|name|domain|task|size|difficulty|metric|protocol|source
+cancer|Breast Cancer Wisconsin|Health|Classification|569|Easy|ROC-AUC ↑|Stratified split. Malignant is positive. Check probability estimates.|https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+housing|California Housing|Property|Regression|20,640|Easy|RMSE ↓|Random split. Géron edition with ocean proximity and missing bedrooms. Predict US dollars.|https://github.com/ageron/handson-ml2/tree/master/datasets/housing
+concrete|Concrete Strength|Engineering|Regression|1,030|Easy|RMSE ↓|Random split. Predict compressive strength in MPa from mix and age.|https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength
+bank|Bank Marketing|Banking|Classification|45,211|Medium|AP ↑|Stratified split. Exclude call duration because it is unknown before a call.|https://archive.ics.uci.edu/dataset/222/bank+marketing
+ames|House Prices|Property|Regression|1,460|Medium|Log RMSE ↓|Local holdout on labelled train.csv only. Drop Id. Requires competition access.|https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data
+fraud|Credit Card Fraud|Finance|Classification|284,807|Medium|AP ↑|Chronological holdout with timestamp ties kept together. Estimate rare-event precision.|https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+cover|Forest CoverType|Environment|Multiclass|581,012|Medium|Accuracy ↑|Stratified split across seven cover types. Measure tree throughput.|https://archive.ics.uci.edu/dataset/31/covertype
+fashion|Fashion-MNIST|Retail|Vision|70,000|Medium|Accuracy ↑|Official 60k / 10k split. Use 784 raw pixels per image.|https://github.com/zalandoresearch/fashion-mnist
+movies|MovieLens 100K|Media|Recommendation|100,000 ratings|Medium|RMSE ↓|Official u1 split. Predict explicit ratings using training item means.|https://grouplens.org/datasets/movielens/100k/
+bike|Bike Sharing|Transport|Forecasting|17,379 hours|Medium|MAE ↓|Time order. Calendar features only. Exclude realised weather and component counts.|https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+credit|Home Credit Default Risk|Lending|Classification|308k applicants|Hard|ROC-AUC ↑|Split by applicant before joining credit histories.|https://www.kaggle.com/competitions/home-credit-default-risk
+santander|Santander Transactions|Banking|Classification|200k train|Hard|ROC-AUC ↑|Stratify folds and fit distribution features within each fold.|https://www.kaggle.com/competitions/santander-customer-transaction-prediction
+porto|Porto Seguro|Insurance|Classification|595k train|Hard|Gini ↑|Track normalised Gini and handle missing-value codes.|https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction
+rossmann|Rossmann Store Sales|Retail|Forecasting|1M rows|Hard|RMSPE ↓|Backtest the final six weeks. Exclude zero sales when scoring.|https://www.kaggle.com/competitions/rossmann-store-sales
+ieee|IEEE-CIS Fraud|Commerce|Classification|591k train|Hard|ROC-AUC ↑|Join identity data by transaction and reserve future events.|https://www.kaggle.com/competitions/ieee-fraud-detection
+news|20 Newsgroups|Media|Text|18.8k documents|Medium|Macro-F1 ↑|Use official split and strip headers, footers and quotes.|https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
+imdb|IMDb Reviews|Media|Text|50k labelled|Medium|Accuracy ↑|Use the supplied split. Fit vocabulary on training reviews.|https://ai.stanford.edu/~amaas/data/sentiment/
+har|Human Activity Recognition|Wearables|Multiclass|10.3k windows|Medium|Macro-F1 ↑|Keep the official participant split.|https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
+cifar|CIFAR-10|Vision|Vision|60k images|Hard|Accuracy ↑|Separate raw pixels and pretrained embeddings in reports.|https://www.cs.toronto.edu/~kriz/cifar.html
+mslr|MSLR-WEB10K|Search|Ranking|10k queries|Hard|NDCG@10 ↑|Use provided folds and keep each query intact.|https://www.microsoft.com/en-us/research/project/mslr/
+higgs|HIGGS|Physics|Classification|11M rows|Extreme|ROC-AUC ↑|Reserve the last 500k observations as in the source study.|https://archive.ics.uci.edu/dataset/280/higgs
+m5|M5 Forecasting|Retail|Forecasting|30,490 series|Extreme|WRMSSE ↓|Use the official hierarchy, weights and 28-day horizon.|https://github.com/Mcompetitions/M5-methods
+otto|OTTO|Commerce|Recommendation|12M+ sessions|Extreme|Weighted Recall@20 ↑|Hold out session suffixes and score clicks, carts and orders.|https://github.com/otto-de/recsys-dataset
+amazon|Amazon Reviews 2023|Commerce|Recommendation|571M+ reviews|Extreme|NDCG@10 ↑|Start with one category and freeze time cut-offs and candidate sets.|https://amazon-reviews-2023.github.io/
+rel|RelBench Amazon|Commerce|Relational|Multiple tables|Hard|ROC-AUC ↑|Begin with user churn and enforce point-in-time joins.|https://github.com/stanford-star/relbench
+mol|OGBG-MolHIV|Chemistry|Graphs|41,127 molecules|Hard|ROC-AUC ↑|Use the scaffold split. Compare fingerprint and graph models separately.|https://ogb.stanford.edu/docs/graphprop/
+cam|Camelyon17|Health|Vision|455k+ patches|Extreme|OOD accuracy ↑|Evaluate on held-out hospitals. Declare pretraining.|https://wilds.stanford.edu/leaderboard/
+ecg|ECG5000|Health|Signals|5,000 beats|Medium|Macro-F1 ↑|Preserve supplied split and report per-class recall.|https://www.timeseriesclassification.com/description.php?Dataset=ECG5000
+thyroid|AnnThyroid|Health|Anomaly detection|7,200|Medium|AP ↑|Keep labels hidden during unsupervised fitting.|https://github.com/Minqi824/ADBench
+digits|Digits|Vision|Clustering|1,797|Easy|ARI ↑|Use labels only for scoring. Repeat clustering across seeds.|https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html
+rcv1|RCV1-v2|News|Multi-label|804,414 docs|Hard|Micro-F1 ↑|Tune thresholds on training folds. Never densify.|https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html
+energy|Energy Efficiency|Property|Multi-output|768|Easy|Per-target RMSE ↓|Group by building geometry. Preserve both outputs.|https://archive.ics.uci.edu/dataset/242/energy+efficiency
+veterans|Veterans Lung Cancer|Health|Survival|137|Medium|C-index ↑|Preserve censoring. Fit encoders inside folds.|https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html
+uplift|Criteo Uplift v2.1|Advertising|Causal inference|13,979,592|Extreme|AUUC ↑|Exclude exposure from inputs. Stratify by assignment and outcome.|https://ailab.criteo.com/criteo-uplift-prediction-dataset/
+sift|SIFT1M|Search|Vector retrieval|1M vectors|Hard|Recall@10 ↑|Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.|https://ann-benchmarks.com/
+glove|GloVe-100|Language|Vector retrieval|1,183,514 base|Hard|Recall@10 ↑|Use angular distance and supplied ground truth. Record QPS and build time.|https://ann-benchmarks.com/
+electricity|Electricity|Australian energy|Online learning|45,312|Medium|Rolling accuracy ↑|Preserve row order. Predict before updating each time.|https://www.openml.org/d/151
+mnist|MNIST|Vision|Dimensionality reduction|70,000|Medium|ARI ↑|Fit PCA and clustering on training only. Use labels solely for scoring.|https://www.openml.org/d/554
+shuttle|Shuttle|Aerospace|Anomaly detection|49,097|Medium|AP ↑|Hide labels while fitting. Repeat across seeds.|https://github.com/Minqi824/ADBench/tree/main/adbench/datasets
+adult|Adult Census Income|Demographics|Classification|48,842|Medium|ROC-AUC ↑|Report calibration and subgroup error rates with counts. Avoid individual decisions.|https://archive.ics.uci.edu/dataset/2/adult
+coco|COCO 2017|Vision|Detection|118,287 train|Extreme|COCO AP ↑|Use COCOeval for bounding boxes and masks separately.|https://cocodataset.org/#download
+mvtec|MVTec AD|Manufacturing|Anomaly localisation|5,354 images|Hard|Image AUROC ↑|Fit on normal training images only. Report pixel AUROC separately.|https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+esc|ESC-50|Audio|Sound classification|2,000 clips|Medium|Accuracy ↑|Use five supplied folds to avoid source recording overlap.|https://github.com/karolpiczak/ESC-50
+speech|Speech Commands|Audio|Keyword spotting|100,503 TFDS examples|Hard|Accuracy ↑|Use the TensorFlow Datasets split and its label mapping.|https://www.tensorflow.org/datasets/catalog/speech_commands
+taxi|NYC Yellow Taxi|Transport|Geospatial regression|2,964,624 trips|Extreme|MAE ↓|Predict duration at pickup. Remove drop-off time and all post-trip values from features.|https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+olist|Olist|Brazilian commerce|Relational classification|99,441 orders|Medium|AP ↑|Predict late delivery at purchase. Use known-at-order features and completed historical labels only.|https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+rocket|RetailRocket|Commerce|Sequential recommendation|2,756,101 events|Hard|Recall@20 ↑|Use time-aware item properties and a fixed candidate universe.|https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset
+click|Criteo Click Logs|Advertising|Click prediction|24 days|Extreme|Log loss ↓|Stream partitions in order. Fit categorical dictionaries on training only.|https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/
+beir|BEIR / SciFact|Search|Retrieval|5,183 documents|Hard|NDCG@10 ↑|Use matching query IDs from qrels. Keep zero-shot and fine-tuned tracks separate.|https://github.com/beir-cellar/beir
+arxiv|OGBN-Arxiv|Science|Node classification|169,343 papers|Hard|Accuracy ↑|Use official temporal splits and record graph direction.|https://ogb.stanford.edu/docs/nodeprop/

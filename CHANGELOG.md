@@ -1,0 +1,28 @@
+# v0.2.1 · Research handover
+
+17 December 2026
+
+- Expanded the catalogue to 50 sources and 15 synthetic specifications. P1 retains ten loaders and nine measured reference runs.
+- Added a machine-readable work queue, related papers, comparison rules and an implementation handover.
+- This snapshot prepares the implementation. No P2–P5 models or synthetic workloads have been benchmarked here.
+
+# v0.2.0 · Dataset field guide
+
+17 December 2026
+
+- Download commands, access notes, splits and feature descriptions for all 30 datasets.
+- Measured statistics for 14 datasets, including nine P1 reference runs. Verification filters separate measurements, metadata and published counts.
+- Duplicate and missing-value counts before imputation. Raw files stay local.
+- P2 and P3 have acquisition instructions only. Competition downloads require local access.
+
+# v0.1.0 · First ascent
+
+17 December 2026
+
+- Ten P1 dataset loaders with local caching, repeatable splits and optional CSV export.
+- Nine measured baselines covering 1,120,648 observations. The House Prices path has a synthetic fixture test and awaits the original Kaggle file.
+- Searchable field guide with source links, split statistics and phase and difficulty filters.
+- Twenty planned P2 and P3 tasks covering industry and research benchmarks.
+- Offline unit tests and a GitHub Actions check for generated documentation.
+
+Scores come from one Linux x86_64 environment using Python 3.12 and scikit-learn 1.8. No Mac timings or Rust comparisons are claimed.

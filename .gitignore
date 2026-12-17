@@ -1,0 +1,10 @@
+data/
+out/
+.venv/
+__pycache__/
+.ruff_cache/
+.DS_Store
+*.csv
+*.parquet
+*.zip
+.env*
