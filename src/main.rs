@@ -4,6 +4,8 @@ use clap::{Args, Parser, Subcommand};
 use rayon::prelude::*;
 use std::path::PathBuf;
 
+mod compare;
+
 #[derive(Parser)]
 #[command(
     name = "atlas",
@@ -41,6 +43,18 @@ enum Command {
     },
     /// Recompute local SHA-256 digests offline
     Verify(Batch),
+    /// Compare existing local reference runs to the frozen Linux snapshot
+    Compare {
+        #[arg(default_value = "p1")]
+        selection: String,
+        #[arg(long, default_value = "out")]
+        results_dir: PathBuf,
+        #[arg(long)]
+        json: bool,
+        /// Return a failure if any score differs
+        #[arg(long)]
+        exact: bool,
+    },
 }
 
 #[derive(Args)]
@@ -167,6 +181,12 @@ fn main() -> Result<()> {
             max_mib,
         } => run(batch, offline, dry_run, max_mib)?,
         Command::Verify(batch) => run(batch, true, false, 0)?,
+        Command::Compare {
+            selection,
+            results_dir,
+            json,
+            exact,
+        } => compare::run(&selection, &results_dir, json, exact)?,
     }
     Ok(())
 }
