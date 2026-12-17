@@ -50,7 +50,7 @@ enum Command {
     Prepare(tables::Tables),
     /// Compute aggregate split and target statistics from the verified cache
     Profile(tables::Tables),
-    /// Fit fixed Rust baselines on verified local datasets and score the held-out rows
+    /// Fit fixed Rust baselines on verified splits or the full Digits clustering set
     Benchmark(tables::Benchmark),
     /// Compare existing local reference runs to the frozen Linux snapshot
     Compare {

@@ -4,7 +4,7 @@
 
 `make help` lists the commands. The 24 **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
 
-Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There are [12 native profiles](docs/profiles.json) and [4 workloads with Rust baselines](docs/rust-results.json).
+Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There are [12 native profiles](docs/profiles.json) and [5 workloads with Rust baselines](docs/rust-results.json).
 
 Run `make inventory ID=imdb` to count classes and detect exact input matches before preprocessing. [4 source inventories](docs/source-inventories.json) cover text and vision archives.
 
@@ -410,6 +410,7 @@ make plan ID=digits
 make download ID=digits
 make verify ID=digits
 make inventory ID=digits
+make reproduce ID=digits
 ```
 
 ## 25 · [AnnThyroid](docs/datasets/thyroid/) (`thyroid`)

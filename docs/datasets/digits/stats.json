@@ -1,4 +1,5 @@
 {
+  "digits_crosscheck": "../../digits-crosscheck.json",
   "distribution": null,
   "evidence": "Measured",
   "id": "digits",
@@ -9,6 +10,1865 @@
   "native_archive_bytes": 57523,
   "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
   "repeated_rows": null,
+  "rust_benchmark": {
+    "algorithm": "lloyd",
+    "archive_sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "clusters": 10,
+    "constant_columns": [
+      0,
+      32,
+      39
+    ],
+    "engine": "bench-atlas/rust",
+    "features": 64,
+    "id": "digits",
+    "labels_sha256": "8ba4f891220f5e4c9c819638d1602d74b83618f167043c6da52a2a247841ddf0",
+    "max_iter": 300,
+    "metric": "ARI",
+    "models": [
+      {
+        "first_mean_ari": 0.5136957155478276,
+        "first_mean_inertia": 70710.46809851931,
+        "improved_over_first": 10,
+        "mean_inertia": 69788.38003497328,
+        "model": "k-means++",
+        "population_sd": 0.037521037935856906,
+        "runs": [
+          {
+            "restarts": [
+              {
+                "ari": 0.5592963481556874,
+                "cluster_ids_sha256": "e9730a7cfb5fc31fd93ffce3bda6079c85fe74f928a8e795c9528e0b01f0c688",
+                "inertia": 69749.08246174731,
+                "iterations": 18
+              },
+              {
+                "ari": 0.4693434316419022,
+                "cluster_ids_sha256": "f35e0a4c4816f2b40426d9d1f66b259d861de2ff4243c3195eb7a05afb5aeb04",
+                "inertia": 69545.33156153974,
+                "iterations": 14
+              },
+              {
+                "ari": 0.4729198274347999,
+                "cluster_ids_sha256": "2381f19b4820897085b6ba4641891841985772556bddf2a7d529aba88e4d2cbb",
+                "inertia": 70515.43450121851,
+                "iterations": 13
+              },
+              {
+                "ari": 0.4777921983831082,
+                "cluster_ids_sha256": "7b61ffc00486ed38814bf1677862b85d64835016da52c0913f1ec6db3421eb45",
+                "inertia": 70787.45466504502,
+                "iterations": 25
+              }
+            ],
+            "seed": 0,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5554011455537178,
+                "cluster_ids_sha256": "7f3b56790e6955f216ef68b1d8d21dc72e20e1e45cae5b48f40e8d11f3093160",
+                "inertia": 70785.03036694121,
+                "iterations": 34
+              },
+              {
+                "ari": 0.5566250166988564,
+                "cluster_ids_sha256": "1e92a3173cc9d5623e41c95e3d77d59a68fc737521c8e4b75940ac1aacd29867",
+                "inertia": 70788.49343119297,
+                "iterations": 23
+              },
+              {
+                "ari": 0.4812225956177636,
+                "cluster_ids_sha256": "4c88f38992d3ad4bd61496b7663b8d825c9082e103a090db25c126f93ee070e9",
+                "inertia": 69999.47214526383,
+                "iterations": 18
+              },
+              {
+                "ari": 0.5087961354699261,
+                "cluster_ids_sha256": "40c28f99d7e1bb0cb02fda7465bf66e5033daf5bcaf57294b85b6e6de0d743c2",
+                "inertia": 71983.188196488,
+                "iterations": 19
+              }
+            ],
+            "seed": 1,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.46746432782414266,
+                "cluster_ids_sha256": "22a48e8fd29a14f1e4c4ff434241bacb51f62878fd58c48634025dbfb499d8ed",
+                "inertia": 69416.84000511431,
+                "iterations": 17
+              },
+              {
+                "ari": 0.5351649503219694,
+                "cluster_ids_sha256": "058d70f4b267814fbf2336a80f96b39397f3e2bf233145666f956ffa6e45308c",
+                "inertia": 69826.24944618053,
+                "iterations": 40
+              },
+              {
+                "ari": 0.4894528125345818,
+                "cluster_ids_sha256": "69851598fdfb12bb441829c314d49bdc6a8c9c9b97b002ea0310debcb56ff354",
+                "inertia": 70272.12299878328,
+                "iterations": 45
+              },
+              {
+                "ari": 0.4724720943581867,
+                "cluster_ids_sha256": "07fdda703653199f22e5e598118e636f476b4d00b96fd2254105726bae02c64f",
+                "inertia": 71317.19939532556,
+                "iterations": 24
+              }
+            ],
+            "seed": 2,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5377671715320659,
+                "cluster_ids_sha256": "3bfff1aa959780cab45367cc59bb7500ef4cd139f0bb69e2fa02fff0a62191ba",
+                "inertia": 71714.53117600195,
+                "iterations": 25
+              },
+              {
+                "ari": 0.533187925502213,
+                "cluster_ids_sha256": "30c6a5fb831674d11030a2fdee72da65b735f2986ddb0fffb734806303215eba",
+                "inertia": 70097.98552832677,
+                "iterations": 11
+              },
+              {
+                "ari": 0.44564605251556705,
+                "cluster_ids_sha256": "61e808876db48027e311693f3adbf3ad959a9f8ee95d54c0760b2f9cbb1acfb8",
+                "inertia": 73579.95907195625,
+                "iterations": 13
+              },
+              {
+                "ari": 0.5527026047048883,
+                "cluster_ids_sha256": "eb410e941c047f9150446daf1783864595648f7dedb98a25d16230bf7922875d",
+                "inertia": 69914.36679007638,
+                "iterations": 33
+              }
+            ],
+            "seed": 3,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.6079327324010713,
+                "cluster_ids_sha256": "09cea23c1628262bb3add97e68bb1e78caef025903c72900e8b2726e86e5ffc6",
+                "inertia": 71687.12502719914,
+                "iterations": 15
+              },
+              {
+                "ari": 0.5479906498049026,
+                "cluster_ids_sha256": "f786329ea01c5b6a67503ffd8a8829ac23b68ef98fe37e4ed65a5611508d29ed",
+                "inertia": 70086.06483498732,
+                "iterations": 30
+              },
+              {
+                "ari": 0.6101520955849398,
+                "cluster_ids_sha256": "0bbf4521e0e40d398723fcbd6a2d4f47c948f0ff2a9a6de278acc7a0715336ea",
+                "inertia": 70748.49879940086,
+                "iterations": 24
+              },
+              {
+                "ari": 0.5055540361537065,
+                "cluster_ids_sha256": "0629cbcb5ea5370911a164d4c78244905e1a49e476ef9a0043e44a44eb560af3",
+                "inertia": 71504.15843225353,
+                "iterations": 29
+              }
+            ],
+            "seed": 4,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5290536308593997,
+                "cluster_ids_sha256": "4558c5de34f83322a0c1d90bf8bc0de834c07847e2fe0eca9c0594e84a73f42c",
+                "inertia": 71506.26669836567,
+                "iterations": 10
+              },
+              {
+                "ari": 0.528004411205323,
+                "cluster_ids_sha256": "43357c5199863a8b8bc8d00b2bcb047c3644399f296c03f5822de2d8ac65b5bb",
+                "inertia": 70694.56923803996,
+                "iterations": 11
+              },
+              {
+                "ari": 0.5127408858496773,
+                "cluster_ids_sha256": "c6eca8efc8b5807bf7f6c1839583dead5f22da7e32229fff92efaadac0a76688",
+                "inertia": 70031.9951006112,
+                "iterations": 12
+              },
+              {
+                "ari": 0.49549403163747585,
+                "cluster_ids_sha256": "1be61c6a9805fb879744f6b7b042a122b2b0786c42a9d41673bd8a92c3a78e17",
+                "inertia": 73618.02689821305,
+                "iterations": 20
+              }
+            ],
+            "seed": 5,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5379948405337593,
+                "cluster_ids_sha256": "e4b6e5a8d73f74630dea4076447e8545f0b16d308b3871b7fbd1ab011c5b30d4",
+                "inertia": 70249.9166181461,
+                "iterations": 13
+              },
+              {
+                "ari": 0.44356031589787437,
+                "cluster_ids_sha256": "e76917c274ed97dc09e7a1e077e6c55077ae6b18fb4817f5cc05ffe35c6c2354",
+                "inertia": 70015.58503920476,
+                "iterations": 38
+              },
+              {
+                "ari": 0.5523756049500989,
+                "cluster_ids_sha256": "2e8a243d30eab93571a47467695a780af3a1f042736b80c276c7724733a4d6cf",
+                "inertia": 69889.68460376414,
+                "iterations": 30
+              },
+              {
+                "ari": 0.4834642277625534,
+                "cluster_ids_sha256": "1f2ac51ccb9a1c15fda9ae314df116c91d413e864d11320a8c29e1ce890c5605",
+                "inertia": 69481.36848593957,
+                "iterations": 23
+              }
+            ],
+            "seed": 6,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.44116867999560266,
+                "cluster_ids_sha256": "4d0e2b58ca0adecd96bad0a7718da9fe7bd92a4879f317c4ad13191d22711083",
+                "inertia": 70336.97159082482,
+                "iterations": 10
+              },
+              {
+                "ari": 0.5490834543639812,
+                "cluster_ids_sha256": "89bc48cd56e765ac2f10b29249913a1ee628db0409161c37ecac3f2ca7ec15dd",
+                "inertia": 70565.95234774506,
+                "iterations": 22
+              },
+              {
+                "ari": 0.4751950816105138,
+                "cluster_ids_sha256": "4e4003dea4b6678f9a19dea0f261afbc31672c64651d642265307ee04e02dd3f",
+                "inertia": 70549.77456160774,
+                "iterations": 34
+              },
+              {
+                "ari": 0.5313769618205864,
+                "cluster_ids_sha256": "ffca167916606f842bd1d23f2b2ae2ad3f627124d9128bcb8726d68576ed3310",
+                "inertia": 69821.17971717009,
+                "iterations": 32
+              }
+            ],
+            "seed": 7,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4722279297471061,
+                "cluster_ids_sha256": "c21214fbd2720e8f04b632ba6c5382a76e4e8cadfca2ba80c8c5ace4f9b28399",
+                "inertia": 69899.11141228877,
+                "iterations": 38
+              },
+              {
+                "ari": 0.5292163987084615,
+                "cluster_ids_sha256": "9a8dcd34a273cb42cfccdb9ab812d0afe76bcc92f7734cae0e73c7edef740686",
+                "inertia": 69889.08789596862,
+                "iterations": 29
+              },
+              {
+                "ari": 0.49051219500557414,
+                "cluster_ids_sha256": "37d6187a86ccb62fcbc851a40286f0e138dba9cee9c6c6397700106d61cfcd21",
+                "inertia": 71488.1699630695,
+                "iterations": 28
+              },
+              {
+                "ari": 0.6069478034168062,
+                "cluster_ids_sha256": "2d27e98242fb64e49ba5a41eb75748aa5a331976de3668e4978ac324b1b0d70a",
+                "inertia": 70698.93209663336,
+                "iterations": 25
+              }
+            ],
+            "seed": 8,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5980787882264063,
+                "cluster_ids_sha256": "9cccbc62753e3c5f9f7bf701284f8842d49285a60607aca001d6a6311fa0efe6",
+                "inertia": 71690.58422329907,
+                "iterations": 22
+              },
+              {
+                "ari": 0.5238742617574622,
+                "cluster_ids_sha256": "c92cece819ec8b3ad6462f1cab1ab4fc7b0dd1f0d5a68e7b5521e5490334e6b3",
+                "inertia": 69889.14377009448,
+                "iterations": 26
+              },
+              {
+                "ari": 0.496197237465353,
+                "cluster_ids_sha256": "798d62bd592971f7dd75259132a9a255fc149b48ce4001b50558bc04b01e7872",
+                "inertia": 70199.6195150084,
+                "iterations": 24
+              },
+              {
+                "ari": 0.5365061279293997,
+                "cluster_ids_sha256": "cbee5a6daa00836d00d499a87e26cf502dcf0e1dc696a4c128352ff41e350c6a",
+                "inertia": 70821.49224522861,
+                "iterations": 16
+              }
+            ],
+            "seed": 9,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4465451724596959,
+                "cluster_ids_sha256": "3caf5cc7cedd56d90a82ba23b3519b89c2fa943f52922d3d5c955917bac2dc76",
+                "inertia": 72263.85117600048,
+                "iterations": 25
+              },
+              {
+                "ari": 0.49301574218416416,
+                "cluster_ids_sha256": "7128d740a3e911857631979d4629a0fd1bdac9fe6be82a3e1efb38ea7ed8bac4",
+                "inertia": 69868.16152208058,
+                "iterations": 28
+              },
+              {
+                "ari": 0.5687479389168792,
+                "cluster_ids_sha256": "bde24c721172e8f37eafcc38f54e093a817eb8a7f7e041cb60585bb2e52070c2",
+                "inertia": 69677.20957086037,
+                "iterations": 31
+              },
+              {
+                "ari": 0.5387879845820965,
+                "cluster_ids_sha256": "0ea1b87318037636e4bd773be721fcd57ccebee401cf00eb2d679e734bfc56b8",
+                "inertia": 70253.30897745292,
+                "iterations": 12
+              }
+            ],
+            "seed": 10,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.37760906959256413,
+                "cluster_ids_sha256": "dc16fc7d9745c804f84d3dc319f497e8bac8698e24d749ed83313f9c1e78afb5",
+                "inertia": 71792.5974355768,
+                "iterations": 46
+              },
+              {
+                "ari": 0.4616483556171789,
+                "cluster_ids_sha256": "0cd9ff0aecc062de557d5cdc35444c66c6aee218723ee1f02b3ed849009137f3",
+                "inertia": 72870.08374753466,
+                "iterations": 18
+              },
+              {
+                "ari": 0.49521646775816014,
+                "cluster_ids_sha256": "6fe172028be695d6dc370bd443c90dbcab772c27e577de6bb2867ed6e4796514",
+                "inertia": 70370.35223922654,
+                "iterations": 14
+              },
+              {
+                "ari": 0.4588777003405584,
+                "cluster_ids_sha256": "9e386c75ca3d60d2ade642b9fdf201b01efcb516960fba740c0f2fa9a873cbe6",
+                "inertia": 71665.56777922357,
+                "iterations": 17
+              }
+            ],
+            "seed": 11,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4644661808884766,
+                "cluster_ids_sha256": "55b4bf72ecc4f1c37ba9987e68bc62a075ac3ca6ca9fc47eb343dfadb3ba2dd0",
+                "inertia": 69515.02764864147,
+                "iterations": 33
+              },
+              {
+                "ari": 0.477939141452467,
+                "cluster_ids_sha256": "12e90b448c2d313e5e5ac1d1d61d96606d8db636a1e8e89cfc4459998290dc40",
+                "inertia": 69484.50981959542,
+                "iterations": 43
+              },
+              {
+                "ari": 0.5334157004868824,
+                "cluster_ids_sha256": "949cb93ddec2782cc415a3df933b01dd1a608fe9a9c1d6f0897c72608fa337e5",
+                "inertia": 69794.91350765878,
+                "iterations": 32
+              },
+              {
+                "ari": 0.48762961677177163,
+                "cluster_ids_sha256": "eecb20094749d29109b2897a02fc4e587eb75a0bf5f2037a619bf85547ecaa28",
+                "inertia": 72212.54575649426,
+                "iterations": 22
+              }
+            ],
+            "seed": 12,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5455401495589675,
+                "cluster_ids_sha256": "dc6e7a6b9c53d94b202878d074a57f01d6721d36e4acd5e8164b0d50042b5faa",
+                "inertia": 69745.58069299167,
+                "iterations": 24
+              },
+              {
+                "ari": 0.4694617056151532,
+                "cluster_ids_sha256": "dc917013f8d0a41ce533e04db21379b25494e993caf1e9e85a2c525548ed2061",
+                "inertia": 69933.03331478527,
+                "iterations": 11
+              },
+              {
+                "ari": 0.5515810126335066,
+                "cluster_ids_sha256": "7ba7ea7de3efc4b547d1336d2e23a90b2142f8248f93c8b87829933ebf611f49",
+                "inertia": 70765.83156597971,
+                "iterations": 20
+              },
+              {
+                "ari": 0.48327777497661245,
+                "cluster_ids_sha256": "19686e4717e3e9c697e98eff1d1fc2428a48723debc49643310ee84d5f95b5ff",
+                "inertia": 71798.08874521991,
+                "iterations": 25
+              }
+            ],
+            "seed": 13,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5515606102862369,
+                "cluster_ids_sha256": "eef45d2f9dbf5225b87b60b8b2c55b7525d40dcdfcb9d8848e7539387ed41910",
+                "inertia": 69839.19961859615,
+                "iterations": 27
+              },
+              {
+                "ari": 0.5512550985135718,
+                "cluster_ids_sha256": "4fe953ea1edd1d1661d6973781526f48c3e73eecbe65b46b951846e804cd90a7",
+                "inertia": 69749.05089124457,
+                "iterations": 24
+              },
+              {
+                "ari": 0.5872098577933156,
+                "cluster_ids_sha256": "ef284eb5c2f3ddded1b20a8d29fe71eb22e75eb72751b4b1b38256865fea6d85",
+                "inertia": 70828.67775541924,
+                "iterations": 37
+              },
+              {
+                "ari": 0.5590235152551316,
+                "cluster_ids_sha256": "959282f6989b16f8dda00df07e9960b25f7613a28601cbe7c45cdf864648d122",
+                "inertia": 69845.56098142145,
+                "iterations": 18
+              }
+            ],
+            "seed": 14,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.38697131993083533,
+                "cluster_ids_sha256": "389688615dbb320a4144ba6202d93d39cfe564f329663cf9ce725296366a633f",
+                "inertia": 73953.15837663243,
+                "iterations": 10
+              },
+              {
+                "ari": 0.5499352401422759,
+                "cluster_ids_sha256": "86b221846d28291ed3876d31ca93ed3d61238899fdf2ae82bf7116c4df71f1f4",
+                "inertia": 69657.50649061172,
+                "iterations": 35
+              },
+              {
+                "ari": 0.49393609820900247,
+                "cluster_ids_sha256": "ba60f5dbc8a3067a7ac992be6a459dcaffc2322801bb0b2c919bd3a465f3c449",
+                "inertia": 72626.99765518915,
+                "iterations": 27
+              },
+              {
+                "ari": 0.4786810686642357,
+                "cluster_ids_sha256": "0fc45b366cef70c02843ef3c89fb7d3e31fd794389664c58691d2dbb482327c7",
+                "inertia": 70831.75100564638,
+                "iterations": 44
+              }
+            ],
+            "seed": 15,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.569490516579982,
+                "cluster_ids_sha256": "d15b0a2fcdc3b1fc75dcffeace878b1e66ce96980b6f93ce1333c78b23552693",
+                "inertia": 69658.40548449275,
+                "iterations": 18
+              },
+              {
+                "ari": 0.5349732113203938,
+                "cluster_ids_sha256": "0a8edffc920e670b15b9d836bf333b1ba139798877e061793f441bf0a4772328",
+                "inertia": 69911.60767114241,
+                "iterations": 15
+              },
+              {
+                "ari": 0.5439642610022992,
+                "cluster_ids_sha256": "a1aaab61617d526034965a1dff5a3e08c3c710da6b2357b055ba119b74ebaa40",
+                "inertia": 71437.9640837306,
+                "iterations": 16
+              },
+              {
+                "ari": 0.5717939656018783,
+                "cluster_ids_sha256": "7ef4d164640eaade69177181dd86c619cedff430d92daf6c13278570c4eabcfe",
+                "inertia": 69673.72578420627,
+                "iterations": 33
+              }
+            ],
+            "seed": 16,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.558688015204312,
+                "cluster_ids_sha256": "6a8f71278f4b1f87fe227f4e26f91f0d9176e68ed80bf63143802eb71ccff8e7",
+                "inertia": 69756.16626049615,
+                "iterations": 15
+              },
+              {
+                "ari": 0.5314956074996984,
+                "cluster_ids_sha256": "b9accd845c358bb33cd3cb2ce86c6a07d23bb928265b0c5a05304fd08762a7c4",
+                "inertia": 71625.2242604296,
+                "iterations": 16
+              },
+              {
+                "ari": 0.5271562940497893,
+                "cluster_ids_sha256": "7f5c1448c2f6c842065cebbbc8a9d3673ae6ff8b211aeff1ff8973c220564d7c",
+                "inertia": 69954.9712687732,
+                "iterations": 11
+              },
+              {
+                "ari": 0.4694737519293991,
+                "cluster_ids_sha256": "432dbd0ce6fc39f5982cf2fa4d124bd480f15ace84377a7571a8cbbfe3286e8f",
+                "inertia": 70459.46369095177,
+                "iterations": 19
+              }
+            ],
+            "seed": 17,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.41314482098923166,
+                "cluster_ids_sha256": "ef79915d1034d21d0125699cc858dabc3c0b16fa6567683d7f9e52366a110eed",
+                "inertia": 71068.37247426725,
+                "iterations": 15
+              },
+              {
+                "ari": 0.5621027155855055,
+                "cluster_ids_sha256": "400ad0447c55372cc6a9d00ba221a9ebe2baebd2df0fe3d40a12cab4c63aed72",
+                "inertia": 70607.69255335117,
+                "iterations": 24
+              },
+              {
+                "ari": 0.5661271393845962,
+                "cluster_ids_sha256": "d8234ca28a58f1083727a9582edbfa84ce54c99316cf2b7e09ff6a214ba70788",
+                "inertia": 69981.70729337864,
+                "iterations": 11
+              },
+              {
+                "ari": 0.516489239953314,
+                "cluster_ids_sha256": "111d655788467544f4e49ab6c54f84b90f25c5bb39c4ad7c2383d13f16dc3d8c",
+                "inertia": 69896.14935954506,
+                "iterations": 20
+              }
+            ],
+            "seed": 18,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.562186662505717,
+                "cluster_ids_sha256": "69d464b6a7acea490310fccc3a6c968b7439e3b79e8e0c0a9bc565bca61181cb",
+                "inertia": 69688.07710354755,
+                "iterations": 17
+              },
+              {
+                "ari": 0.5537853022084523,
+                "cluster_ids_sha256": "4398ad1b0c1c27ef3c1ccd51da3d3d797e57d0357fc016493c466db35893ded8",
+                "inertia": 69747.44384907739,
+                "iterations": 24
+              },
+              {
+                "ari": 0.46403530844238267,
+                "cluster_ids_sha256": "21c5cedc8aa7dc9d802313bcf356c82a6f33d47caba131dfb2609af5fd85c15f",
+                "inertia": 69551.04338470471,
+                "iterations": 21
+              },
+              {
+                "ari": 0.49577963265462865,
+                "cluster_ids_sha256": "4aca586da18ae2364de4cf905f1ba7d96c7fb8d9c63bac5b0a06b2b6c0dd9ae6",
+                "inertia": 71770.64546477718,
+                "iterations": 15
+              }
+            ],
+            "seed": 19,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4365092717169587,
+                "cluster_ids_sha256": "d6d45c08431595a0847d7c5173ec1c0d2a5e7dff726b05f3c01ccd6bfa365f88",
+                "inertia": 70347.04259437892,
+                "iterations": 12
+              },
+              {
+                "ari": 0.5040351919542081,
+                "cluster_ids_sha256": "6a442487127458615ece090c522aafabae93a5d27b106629cce433c564406e57",
+                "inertia": 70054.40510675752,
+                "iterations": 30
+              },
+              {
+                "ari": 0.5207052373444544,
+                "cluster_ids_sha256": "6c322b88dc7f88f857961eadfa156526b8a82115e7c06e083c5faec0b70093f1",
+                "inertia": 69947.98477576858,
+                "iterations": 16
+              },
+              {
+                "ari": 0.5707903344468894,
+                "cluster_ids_sha256": "1719ee64e115e170f91fdf47e0246c539a236522e09cfc1edd0f2a68debeede0",
+                "inertia": 69669.67485040438,
+                "iterations": 19
+              }
+            ],
+            "seed": 20,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.479359706633465,
+                "cluster_ids_sha256": "48c4f37672df2f537af97be8886f3ab4aa91e6fa7f5370ecc9fbe91e7e178ae0",
+                "inertia": 69562.74487824533,
+                "iterations": 41
+              },
+              {
+                "ari": 0.4967822171280104,
+                "cluster_ids_sha256": "c0372885488e61bd2fb290b014e54623bda632d0ad3676856d75be54b15b8830",
+                "inertia": 70584.02665202414,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5008398352690503,
+                "cluster_ids_sha256": "3247da955c7127beac01b93dbef5d8a8d27a571afca7658d4d69ee60c665ff89",
+                "inertia": 71762.09106464685,
+                "iterations": 16
+              },
+              {
+                "ari": 0.5669351190211172,
+                "cluster_ids_sha256": "865671a6481980f3495e287c2e44b9ad6fd37600079bc0158ca9f6e2970d9547",
+                "inertia": 69931.12299890182,
+                "iterations": 15
+              }
+            ],
+            "seed": 21,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.559922811407741,
+                "cluster_ids_sha256": "507cb31f624fe76481321de0b13bfbe368f840141809d632eff6e5fa3bd197f3",
+                "inertia": 70679.36238823882,
+                "iterations": 14
+              },
+              {
+                "ari": 0.5354070270171397,
+                "cluster_ids_sha256": "fef43ded7a3fac117dc5810e7f6ac80011387af38888181731bfceebaad8e228",
+                "inertia": 70036.93983245645,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5389508352954401,
+                "cluster_ids_sha256": "77c9b0934d1b4d477b63c659f08cc51a369d48c52d3fe410ed7155a56e7256e6",
+                "inertia": 72264.7045447245,
+                "iterations": 13
+              },
+              {
+                "ari": 0.490852219021655,
+                "cluster_ids_sha256": "a6a3d45bff6f06828afbd0580ca8dc76f517aa8f1aba88f36cb8ce9b9b9a7855",
+                "inertia": 70678.71588816491,
+                "iterations": 37
+              }
+            ],
+            "seed": 22,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.48707493776178246,
+                "cluster_ids_sha256": "cc5d1e6d7d0292653acee1294933941148a53a54a778777f4e13e4d448273c67",
+                "inertia": 70783.80995030577,
+                "iterations": 57
+              },
+              {
+                "ari": 0.466940054441908,
+                "cluster_ids_sha256": "d42f94f0cc0d932751c27425741ef4cb48479653f4971a27cdf9a2698eb0c096",
+                "inertia": 71035.04324624821,
+                "iterations": 20
+              },
+              {
+                "ari": 0.5231630040516898,
+                "cluster_ids_sha256": "60d40150ae9ade8b1aebac9a9a5df644e8ff3218c5c31e31b381f9c6d57700b3",
+                "inertia": 70638.87433857407,
+                "iterations": 49
+              },
+              {
+                "ari": 0.46898937564936344,
+                "cluster_ids_sha256": "32d821cfffc75571fc956456715ff93bdfb73a4f362b17b900378309cdd54f88",
+                "inertia": 71291.61391386107,
+                "iterations": 18
+              }
+            ],
+            "seed": 23,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5268653746329992,
+                "cluster_ids_sha256": "6a899687cab50bfecedb6383bfbc53e9becb4870b34ed7de49db2e2719eef9bb",
+                "inertia": 69934.15266296803,
+                "iterations": 33
+              },
+              {
+                "ari": 0.5036490179058343,
+                "cluster_ids_sha256": "dbe038bced537adb2a86fcae09a0d0aa5fe9c2474bcaef9c6eae7098e4e57d1b",
+                "inertia": 71516.10290792414,
+                "iterations": 24
+              },
+              {
+                "ari": 0.5342034975321883,
+                "cluster_ids_sha256": "0e09f13538d737e04f3d44d2abf0dc9432b1f179461caf2614c4307224af52f8",
+                "inertia": 71243.97270185869,
+                "iterations": 25
+              },
+              {
+                "ari": 0.44220348274807053,
+                "cluster_ids_sha256": "3f5b1c3899017a5983e7f3b14f7655696134753640c21cecbb29c0fb2a9b1d02",
+                "inertia": 71678.28111221056,
+                "iterations": 10
+              }
+            ],
+            "seed": 24,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.6034656161459724,
+                "cluster_ids_sha256": "a17030f4d7330ec4bc5356604bb3da7ab788672b5db1bd8a72c42f83b2398807",
+                "inertia": 71824.39941477802,
+                "iterations": 16
+              },
+              {
+                "ari": 0.4890276551976284,
+                "cluster_ids_sha256": "72a7e0da80c66366201c53a86305a87ad62924fa2018648b12b10232f0d4fa7b",
+                "inertia": 71052.97073945768,
+                "iterations": 29
+              },
+              {
+                "ari": 0.4680307543156165,
+                "cluster_ids_sha256": "ceb4dcfa315e5dd7e08a9b9569fec27bd4b6a4cd50a4b3bbcab9512fb9e042f3",
+                "inertia": 69535.3691840806,
+                "iterations": 33
+              },
+              {
+                "ari": 0.5031399047681943,
+                "cluster_ids_sha256": "ce6f4eefc5161bbc227858bce44069cd4d3a0c1dfe9b646bb385093fb4ef30a2",
+                "inertia": 69947.82003920403,
+                "iterations": 24
+              }
+            ],
+            "seed": 25,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4913127853870276,
+                "cluster_ids_sha256": "4fc5aa715423e4fbeae79ff62798319fa0a6d0d50666307ced2ee160054b671d",
+                "inertia": 70584.30836556794,
+                "iterations": 22
+              },
+              {
+                "ari": 0.44097643403176146,
+                "cluster_ids_sha256": "c041f7292b9afb03b3d5734b94b50e5ea453519c8fae33aafbb317abef2b11ad",
+                "inertia": 69756.3472143015,
+                "iterations": 20
+              },
+              {
+                "ari": 0.508155397076796,
+                "cluster_ids_sha256": "ff52562732f4218e5b8785b80100abe09ff209251ffd6ca6df9acd5207ebaf53",
+                "inertia": 70688.27196624197,
+                "iterations": 23
+              },
+              {
+                "ari": 0.47265961039692,
+                "cluster_ids_sha256": "154888b4216b8878a4d4066b981f0c1c4932c9e1fb338aed4d51cafa61a983d2",
+                "inertia": 69894.32398466463,
+                "iterations": 14
+              }
+            ],
+            "seed": 26,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5471502640018726,
+                "cluster_ids_sha256": "45cf236f6fa66c8446c7f2df3c79783eab566939f7c0cc441ad5c284140321d1",
+                "inertia": 69659.83337909682,
+                "iterations": 13
+              },
+              {
+                "ari": 0.4694571543148814,
+                "cluster_ids_sha256": "971f7651c1c9c098a5e6d55b8e6c58d230033e1c344febd5e10903efb0c8ab31",
+                "inertia": 72787.09653890785,
+                "iterations": 32
+              },
+              {
+                "ari": 0.5369951817827442,
+                "cluster_ids_sha256": "cca0f776fa16ba62e8390110257a1fb6fc51ebcd514f912d72bc7a6e28cf717a",
+                "inertia": 71205.6566819286,
+                "iterations": 14
+              },
+              {
+                "ari": 0.5182688313583725,
+                "cluster_ids_sha256": "dafe878422831a208a61f3c160e55e72259811dd1deb678dfde263c23fdd8d0b",
+                "inertia": 69926.97047758017,
+                "iterations": 15
+              }
+            ],
+            "seed": 27,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5065445921130947,
+                "cluster_ids_sha256": "78f9c62e46fa3a05940c04253b1f0fb48aabcff678de12749567b34f5b316f28",
+                "inertia": 71931.68684553876,
+                "iterations": 20
+              },
+              {
+                "ari": 0.48108937558634185,
+                "cluster_ids_sha256": "083bc05162c0750d32ed1f58345fb1f299e9e4424d0420263974e6c0dc7f83d5",
+                "inertia": 70011.35127376752,
+                "iterations": 22
+              },
+              {
+                "ari": 0.4769264402087102,
+                "cluster_ids_sha256": "4af2b92c85fd720f0b570059f939b8ab5d0738763d5559d94c55b97de57d3670",
+                "inertia": 69463.86679148635,
+                "iterations": 34
+              },
+              {
+                "ari": 0.5108864364977256,
+                "cluster_ids_sha256": "80d6e88d7a873b585ebfe4926c6933df893d267d4125dec5c7ac028e83f3046c",
+                "inertia": 72662.19316488854,
+                "iterations": 16
+              }
+            ],
+            "seed": 28,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5900779938089343,
+                "cluster_ids_sha256": "b8237f207dea34239931f5d2b3aa6aa176f6b5d73fb64c2640325c9c0d7a7b60",
+                "inertia": 71690.80662529034,
+                "iterations": 14
+              },
+              {
+                "ari": 0.555914132210696,
+                "cluster_ids_sha256": "79c47c1cae2a032d58cf5a402c95312c8b8b628a2fa5ac544d003105b2fa8f0e",
+                "inertia": 70581.76736386126,
+                "iterations": 37
+              },
+              {
+                "ari": 0.48046455405063637,
+                "cluster_ids_sha256": "69e9b877d6e51b5bda3e6d7fdf0068329d14fe23dac1013ae03689ff5dc6183f",
+                "inertia": 72277.81167015187,
+                "iterations": 18
+              },
+              {
+                "ari": 0.5609481948242713,
+                "cluster_ids_sha256": "5601f9dee63c1123d66a7c363c9905090b4f2684af52c246aee641b8da06d0ec",
+                "inertia": 69772.77341705028,
+                "iterations": 30
+              }
+            ],
+            "seed": 29,
+            "winner": 4
+          }
+        ],
+        "score": 0.517545033205969,
+        "worse_than_first": 13
+      },
+      {
+        "first_mean_ari": 0.5016097243600265,
+        "first_mean_inertia": 71053.49352906537,
+        "improved_over_first": 14,
+        "mean_inertia": 69957.41602757963,
+        "model": "random",
+        "population_sd": 0.04327840001173079,
+        "runs": [
+          {
+            "restarts": [
+              {
+                "ari": 0.43212633269855893,
+                "cluster_ids_sha256": "4c250e7c070f7206724ac3c09db4b638713d261835927b4f5b880c15ca1f3569",
+                "inertia": 70680.17539990215,
+                "iterations": 38
+              },
+              {
+                "ari": 0.5740988810327696,
+                "cluster_ids_sha256": "96f395f62d57fa064ff61e69e79a4759154be21b4e698f2a71d78a17594628e2",
+                "inertia": 69735.37802110358,
+                "iterations": 25
+              },
+              {
+                "ari": 0.5243273085978597,
+                "cluster_ids_sha256": "6cbdd9f18dd2431abb3488895e0494f492acbd026cd302579599511b41bb477a",
+                "inertia": 69951.44332288757,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5355847333379548,
+                "cluster_ids_sha256": "57a18efcaa764d6da8c569a8717df6e2a788bcead58e5298235bfc53c322000b",
+                "inertia": 69825.43813741775,
+                "iterations": 39
+              }
+            ],
+            "seed": 0,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4753838692959202,
+                "cluster_ids_sha256": "4271afac40dfc6ba8072e528bdfb7bea9b8e5d0ed511749bbec6344cccd6c650",
+                "inertia": 69480.75433893478,
+                "iterations": 30
+              },
+              {
+                "ari": 0.5454991715422257,
+                "cluster_ids_sha256": "3fccec8e4582012db025c2b86c57103c5c9cc4ade2b14343564aaed46ef46d8f",
+                "inertia": 70740.08185187398,
+                "iterations": 25
+              },
+              {
+                "ari": 0.47841681739234027,
+                "cluster_ids_sha256": "4a6d54323536f526128776816e8fa0cbc81c9246afb5cf28329b45f6604351ba",
+                "inertia": 69477.64119468475,
+                "iterations": 22
+              },
+              {
+                "ari": 0.4882932462843219,
+                "cluster_ids_sha256": "934722f2acf6b1e11438eba38211d309f5c81629a2d57dd88a2232761eb5a91d",
+                "inertia": 70912.31306747708,
+                "iterations": 24
+              }
+            ],
+            "seed": 1,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4152250170995422,
+                "cluster_ids_sha256": "0dbed90f4c57f1d798152146cb7e451c7d0d7057ae74ee6590e2192ba708510b",
+                "inertia": 71303.36924880042,
+                "iterations": 16
+              },
+              {
+                "ari": 0.4828097889250925,
+                "cluster_ids_sha256": "2e917608e35bbf799f0ea775f17a2bb20e4047495c06a7cd1656333923aaa508",
+                "inertia": 72292.58734508877,
+                "iterations": 25
+              },
+              {
+                "ari": 0.5392036703031677,
+                "cluster_ids_sha256": "3eb9a1e7a03c071899bb3ce7c5017f4efdf311779f3473e50c556567fefb58c0",
+                "inertia": 72017.58223830955,
+                "iterations": 25
+              },
+              {
+                "ari": 0.5449642986091083,
+                "cluster_ids_sha256": "f918ce1ec526ac8b67d7c1339a981f4e8ed8eb456d627ee722d93c8523b1cc90",
+                "inertia": 70741.25402860572,
+                "iterations": 22
+              }
+            ],
+            "seed": 2,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5884547389577923,
+                "cluster_ids_sha256": "0ff7ddf6bd49bb40fc7316eb7a39790a95ad0f16ae89716350ed64408c0ebbe6",
+                "inertia": 71923.65454848687,
+                "iterations": 29
+              },
+              {
+                "ari": 0.538648644929269,
+                "cluster_ids_sha256": "13d074341af84bfd1d96e898162f63a2b3b8d71ac853850d393bb39b2941030d",
+                "inertia": 71595.80394806588,
+                "iterations": 16
+              },
+              {
+                "ari": 0.5201703412186397,
+                "cluster_ids_sha256": "f0f8813f76ce2c1850a840dc5c1751ecb2bb558827ba9e59805b8b7b36bf1771",
+                "inertia": 71797.93029202949,
+                "iterations": 23
+              },
+              {
+                "ari": 0.5478086964273935,
+                "cluster_ids_sha256": "81c7f2e950901bbdb920d1d613cc8a1a97fe6b71ee10ad802fb26a1f4f440488",
+                "inertia": 69843.88769062476,
+                "iterations": 28
+              }
+            ],
+            "seed": 3,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5200784720920586,
+                "cluster_ids_sha256": "155b70b5a5434367f888e51f0a062ee423f46082729fc26f7b4c054856c7ef35",
+                "inertia": 71374.45482570052,
+                "iterations": 23
+              },
+              {
+                "ari": 0.5595052845666758,
+                "cluster_ids_sha256": "391f267a4326748a1a9ee07ad0c160716f888775f419d653ee4020a537a67e0a",
+                "inertia": 70857.66328229844,
+                "iterations": 16
+              },
+              {
+                "ari": 0.50643363427301,
+                "cluster_ids_sha256": "108a0a94b5e36b164ab715b2abb07ae23660a0df4f8ce46f92dfe5dca2a58499",
+                "inertia": 72497.11213739766,
+                "iterations": 24
+              },
+              {
+                "ari": 0.4828826270119045,
+                "cluster_ids_sha256": "bbb262ff4f92b66db2a3455c341c33cbcd7df248655762b864b509fe604090bd",
+                "inertia": 70835.2367288295,
+                "iterations": 29
+              }
+            ],
+            "seed": 4,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5868917959001392,
+                "cluster_ids_sha256": "47c8cea4b2c550e463cfadb66adcf5ad9ded818c346dc6cf3ab7b3d3db20dd06",
+                "inertia": 71920.29160361997,
+                "iterations": 35
+              },
+              {
+                "ari": 0.485629576797637,
+                "cluster_ids_sha256": "594ef612d806227fe855108e5d0d90260507a9f696149b33f12b816b2cc724c1",
+                "inertia": 70554.67612057054,
+                "iterations": 17
+              },
+              {
+                "ari": 0.48073858123087215,
+                "cluster_ids_sha256": "6890df097eb464e5582e34b4b79e3d326a2e9fd53e429952c4ef3d2ffede706b",
+                "inertia": 72139.88873102074,
+                "iterations": 22
+              },
+              {
+                "ari": 0.5482611148898118,
+                "cluster_ids_sha256": "3bb629b526123252a34d34a3b80e960c8b3a67716b00bde0cb4277ff9d32f112",
+                "inertia": 70523.51063572931,
+                "iterations": 22
+              }
+            ],
+            "seed": 5,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4740841181442095,
+                "cluster_ids_sha256": "f51e63f3f0991901bb39a971f74ffc23a26792ab12b1485a810336570845acf8",
+                "inertia": 72178.83935099185,
+                "iterations": 27
+              },
+              {
+                "ari": 0.5361879751019755,
+                "cluster_ids_sha256": "fb04b2c4416ab9cf11f3a6d93803716bb688b85d7bf50427fe43398706b4b27a",
+                "inertia": 69819.87855247746,
+                "iterations": 14
+              },
+              {
+                "ari": 0.4467449560408635,
+                "cluster_ids_sha256": "a30ec69dedbb334177a2bb65918a20c6f2954a8e853e964146460beb92be9855",
+                "inertia": 71564.93860915273,
+                "iterations": 19
+              },
+              {
+                "ari": 0.5809024586848052,
+                "cluster_ids_sha256": "79edd602fe18b004a1aa3c9aff506778dd05929b0858be88b63594a8aeb77383",
+                "inertia": 71897.76097651197,
+                "iterations": 22
+              }
+            ],
+            "seed": 6,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4732771041279675,
+                "cluster_ids_sha256": "b74cc763ff2a9a2002cf1b0c88186a2f98c9ce47adef5e526886c4405bae4468",
+                "inertia": 70604.74004130506,
+                "iterations": 17
+              },
+              {
+                "ari": 0.4654251354205075,
+                "cluster_ids_sha256": "9d3f4b3373b0cf38c30bba298b32ec8d0f2c87de4f31efcd4615dd02a2dc27a6",
+                "inertia": 71614.9243787263,
+                "iterations": 19
+              },
+              {
+                "ari": 0.49985406867378057,
+                "cluster_ids_sha256": "77960258477b06ee78d8afe1584beebc6f0c2242d30f6244d12710413db4b5f2",
+                "inertia": 72075.01607379764,
+                "iterations": 41
+              },
+              {
+                "ari": 0.5542832149192795,
+                "cluster_ids_sha256": "06db4acab7c2582bf240fffdd38d934e95d9272943fea55581056d042ff5ee32",
+                "inertia": 69674.05909046897,
+                "iterations": 16
+              }
+            ],
+            "seed": 7,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5995861548782858,
+                "cluster_ids_sha256": "d3d4970b2359d8efdc119074bc90e887ad401e22e25cde75c5be831bfe59a4d2",
+                "inertia": 71830.89986181466,
+                "iterations": 16
+              },
+              {
+                "ari": 0.44059835553833887,
+                "cluster_ids_sha256": "65e99cb679be10b5dcf13b39dc696a4a5a7530c73e164a0fcc48a69f6da85ea7",
+                "inertia": 70178.9671597681,
+                "iterations": 26
+              },
+              {
+                "ari": 0.483579251897602,
+                "cluster_ids_sha256": "c050b49bab3386731a9d7b71c0c7467e7f078df70f7e2898a77cdd014c6e72ba",
+                "inertia": 69483.57463231795,
+                "iterations": 15
+              },
+              {
+                "ari": 0.572856158312056,
+                "cluster_ids_sha256": "668a27429cd765309dd7f65952c5ed8e032c3d463f280c3bacf883225317447e",
+                "inertia": 69657.76001570644,
+                "iterations": 14
+              }
+            ],
+            "seed": 8,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4822802981091856,
+                "cluster_ids_sha256": "e92096db246bd2ee508cef67990bbcb90cc62b87fd59c9016cd710d1ae20c094",
+                "inertia": 69489.83667016643,
+                "iterations": 18
+              },
+              {
+                "ari": 0.5597803876825191,
+                "cluster_ids_sha256": "28387bce7d9fd27ab639d0da74f1db2feb1bc3840a39c7e6a7a8880a67ea85ac",
+                "inertia": 69751.77058957826,
+                "iterations": 33
+              },
+              {
+                "ari": 0.4931801945843085,
+                "cluster_ids_sha256": "eabfc77026ffb4f06122c31f18d252c9274526bd086415e1332135da5314c034",
+                "inertia": 69816.20480573921,
+                "iterations": 44
+              },
+              {
+                "ari": 0.45274303546718614,
+                "cluster_ids_sha256": "b6562d91070a69b7a29d15490e5c87ac4f65bdecfa959a183ac74775b315557f",
+                "inertia": 74136.97883595359,
+                "iterations": 13
+              }
+            ],
+            "seed": 9,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.49442516747553467,
+                "cluster_ids_sha256": "09830c0ffca8d7f01cf176db07264c47b5e1e3637f8394b466daafac2306648c",
+                "inertia": 70960.05874439323,
+                "iterations": 12
+              },
+              {
+                "ari": 0.5197438690725393,
+                "cluster_ids_sha256": "5e5ed19920897d2674e25b39be700bf83990006ef4558d0952c738f31e245246",
+                "inertia": 69905.63649107635,
+                "iterations": 22
+              },
+              {
+                "ari": 0.4654514786937609,
+                "cluster_ids_sha256": "6c4f3b9e593c8422089a0e54e3000b2ea4eb24017899dc57f3bd3a7f36f40938",
+                "inertia": 69431.3007956242,
+                "iterations": 22
+              },
+              {
+                "ari": 0.46081171510584124,
+                "cluster_ids_sha256": "9603cb67ea4122fd781b54ec1f6f2015cf82f301c81c5360c2664aa1d3a21182",
+                "inertia": 73927.51614104847,
+                "iterations": 17
+              }
+            ],
+            "seed": 10,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5093959379739454,
+                "cluster_ids_sha256": "0947ccc02a80fa13f1d5e7ed3874d0eac82d8ecaa5d5fed4541983a3fa339e4a",
+                "inertia": 71620.51156672426,
+                "iterations": 26
+              },
+              {
+                "ari": 0.5445448053962464,
+                "cluster_ids_sha256": "345e9e756aa79c831802d85da6ac57bece1e019fe61ac6366baf8781a89342c1",
+                "inertia": 71042.47348983688,
+                "iterations": 22
+              },
+              {
+                "ari": 0.5546143605310002,
+                "cluster_ids_sha256": "7fa73386c80e6189e093467aef10d97c7cdca77ef1654e9a7d17b80264998a67",
+                "inertia": 70774.23389091664,
+                "iterations": 19
+              },
+              {
+                "ari": 0.4837968292104846,
+                "cluster_ids_sha256": "38508f7ebf27cef2bc3bac8007468992db495eecb705f3b8be4bdd0696039ff4",
+                "inertia": 69841.74098848461,
+                "iterations": 47
+              }
+            ],
+            "seed": 11,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.477173622886908,
+                "cluster_ids_sha256": "18a6a2f5a5c68661df9b9a4ba31de4467b2ed3af2277422129756f782a042722",
+                "inertia": 72622.53132956148,
+                "iterations": 19
+              },
+              {
+                "ari": 0.6100063665070659,
+                "cluster_ids_sha256": "0427dfe81730b9469ea9c5040dc59f7305e81ee549b7fdc6d82dc667d09ae8f9",
+                "inertia": 71709.3150667556,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5498730954132174,
+                "cluster_ids_sha256": "5bbf97e838369c519985169a9b18d15a9311dada41982bd3bef962763a3cea04",
+                "inertia": 71755.45174023813,
+                "iterations": 19
+              },
+              {
+                "ari": 0.4350802250807748,
+                "cluster_ids_sha256": "d443d54ea5cee957fc2cfd68e958be44423f2931d2560ca85eb6aa98bb65dd87",
+                "inertia": 72275.51118765857,
+                "iterations": 29
+              }
+            ],
+            "seed": 12,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.46023408069108673,
+                "cluster_ids_sha256": "c85b2e0b6dad5ce9b9daa68de4d2053f6cf8919115d92baa4989e325e7952f93",
+                "inertia": 71659.11546255766,
+                "iterations": 37
+              },
+              {
+                "ari": 0.5719189340093206,
+                "cluster_ids_sha256": "530878b04f8b1305d4e0c517801b634948481345d7a1579165c64124be8241a9",
+                "inertia": 69659.13612448306,
+                "iterations": 14
+              },
+              {
+                "ari": 0.49214380261317414,
+                "cluster_ids_sha256": "29225f127fab5b18ba46c2f969eb2f1f38767702988ce657ed35f1a974dfc5bf",
+                "inertia": 70688.76989219298,
+                "iterations": 25
+              },
+              {
+                "ari": 0.43028433186109455,
+                "cluster_ids_sha256": "e04d40da27c77afbdefe14c315b795473c574c34fa25d8b01e8888c682129922",
+                "inertia": 72619.91567248783,
+                "iterations": 22
+              }
+            ],
+            "seed": 13,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5561613567819417,
+                "cluster_ids_sha256": "3d1e1e3033e9ebaf38afdfb02281895e165023cc9cbd3bf453a2176cf4f59be8",
+                "inertia": 70770.8423141884,
+                "iterations": 20
+              },
+              {
+                "ari": 0.5602897431971386,
+                "cluster_ids_sha256": "9cf368e95e0beb3fb304ca9c12c5857d7a0b189f132e8e5d871709b7dcda0237",
+                "inertia": 70643.69394413271,
+                "iterations": 18
+              },
+              {
+                "ari": 0.4464129446956965,
+                "cluster_ids_sha256": "7bc04d79e1d20b5c64980c447405da4ef1bf29fb23940b8453429a4ca6c551f6",
+                "inertia": 71234.06237551161,
+                "iterations": 29
+              },
+              {
+                "ari": 0.4767198092342118,
+                "cluster_ids_sha256": "e1c179530156874c7272e137817709cb2030fb5a3c44c450e1d74f9079bb66a4",
+                "inertia": 70854.34891800786,
+                "iterations": 44
+              }
+            ],
+            "seed": 14,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.41002147893407914,
+                "cluster_ids_sha256": "2c80d112fa31059310326608d9c30433021935b0c5a90a0817557bbbda7cf581",
+                "inertia": 72774.8622296267,
+                "iterations": 17
+              },
+              {
+                "ari": 0.5261494752678877,
+                "cluster_ids_sha256": "a00855e565faaf89128b72a50a0290aec9166b9fffc20bcb0a3963b3fe84516c",
+                "inertia": 69966.49042344847,
+                "iterations": 52
+              },
+              {
+                "ari": 0.43527665292575035,
+                "cluster_ids_sha256": "c66df7ea86761d6c67de748f4c422c9e41ed470387dcb8dab6fa5d7b572c7245",
+                "inertia": 74572.38953451694,
+                "iterations": 35
+              },
+              {
+                "ari": 0.5387496060214058,
+                "cluster_ids_sha256": "e21816fdef517d9c00f38d6a3f56c062b15bd481eb58b93127b0a7981edaee3d",
+                "inertia": 71341.19314991642,
+                "iterations": 20
+              }
+            ],
+            "seed": 15,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5858425638089829,
+                "cluster_ids_sha256": "1259b17d135762f9f82be2fc729f9b45e8231690f0fdc9647364d93efec6e89d",
+                "inertia": 71823.09970834588,
+                "iterations": 18
+              },
+              {
+                "ari": 0.4801138447255087,
+                "cluster_ids_sha256": "0af1140a074960aaeb6aa314196c430aa3998ededac9f685168f7b08d5cd8e4d",
+                "inertia": 69494.09856636892,
+                "iterations": 20
+              },
+              {
+                "ari": 0.6173225364270294,
+                "cluster_ids_sha256": "0bb3d5fadc0a226f6eb980607cb4036e660dfb947850fb7d07877ac24aeee91b",
+                "inertia": 71559.76496861997,
+                "iterations": 19
+              },
+              {
+                "ari": 0.4659327923662547,
+                "cluster_ids_sha256": "074a4421f2fa87be4b7f247bc1058407414fbb1162e13dd6a6ccca451e0c3061",
+                "inertia": 69542.49272273772,
+                "iterations": 32
+              }
+            ],
+            "seed": 16,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5363143545870286,
+                "cluster_ids_sha256": "d026158ba1ec644778f720d65f922a8f3ddcd8a15dc3a96b75aba30895774bf9",
+                "inertia": 69821.96124790034,
+                "iterations": 14
+              },
+              {
+                "ari": 0.548775686291081,
+                "cluster_ids_sha256": "28a2a1faf44cfa21a424b9bef4fd63d116b2b9ddd231cc3662ac2a66c7f7c0f5",
+                "inertia": 70726.22205291373,
+                "iterations": 22
+              },
+              {
+                "ari": 0.5288568980494491,
+                "cluster_ids_sha256": "4530391072e27abc03803d63f6cc8893b79c7ac8a449364a3b149b76102367ad",
+                "inertia": 70569.39216879105,
+                "iterations": 25
+              },
+              {
+                "ari": 0.5416617936023067,
+                "cluster_ids_sha256": "1e6f3898be09d6e34663e67fa828a0d0a591d3a9ae0d43360d0cfea9564fba22",
+                "inertia": 72398.71346565358,
+                "iterations": 29
+              }
+            ],
+            "seed": 17,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5522873508738394,
+                "cluster_ids_sha256": "306ad3687ee5c40272c97b3ea1e0b70e7f1ba329541fa4d17364eb43daf7168d",
+                "inertia": 70571.054646265,
+                "iterations": 12
+              },
+              {
+                "ari": 0.49458223936578116,
+                "cluster_ids_sha256": "e3fcec938457be0dbac8b3a17c9ca9264c8aee1eb3d275331467366c59e79be5",
+                "inertia": 69815.34554473765,
+                "iterations": 35
+              },
+              {
+                "ari": 0.5242624288260009,
+                "cluster_ids_sha256": "057d1a603b54da1f347745be1ed7ec7840fcbda246e44332598a5ed6e8ca8030",
+                "inertia": 71977.8724012851,
+                "iterations": 18
+              },
+              {
+                "ari": 0.4268839969779925,
+                "cluster_ids_sha256": "9ccb94506f577936c77ed911d6d066278c4872e6effc59931b21b5133352b70d",
+                "inertia": 72181.91533311985,
+                "iterations": 24
+              }
+            ],
+            "seed": 18,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.47374363822551824,
+                "cluster_ids_sha256": "c0c36a7ae59398516b82b43d5ed4b7fb1fd67ada5fdc5d53ae5f9ed4ac808627",
+                "inertia": 72883.97162805921,
+                "iterations": 11
+              },
+              {
+                "ari": 0.48288541107149974,
+                "cluster_ids_sha256": "9b647689ec27db9ef6d9515db39fcbd38f4b9eb0de3fded0646dbe2e65bb4653",
+                "inertia": 70510.47754090998,
+                "iterations": 17
+              },
+              {
+                "ari": 0.5126367653537818,
+                "cluster_ids_sha256": "37785d281df18f4dd646166e9dd18edb12d60ab83a3523f5071c5562ea1f673d",
+                "inertia": 70636.5334275689,
+                "iterations": 20
+              },
+              {
+                "ari": 0.49275800592279456,
+                "cluster_ids_sha256": "97288f6bf015037ac2b2d618bbe38fd392c8fbf90ccd8844070791dafdeb6703",
+                "inertia": 70775.17849139283,
+                "iterations": 23
+              }
+            ],
+            "seed": 19,
+            "winner": 2
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.47684278289835913,
+                "cluster_ids_sha256": "9ca498f316021cd6e7730b62b4762335b306d4beba82c44c7eda3e266419c7ff",
+                "inertia": 69465.22673407808,
+                "iterations": 34
+              },
+              {
+                "ari": 0.49199575986131516,
+                "cluster_ids_sha256": "17df27e86a6940b7b035d079c63e14df4b4ff931707847b711da8e3f89fc7c4e",
+                "inertia": 70645.86948816209,
+                "iterations": 11
+              },
+              {
+                "ari": 0.5154350493363373,
+                "cluster_ids_sha256": "1e19e4289fd4841970112f1646e79fa186010ef0d859d43c35011eadb8ea1ab5",
+                "inertia": 70551.88733472695,
+                "iterations": 11
+              },
+              {
+                "ari": 0.4930593764114406,
+                "cluster_ids_sha256": "3c4c1f9a3632866d2a66b383befa206e7be4c7fe2197d0a2c821836be22b97f1",
+                "inertia": 73094.98198201261,
+                "iterations": 19
+              }
+            ],
+            "seed": 20,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.44426807375675237,
+                "cluster_ids_sha256": "f89e9deb74c582cffea36e2a09c1aa00c4e7ba4f5439618d3e957281164c5d10",
+                "inertia": 69650.63579293372,
+                "iterations": 42
+              },
+              {
+                "ari": 0.5123858842448954,
+                "cluster_ids_sha256": "cc2c46a31b0e084cef50f5eab4a4be4b485fcceb4a6b1d62c25967cf9f6c8bed",
+                "inertia": 69924.62874890017,
+                "iterations": 25
+              },
+              {
+                "ari": 0.4960752353677955,
+                "cluster_ids_sha256": "5b3c338224900ec36a4bee0ee5d9f615ad7e20031a4fc66a882874113954df04",
+                "inertia": 70781.9972002814,
+                "iterations": 37
+              },
+              {
+                "ari": 0.4057779316117132,
+                "cluster_ids_sha256": "c1b581d3faeec11af0f426ec512441b3d2c8c41a8505692725d6a3d39cb20971",
+                "inertia": 70714.63552014089,
+                "iterations": 19
+              }
+            ],
+            "seed": 21,
+            "winner": 1
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5897413704512363,
+                "cluster_ids_sha256": "6d4cfb328e77f15196636fb7a37cc1cb524ae04fb1bd7ad9b071841e4b01d2a8",
+                "inertia": 70849.55504746817,
+                "iterations": 28
+              },
+              {
+                "ari": 0.422313735383451,
+                "cluster_ids_sha256": "4675ea7389af09ac34618f66c686ddcb20bc7852d76b244e16054eee2149033d",
+                "inertia": 71740.94241955676,
+                "iterations": 17
+              },
+              {
+                "ari": 0.48441623038000403,
+                "cluster_ids_sha256": "885cf7859a2d881e98d8c9ff78bcd643d57cbe5b1207ea1cbecc6c2013f85199",
+                "inertia": 69944.03584798133,
+                "iterations": 20
+              },
+              {
+                "ari": 0.48913031607855567,
+                "cluster_ids_sha256": "6c96c4cc41c5fdb2d9be4a889b3f5937f4752529a327884091d3c09c39ab8c53",
+                "inertia": 70049.75450553598,
+                "iterations": 28
+              }
+            ],
+            "seed": 22,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.46863810219138463,
+                "cluster_ids_sha256": "b1ba82eb28fe0a158b404dc4d46a5c7b2fa8c07939f5d6e1bcae989dcbcb30c1",
+                "inertia": 71088.84857275106,
+                "iterations": 15
+              },
+              {
+                "ari": 0.547107802125148,
+                "cluster_ids_sha256": "748356ad1450436e46c18acdf83385b463e162559e825d927c544803d0b9a7da",
+                "inertia": 70675.12061146484,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5800088196257731,
+                "cluster_ids_sha256": "5860535fb80e3ee2947571a0d2bc04b818f47621fe351425683704da47b939ff",
+                "inertia": 71314.87537418779,
+                "iterations": 22
+              },
+              {
+                "ari": 0.4863675133897384,
+                "cluster_ids_sha256": "115d00f4d1abf42b7793cd2058cdea5be5e5ba3fd62bf671908ec0d626c93333",
+                "inertia": 70558.4383869142,
+                "iterations": 15
+              }
+            ],
+            "seed": 23,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.47704731290627445,
+                "cluster_ids_sha256": "bcb1b449b1144ed0527be0af0f43eb152c1510bacd2d07760fcde98f5a7a753d",
+                "inertia": 70831.40561682163,
+                "iterations": 19
+              },
+              {
+                "ari": 0.506972516371688,
+                "cluster_ids_sha256": "ae1f6f0076135fdbea3e824a2dcd4fbb493d2c7d82b4bee7723b69d21c0c8847",
+                "inertia": 70633.7188614446,
+                "iterations": 31
+              },
+              {
+                "ari": 0.5417479478857993,
+                "cluster_ids_sha256": "94db7904e59bba8fcee9bb858d01176e05475e2936c9c6bfc9059ddd42f517b2",
+                "inertia": 69879.36860866522,
+                "iterations": 38
+              },
+              {
+                "ari": 0.5373824621620824,
+                "cluster_ids_sha256": "f3d1a19845ed610261ee47b55c5ce09d3a3e328455d4670d25ed6c0a44bfe52a",
+                "inertia": 71071.3374887503,
+                "iterations": 16
+              }
+            ],
+            "seed": 24,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.47726521225876173,
+                "cluster_ids_sha256": "02c94effec9bdb786b0d1eb56f6de138be1ad7f8904a4e94f2b19adea81984f9",
+                "inertia": 69982.59532367454,
+                "iterations": 19
+              },
+              {
+                "ari": 0.5819036376144696,
+                "cluster_ids_sha256": "12177098ea075d36128a4c93e0da291139c9350b58e94bafd3c863b855deb1e9",
+                "inertia": 71681.32338931391,
+                "iterations": 21
+              },
+              {
+                "ari": 0.451275105748169,
+                "cluster_ids_sha256": "14af6c630b3807de6481db2b83a947217b44ffbf02ca003ef46d844aea482a19",
+                "inertia": 73798.87177619291,
+                "iterations": 18
+              },
+              {
+                "ari": 0.4595488493743329,
+                "cluster_ids_sha256": "612cfd8d7742041ba221184b477ca9561ab2d29edab59055bcb744181281426a",
+                "inertia": 69416.81619102176,
+                "iterations": 38
+              }
+            ],
+            "seed": 25,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.5196838476883363,
+                "cluster_ids_sha256": "12b36a20838d6c37e2ffe2991839bcdd88ba2d6914bc596bea3c528918b001e2",
+                "inertia": 70506.25992165977,
+                "iterations": 36
+              },
+              {
+                "ari": 0.5636022243962125,
+                "cluster_ids_sha256": "cb869129c1b6364e7b6cdb9e92af94ca43672489183d3bd272ab54368cbb5887",
+                "inertia": 70667.91279384647,
+                "iterations": 13
+              },
+              {
+                "ari": 0.47853477440127334,
+                "cluster_ids_sha256": "1cb882affbc1b081ff30f874238cb23c031f7038ebe492a27114dd450f22ffad",
+                "inertia": 69489.38889971333,
+                "iterations": 30
+              },
+              {
+                "ari": 0.5582120206439275,
+                "cluster_ids_sha256": "5fb31257d9dc4cc84f1d960d62af7daf8f32c1619fd45f00e9d497a742d7e050",
+                "inertia": 69747.2765483673,
+                "iterations": 21
+              }
+            ],
+            "seed": 26,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4765727151768713,
+                "cluster_ids_sha256": "7d3f66b2733743c9f07986e6d37117940bc294422626ea8077379e625cf41839",
+                "inertia": 71406.8826353816,
+                "iterations": 28
+              },
+              {
+                "ari": 0.5624970255091806,
+                "cluster_ids_sha256": "097629c61dcac450a868de714967f7141f42964ec53e3ddebbd12a8a5f3c3261",
+                "inertia": 70671.26739672787,
+                "iterations": 15
+              },
+              {
+                "ari": 0.5588724472689309,
+                "cluster_ids_sha256": "2601af4ee01c265155e7ac510c9fc6b6669252cfd30608d8659808752f2027ef",
+                "inertia": 69771.70557394865,
+                "iterations": 49
+              },
+              {
+                "ari": 0.5603682410061318,
+                "cluster_ids_sha256": "18acff73f76c3eb1a0d0c7538a0bdf6b75b5969b6ddd54f4703e41bcf9d8dbab",
+                "inertia": 72085.59549931802,
+                "iterations": 11
+              }
+            ],
+            "seed": 27,
+            "winner": 3
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.544303158859442,
+                "cluster_ids_sha256": "17445daedddf09e3e44d03bc568153aafdb41fcd7fba584056fd437ca21043de",
+                "inertia": 70776.60869691768,
+                "iterations": 16
+              },
+              {
+                "ari": 0.47965517765054805,
+                "cluster_ids_sha256": "d5ff220d36a6e2e8b587a162d1fbd2c37eeac2497f421605931a9f526293df98",
+                "inertia": 70781.87894977773,
+                "iterations": 12
+              },
+              {
+                "ari": 0.46331471654059203,
+                "cluster_ids_sha256": "a59863d78ccee3e40fd4b328b0df59841f12b8d48b4a1f1051be1f5bb9aa48b9",
+                "inertia": 70700.46626474439,
+                "iterations": 20
+              },
+              {
+                "ari": 0.44932589224211444,
+                "cluster_ids_sha256": "31f1bbc0f198587896f303f3e94bfa75db0fb46b0358c3d18f4209827e175137",
+                "inertia": 70370.97710839676,
+                "iterations": 25
+              }
+            ],
+            "seed": 28,
+            "winner": 4
+          },
+          {
+            "restarts": [
+              {
+                "ari": 0.4709417010708552,
+                "cluster_ids_sha256": "4d0afebcc4496c258e6a5031d0f802dec83b2522e8001c11c37b2e85b3a0ea79",
+                "inertia": 70751.76276293011,
+                "iterations": 17
+              },
+              {
+                "ari": 0.5674343160537725,
+                "cluster_ids_sha256": "e85906c2de23ea54fb34e43eaefbc863ce50ca36961371a3cdd9f94347882b0d",
+                "inertia": 69658.0701958822,
+                "iterations": 27
+              },
+              {
+                "ari": 0.4714549337513797,
+                "cluster_ids_sha256": "6ae06ea208072b83dacbe3ccb13b213a6bf10388c8b9656c8fb3acf6fd94375e",
+                "inertia": 71749.56934481431,
+                "iterations": 21
+              },
+              {
+                "ari": 0.5212172549341721,
+                "cluster_ids_sha256": "76cdba7170d14c95cdaeb7e0ad712fc5373ffeaff1fb47662b789214c5e72aab",
+                "inertia": 69815.60286112467,
+                "iterations": 41
+              }
+            ],
+            "seed": 29,
+            "winner": 2
+          }
+        ],
+        "score": 0.5130543559892642,
+        "worse_than_first": 12
+      }
+    ],
+    "paired": {
+      "mean_ari_difference": 0.004490677216704773,
+      "opposite_rankings": 20,
+      "plus_plus_higher_ari": 17,
+      "plus_plus_lower_inertia": 13,
+      "population_sd": 0.05310092644343248,
+      "random_higher_ari": 13,
+      "random_lower_inertia": 17
+    },
+    "pixels_sha256": "8f26b2bd9d135c256808f68f14fdabddde6d9c7f869ae419704b051f0f14b3b3",
+    "platform": "macos-aarch64",
+    "restarts": 4,
+    "revision": "sklearn-1.8.0",
+    "rows": 1797,
+    "seeds": 30,
+    "tol": 0.0001,
+    "version": "0.4.0-dev"
+  },
   "size": "1,797",
   "source": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
   "source_inventory": {

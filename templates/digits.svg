@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" role="img" aria-labelledby="title desc">
+  <title id="title">Digits · Adjusted Rand index by seed</title>
+  <desc id="desc">One pair per seed after four restarts. K-means++ scored higher on {{ scores.paired.plus_plus_higher_ari }} seeds and random initialisation on {{ scores.paired.random_higher_ari }}. Both were fitted to the same {{ scores.rows|integer }} images.</desc>
+  <style>
+    text { fill: #103644; font: 15px system-ui, sans-serif; font-variant-numeric: tabular-nums }
+    .title { font: bold 23px Georgia, serif }
+    .axis { fill: #435f66; font-size: 14px }
+    .pair:hover .stem { stroke: #103644; stroke-width: 4 }
+  </style>
+  <defs>
+    <circle id="plus" r="5.5" fill="#006964" stroke="#fff8e7" stroke-width="1.3"/>
+    <path id="random" d="M0-7 7 0 0 7-7 0Z" fill="#c0520d" stroke="#fff8e7" stroke-width="1.2"/>
+  </defs>
+  <rect width="840" height="380" rx="16" fill="#f6f2e5"/>
+  <text class="title" x="24" y="37">Adjusted Rand index by seed</text>
+  <use href="#plus" x="548" y="31"/><text x="561" y="36">K-means++</text>
+  <use href="#random" x="692" y="31"/><text x="706" y="36">Random</text>
+  {% for tick in [40, 44, 48, 52, 56, 60, 64] %}
+  <g transform="translate(0 {{ 306 - (tick - 40) * 10 }})">
+    <path d="M67 0H814" stroke="#c4cec2"/>
+    <text x="56" y="5" text-anchor="end" class="axis">0.{{ tick }}</text>
+  </g>
+  {% endfor %}
+  {% for a in scores.models[0].runs %}
+  {% set b = scores.models[1].runs[loop.index0] %}
+  {% set plus = a.restarts[a.winner - 1].ari %}
+  {% set random = b.restarts[b.winner - 1].ari %}
+  {% set y1 = 706 - 1000 * plus %}
+  {% set y2 = 706 - 1000 * random %}
+  <g class="pair" transform="translate({{ 78 + 25 * a.seed }} 0)">
+    <title>Seed {{ a.seed }} · K-means++ {{ plus|score }} · Random {{ random|score }}</title>
+    <rect x="-12" y="61" width="24" height="249" fill="transparent"/>
+    <path class="stem" d="M-3 {{ y1|decimal }}L3 {{ y2|decimal }}" stroke="#8f9f98" stroke-width="2.2"/>
+    <use href="#plus" x="-3" y="{{ y1|decimal }}"/>
+    <use href="#random" x="3" y="{{ y2|decimal }}"/>
+    <text x="0" y="330" text-anchor="middle" class="axis">{{ a.seed }}</text>
+  </g>
+  {% endfor %}
+  <text class="axis" x="420" y="361" text-anchor="middle">Random seed · each marker shows the lowest-inertia fit of four restarts</text>
+</svg>

@@ -86,7 +86,7 @@ pub(super) fn cifar(input: impl Read, inventory: &mut Scan) -> Result<()> {
 
 fn digit_pixels(row: &csv::StringRecord) -> Result<[u8; 64]> {
     ensure!(
-        row.len() == 65 && row[64].len() == 1 && row[64].parse::<u8>()? <= 9,
+        row.len() == 65 && row[64].len() == 1 && row[64].as_bytes()[0].is_ascii_digit(),
         "invalid digit row"
     );
     let mut pixels = [0; 64];
@@ -98,24 +98,37 @@ fn digit_pixels(row: &csv::StringRecord) -> Result<[u8; 64]> {
     Ok(pixels)
 }
 
-pub(super) fn digits(input: impl Read, inventory: &mut Scan) -> Result<()> {
+/// The inventory and clustering track must decode the same 64 pixels in the
+/// same order. The final column never enters the pixel array.
+pub(crate) fn digit_rows(input: impl Read, mut visit: impl FnMut([u8; 64], u8, u64)) -> Result<()> {
     let mut csv = csv::ReaderBuilder::new()
         .has_headers(false)
         .from_reader(input.take(1 << 20));
-    let mut zero_pixels = 0;
     let mut row = csv::StringRecord::new();
     let mut start = 0;
     while csv.read_record(&mut row)? {
         let pixels = digit_pixels(&row)?;
+        visit(pixels, row[64].parse()?, csv.position().byte() - start);
+        start = csv.position().byte();
+    }
+    ensure!(
+        csv.position().record() == 1797,
+        "unexpected Digits row count"
+    );
+    Ok(())
+}
+
+pub(super) fn digits(input: impl Read, inventory: &mut Scan) -> Result<()> {
+    let mut zero_pixels = 0;
+    digit_rows(input, |pixels, label, bytes| {
         zero_pixels += pixels.iter().filter(|&&x| x == 0).count() as u64;
         inventory.add(
             "all",
-            Some(&row[64]),
-            csv.position().byte() - start,
+            Some(&label.to_string()),
+            bytes,
             Sha256::digest(pixels).into(),
         );
-        start = csv.position().byte();
-    }
+    })?;
     inventory.check("all", 1797, 10)?;
     inventory.measurements.insert("zero_pixels", zero_pixels);
     inventory.measurements.insert("pixels", 1797 * 64);

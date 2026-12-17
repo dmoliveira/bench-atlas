@@ -101,7 +101,7 @@
       <label>Island<select id="island"><option value="">All islands</option><option value="science">Science &amp; health</option><option value="money">Finance &amp; society</option><option value="places">Places &amp; energy</option><option value="commerce">Commerce &amp; media</option><option value="language">Text &amp; search</option><option value="vision">Vision &amp; audio</option></select></label>
       <label>Task<select id="task"><option value="">All tasks</option><option>Anomaly detection</option><option>Anomaly localisation</option><option>Causal inference</option><option>Classification</option><option>Click prediction</option><option>Clustering</option><option>Detection</option><option>Dimensionality reduction</option><option>Forecasting</option><option>Geospatial regression</option><option>Graphs</option><option>Keyword spotting</option><option>Multi-label</option><option>Multi-output</option><option>Multiclass</option><option>Node classification</option><option>Online learning</option><option>Ranking</option><option>Recommendation</option><option>Regression</option><option>Relational</option><option>Relational classification</option><option>Retrieval</option><option>Sequential recommendation</option><option>Signals</option><option>Sound classification</option><option>Survival</option><option>Text</option><option>Vector retrieval</option><option>Vision</option></select></label>
       <label>Domain<select id="domain"><option value="">All domains</option><option>Advertising</option><option>Aerospace</option><option>Audio</option><option>Australian energy</option><option>Banking</option><option>Brazilian commerce</option><option>Chemistry</option><option>Commerce</option><option>Demographics</option><option>Engineering</option><option>Environment</option><option>Finance</option><option>Health</option><option>Insurance</option><option>Language</option><option>Lending</option><option>Manufacturing</option><option>Media</option><option>News</option><option>Physics</option><option>Property</option><option>Retail</option><option>Science</option><option>Search</option><option>Transport</option><option>Vision</option><option>Wearables</option></select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download (24)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (4)</option><option value="run">Python reference (9)</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download (24)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (5)</option><option value="run">Python reference (9)</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
     </form>
     <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
@@ -116,6 +116,7 @@ make prepare ID=bike</code></pre>
       <p><a href="source-inventories.json">4 source inventories</a> count records, classes and exact input matches before preprocessing. Try <code>make download ID=imdb</code> and <code>make inventory ID=imdb</code>.</p>
       <p>For a complete Rust experiment, run <code>make download ID=movies</code> then <code>make reproduce ID=movies</code>. This checks the official MovieLens split and two RMSE scores. See <a href="datasets/har/index.html">Human Activity Recognition</a> for participant-level evaluation and <a href="rust-results.json">all Rust scores</a> for diagnostics.</p>
       <p>How much does preprocessing affect a score? Compare <a href="datasets/news/index.html">cleaned and original Newsgroups posts</a> or <a href="datasets/imdb/index.html">IMDb reviews with and without training matches</a>. Both reports include an <a href="text-crosscheck.json">independent prediction check</a>.</p>
+      <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
@@ -887,7 +888,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Clustering" data-level="Easy" data-domain="Vision" data-access="rust inventory" data-keywords="digits E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Direct download K-means++">
+      <article class="card" data-island="vision" data-task="Clustering" data-level="Easy" data-domain="Vision" data-access="rust inventory benchmark" data-keywords="digits E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Direct download K-means++ and random initialisation k-means++ random">
         <div class="line">
           <img src="datasets/digits/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -900,7 +901,7 @@ make prepare ID=bike</code></pre>
         <p>Use labels only for scoring. Repeat clustering across seeds.</p>
         <div class="line measure"><span>1,797</span><b>ARI ↑</b></div>
         <div class="line run"><span>Source inventory</span><b>1,797 distinct inputs</b></div>
-
+        <div class="line run"><span>Rust · 2 baselines</span><b>ARI</b></div>
       </article>
 
 

@@ -77,7 +77,7 @@ fn check(
         totals.records += n;
         steps.push(format!("{n} inventory records"));
     }
-    if prepare::supported(d) {
+    let report = if prepare::supported(d) {
         let data = cache.prepare(id)?;
         let published = &stats["rust_profile"];
         ensure!(
@@ -102,13 +102,25 @@ fn check(
             totals.reference_cells += parity.cells;
             steps.push(format!("{} reference cells", parity.cells));
         }
-        if benchmark::supported(id) {
-            let scores = benchmark::run(&data)?;
-            let delta = benchmark::check_snapshot(&scores)?;
-            totals.suites += 1;
-            totals.models += scores.models.len();
-            totals.max_delta = totals.max_delta.max(delta);
-            steps.push(format!("{} refitted models", scores.models.len()));
+        benchmark::supported(id)
+            .then(|| benchmark::run(&data).map(|s| benchmark::Report::Holdout(Box::new(s))))
+            .transpose()?
+    } else if benchmark::supported(id) {
+        Some(cache.benchmark(id)?)
+    } else {
+        None
+    };
+    if let Some(report) = report {
+        let delta = report.check_snapshot()?;
+        totals.suites += 1;
+        totals.models += report.model_count();
+        totals.max_delta = totals.max_delta.max(delta);
+        steps.push(format!("{} refitted models", report.model_count()));
+        if let benchmark::Report::Clustering(study) = &report {
+            steps.push(format!(
+                "{} clustering fits",
+                study.seeds * study.restarts * report.model_count()
+            ));
         }
     }
     totals.files += source.files.len();

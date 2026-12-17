@@ -1,4 +1,6 @@
 //! Offline, deterministic publication of the same records used by the SDK.
+#[path = "site/digits.rs"]
+mod digits;
 #[path = "site/text.rs"]
 mod text;
 use anyhow::{Context, Result, ensure};
@@ -168,6 +170,7 @@ fn templates() -> Result<Environment<'static>> {
         ("index.html", include_str!("../templates/index.html")),
         ("dataset.html", include_str!("../templates/dataset.html")),
         ("field-map.svg", include_str!("../templates/field-map.svg")),
+        ("digits.svg", include_str!("../templates/digits.svg")),
     ] {
         env.add_template(name, source)?;
     }
@@ -279,6 +282,13 @@ fn publish_dataset(
         stats["rust_benchmark"] = run.clone();
         if matches!(id.as_str(), "news" | "imdb") {
             stats["text_crosscheck"] = json!("../../text-crosscheck.json");
+        }
+        if id == "digits" {
+            stats["digits_crosscheck"] = json!("../../digits-crosscheck.json");
+            let chart = env
+                .get_template("digits.svg")?
+                .render(context! {scores => run})?;
+            out.write(dir.join("ari.svg"), &chart)?;
         }
     }
     if let Some(raw) = inventory {
@@ -602,23 +612,31 @@ fn audited_profiles<'a>(
 fn audited_benchmarks<'a>(
     catalog: &Catalog,
     profiles: &BTreeMap<&str, &Value>,
+    inventories: &BTreeMap<&str, &Value>,
     runs: &'a [Value],
 ) -> Result<BTreeMap<&'a str, &'a Value>> {
     let mut by_id = BTreeMap::new();
     for run in runs {
         let id = run["id"].as_str().context("missing benchmark ID")?;
         let d = catalog.get(id)?;
-        let profile = profiles.get(id).context("benchmark without profile")?;
         ensure!(
             benchmark::supported(id) && by_id.insert(id, run).is_none(),
             "unsupported or duplicate benchmark: {id}"
         );
         ensure!(
             run["engine"] == "bench-atlas/rust"
-                && run["revision"] == profile["revision"]
+                && run["revision"] == d.source()?.revision
                 && run["metric"] == d.info.metric.trim_end_matches(['↑', '↓']).trim(),
             "benchmark edition or metric changed: {id}"
         );
+        if id == "digits" {
+            digits::audit(
+                run,
+                inventories.get(id).context("missing Digits inventory")?,
+            )?;
+            continue;
+        }
+        let profile = profiles.get(id).context("benchmark without profile")?;
         for part in ["train", "test"] {
             ensure!(
                 run[format!("{part}_rows")] == profile[part]["target"]["rows"]
@@ -696,9 +714,9 @@ fn main() -> Result<()> {
     snapshots.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
     let profiles = audited_profiles(&catalog, &snapshots, &pairs)?;
     let results: Vec<Value> = serde_json::from_str(include_str!("../docs/rust-results.json"))?;
-    let scores = audited_benchmarks(&catalog, &profiles, &results)?;
     let raw: Vec<Value> = serde_json::from_str(include_str!("../docs/source-inventories.json"))?;
     let inventories = audited_inventories(&catalog, &raw)?;
+    let scores = audited_benchmarks(&catalog, &profiles, &inventories, &results)?;
     text::audit(&profiles, &inventories, &scores)?;
     out.json("docs/profiles.json", &snapshots)?;
     let mut observed = BTreeMap::new();
@@ -728,6 +746,7 @@ fn main() -> Result<()> {
         &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
             "source_inventory":{"results":"source-inventories.json","datasets":inventories.keys().collect::<Vec<_>>()},
             "text_crosscheck":{"results":"text-crosscheck.json","datasets":["imdb","news"]},
+            "digits_crosscheck":{"results":"digits-crosscheck.json","datasets":["digits"]},
             "rust_preparation": {"profiles":"profiles.json","datasets":profiles.keys().collect::<Vec<_>>()},
             "rust_benchmarks": {"results":"rust-results.json","datasets":scores.keys().collect::<Vec<_>>()}}),
     )?;

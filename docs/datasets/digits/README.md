@@ -48,9 +48,31 @@ Use labels only for scoring. Repeat clustering across seeds.
 
 Read the headerless compressed CSV. Cluster the first 64 columns only. Treat the final digit labels as external evaluation data. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits. The scikit-learn 1.8 example reports ARI 0.469 with k-means++ and 0.574 with random initialisation, using standardised columns, ten clusters, four restarts and random state 0. Repeat across seeds before ranking either method.
 
-No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.
+### Rust baseline results
 
-**Suggested comparison:** K-means++. Select hyperparameters without using the final evaluation labels.
+**Does the choice of starting centres matter?** We standardised the 64 pixel columns across all 1,797 images. For each method and seed, we kept the fit with the lowest inertia (sum of squared distances to the nearest centre) out of 4 restarts. Only then did we compare clusters with digit labels using adjusted Rand index (ARI). This measures agreement on the images being clustered, not prediction on new writers.
+
+| Initialisation | Seed 0 ARI | Mean ARI ↑ | SD across seeds | Mean inertia ↓ |
+|---|---:|---:|---:|---:|
+| k-means++ | 0.469343 | 0.517545 | 0.037521 | 69788.380 |
+| random | 0.574099 | 0.513054 | 0.043278 | 69957.416 |
+
+Random initialisation won at seed 0. Across 30 paired seeds, k-means++ scored higher on 17 and random on 13. The mean ARI difference (k-means++ minus random) was 0.004491, with a population SD of 0.053101. This small average advantage varied substantially by seed.
+
+![Paired ARI scores for seeds 0–29. Random leads at seed zero; k-means++ leads on 17 seeds.](ari.svg)
+
+**Does lower inertia mean better digit agreement?** The methods ranked in opposite orders on 20 of 30 seeds. Even within a method, allowing four starts instead of taking the first sometimes reduced ARI.
+
+| Initialisation | First fit mean ARI | Selected mean ARI | Higher / lower / equal vs first |
+|---|---:|---:|---:|
+| k-means++ | 0.513696 | 0.517545 | 10 / 13 / 7 |
+| random | 0.501610 | 0.513054 | 14 / 12 / 4 |
+
+All 240 partitions matched an independent scikit-learn 1.8.0 run after renumbering clusters by first appearance. [Verification hashes](../../digits-crosscheck.json) · [Per-restart scores](stats.json) · [Open the chart](ari.svg).
+
+Run `make reproduce ID=digits` to check all seeds, restarts, scores and assignment hashes against this macos-aarch64 run. [Clustering protocol](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#digits-clustering).
+
+**Next comparison:** Repeat the same seeds and restart budget on unscaled intensities to isolate the effect of standardisation.
 
 ## 📦 Access and preparation
 
@@ -64,6 +86,7 @@ make plan ID=digits
 make download ID=digits
 make verify ID=digits
 make inventory ID=digits
+make reproduce ID=digits
 ```
 
 Cache directory: `data/raw/digits/sklearn-1.8.0/`. Verify the original bytes before unpacking. The local receipt records retrieval times.

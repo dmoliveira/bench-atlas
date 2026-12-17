@@ -25,8 +25,8 @@
       "https://doi.org/10.24432/C50P49",
       "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
     ],
-    "baseline": "K-means++",
-    "status": "verified download",
+    "baseline": "K-means++ and random initialisation",
+    "status": "measured Rust baselines",
     "bytes": 57523
   },
   "result": null,

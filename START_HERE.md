@@ -115,11 +115,15 @@ make download ID=news
 make reproduce ID=news
 make download ID=imdb
 make reproduce ID=imdb
+make download ID=digits
+make reproduce ID=digits
 ```
 
 `make benchmark ID=movies` fits global and item means; `make benchmark ID=har` fits four activity classifiers. The CLI verifies the original bytes and prepares data in memory. You can skip CSV export. `make reproduce` also checks against the frozen outputs and returns an error on any mismatch outside the [tolerance](BENCHMARKS.md#rust-baselines). Inspect `out/ID/benchmark.json` for your local scores, platform and hashes.
 
 `news` and `imdb` each fit a majority rule, multinomial naive Bayes and a linear classifier. Read `models[].score` for the full test result. `sensitivity` uses the same predictions on a specified subset. For Newsgroups, the SVM's `unfiltered` comparison refits using the original messages. The [text protocol](BENCHMARKS.md#text-classification) explains why those scores differ.
+
+`digits` clusters the whole set. `Cache::benchmark("digits")` returns a `benchmark::Report::Clustering` with per-restart assignment hashes and scores. See the [clustering protocol](BENCHMARKS.md#digits-clustering).
 
 Use `atlas benchmark all --check-snapshot --json` for one result per line, with diagnostics on stderr. Both `--data-dir` and `--out-dir` are supported. To do the same in a Rust project with the `bench-atlas` dependency:
 

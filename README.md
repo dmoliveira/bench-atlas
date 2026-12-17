@@ -6,7 +6,7 @@
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
 [![Rust](https://img.shields.io/badge/Rust_SDK-24_downloads-a84912)](examples/download.rs)
 [![Splits](https://img.shields.io/badge/native_splits-12-0b696b)](docs/profiles.json)
-[![Baselines](https://img.shields.io/badge/Rust_baselines-12-a84912)](docs/rust-results.json)
+[![Baselines](https://img.shields.io/badge/Rust_baselines-14-a84912)](docs/rust-results.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
 [![Integrity](https://img.shields.io/badge/integrity-SHA--256-684881)](sources.json)
 
@@ -77,7 +77,9 @@ Each experiment rebuilds the official split from the local cache, trains fixed b
 | [20 Newsgroups](docs/datasets/news/) | Cleaned → unfiltered posts | The linear SVM scored 0.688108 macro-F1 on cleaned text and 0.851664 with headers, signatures and quotes retained, on the same 7,532 posts. |
 | [IMDb Reviews](docs/datasets/imdb/) | Full test → no training matches | Logistic regression scored 88.856% accuracy on 25,000 reviews and 88.853% on the 24,877 without a labelled training match. |
 
-With all four datasets cached, `make reproduce ID=all` checks 12 baselines. `make benchmark ID=all` runs them without enforcing score agreement. The [text experiments](BENCHMARKS.md#text-classification) include an independent check against scikit-learn: all 105,128 predictions matched, including the unfiltered comparison.
+For [Digits](docs/datasets/digits/), `make download ID=digits` and `make reproduce ID=digits` compare two K-means initialisations across 30 seeds. The method with lower inertia scored worse against digit labels on 20 seeds.
+
+With all five datasets cached, `make reproduce ID=all` checks 14 baselines. `make benchmark ID=all` runs them without enforcing score agreement. The [text experiments](BENCHMARKS.md#text-classification) include an independent check against scikit-learn: all 105,128 predictions matched, including the unfiltered comparison.
 
 ## 🦀 Rust SDK
 

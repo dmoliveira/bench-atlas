@@ -1,6 +1,7 @@
-//! Small, deterministic reference estimators on the same prepared folds.
+//! Deterministic estimators on fixed folds or a full-set clustering track.
 //! Metrics describe model quality only. No timings, raw rows or predictions are exported.
 mod classification;
+pub mod digits;
 mod ratings;
 mod snapshot;
 mod text;
@@ -9,7 +10,7 @@ pub use classification::{ConfusionSummary, summarize_confusion};
 pub use snapshot::check_snapshot;
 pub use text::{MetadataComparison, TextReport, TextSubset, Vocabulary};
 
-use crate::prepare::Prepared;
+use crate::{Cache, prepare::Prepared};
 use anyhow::{Result, bail};
 use serde::Serialize;
 
@@ -116,5 +117,41 @@ pub fn run(prepared: &Prepared) -> Result<Scores> {
 }
 
 pub fn supported(id: &str) -> bool {
-    matches!(id, "movies" | "har" | "news" | "imdb")
+    matches!(id, "movies" | "har" | "news" | "imdb" | "digits")
+}
+
+/// Full-set experiments have no held-out partition. Keep the two output
+/// schemas distinct instead of fabricating train/test counts or split hashes.
+#[derive(Debug, Serialize)]
+#[serde(untagged)]
+pub enum Report {
+    Holdout(Box<Scores>),
+    Clustering(Box<digits::Study>),
+}
+
+impl Cache {
+    /// Run a supported benchmark offline, including unsupervised studies.
+    pub fn benchmark(&self, id: &str) -> Result<Report> {
+        match id {
+            "digits" => Ok(Report::Clustering(Box::new(digits::run(self)?))),
+            _ if supported(id) => Ok(Report::Holdout(Box::new(run(&self.prepare(id)?)?))),
+            other => bail!("no native benchmark for {other}"),
+        }
+    }
+}
+
+impl Report {
+    pub fn check_snapshot(&self) -> Result<f64> {
+        match self {
+            Self::Holdout(scores) => check_snapshot(scores),
+            Self::Clustering(study) => snapshot::check(&study.id, study),
+        }
+    }
+
+    pub fn model_count(&self) -> usize {
+        match self {
+            Self::Holdout(scores) => scores.models.len(),
+            Self::Clustering(study) => study.models.len(),
+        }
+    }
 }
