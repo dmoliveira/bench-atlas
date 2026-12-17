@@ -9,5 +9,8 @@
 //! ```
 
 mod catalog;
+mod download;
+mod transfer;
 
 pub use catalog::{Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Source};
+pub use download::{Cache, FileRecord, Plan, Receipt, State};
