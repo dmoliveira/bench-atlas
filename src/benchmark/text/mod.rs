@@ -10,7 +10,10 @@ use features::Features;
 use linear::Loss;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::{collections::HashSet, io::Read};
+use std::{
+    collections::HashSet,
+    io::{Read, Write},
+};
 
 #[derive(Debug, Serialize, Clone)]
 pub struct Vocabulary {
@@ -32,6 +35,8 @@ impl From<&Features> for Vocabulary {
 #[derive(Debug, Serialize)]
 pub struct TextSubset {
     pub selection: &'static str,
+    /// Same encoding as test.ids, retaining only the scored source ordinals.
+    pub ids_sha256: String,
     pub rows: usize,
     pub correct: usize,
     pub accuracy: f64,
@@ -119,6 +124,7 @@ fn naive_bayes(data: &Features, y: &[usize], counts: &[usize]) -> Vec<usize> {
 
 struct Evaluation<'a> {
     truth: &'a [usize],
+    test_ids: &'a [usize],
     k: usize,
     selection: &'static str,
     keep: Vec<bool>,
@@ -127,17 +133,21 @@ struct Evaluation<'a> {
 impl Evaluation<'_> {
     fn report(&self, predictions: &[usize], vocabulary: Option<Vocabulary>) -> Result<TextReport> {
         ensure!(
-            self.truth.len() == predictions.len() && self.keep.len() == self.truth.len(),
+            self.truth.len() == predictions.len()
+                && self.keep.len() == self.truth.len()
+                && self.test_ids.len() == self.truth.len(),
             "misaligned text predictions"
         );
         let mut confusion = vec![vec![0; self.k]; self.k];
         let mut subset = confusion.clone();
         let mut hash = Sha256::new();
-        for ((&actual, &guess), &keep) in self.truth.iter().zip(predictions).zip(&self.keep) {
+        let mut ids = Sha256::new();
+        for (i, (&actual, &guess)) in self.truth.iter().zip(predictions).enumerate() {
             ensure!(actual < self.k && guess < self.k, "invalid text prediction");
             confusion[actual][guess] += 1;
             hash.update([(guess + 1) as u8]);
-            if keep {
+            if self.keep[i] {
+                writeln!(ids, "{}", self.test_ids[i])?;
                 subset[actual][guess] += 1;
             }
         }
@@ -148,6 +158,7 @@ impl Evaluation<'_> {
             predictions_sha256: format!("{:x}", hash.finalize()),
             sensitivity: TextSubset {
                 selection: self.selection,
+                ids_sha256: format!("{:x}", ids.finalize()),
                 rows: retained.rows,
                 correct: retained.correct,
                 accuracy: retained.accuracy,
@@ -219,6 +230,7 @@ pub(super) fn run(prepared: &Prepared) -> Result<(&'static str, Vec<Measurement>
     };
     let evaluation = Evaluation {
         truth: &test.labels,
+        test_ids: prepared.indices().1,
         k,
         selection,
         keep,
@@ -281,6 +293,7 @@ mod tests {
     fn subset_keeps_predictions_and_includes_absent_classes_in_macro_f1() -> Result<()> {
         let eval = Evaluation {
             truth: &[0, 0, 1, 1],
+            test_ids: &[25, 7, 2, 4],
             k: 2,
             selection: "test subset",
             keep: vec![true, true, false, false],
@@ -288,6 +301,10 @@ mod tests {
         let result = eval.report(&[0, 1, 1, 1], None)?;
         assert_eq!(result.full.correct, 3);
         assert_eq!(result.sensitivity.rows, 2);
+        assert_eq!(
+            result.sensitivity.ids_sha256,
+            format!("{:x}", Sha256::digest(b"25\n7\n"))
+        );
         assert_eq!(result.sensitivity.confusion, [vec![1, 1], vec![0, 0]]);
         assert_eq!(result.sensitivity.macro_f1, 1. / 3.);
         assert!(eval.report(&[0, 0], None).is_err());
