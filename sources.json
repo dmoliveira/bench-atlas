@@ -152,7 +152,7 @@
     "terms": "https://www.cs.toronto.edu/~kriz/cifar.html",
     "verification": {
       "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/cifar10.txt",
-      "note": "The binary edition matches the TensorFlow Datasets size and SHA-256. The university also lists an MD5 for each format."
+      "note": "The binary edition matches the TensorFlow Datasets size and SHA-256 and the University of Toronto’s published MD5 (c32a1d4ab5d03f1284b67883e8d87530)."
     },
     "files": {
       "cifar-10-binary.tar.gz": {

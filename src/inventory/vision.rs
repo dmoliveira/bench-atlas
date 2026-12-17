@@ -59,7 +59,12 @@ pub(super) fn cifar(input: impl Read, inventory: &mut Scan) -> Result<()> {
         }
         Ok(())
     })?;
-    ensure!(names.lines().eq(CIFAR_NAMES), "CIFAR label order changed");
+    // The official binary archive ends its dictionary with two line feeds.
+    // Internal empty lines still change the label index and must be rejected.
+    ensure!(
+        names.trim_end_matches(['\r', '\n']).lines().eq(CIFAR_NAMES),
+        "CIFAR label order changed"
+    );
     for (name, rows) in [("train", 50_000), ("test", 10_000)] {
         inventory.check(name, rows, 10)?;
         ensure!(
