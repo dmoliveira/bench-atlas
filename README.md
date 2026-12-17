@@ -1,38 +1,56 @@
 ![Bench Atlas, mountains and a rising sun](docs/hero.png)
 
-# Bench Atlas
+# Bench Atlas · Machine learning datasets & reproducible benchmarks
 
-![Phase](https://img.shields.io/badge/P1-10_loaders-007970) ![Measured](https://img.shields.io/badge/baselines-9-174361) ![Python](https://img.shields.io/badge/Python-3.12-cc5a12) ![Catalogue](https://img.shields.io/badge/datasets-50-684881)
+[![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
+[![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
+[![Rust](https://img.shields.io/badge/Rust_SDK-20_downloads-a84912)](examples/download.rs)
+[![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
+[![Integrity](https://img.shields.io/badge/integrity-SHA--256-684881)](sources.json)
 
-Choose a dataset, generate a repeatable split and test your own ML library against a simple reference model. CSV exports work with Rust, Python and other runtimes.
+Find a research dataset, check which split a published score used, and reproduce a baseline in your own stack. Bench Atlas brings **50 workloads** in classification, regression, forecasting, recommendations, vision, retrieval, graphs and other areas into a single field guide.
 
-[Start here](START_HERE.md) · [Priority queue](PRIORITIES.md) · [Offline explorer](docs/index.html) · [Download commands and stats](DOWNLOADS.md) · [All 50 datasets](DATASETS.md) · [Run statistics](docs/results.json) · [Release notes](CHANGELOG.md)
+**[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
-## 🧭 Start with a small run
+## 🧭 Download your first dataset
 
-From the project directory, use Python 3.12 and Git. The first example works offline after installation.
+With stable Rust, Git and Make, start with the 280 KB Bike Sharing archive from UCI:
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest -v
-python atlas.py cancer --export
+```sh
+git clone https://github.com/dmoliveira/bench-atlas.git
+cd bench-atlas
+make plan ID=bike
+make download ID=bike
+make verify ID=bike
 ```
 
-Read the two CSVs in `out/cancer/` with your preferred library. Train on train.csv with the column named `target` as the response. Evaluate once on test.csv. Compare the probability of malignancy with the reference ROC-AUC in result.json.
+`make help` lists the commands. `make install` puts `atlas` on your Cargo path. Try `atlas list native`, `atlas inspect bank` or `atlas download p1 --dry-run`. The Rust downloader checks lengths and SHA-256, resumes interrupted transfers and keeps upstream files in `data/raw/<id>/<revision>/`.
 
-```python
-from atlas import load
-train, test = load("bank")
-X_train = train.drop(columns="target")
-y_train = train["target"]
-print(X_train.shape, y_train.mean())
+## 🦀 Rust SDK
+
+```sh
+cargo add bench-atlas --git https://github.com/dmoliveira/bench-atlas.git
 ```
+
+```rust
+use bench_atlas::Cache;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let cache = Cache::new("data")?;
+    let plan = cache.plan("bike")?;
+    println!("{} bytes · {}", plan.bytes, plan.source.terms);
+    for file in cache.download("bike")?.files {
+        println!("{}  {}", file.sha256, file.path.display());
+    }
+    Ok(())
+}
+```
+
+The first 20 pinned workloads cover 23 original files (596,016,758 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
 
 ## 📊 P1 field results
 
-These are single local runs, with 1,120,648 observations across nine datasets. They provide reproducibility checks. Each metric has its own scale.
+These Linux reference runs cover 1,120,648 observations across nine workloads. A [Mac rerun](BENCHMARKS.md) matched all dimensions and five scores exactly. Scores are task-specific; a local holdout and a competition leaderboard measure different things.
 
 Dataset ID | Train | Test | Features | Reference | Score
 ---|---:|---:|---:|---|---:
@@ -49,11 +67,17 @@ ames | 1,168 | 292 | 79 | Local Kaggle file required | Pending
 
 ## 🏃 Run the suite
 
-```bash
-python atlas.py public          # nine datasets, no competition file
-python atlas.py fashion --export
-python atlas.py p1 --export     # all ten, after preparing Ames
+The optional reference models use the handover's pinned Python 3.12 environment. To reproduce one or all nine:
+
+```sh
+make setup-reference
+make reference ID=cancer
+make compare GROUP=cancer
+make reference ID=public
+make compare GROUP=p1
 ```
+
+Train on `out/cancer/train.csv` with `target` as the response. Evaluate once on `out/cancer/test.csv` using the probability of malignancy. CSVs can be used from Rust, Python or another runtime.
 
 > [!IMPORTANT]
 > Download [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) through your own competition account. Place the original labelled train.csv in `data/ames/`. The local log RMSE uses a holdout from this file. It cannot be compared directly with the private leaderboard.
@@ -77,10 +101,10 @@ The other loaders use scikit-learn's bundled data or download on demand. The fir
 4. **P4 · Advanced ML**. Sparse multi-label, survival, online learning, causal effects and approximate search.
 5. **P5 · Specialised ML**. Audio, object detection, event streams, graphs and retrieval.
 
-P2 through P5 have source recipes only. For a new loader include provenance, access terms, schema checks, split logic, a test and a measured baseline.
+P2 through P5 have a mix of verified downloads and provider recipes. See the [ranked queue and 15 synthetic study plans](PRIORITIES.md). For a new benchmark, include provenance, access terms, schema checks, split logic and a measured baseline.
 
-## 🛠 Maintain the site
+## 🛠 Contribute
 
-Edit synthetic.psv, catalogue.psv, downloads.json and site.html. Run `python build.py` to regenerate the guide and static site. After running all nine public datasets, use `python build.py --refresh` to replace the published snapshot. Preview with `python -m http.server 8000 -d docs`. Pages serves main from /docs.
+Run `make check` for Rust tests, formatting and linting. `make test-reference` checks the Python reference after setup. Public CI uses fixtures and bundled data. Run `make preview` to serve the site at `http://127.0.0.1:8000`.
 
-The initial publisher is specific to dmoliveira. It creates a public GitHub repository, pushes only the initial project files from a fresh extraction, enables Pages and creates release v0.2.1. Run it with `bash publish.sh` in that fresh directory. Requires Git and GitHub CLI with repository, workflow and Pages access. A failed Pages or release step can be retried from the same directory.
+[Report a source change](https://github.com/dmoliveira/bench-atlas/issues) · [Release notes](CHANGELOG.md) · [Offline explorer](docs/index.html)

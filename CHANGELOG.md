@@ -1,3 +1,12 @@
+# v0.3.0 · Verified dataset acquisition
+
+17 December 2026
+
+- Rust SDK and `atlas` CLI: discover 50 workloads, preview downloads, fetch pinned artifacts, resume and verify offline.
+- Validated 23 upstream files for 20 datasets (596,016,758 bytes). Versioned local storage, SHA-256 checks, size limits and P1 cache compatibility.
+- Reran nine Python reference experiments on Apple Silicon. [Paired results and limitations](BENCHMARKS.md).
+- Grouped Make commands, offline transfer fixtures and Rust CI.
+
 # v0.2.1 · Research handover
 
 17 December 2026

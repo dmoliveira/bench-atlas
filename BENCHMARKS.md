@@ -1,5 +1,33 @@
 # Benchmark protocol
 
+## 🔁 Reproduction log · P1 · 17 December 2026
+
+The [Linux x86_64 snapshot](docs/results.json) came with the project. We reran its Python reference estimators on an Apple M5 Pro (arm64, 64 GiB, macOS 26.4.1) after checking the source files with the Rust SDK. Both runs used Python 3.12.16 and scikit-learn 1.8.0. The Mac environment also used NumPy 2.3.5, pandas 2.2.3, SciPy 1.18.1 and xlrd 2.0.1. The cancer reference uses scikit-learn's bundled copy; the Rust download is the UCI archive.
+
+| Dataset | Metric | Linux | macOS | Mac − Linux |
+|---|---|---:|---:|---:|
+| cancer | ROC-AUC ↑ | 0.9970238 | 0.9970238 | 0 |
+| housing | RMSE ↓ | 54,986.0453867 | 54,986.0453867 | 0 |
+| concrete | RMSE ↓ | 5.4645624 | 5.4240422 | −0.0405202 |
+| bank | AP ↑ | 0.4254851 | 0.4268775 | +0.0013924 |
+| cover | Accuracy ↑ | 0.7594124 | 0.7590596 | −0.0003528 |
+| fraud | AP ↑ | 0.7951049 | 0.7951049 | 0 |
+| fashion | Accuracy ↑ | 0.8602000 | 0.8606000 | +0.0004000 |
+| movies | RMSE ↓ | 1.0334114 | 1.0334114 | 0 |
+| bike | MAE ↓ | 71.6756323 | 71.6756323 | 0 |
+
+**Five of nine scores matched exactly.** Model names, metrics, training and test counts, feature counts and missing-cell counts matched for all nine. The Linux archive contains no split fingerprints, so we cannot establish row-for-row identity or attribute the four differences to hardware. A single run per environment gives no estimate of variance. The [paired results](docs/reproduction-macos-arm64.json) include SHA-256 digests of both Mac CSV exports for future comparisons. They identify the serialized bytes, including formatting and row order.
+
+```sh
+make setup-reference
+make download ID=p1
+make reference ID=public
+make compare GROUP=p1
+target/release/atlas compare p1 --json
+```
+
+`compare` checks the run identity and dimensions above and reports signed differences. Add `--exact` to fail on any score difference. Generate fresh exports with `--export` before recording fingerprints. The original scores stay fixed. Timings include preprocessing and scoring; they cannot establish a speedup.
+
 ## What counts as a comparison
 
 | Track | Hold fixed | Report |
