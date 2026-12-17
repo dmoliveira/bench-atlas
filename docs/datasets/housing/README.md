@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # California Housing
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/housing/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

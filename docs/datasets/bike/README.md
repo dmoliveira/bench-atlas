@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Bike Sharing
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/bike/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

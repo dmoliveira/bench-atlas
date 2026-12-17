@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <path id="line" d="M-160 153Q45 202 95 65T244-6Q319 22 374-46T590-97"/>
+    <g id="coast">
+      <use href="#line"/><use href="#line" y="8" x="6"/><use href="#line" y="19" x="10"/>
+      <use href="#line" y="28" x="15"/><use href="#line" y="43" x="21"/>
+      <use href="#line" y="54" x="24"/><use href="#line" y="60" x="30"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#126076" stroke-width="1.2">
+    <use href="#coast" x="-46" y="-22"/>
+    <use href="#coast" transform="translate(601 674) rotate(182)"/>
+    <use href="#coast" transform="translate(55 587) rotate(-103)"/>
+  </g>
+</svg>

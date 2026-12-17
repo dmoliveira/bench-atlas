@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Shuttle
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/shuttle/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

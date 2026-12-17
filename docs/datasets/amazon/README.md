@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Amazon Reviews 2023
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/amazon/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

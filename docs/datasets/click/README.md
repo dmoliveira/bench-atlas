@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Criteo Click Logs
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/click/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

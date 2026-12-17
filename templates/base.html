@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  <meta name="theme-color" content="#092c38">
+  <meta name="theme-color" content="#002c40">
   <link rel="canonical" href="{{ url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bench Atlas">
@@ -23,13 +23,18 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
-    <a href="{{ root }}index.html" class="brand"><img alt="" width="34" height="34" src="{{ root }}peak.svg">Bench Atlas</a>
-    <div><a href="{{ root }}index.html#catalogue">Datasets</a><a href="{{ repo }}/blob/main/START_HERE.md">Quickstart</a><a href="{{ root }}manifest.json">JSON</a><a href="{{ repo }}">GitHub ↗</a></div>
+    <a href="{{ root }}index.html" class="brand"><img alt="" width="44" height="44" src="{{ root }}compass.webp">Bench Atlas</a>
+    <div>
+      <a href="{{ root }}index.html#catalogue">Datasets</a>
+      <a href="{{ root }}field-map.svg">Field map</a>
+      <a href="{{ repo }}/blob/main/START_HERE.md">Quickstart</a>
+      <a class="github" href="{{ repo }}">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
   <main id="main">{% block content %}{% endblock %}</main>
   <footer>
     <div><b>Bench Atlas</b> · v{{ version }}<br>Data stays with its providers. Check each source for use and attribution terms.</div>
-    <div><a href="{{ repo }}/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="{{ root }}results.json">Reference runs</a><a href="{{ repo }}/issues">Report a correction ↗</a></div>
+    <div><a href="{{ root }}manifest.json">JSON catalogue</a><a href="{{ repo }}/blob/main/BENCHMARKS.md">Evaluation protocol</a><a href="{{ root }}results.json">Reference runs</a><a href="{{ repo }}/issues">Report a correction ↗</a></div>
   </footer>
 </body>
 </html>

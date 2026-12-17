@@ -100,6 +100,7 @@ name = "bench-atlas"
 version = "0.4.0-dev"
 dependencies = [
  "anyhow",
+ "base64",
  "calamine",
  "clap",
  "csv",

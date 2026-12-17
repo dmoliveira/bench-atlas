@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 2280" lang="en" aria-labelledby="title desc">
+  <title id="title">Bench Atlas · A field map of {{ reports|length }} machine learning datasets</title>
+  <desc id="desc">Six subject islands with an illustration, name and task for each dataset. Each entry links to its report.</desc>
+  <metadata>{{ serif_license|e }}
+{{ sans_license|e }}</metadata>
+  <defs>
+    <style>
+      @font-face { font-family: Fraunces; font-weight: 100 900; src: url(data:font/woff2;base64,{{ serif|safe }}) }
+      @font-face { font-family: Sans; font-weight: 100 900; src: url(data:font/woff2;base64,{{ sans|safe }}) }
+      text { fill: #0c303d; font: 580 21px Sans, sans-serif }
+      .brand, .heading, .name { font-family: Fraunces, Georgia, serif; font-weight: 630; letter-spacing: -.5px }
+      .brand { font-size: 69px; letter-spacing: -3px }
+      .heading { font-size: 32px; fill: #fff0c8; text-anchor: middle }
+      .name { font-size: 23px }
+      .task { fill: #00645f; font-size: 18px }
+      .caption { font-size: 21px; letter-spacing: 2.5px; font-weight: 740; fill: #00645f }
+      .hit { fill: transparent }
+      a:hover .hit, a:focus .hit { fill: #ffebbd }
+      a:hover .name, a:focus .name { text-decoration: underline }
+    </style>
+    <image id="ocean" width="1536" height="1024" href="data:image/webp;base64,{{ sea|safe }}"/>
+    <path id="star" fill="#ffc66d" d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3Z"/>
+    <g id="ornament">
+      <path d="M0 0H43M73 0H116" fill="none" stroke="#e4b577" stroke-width="1.5"/>
+      <use href="#star" transform="translate(58 0)"/>
+    </g>
+    <g id="panel">
+      <rect width="556" height="992" rx="17" fill="#fffdf6" stroke="#c8cabb" stroke-width="2"/>
+      <path fill="#002c40" d="M0 270V17Q0 0 17 0H539Q556 0 556 17V270Z"/>
+      <use href="#ornament" x="31" y="114"/><use href="#ornament" x="409" y="114"/>
+      <path stroke="#f4b954" stroke-width="5" d="M0 270H556"/>
+    </g>
+  </defs>
+  <rect width="1800" height="2280" fill="#faf5e7"/>
+  <a href="{{ base|e }}">
+    <image x="42" y="22" width="119" height="119" href="data:image/webp;base64,{{ compass|safe }}"/>
+    <text x="184" y="105" class="brand">Bench Atlas</text>
+    <text x="1757" y="70" text-anchor="end" class="caption">MACHINE LEARNING FIELD MAP</text>
+    <text x="1757" y="111" text-anchor="end" style="font-size:28px">{{ reports|length }} datasets · {{ domains }} domains · {{ islands|length }} islands</text>
+  </a>
+  {% for island in islands %}
+  {% set col = loop.index0 % 3 %}
+  {% set row = loop.index0 // 3 %}
+  {% set step = 700 / (island.ids|length) %}
+  <g transform="translate({{ 41 + col * 581 }} {{ 166 + row * 1018 }})">
+    <use href="#panel"/>
+    <a href="{{ base|e }}#island-{{ island.slug }}">
+      {% set crop = ["0 0 512 512", "512 0 512 512", "1024 0 512 512", "0 512 480 512", "480 512 576 512", "1056 512 480 512"] %}
+      <svg x="171" y="6" width="214" height="214" viewBox="{{ crop[loop.index0] }}">
+        <use href="#ocean"/>
+      </svg>
+      <text x="278" y="246" class="heading">{{ island.name|e }}</text>
+    </a>
+    {% for id in island.ids %}
+    {% set d = reports[id] %}
+    <a href="{{ base|e }}datasets/{{ id }}/" transform="translate(0 {{ 281 + loop.index0 * step }})">
+      <rect class="hit" x="2" width="552" height="{{ step }}"/>
+      {% if not loop.first %}<path d="M23 0H533" stroke="#d9d8cd" stroke-width="1.5"/>{% endif %}
+      <image x="24" y="{{ step / 2 - 28 }}" width="56" height="56" href="data:image/webp;base64,{{ symbols[id]|safe }}"/>
+      <text x="101" y="{{ step / 2 - 3 }}" class="name">{{ d.name|e }}</text>
+      <text x="101" y="{{ step / 2 + 21 }}" class="task">{{ d.task|e }}</text>
+      <text x="530" y="{{ step / 2 + 6 }}" class="task" text-anchor="end">{{ d.id|e }}</text>
+    </a>
+    {% endfor %}
+  </g>
+  {% endfor %}
+  <a href="{{ base|e }}">
+    <text x="42" y="2241" class="caption">dmoliveira.github.io/bench-atlas/</text>
+    <text x="1757" y="2241" text-anchor="end">Select a dataset for its source, split, metrics and papers.</text>
+  </a>
+</svg>

@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # M5 Forecasting
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/m5/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

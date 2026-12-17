@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Veterans Lung Cancer
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/veterans/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

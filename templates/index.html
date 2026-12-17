@@ -1,21 +1,58 @@
 {% extends "base.html" %}
 {% block content %}
   <header class="hero">
-    <img src="hero.webp" width="1800" height="600" alt="Bench Atlas, mountain peaks under an orange sun" fetchpriority="high">
-    <div class="overview">
-      <div><strong>{{ datasets|length }}</strong>Datasets</div>
-      <div><strong>{{ domains|length }}</strong>Domains</div>
-      <div><strong>{{ native }}</strong>Rust downloads</div>
-      <div><strong>{{ profiles|length }}</strong>Rust preparations</div>
+    <div class="intro">
+      <div class="kicker"><span aria-hidden="true">✦</span> Machine learning field guide</div>
+      <h1>Explore the <em>data islands.</em></h1>
+      <p>Find <strong>{{ datasets|length }} datasets</strong> across <strong>{{ domains|length }} domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
+      <div class="actions">
+        <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
+        <button id="dimension" type="button" aria-controls="ocean" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
+          <span>3D view</span>
+        </button>
+      </div>
+      <div id="turn" hidden>
+        <button type="button" aria-label="Turn islands left">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+        </button>
+        <span>Drag to rotate</span>
+        <button type="button" aria-label="Turn islands right">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg>
+        </button>
+      </div>
+      <span id="map-status" role="status"></span>
+    </div>
+    <div class="ocean" id="ocean" role="group" aria-label="Browse by subject island">
+      <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
+           srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
+           sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
+      {% for island in islands %}
+      <a class="port" href="#island-{{ island.slug }}" aria-label="{{ island.name }}, {{ island.ids|length }} datasets">
+        <span class="tag"><span class="long">{{ island.name }}</span><span class="short">{{ island.short }}</span><b>{{ island.ids|length }}</b></span>
+      </a>
+      {% endfor %}
     </div>
   </header>
-  <section id="catalogue" aria-labelledby="heading">
-    <div class="intro">
-      <div><span class="kicker">Research field guide</span>
-      <h1 id="heading">Find a dataset for your next experiment.</h1>
-      <p>Explore machine learning benchmarks by task, domain and access. Each report includes the data source, evaluation split, metrics, papers and download steps.</p></div>
-      <a class="primary" href="{{ repo }}/blob/main/START_HERE.md">Start with Rust ↗</a>
+  <section id="catalogue" aria-labelledby="heading" tabindex="-1">
+    <div class="catalogue-head">
+      <h2 id="heading"><img alt="" src="telescope.webp" width="46" height="46">Dataset catalogue</h2>
+      <output id="count" aria-live="polite">{{ datasets|length }} datasets</output>
+      <button type="reset" form="filters" class="reset" hidden>Clear filters</button>
     </div>
+    <form id="filters" role="search" hidden>
+      <label class="query">Search
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="q" type="search" placeholder="Name, metric, source…" autocomplete="off">
+      </label>
+      <label>Island<select id="island"><option value="">All islands</option>{% for i in islands %}<option value="{{ i.slug }}">{{ i.name }}</option>{% endfor %}</select></label>
+      <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
+      <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download ({{ native }})</option><option value="inventory">Source inventory ({{ inventories|length }})</option><option value="prepared">Rust preparation ({{ profiles|length }})</option><option value="benchmark">Rust benchmark ({{ scores|length }})</option><option value="run">Python reference ({{ runs }})</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
+      <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
+    </form>
+    <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
     <details class="how">
       <summary>How do I reproduce a benchmark?</summary>
       <p>Try Bike Sharing, a 280 KB hourly forecasting dataset. From a clone of <a href="{{ repo }}">Bench Atlas</a> with Rust and Make installed:</p>
@@ -30,31 +67,21 @@ make prepare ID=bike</code></pre>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
-    <form id="filters" role="search" hidden>
-      <label class="query">Search
-        <input id="q" type="search" placeholder="e.g. fraud, graphs, RMSE, UCI" autocomplete="off">
-      </label>
-      <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
-      <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="inventory">Source inventory</option><option value="prepared">Rust preparation</option><option value="benchmark">Rust benchmark</option><option value="run">Python reference</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
-      <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
-      <div class="filterbar">
-        <div id="tabs" role="group" aria-label="Implementation phase">
-          {% for name in ['All','P1','P2','P3','P4','P5'] %}<button type="button" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">{{ name }}</button>{% endfor %}
-        </div>
-        <button type="reset" class="reset">Clear filters</button>
-        <output id="count" aria-live="polite">{{ datasets|length }} datasets</output>
-      </div>
-    </form>
-    <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
     <div class="grid" id="cards">
-    {% for d in datasets %}
-      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
-        <div class="line"><span class="kicker">{{ d.phase }} · {{ d.difficulty }}</span>
-          {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
+    {% for island in islands %}
+      <noscript><h3 id="island-{{ island.slug }}">{{ island.name }} · {{ island.ids|length }}</h3></noscript>
+    {% for id in island.ids %}
+    {% set d = reports[id] %}
+      <article class="card" data-island="{{ island.slug }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
+        <div class="line">
+          <img src="datasets/{{ d.id }}/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
+          <div class="badges">
+            {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
+            <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>{{ d.difficulty }}</span>
+          </div>
         </div>
-        <h2><a href="datasets/{{ d.id }}/index.html">{{ d.name }} <span aria-hidden="true">↗</span></a></h2>
-        <div class="category">{{ d.domain }} / {{ d.task }}</div>
+        <h3><a href="datasets/{{ d.id }}/index.html">{{ d.name }} <span aria-hidden="true">↗</span></a></h3>
+        <div class="category">{{ d.domain }}{% if d.domain != d.task %} <span>/</span> {{ d.task }}{% endif %}</div>
         <p>{{ d.protocol }}</p>
         <div class="line measure"><span>{{ d.size }}</span><b>{{ d.metric }}</b></div>
         {% if d.id in inventories %}<div class="line run"><span>Source inventory</span><b>{{ inventories[d.id].content.distinct_inputs|integer }} distinct inputs</b></div>{% endif -%}
@@ -62,34 +89,10 @@ make prepare ID=bike</code></pre>
         {% if d.id in scores %}<div class="line run"><span>Rust · {{ scores[d.id].models|length }} baselines</span><b>{{ scores[d.id].metric }}</b></div>{% endif %}
       </article>
     {% endfor %}
+    {% endfor %}
     </div>
     <p id="empty" hidden>No dataset matches those filters. Try a shorter search or clear the filters.</p>
   </section>
-  <script>
-  // Progressive enhancement: search the Rust-rendered catalogue, including offline.
-  const $ = id => document.getElementById(id), cards = Array.from($('cards').children);
-  const controls = ['task', 'domain', 'level', 'access'];
-  let phase = 'All';
-  function render() {
-    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === phase);
-    const words = $('q').value.toLowerCase().trim().split(/\s+/);
-    let count = 0;
-    for (const card of cards) {
-      const fields = card.dataset;
-      const text = (card.textContent + ' ' + fields.keywords).toLowerCase();
-      card.hidden = (phase !== 'All' && fields.phase !== phase) ||
-        controls.some(k => $(k).value && (k === 'access' ? !fields.access.split(' ').includes($(k).value) : fields[k] !== $(k).value)) ||
-        words.some(word => !text.includes(word));
-      if (!card.hidden) count++;
-    }
-    $('count').textContent = `${count} of ${cards.length} datasets`;
-    $('empty').hidden = count !== 0;
-  }
-  for (const b of $('tabs').children) b.onclick = () => {phase = b.textContent; render()};
-  $('filters').oninput = render;
-  $('filters').onsubmit = e => e.preventDefault();
-  $('filters').onreset = () => {phase = 'All'; requestAnimationFrame(render)};
-  $('filters').hidden = false;
-  render();
-  </script>
+  <script src="catalogue.js"></script>
+  <script src="islands.js"></script>
 {% endblock %}
