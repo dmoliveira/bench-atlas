@@ -60,6 +60,23 @@ pub struct ReferenceRun {
     pub machine: String,
 }
 
+/// Editorial context for researchers planning a replication.
+#[derive(Debug, Deserialize, Serialize)]
+pub struct Research {
+    pub steward: String,
+    pub overview: String,
+    pub design: String,
+    pub reading: String,
+    pub url: String,
+}
+
+#[derive(Deserialize)]
+struct ResearchRow {
+    id: String,
+    #[serde(flatten)]
+    notes: Research,
+}
+
 /// Pins describe the original response body, before any decompression.
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -95,6 +112,7 @@ pub struct Dataset {
     pub download: Guide,
     pub result: Option<ReferenceRun>,
     pub native: Option<Source>,
+    pub research: Research,
 }
 
 impl Dataset {
@@ -185,6 +203,18 @@ impl Catalog {
         let mut sources: BTreeMap<String, Source> =
             serde_json::from_str(include_str!("../sources.json"))?;
         let checksums = serde_json::from_str(include_str!("../checksums.json"))?;
+        let mut notes = BTreeMap::new();
+        let mut research_reader = csv::ReaderBuilder::new()
+            .delimiter(b'|')
+            .from_reader(include_bytes!("../research.psv").as_slice());
+        for row in research_reader.deserialize::<ResearchRow>() {
+            let row = row?;
+            https(&row.notes.url)?;
+            ensure!(
+                notes.insert(row.id, row.notes).is_none(),
+                "duplicate research record"
+            );
+        }
         let runs: Vec<ReferenceRun> = serde_json::from_str(include_str!("../docs/results.json"))?;
         let mut results = BTreeMap::new();
         for run in runs {
@@ -223,12 +253,15 @@ impl Catalog {
                 phase: guide.phase.clone(),
                 download: guide,
                 result: results.remove(id),
+                research: notes
+                    .remove(id)
+                    .with_context(|| format!("missing research brief: {id}"))?,
                 native,
                 info,
             });
         }
         ensure!(
-            guides.is_empty() && results.is_empty() && sources.is_empty(),
+            guides.is_empty() && results.is_empty() && sources.is_empty() && notes.is_empty(),
             "orphaned metadata"
         );
         rows.sort_by_key(|row| row.download.rank);
