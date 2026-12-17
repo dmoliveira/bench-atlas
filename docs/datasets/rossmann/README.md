@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # Rossmann Store Sales
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/rossmann/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

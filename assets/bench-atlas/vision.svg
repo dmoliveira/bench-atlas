@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+  <title>Bench Atlas · vision and sound field symbols</title>
+  <defs>
+    <pattern id="ink" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(35)">
+      <path d="M0 0V4" stroke="#042e38" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="sun" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(-33)">
+      <rect width="5" height="5" fill="#ff911c"/>
+      <path d="M0 0V5" stroke="#ae480d" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="pixels" patternUnits="userSpaceOnUse" x="44" y="44" width="14" height="14">
+      <path d="M0 14V0H14" fill="none" stroke="#042e38" stroke-width="2.2"/>
+    </pattern>
+    <g id="gear">
+      <path id="tooth" d="M-9-49-8-65H8L9-49" fill="#ff9816"/>
+      <use href="#tooth" transform="rotate(30)"/><use href="#tooth" transform="rotate(60)"/>
+      <use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(120)"/>
+      <use href="#tooth" transform="rotate(150)"/><use href="#tooth" transform="rotate(180)"/>
+      <use href="#tooth" transform="rotate(210)"/><use href="#tooth" transform="rotate(240)"/>
+      <use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(300)"/>
+      <use href="#tooth" transform="rotate(330)"/>
+    </g>
+    <path id="grille" d="M73 42H91M109 42H127M69 50H91M109 50H131M69 58H91M109 58H131M69 66H91M109 66H131M69 74H91M109 74H131M69 82H91M109 82H131M71 90H91M109 90H129"/>
+  </defs>
+  <rect width="600" height="600" fill="white"/>
+  <g stroke="#082e38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff3d4">
+    <!-- CIFAR: a tiny aeroplane photograph -->
+    <g transform="rotate(-7 100 100)">
+      <rect x="34" y="41" width="132" height="126" rx="5" fill="#039c94"/>
+      <rect x="30" y="36" width="132" height="126" rx="5"/>
+      <path d="M40 46H152V139H40Z" fill="#37c4bb"/>
+      <path d="M40 98Q50 85 60 90Q71 73 87 99M110 70Q119 56 128 64Q142 48 152 66" stroke-width="1.8"/>
+      <path d="M40 116 67 95 99 119 123 88 152 111V139H40Z" fill="#006a70"/>
+      <path d="M40 120 78 115 104 132 140 111 152 115V139H40Z" fill="url(#ink)" stroke-width="1"/>
+      <path d="M64 84 90 80 140 47Q157 37 175 45Q175 54 157 65L108 85 90 101 82 100 88 90 62 93 46 75 53 72Z" fill="#ff8516"/>
+      <path d="M90 81 140 50Q154 43 168 44" stroke="#ffe49b" stroke-width="2" fill="none"/>
+      <path d="M140 70 102 114 87 114 115 76Z" fill="#ffbc38"/>
+      <path d="M104 66 72 52 84 47 125 55Z" fill="#ffbd36"/>
+      <path d="M152 48 165 51M143 54 144 55M134 59 135 60M125 64 126 65M116 69 117 70" stroke-width="4"/>
+      <path d="M43 147H103M43 152H78" stroke-width="1.3"/>
+    </g>
+    <!-- Digits: paper label with an eight by eight intensity grid -->
+    <g transform="translate(200) rotate(7 100 100)">
+      <rect x="33" y="37" width="138" height="138" rx="12" fill="url(#sun)"/>
+      <rect x="30" y="30" width="138" height="138" rx="12" fill="#ffb631"/>
+      <rect x="35" y="35" width="128" height="128" rx="8" fill="none" stroke-width="1"/>
+      <rect x="44" y="44" width="112" height="112" fill="#ffedbe"/>
+      <path d="M72 44H128V58H142V86H128V100H142V142H128V156H72V142H58V128H86V142H114V114H86V86H114V58H86V72H58V58H72Z" fill="#073846" stroke="none"/>
+      <path d="M58 72H72V86H58ZM128 58H142V72H128ZM114 100H128V114H114ZM72 128H86V142H72ZM86 86H100V100H86ZM86 44H100V58H86Z" fill="#00a39a" stroke="none"/>
+      <path d="M44 44H156V156H44Z" fill="url(#pixels)" stroke-width="2"/>
+    </g>
+    <!-- MNIST: seven in chalk -->
+    <g transform="translate(400) rotate(-8 100 100)">
+      <rect x="30" y="34" width="146" height="134" rx="8" fill="#006961"/>
+      <rect x="26" y="29" width="146" height="134" rx="8" fill="url(#sun)"/>
+      <path d="M31 33 42 45M167 33 155 45M31 159 42 147M167 159 155 147" stroke-width="2"/>
+      <rect x="39" y="42" width="120" height="108" rx="3" fill="#073e46"/>
+      <path d="M48 81 82 49H48ZM48 92 93 49M97 142 152 87V142Z" fill="url(#ink)" stroke="#018077" stroke-width="1.4"/>
+      <path d="M71 65Q105 69 128 59Q96 96 84 132" fill="none" stroke="#fff0c7" stroke-width="12"/>
+      <path d="M65 59Q102 64 132 54M133 66Q104 101 90 135" fill="none" stroke="#fff0c7" stroke-width="1.3"/>
+      <g transform="rotate(-15 142 151)"><rect x="114" y="144" width="62" height="17" rx="3"/><path d="M116 156H173M167 145V161" stroke-width="1.5" fill="none"/></g>
+    </g>
+    <!-- ESC: field listening headphones with a mountain silhouette -->
+    <g transform="translate(0 200)">
+      <path d="M24 111V92a76 72 0 0 1 152 0V111H161V92a61 58 0 0 0-122 0V111Z" fill="#ff9820"/>
+      <path d="M31 87a69 62 0 0 1 138 0" fill="none" stroke-width="2"/>
+      <path d="M42 77Q97-1 158 77Q102 27 42 77Z" fill="url(#ink)"/>
+      <circle cx="118" cy="92" r="21" fill="#ff9b13" stroke-width="2"/>
+      <path d="M47 122 83 82 111 115 128 100 154 125 153 143H48Z" fill="#06958c"/>
+      <path d="M65 102 83 82 100 103 85 98 81 104 78 96Z" stroke-width="1.5"/>
+      <path d="M52 124 83 91 74 135 105 121 128 104 120 140 150 127V142H52Z" fill="url(#ink)" stroke-width="1.5"/>
+      <g id="earpiece" transform="rotate(-12 42 128)">
+        <rect x="21" y="98" width="34" height="60" rx="15" fill="#ff9013"/>
+        <rect x="26" y="114" width="8" height="28" rx="4" fill="#ffda72" stroke-width="1.5"/>
+        <rect x="41" y="87" width="22" height="79" rx="10" fill="#079389"/>
+        <rect x="48" y="91" width="13" height="70" rx="5" fill="url(#ink)" stroke-width="1"/>
+      </g>
+      <use href="#earpiece" transform="translate(200 0) scale(-1 1)"/>
+      <path d="M70 158H79L84 150 89 175 96 151 101 164 108 154 113 166 119 158H130" fill="none" stroke-width="4"/>
+    </g>
+    <!-- Speech Commands: broadcast microphone -->
+    <g transform="translate(200 200)">
+      <rect x="91" y="129" width="18" height="40" fill="#f5a02c"/>
+      <path d="M49 76H60V91a40 36 0 0 0 80 0V76H151V94a51 46 0 0 1-102 0Z" fill="#039687"/>
+      <rect x="63" y="21" width="74" height="97" rx="34" fill="#079888"/>
+      <rect x="65" y="21" width="70" height="88" rx="30"/>
+      <use href="#grille" stroke-width="4"/>
+      <rect x="96" y="30" width="8" height="70" rx="4" fill="#f9861c" stroke-width="1.5"/>
+      <path d="M53 170Q60 155 100 155T147 170V177H53Z" fill="#059688"/>
+      <path d="M54 170H146V176H54Z" fill="url(#ink)" stroke-width="2"/>
+      <path d="M40 67 23 63M47 49 32 39M160 67 177 63M153 49 168 39" stroke="#ed7918" stroke-width="6"/>
+      <circle cx="54" cy="81" r="8" fill="#fc8c17"/><circle cx="146" cy="81" r="8" fill="#fc8c17"/>
+    </g>
+    <!-- MVTec: crack inspection -->
+    <g transform="translate(400 200)">
+      <g transform="translate(86 89)">
+        <circle r="51" fill="#ff9816"/><use href="#gear"/>
+        <circle r="44" fill="url(#sun)" stroke-width="2"/>
+        <circle r="30" fill="#ffd877" stroke-width="2"/>
+        <circle r="21"/>
+        <path d="M-21 1A21 21 0 0 1 21 1Q0-18-21 1Z" fill="#0a807c" stroke-width="2"/>
+      </g>
+      <g transform="translate(120 118) rotate(-42)">
+        <rect x="-9" y="27" width="18" height="54" rx="6" fill="#04998b"/>
+        <path d="M-5 52H6M-5 58H6M-5 64H6M-5 70H6" stroke-width="1.5"/>
+        <circle r="38" fill="#06978d"/><circle r="30" stroke-width="2"/>
+        <path d="M-25-16-10-4-7-11 3 6 12 1 21 20M3 6-10 10-9 17" fill="none" stroke-width="4"/>
+      </g>
+    </g>
+    <!-- COCO: a cat located by a viewfinder -->
+    <g transform="translate(0 400)">
+      <path d="M24 57V25H56M144 25H176V57M24 143V175H56M144 175H176V143" fill="none" stroke-width="7"/>
+      <path d="M40 108 46 42 78 65Q99 58 122 65L156 42 160 107Q172 150 100 158Q29 151 40 108Z" fill="#ff9919"/>
+      <path d="M47 93 51 55 70 71ZM153 92 150 55 131 71Z" fill="#fff2c4" stroke-width="2"/>
+      <path d="M78 66 89 84 87 65 100 89 111 64 111 84 122 65M41 101 57 110 40 111M159 101 143 110 160 111" fill="#003540" stroke-width="2"/>
+      <path d="M46 128Q79 134 85 113Q103 95 116 113Q121 134 154 128Q150 151 100 156Q57 153 46 128Z" stroke="none"/>
+      <path d="M61 101Q72 87 86 102Q79 119 61 101ZM139 101Q128 87 114 102Q121 119 139 101Z" fill="#01b1a1"/>
+      <path d="M75 99V105M125 99V105M94 117H106L100 123Z" fill="#002d36" stroke-width="5"/>
+      <path d="M100 125Q97 138 84 132M100 125Q103 138 116 132M73 121 32 115M74 127 30 134M127 121 168 115M126 127 170 134" fill="none" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

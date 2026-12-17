@@ -1,16 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
   <header class="mast">
-    <a href="../../index.html#catalogue">← All datasets</a>
-    <div class="kicker">{{ d.domain }} / {{ d.task }} · {{ d.phase }}</div>
-    <h1>{{ d.name }}</h1>
-    <div class="pills"><span>{{ d.size }}</span><span>{{ d.metric }}</span><span>{{ d.difficulty }}</span>{% if d.native %}<span>Rust download</span>{% endif %}</div>
+    <div class="breadcrumbs"><a href="../../index.html#catalogue">← All datasets</a> <span aria-hidden="true">/</span> <a href="../../index.html#island-{{ island.slug }}">{{ island.name }}</a></div>
+    <div class="roundel"><img src="symbol.webp" width="160" height="160" fetchpriority="high" alt=""></div>
+    <div class="identity">
+      <div class="kicker">{{ d.domain }}{% if d.domain != d.task %} / {{ d.task }}{% endif %}</div>
+      <h1>{{ d.name }}</h1>
+      <div class="pills"><span>{{ d.size }}</span><span>{{ d.metric }}</span><span>{{ d.difficulty }}</span>{% if d.native %}<span>Rust download</span>{% endif %}</div>
+    </div>
   </header>
   <div class="layout">
     <article class="report">{{ body|safe }}</article>
     <aside aria-label="Dataset resources">
       <span class="kicker">Dataset ID · {{ d.id }}</span>
       <a class="primary" href="{{ d.source }}">Original source ↗</a>
+      {% if profile %}
+      <figure class="split">
+        <figcaption>Prepared split</figcaption>
+        <div class="bar" aria-hidden="true"><i style="flex:{{ profile.train.target.rows }}"></i><i style="flex:{{ profile.test.target.rows }}"></i></div>
+        <div class="line"><span>Train</span><b>{{ profile.train.target.rows|integer }}</b></div>
+        <div class="line"><span>Test</span><b>{{ profile.test.target.rows|integer }}</b></div>
+      </figure>
+      {% endif %}
       <a href="{{ terms }}">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>

@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # HIGGS
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/higgs/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)

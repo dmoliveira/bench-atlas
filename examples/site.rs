@@ -2,9 +2,11 @@
 #[path = "site/text.rs"]
 mod text;
 use anyhow::{Context, Result, ensure};
+use base64::prelude::{BASE64_STANDARD, Engine as _};
 use bench_atlas::{Catalog, Dataset, benchmark, inventory, prepare};
 use minijinja::{Environment, UndefinedBehavior, context};
 use pulldown_cmark::{Event, Options, Parser, html};
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -13,6 +15,72 @@ use std::path::Path;
 const BASE: &str = "https://dmoliveira.github.io/bench-atlas/";
 const REPO: &str = "https://github.com/dmoliveira/bench-atlas";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+// These are editorial groupings for readers, independent of the execution queue.
+#[derive(Deserialize, Serialize)]
+struct Island {
+    slug: String,
+    name: String,
+    short: String,
+    ids: Vec<String>,
+}
+
+fn check_map<'a>(
+    islands: &'a [Island],
+    catalog: &Catalog,
+) -> Result<BTreeMap<&'a str, &'a Island>> {
+    let mut by_id = BTreeMap::new();
+    let mut symbols = BTreeSet::new();
+    for asset in [
+        "catalogue.js",
+        "islands.js",
+        "vendor/three-187.min.js",
+        "telescope.webp",
+        "contours.svg",
+        "routes.svg",
+        "islands-480.webp",
+        "islands-804.webp",
+        "islands-1080.webp",
+        "fonts/fraunces-latin-wght-italic.woff2",
+    ] {
+        ensure!(
+            fs::metadata(Path::new("docs").join(asset)).is_ok_and(|m| m.is_file() && m.len() > 0),
+            "missing map asset: {asset}"
+        );
+    }
+    let positions = [
+        "science", "money", "places", "commerce", "language", "vision",
+    ];
+    ensure!(
+        islands.iter().map(|i| i.slug.as_str()).eq(positions),
+        "island order must match the illustrated map"
+    );
+    for island in islands {
+        ensure!(!island.ids.is_empty(), "empty island: {}", island.slug);
+        for id in &island.ids {
+            catalog.get(id)?;
+            ensure!(
+                by_id.insert(id.as_str(), island).is_none(),
+                "duplicate map entry: {id}"
+            );
+            for variant in ["symbol", "thumb"] {
+                let symbol = fs::read(format!("docs/datasets/{id}/{variant}.webp"))
+                    .with_context(|| format!("missing {variant} for {id}"))?;
+                ensure!(
+                    symbol.starts_with(b"RIFF")
+                        && symbol.get(8..12) == Some(b"WEBP")
+                        && symbols.insert(symbol),
+                    "invalid or repeated {variant} for {id}"
+                );
+            }
+        }
+    }
+    ensure!(
+        by_id.len() == catalog.datasets().len(),
+        "incomplete island map"
+    );
+    Ok(by_id)
+}
 
 struct Output {
     check: bool,
@@ -52,7 +120,9 @@ fn markdown(body: &str) -> String {
     });
     let mut html = String::new();
     html::push_html(&mut html, parser);
-    html
+    // On narrow screens tables scroll independently of the report. Keep them
+    // reachable by keyboard, including when the site is opened without JS.
+    html.replace("<table>", "<table tabindex=\"0\">")
 }
 
 fn templates() -> Result<Environment<'static>> {
@@ -97,10 +167,34 @@ fn templates() -> Result<Environment<'static>> {
         ("base.html", include_str!("../templates/base.html")),
         ("index.html", include_str!("../templates/index.html")),
         ("dataset.html", include_str!("../templates/dataset.html")),
+        ("field-map.svg", include_str!("../templates/field-map.svg")),
     ] {
         env.add_template(name, source)?;
     }
     Ok(env)
+}
+
+// Keep the printable chart portable. It can be saved, printed and reopened
+// as a single image without fetching fonts, icons or an external style sheet.
+fn field_map(
+    env: &Environment<'_>,
+    islands: &[Island],
+    reports: &BTreeMap<&str, &Dataset>,
+    domains: usize,
+) -> Result<String> {
+    let embed = |path: &str| fs::read(path).map(|bytes| BASE64_STANDARD.encode(bytes));
+    let mut symbols = BTreeMap::new();
+    for &id in reports.keys() {
+        symbols.insert(id, embed(&format!("docs/datasets/{id}/symbol.webp"))?);
+    }
+    Ok(env.get_template("field-map.svg")?.render(context! {
+        islands, reports, symbols, domains, base => BASE,
+        sea => embed("docs/islands.webp")?, compass => embed("docs/compass.webp")?,
+        serif => embed("docs/fonts/fraunces-latin-wght-normal.woff2")?,
+        sans => embed("docs/fonts/dm-sans-latin-wght-normal.woff2")?,
+        serif_license => include_str!("../docs/fonts/fraunces-OFL.txt"),
+        sans_license => include_str!("../docs/fonts/dm-sans-OFL.txt"),
+    })?)
 }
 
 fn structured(data: &Value) -> Result<String> {
@@ -114,7 +208,7 @@ fn dataset_schema(dataset: &Dataset, url: &str) -> Value {
         "@type": "Dataset",
         "name": info.name,
         "description": format!("{} {}", dataset.research.overview, info.protocol),
-        "url": url, "isBasedOn": info.source,
+        "url": url, "image": format!("{url}symbol.webp"), "isBasedOn": info.source,
         "citation": dataset.research.url,
         "keywords": [&info.domain, &info.task, &info.name, "machine learning benchmark"],
         "creator": {"@type":"Organization", "name":dataset.research.steward},
@@ -158,6 +252,7 @@ fn publish_dataset(
     out: &mut Output,
     d: &Dataset,
     evidence: Evidence<'_>,
+    island: &Island,
     url: &str,
 ) -> Result<()> {
     let Evidence {
@@ -200,7 +295,7 @@ fn publish_dataset(
         context! { d, mac, profile, scores, inventory, literature => &stats["literature"], repo => REPO },
     )?;
     out.write(dir.join("README.md"), &format!(
-        "# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
+        "<img align=\"right\" width=\"88\" alt=\"\" src=\"symbol.webp\">\n\n# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
         d.info.name
     ))?;
     let terms = d.native.as_ref().map_or(&d.info.source, |s| &s.terms);
@@ -215,7 +310,7 @@ fn publish_dataset(
         d.research.overview, guide.split, d.info.protocol
     );
     let page = env.get_template("dataset.html")?.render(context! {
-        d, terms, title, description, url, scores, inventory, body => markdown(&body),
+        d, terms, title, description, url, scores, inventory, profile, island, body => markdown(&body),
         base => BASE, repo => REPO, root => "../../", version => VERSION,
         schema => structured(&dataset_schema(d, url))?,
     })?;
@@ -576,6 +671,10 @@ fn main() -> Result<()> {
     let env = templates()?;
     let catalog = Catalog::load()?;
     let datasets = catalog.datasets();
+    let islands: Vec<Island> =
+        serde_json::from_str(include_str!("../assets/bench-atlas/islands.json"))?;
+    let island_for = check_map(&islands, &catalog)?;
+    let reports: BTreeMap<_, _> = datasets.iter().map(|d| (d.info.id.as_str(), d)).collect();
     check_downloads(datasets)?;
     let ids: BTreeSet<_> = datasets.iter().map(|d| d.info.id.as_str()).collect();
     let synthetic = csv::ReaderBuilder::new()
@@ -620,6 +719,10 @@ fn main() -> Result<()> {
     let runs = datasets.iter().filter(|d| d.result.is_some()).count();
     let domains: BTreeSet<_> = datasets.iter().map(|d| &d.info.domain).collect();
     let tasks: BTreeSet<_> = datasets.iter().map(|d| &d.info.task).collect();
+    out.write(
+        "docs/field-map.svg",
+        &field_map(&env, &islands, &reports, domains.len())?,
+    )?;
     out.json(
         "docs/manifest.json",
         &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
@@ -657,6 +760,7 @@ fn main() -> Result<()> {
                 scores: scores.get(id).copied(),
                 inventory: inventories.get(id).copied(),
             },
+            island_for[id],
             &url,
         )
         .with_context(|| format!("publishing {id}"))?;
@@ -682,7 +786,7 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, tasks, domains, runs, native, profiles, scores, inventories, schema => structured(&schema)?,
+        datasets, reports, islands, tasks, domains, runs, native, profiles, scores, inventories, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(

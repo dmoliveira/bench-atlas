@@ -11,6 +11,7 @@
 - Prepared 68,846 labelled documents with multiline CSV support, training label dictionaries and explicit empty strings. Newsgroups and IMDb bring the total to 12 native preparations.
 - Measured six [text baselines](BENCHMARKS.md#text-classification) and a separate unfiltered Newsgroups comparison. All 105,128 predictions matched the independent scikit-learn check. Reproduction checks include the precise test subsets used for sensitivity scores.
 - Added a [requirements audit](AUDIT.md), `make audit` for offline verification and `Prepared::verify_saved` for checking existing exports without writing them.
+- Browse 50 illustrated reports on [six subject islands](https://dmoliveira.github.io/bench-atlas/) and a [printable field map](https://dmoliveira.github.io/bench-atlas/field-map.svg). The optional Three.js view supports dragging and keyboard rotation. Prepared reports show the measured train/test split.
 
 # v0.3.0 · Verified dataset acquisition
 

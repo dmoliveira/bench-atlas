@@ -12,7 +12,18 @@
 
 Find a research dataset, check which split a published score used, and reproduce a baseline in your own stack. Bench Atlas brings **50 workloads** in classification, regression, forecasting, recommendations, vision, retrieval, graphs and other areas into a single field guide.
 
-**[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
+**[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Illustrated field map](https://dmoliveira.github.io/bench-atlas/field-map.svg) · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
+
+Choose a subject on the map, or switch to **3D view** and turn the islands by dragging or using the arrow keys. The same symbol follows each dataset from the [printable chart](docs/field-map.svg) to its report.
+
+<details>
+<summary>🏝️ Browse the six islands</summary>
+
+[![Map of the six subject islands](docs/islands-804.webp)](https://dmoliveira.github.io/bench-atlas/)
+
+[Science & health](https://dmoliveira.github.io/bench-atlas/#island-science) · [Finance & society](https://dmoliveira.github.io/bench-atlas/#island-money) · [Places & energy](https://dmoliveira.github.io/bench-atlas/#island-places) · [Commerce & media](https://dmoliveira.github.io/bench-atlas/#island-commerce) · [Text & search](https://dmoliveira.github.io/bench-atlas/#island-language) · [Vision & audio](https://dmoliveira.github.io/bench-atlas/#island-vision)
+
+</details>
 
 **[Evidence audit](AUDIT.md)** · Check what has been downloaded, prepared and benchmarked, and what is still pending for v1. Run `make audit GROUP=bike` after downloading Bike Sharing to verify its local data against the published report.
 
@@ -93,9 +104,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The 24 pinned workloads cover 27 original files (864,716,554 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
 
-Nine public P1 datasets support **offline Rust preparation**, from nested ZIP archives and spreadsheets to raw IDX images. The [split audit](BENCHMARKS.md#native-split-audit) compares 97,130,394 ordered cells against the Mac reference exports. Run `make profile ID=p1` for statistics without writing the split files.
+The nine public Python reference datasets also support **offline Rust preparation**, from nested ZIP archives and spreadsheets to raw IDX images. The [split audit](BENCHMARKS.md#native-split-audit) compares 97,130,394 ordered cells against the Mac reference exports. Run `make profile ID=p1` for statistics without writing the split files.
 
-## 📊 P1 field results
+## 📊 Reference results
 
 These Linux reference runs cover 1,120,648 observations across nine workloads. A [Mac rerun](BENCHMARKS.md) matched all dimensions and five scores exactly. Scores are task-specific; a local holdout and a competition leaderboard measure different things.
 
@@ -142,19 +153,16 @@ The other loaders use scikit-learn's bundled data or download on demand. The fir
 
 ## 🗺️ Roadmap
 
-1. **P1 · Core**. Nine native preparations with reference parity. Validate Ames with authorised competition data.
-2. **P2 · Industry**. HAR, Newsgroups and IMDb have ten measured classifiers and participant or input overlap checks. Extend the coverage to [Home Credit](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR with leak checks and fixed evaluation folds.
-3. **P3 · Research**. Start with HIGGS, [M5 winning code](https://github.com/Mcompetitions/M5-methods) and [OTTO](https://github.com/otto-de/recsys-dataset). Record memory requirements and provide small development subsets where permitted.
+- **Data access.** Validate Ames with authorised competition data. Extend coverage to [Home Credit](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR with leak checks and fixed evaluation folds.
+- **Larger studies.** Start with HIGGS, [M5 winning code](https://github.com/Mcompetitions/M5-methods) and [OTTO](https://github.com/otto-de/recsys-dataset). Record memory requirements and provide small development subsets where permitted.
+- **New tasks.** Add sparse multi-label, survival, online learning, causal effects, approximate search, audio, detection, event streams, graphs and retrieval.
 
-4. **P4 · Advanced ML**. Sparse multi-label, survival, online learning, causal effects and approximate search.
-5. **P5 · Specialised ML**. Audio, object detection, event streams, graphs and retrieval.
-
-P2 through P5 have a mix of verified downloads and provider recipes. See the [ranked queue and 15 synthetic study plans](PRIORITIES.md). For a new benchmark, include provenance, access terms, schema checks, split logic and a measured baseline.
+See the [implementation queue and 15 synthetic study plans](PRIORITIES.md) for execution order. For a new benchmark, include provenance, access terms, schema checks, split logic and a measured baseline.
 
 ## 🛠 Contribute
 
 Run `make check` for Rust tests, formatting and linting. `make test-reference` checks the Python reference after setup. Public CI uses fixtures and bundled data. Run `make preview` to serve the site at `http://127.0.0.1:8000`.
 
-Edit [workloads](catalogue.psv), [research notes](research.psv), [download recipes](downloads.json), [reviewed native sources](sources.json) and [synthetic specifications](synthetic.psv). The Rust generator reads those files and the frozen result snapshots. `make site` rebuilds the public reports, Markdown guides, [manifest](docs/manifest.json) and [sitemap](docs/sitemap.xml). `make check-site` detects stale output.
+Edit [workloads](catalogue.psv), [research notes](research.psv), [download recipes](downloads.json), [reviewed native sources](sources.json), [map artwork and membership](assets/bench-atlas/) and [synthetic specifications](synthetic.psv). The Rust generator reads those files and the frozen result snapshots. `make site` rebuilds the public reports, printable map, Markdown guides, [manifest](docs/manifest.json) and [sitemap](docs/sitemap.xml). `make check-site` detects stale output.
 
 [Report a source change](https://github.com/dmoliveira/bench-atlas/issues) · [Release notes](CHANGELOG.md) · [Offline explorer](docs/index.html)

@@ -1,3 +1,5 @@
+<img align="right" width="88" alt="" src="symbol.webp">
+
 # MSLR-WEB10K
 
 [Interactive atlas](https://dmoliveira.github.io/bench-atlas/datasets/mslr/) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)
