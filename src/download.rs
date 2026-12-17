@@ -59,7 +59,7 @@ pub struct Receipt {
 /// # Ok::<(), anyhow::Error>(())
 /// ```
 pub struct Cache {
-    root: PathBuf,
+    pub(crate) root: PathBuf,
     catalog: Catalog,
     max_bytes: u64,
     client: Client,

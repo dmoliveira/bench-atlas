@@ -10,6 +10,7 @@
 
 mod catalog;
 mod download;
+pub mod prepare;
 mod transfer;
 
 pub use catalog::{Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Research, Source};
