@@ -141,18 +141,29 @@ fn main() -> Result<()> {
     ensure!(pinned > 0, "no pinned source in this selection");
     ensure!(failed == 0, "{failed} of {pinned} pinned workloads failed");
     println!(
-        "Verified {pinned} workloads · {} files · {} bytes\n{} inventories · {} records\n{} profiles · {} rows · {} saved exports checked\n{} Rust suites · {} models · max |Δ| {:.3e}",
-        totals.files,
-        totals.bytes,
-        totals.inventories,
-        totals.records,
-        totals.profiles,
-        totals.rows,
-        totals.exports,
-        totals.suites,
-        totals.models,
-        totals.max_delta
+        "Verified workloads: {pinned} · files: {} · bytes: {}",
+        totals.files, totals.bytes
     );
+    if totals.inventories > 0 {
+        println!(
+            "Source inventories: {} · records: {}",
+            totals.inventories, totals.records
+        );
+    }
+    if totals.profiles > 0 {
+        println!(
+            "Profiles: {} · rows: {} · saved exports checked: {}",
+            totals.profiles, totals.rows, totals.exports
+        );
+    }
+    if totals.models > 0 {
+        println!(
+            "Rust suites: {} · models: {} · max |Δ| {:.3e}",
+            totals.suites, totals.models, totals.max_delta
+        );
+    } else {
+        println!("No Rust baselines in this selection");
+    }
     if args.reference_dir.is_some() {
         println!(
             "{} reference cells checked against the Mac exports",
