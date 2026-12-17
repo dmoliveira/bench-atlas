@@ -17,7 +17,7 @@
     "stat": "Seven tasks. Churn means no reviews in the next 91 days for a previously active customer. The three Parquet tables total 7,435,026,130 bytes. Churn splits add 24,681,339 bytes.",
     "transfer": "7.44 GB database + 24.68 MB churn",
     "access": "RelBench v3",
-    "command": "python -m pip install 'relbench>=3,<4'\npython -c \"import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})\"",
+    "command": "make download ID=rel MAX_MIB=7115\nmake verify ID=rel",
     "evidence": "File manifest checked",
     "reference": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon",
     "links": [
@@ -25,10 +25,61 @@
       "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-amazon"
     ],
     "baseline": "Point-in-time features + GBDT",
-    "status": "acquisition recipe"
+    "status": "registry pin",
+    "bytes": 7459708913
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Stanford STAR Lab · RelBench",
+    "revision": "rel-amazon-21d7284-user-churn",
+    "terms": "https://huggingface.co/datasets/stanford-star/relbench-v1",
+    "verification": {
+      "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon",
+      "note": "The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task."
+    },
+    "files": {
+      "db-customer.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet",
+        "bytes": 27098530,
+        "sha256": "b45076392619a3e68c8fe32b0b1b71f11d20b4ba9bf496b0226937fe962a333c"
+      },
+      "db-product.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet",
+        "bytes": 206232478,
+        "sha256": "5420ce6202d2e3488985b40d83e11b14992cb20462a8e2deadc3a89c0aa95141"
+      },
+      "db-review.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet",
+        "bytes": 7201695122,
+        "sha256": "47babb4b585bd81d784b39321d06bfd9fdc9083fba56c2580fe6ca15f93c5f92"
+      },
+      "manifest.yaml": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml",
+        "bytes": 474,
+        "sha256": "979c14e9af28ae804bcabdd690b4929145a46e9f940ab556626bedb3581a192f"
+      },
+      "user-churn-manifest.yaml": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml",
+        "bytes": 970,
+        "sha256": "850ec709b6ff80523ce7c05d60e03545b57f00db15e3d3c4d17b8a595b099e7b"
+      },
+      "user-churn-test.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet",
+        "bytes": 1738967,
+        "sha256": "a7d86fe285525dddc44289d4f49bc9001a60e34c390ee92a3573bf0753bc6f5e"
+      },
+      "user-churn-train.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet",
+        "bytes": 20962875,
+        "sha256": "5c36bdc532cf4abe63a9ce037d45f272996e6c908ecf7c471b1ba841785eae7c"
+      },
+      "user-churn-val.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet",
+        "bytes": 1979497,
+        "sha256": "e311618033a8107d6b372c1be31c6354071aba3ed24eefabd1bdaec45fb8f842"
+      }
+    }
+  },
   "research": {
     "steward": "RelBench team · Amazon review database",
     "overview": "Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs.",

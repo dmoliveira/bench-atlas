@@ -17,9 +17,9 @@ Recognise short spoken keywords in one-second audio clips. The selected TFDS tas
 | Structure | 12 TFDS labels including silence and unknown |
 | Split | 85,511 train / 10,102 validation / 4,890 test |
 | Primary metric | Accuracy ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
-This adapter differs from the original 35-word archive. Keep their scores separate.
+The two raw archives need the TFDS transformation to produce the reported 12-label task. Keep its scores separate from those for the 35-word task.
 
 ## 🔬 How to evaluate
 
@@ -33,11 +33,27 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Optional Python package** · 2.37 GiB transfer, 8.17 GiB prepared. Review the [provider's access conditions](https://www.tensorflow.org/datasets/catalog/speech_commands) before following this recipe.
+
+[TensorFlow · Speech Commands v0.02 · terms and attribution](https://www.tensorflow.org/datasets/catalog/speech_commands) · 2.54 GB before extraction. Revision: `speech-commands-v0.02`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -m pip install tensorflow tensorflow-datasets && python -c "import tensorflow_datasets as t; print(t.load('speech_commands',data_dir='data/speech',with_info=True)[1].splits)"
+make plan ID=speech
+make download ID=speech MAX_MIB=2424
+make verify ID=speech
 ```
+
+Cache directory: `data/raw/speech/speech-commands-v0.02/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [speech_commands_test_set_v0.02.tar.gz](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz) · 112563277 bytes · SHA-256 `cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df`
+- [speech_commands_v0.02.tar.gz](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) · 2428923189 bytes · SHA-256 `af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58`
+
+**Integrity check:** Both compressed archives are pinned to TensorFlow Datasets. The TFDS 12-label transformation is a separate preparation step. [Verification source](https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv).
+
+
 
 ## 📚 Sources and related work
 

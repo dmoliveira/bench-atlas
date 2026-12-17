@@ -60,12 +60,12 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Co-visitation + ranker. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://github.com/otto-de/recsys-dataset">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
-<pre><code class="language-sh">kaggle competitions files otto-recommender-system --page-size 100
-kaggle competitions download otto-recommender-system -p data/otto --unzip
-# Alternative research release, separate directory
-kaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip
+<p><strong>Kaggle competition.</strong> Review the <a href="https://www.kaggle.com/competitions/otto-recommender-system/rules">competition rules</a> in your own account. Configure <code>KAGGLE_API_TOKEN</code> <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions">locally</a>. Check access to the archive before downloading. If the probe reports a larger size, append the displayed <code>MAX_MIB</code> setting to the download command.</p>
+<pre><code class="language-sh">make check-access GROUP=otto
+make download ID=otto
+make verify ID=otto
 </code></pre>
+<p>The Rust downloader keeps the original ZIP in <code>data/raw/otto/kaggle/</code>. To import a ZIP you already obtained from Kaggle, put it in <code>data/otto/otto-recommender-system.zip</code> before running <code>make download ID=otto</code>. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://github.com/otto-de/recsys-dataset">OTTO · multi-objective recommender system research release</a></li>

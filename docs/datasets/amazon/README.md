@@ -17,9 +17,9 @@ Study product recommendation using reviews, ratings and item metadata. All_Beaut
 | Structure | 571.54M reviews across 33 categories |
 | Split | Choose temporal splits by category |
 | Primary metric | NDCG@10 ↑ · higher is better |
-| Source evidence | Header checked |
+| Source evidence | Measured |
 
-Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.
+Full release spans May 1996 to September 2023. The selected All_Beauty subset has 701,528 JSON lines.
 
 ## 🔬 How to evaluate
 
@@ -33,12 +33,22 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Direct download** · 94.44 MB subset. Review the [provider's access conditions](https://amazon-reviews-2023.github.io/) before following this recipe.
+
+[McAuley Lab · UC San Diego · terms and attribution](https://amazon-reviews-2023.github.io/) · 94.44 MB before extraction. Revision: `amazon-2023-all-beauty`.
+
+From the repository root with Rust and Make:
 
 ```sh
-mkdir -p data/amazon
-curl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'
+make plan ID=amazon
+make download ID=amazon
+make verify ID=amazon
 ```
+
+Cache directory: `data/raw/amazon/amazon-2023-all-beauty/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [All_Beauty.jsonl.gz](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz) · 94441517 bytes · SHA-256 `ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349`
+
+
 
 ## 📚 Sources and related work
 

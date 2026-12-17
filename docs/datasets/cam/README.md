@@ -17,7 +17,7 @@ Identify lymph node image patches containing tumour tissue across hospitals. Sca
 | Structure | 455,954 patches of 96 × 96 pixels |
 | Split | 302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test |
 | Primary metric | OOD accuracy ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
 Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.
 
@@ -33,12 +33,26 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**WILDS v1.0 data** · ≈10.66 GB. Review the [provider's access conditions](https://wilds.stanford.edu/leaderboard/) before following this recipe.
+
+[WILDS · Camelyon17 · terms and attribution](https://huggingface.co/datasets/pangwei/wilds-camelyon17) · 10.66 GB before extraction. Revision: `wilds-labeled-v1.0`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -m pip install wilds
-python -c "from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))"
+make plan ID=cam
+make download ID=cam MAX_MIB=10166
+make verify ID=cam
 ```
+
+Cache directory: `data/raw/cam/wilds-labeled-v1.0/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [camelyon17_v1.0.tar.gz](https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz) · 10658894493 bytes · SHA-256 `9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0`
+
+**Integrity check:** The WILDS data loader, checksum file and Hugging Face metadata identify this labelled archive. The separate unlabelled release is excluded. [Verification source](https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS).
+
+
 
 ## 📚 Sources and related work
 

@@ -51,19 +51,21 @@
 <tr><td>Structure</td><td>1,115 stores, daily sales</td></tr>
 <tr><td>Split</td><td>1,017,209 train / 41,088 blind</td></tr>
 <tr><td>Primary metric</td><td>RMSPE ↓ · lower is better</td></tr>
-<tr><td>Source evidence</td><td>Reported • sign-in required</td></tr>
+<tr><td>Source evidence</td><td>Measured • sign-in required</td></tr>
 </tbody></table>
-<p>Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.</p>
+<p>The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Backtest the final six weeks. Exclude zero sales when scoring.</p>
 <p>Split all stores on the same dates. Use prior sales only where the lag is available at the forecast origin. Validate store closures separately and apply the competition rule for zero-sales days in RMSPE.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Seasonal naive, entity embeddings. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://www.kaggle.com/competitions/rossmann-store-sales">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
-<pre><code class="language-sh">kaggle competitions files rossmann-store-sales --page-size 100
-kaggle competitions download rossmann-store-sales -p data/rossmann --unzip
+<p><strong>Kaggle competition.</strong> Review the <a href="https://www.kaggle.com/competitions/rossmann-store-sales/rules">competition rules</a> in your own account. Configure <code>KAGGLE_API_TOKEN</code> <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions">locally</a>. Check access to the archive before downloading. If the probe reports a larger size, append the displayed <code>MAX_MIB</code> setting to the download command.</p>
+<pre><code class="language-sh">make check-access GROUP=rossmann
+make download ID=rossmann
+make verify ID=rossmann
 </code></pre>
+<p>The Rust downloader keeps the original ZIP in <code>data/raw/rossmann/kaggle/</code>. To import a ZIP you already obtained from Kaggle, put it in <code>data/rossmann/rossmann-store-sales.zip</code> before running <code>make download ID=rossmann</code>. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1604.06737">Guo and Berkhahn · Entity Embeddings of Categorical Variables</a></li>

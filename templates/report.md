@@ -231,7 +231,9 @@ No local reference score is published for this workload. External numbers, where
 ## 📦 Access and preparation
 {% if d.native %}
 {% set size = d.native.files|total_bytes %}
-[{{ d.native.provider }} · terms and attribution]({{ d.native.terms }}) · {{ size|bytes }} before extraction. Revision: `{{ d.native.revision }}`.
+[{{ d.native.provider }} · terms and attribution]({{ d.native.terms }}) · {{ size|bytes }} before extraction. Revision: `{{ d.native.revision }}`.{% if d.download.status == 'registry pin' %}
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.{% endif %}
 
 From the repository root with Rust and Make:
 
@@ -285,12 +287,22 @@ make compare GROUP={{ d.id }}
 
 The labelled CSV splits and score are written to `out/{{ d.id }}/`.
 {% endif %}
-{% else %}
-**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [provider's access conditions]({{ d.source }}) before following this recipe. {% if d.download.access == 'Kaggle competition' %}Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.{% endif %}
+{% elif d.download.competition is defined %}
+**Kaggle competition.** Review the [competition rules](https://www.kaggle.com/competitions/{{ d.download.competition }}/rules) in your own account. Configure `KAGGLE_API_TOKEN` [locally]({{ repo }}/blob/main/START_HERE.md#kaggle-competitions). Check access to the archive before downloading. If the probe reports a larger size, append the displayed `MAX_MIB` setting to the download command.
 
-```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
+```sh
 {{ d.download.command }}
 ```
+
+The Rust downloader keeps the original ZIP in `data/raw/{{ d.id }}/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/{{ d.id }}/{{ d.download.competition }}.zip` before running `make download ID={{ d.id }}`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
+{% else %}
+**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [Microsoft agreement and file list]({{ d.source }}). Once authorised, set `MSLR_WEB10K_URL` locally to a direct OneDrive download link or save the original ZIP to `data/mslr/MSLR-WEB10K.zip`.
+
+```sh
+{{ d.download.command }}
+```
+
+The downloader checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
 {% endif %}
 ## 📚 Sources and related work
 

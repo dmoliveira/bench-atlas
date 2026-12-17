@@ -7,24 +7,9 @@
       <p>Find <strong>{{ datasets|length }} datasets</strong> across <strong>{{ domains|length }} domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
       <div class="actions">
         <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
-        <button id="dimension" type="button" aria-controls="ocean" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
-          <span>3D view</span>
-        </button>
       </div>
-      <div id="turn" hidden>
-        <button type="button" aria-label="Turn islands left">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
-        </button>
-        <span>Drag to rotate</span>
-        <button type="button" aria-label="Turn islands right">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg>
-        </button>
-      </div>
-      <span id="map-status" role="status"></span>
     </div>
-    <div class="ocean" id="ocean" role="group" aria-label="Browse by subject island">
+    <div class="ocean" role="group" aria-label="Browse by subject island">
       <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
            srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
            sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
@@ -49,7 +34,7 @@
       <label>Island<select id="island"><option value="">All islands</option>{% for i in islands %}<option value="{{ i.slug }}">{{ i.name }}</option>{% endfor %}</select></label>
       <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
       <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download ({{ native }})</option><option value="inventory">Source inventory ({{ inventories|length }})</option><option value="prepared">Rust preparation ({{ profiles|length }})</option><option value="benchmark">Rust benchmark ({{ scores|length }})</option><option value="run">Python reference ({{ runs }})</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download ({{ native }})</option><option value="verified">Verified public pin ({{ verified }})</option><option value="registry">Registry pin ({{ native - verified }})</option><option value="provider">Account or licence ({{ datasets|length - native }})</option><option value="kaggle">Kaggle competition ({{ competitions }})</option><option value="inventory">Source inventory ({{ inventories|length }})</option><option value="prepared">Rust preparation ({{ profiles|length }})</option><option value="benchmark">Rust benchmark ({{ scores|length }})</option><option value="run">Python reference ({{ runs }})</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
     </form>
     <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
@@ -66,18 +51,18 @@ make prepare ID=bike</code></pre>
       <p>How much does preprocessing affect a score? Compare <a href="datasets/news/index.html">cleaned and original Newsgroups posts</a> or <a href="datasets/imdb/index.html">IMDb reviews with and without training matches</a>. Both reports include an <a href="text-crosscheck.json">independent prediction check</a>.</p>
       <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
-      <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
+      <p>Run <code>make access</code> to see download requirements in order. For competitions, <a href="{{ repo }}/blob/main/START_HERE.md#kaggle-competitions">configure a local Kaggle token</a> and run <code>make check-access</code>. Review the reported sizes before raising the transfer limit.</p>
     </details>
     <div class="grid" id="cards">
     {% for island in islands %}
       <noscript><h3 id="island-{{ island.slug }}">{{ island.name }} · {{ island.ids|length }}</h3></noscript>
     {% for id in island.ids %}
     {% set d = reports[id] %}
-      <article class="card" data-island="{{ island.slug }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
+      <article class="card" data-island="{{ island.slug }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust {% if d.download.status == 'registry pin' %}registry{% else %}verified{% endif %}{% else %}provider{% if d.download.competition is defined %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
         <div class="line">
           <img src="datasets/{{ d.id }}/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
+            {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.competition is defined %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Licensed ZIP</span>{% endif %}
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>{{ d.difficulty }}</span>
           </div>
         </div>
@@ -95,5 +80,4 @@ make prepare ID=bike</code></pre>
     <p id="empty" hidden>No dataset matches those filters. Try a shorter search or clear the filters.</p>
   </section>
   <script src="catalogue.js"></script>
-  <script src="islands.js"></script>
 {% endblock %}

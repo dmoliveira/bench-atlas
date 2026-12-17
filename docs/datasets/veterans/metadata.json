@@ -15,20 +15,32 @@
     "split": "Proposed 5 folds stratified by event",
     "shape": "6 features, event flag and time",
     "stat": "128 observed events, 9 censored. Small-sample software test only.",
-    "transfer": "Bundled with scikit-survival",
-    "access": "Optional Python package",
-    "command": "python -m pip install scikit-survival && python -c \"from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)\"",
-    "evidence": "Published",
+    "transfer": "5.26 kB",
+    "access": "GitHub",
+    "command": "make download ID=veterans\nmake verify ID=veterans",
+    "evidence": "Measured",
     "reference": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html",
     "links": [
       "https://github.com/sebp/scikit-survival"
     ],
     "baseline": "Cox proportional hazards",
-    "status": "acquisition recipe",
-    "mode": "special"
+    "status": "verified download",
+    "bytes": 5260,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "scikit-survival · original Veterans trial ARFF",
+    "revision": "sksurv-0.25.0",
+    "terms": "https://github.com/sebp/scikit-survival/tree/v0.25.0",
+    "files": {
+      "veteran.arff": {
+        "url": "https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff",
+        "bytes": 5260,
+        "sha256": "71dbc9e235f3cc2ed10b3a254e39f985c092346d1c845736ed21b13fbe263456"
+      }
+    }
+  },
   "research": {
     "steward": "Veterans Administration lung cancer trial · scikit-survival distribution",
     "overview": "Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed.",

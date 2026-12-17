@@ -17,14 +17,15 @@
     "stat": "144,233 train identity rows. Left join on TransactionID to retain missing identities.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files ieee-fraud-detection --page-size 100\nkaggle competitions download ieee-fraud-detection -p data/ieee --unzip",
+    "competition": "ieee-fraud-detection",
+    "command": "make check-access GROUP=ieee\nmake download ID=ieee\nmake verify ID=ieee",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/peyamikenanoglu/ieee-fraud-detection/blob/main/notebooks/dataset_notes.md",
     "links": [
       "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
     ],
     "baseline": "Time-aware LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

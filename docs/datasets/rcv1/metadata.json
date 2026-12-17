@@ -15,20 +15,61 @@
     "split": "23,149 train / 781,265 test",
     "shape": "47,236 sparse predictors, 103 topics",
     "stat": "One document may have multiple labels. Add macro-F1 for rare topics.",
-    "transfer": "Cache dependent",
-    "access": "scikit-learn",
-    "command": "python -c \"from sklearn.datasets import fetch_rcv1 as f; print(f(data_home='data/rcv1').data.shape)\"",
-    "evidence": "Published",
+    "transfer": "655.07 MB",
+    "access": "Figshare",
+    "command": "make download ID=rcv1 MAX_MIB=625\nmake verify ID=rcv1",
+    "evidence": "File manifest checked",
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html",
     "links": [
       "https://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf"
     ],
     "baseline": "One-vs-rest SGD",
-    "status": "acquisition recipe",
-    "mode": "sklearn"
+    "status": "verified download",
+    "bytes": 655067582,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Reuters RCV1-v2 · scikit-learn Figshare mirror",
+    "revision": "rcv1-v2-lyrl2004",
+    "terms": "https://jmlr.org/papers/v5/lewis04a.html",
+    "verification": {
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_rcv1.py",
+      "note": "All six Figshare IDs and compressed-file SHA-256 values follow scikit-learn 1.8.0. Merge by document ID, preserving the LYRL2004 split."
+    },
+    "files": {
+      "lyrl2004_vectors_test_pt0.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976069",
+        "bytes": 159714548,
+        "sha256": "ed40f7e418d10484091b059703eeb95ae3199fe042891dcec4be6696b9968374"
+      },
+      "lyrl2004_vectors_test_pt1.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976066",
+        "bytes": 161711007,
+        "sha256": "87700668ae45d45d5ca1ef6ae9bd81ab0f5ec88cc95dcef9ae7838f727a13aa6"
+      },
+      "lyrl2004_vectors_test_pt2.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976063",
+        "bytes": 158418861,
+        "sha256": "48143ac703cbe33299f7ae9f4995db49a258690f60e5debbff8995c34841c7f5"
+      },
+      "lyrl2004_vectors_test_pt3.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976060",
+        "bytes": 149356640,
+        "sha256": "dfcb0d658311481523c6e6ca0c3f5a3e1d3d12cde5d7a8ce629a9006ec7dbb39"
+      },
+      "lyrl2004_vectors_train.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976057",
+        "bytes": 18594396,
+        "sha256": "5468f656d0ba7a83afc7ad44841cf9a53048a5c083eedc005dcdb5cc768924ae"
+      },
+      "rcv1v2.topics.qrels.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976048",
+        "bytes": 7272130,
+        "sha256": "2a98e5e5d8b770bded93afc8930d88299474317fe14181aee1466cc754d0d1c1"
+      }
+    }
+  },
   "research": {
     "steward": "Reuters and the RCV1-v2 research team · scikit-learn distribution",
     "overview": "Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions.",

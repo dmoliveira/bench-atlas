@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/online-ml/river","creator":{"@type":"Organization","name":"NSW electricity market data · OpenML Electricity dataset 151"},"description":"Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. Preserve row order. Predict before updating each time.","image":"https://dmoliveira.github.io/bench-atlas/datasets/electricity/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/151","keywords":["Australian energy","Online learning","Electricity","machine learning benchmark"],"name":"Electricity","url":"https://dmoliveira.github.io/bench-atlas/datasets/electricity/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/online-ml/river","creator":{"@type":"Organization","name":"NSW electricity market data · OpenML Electricity dataset 151"},"description":"Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. Preserve row order. Predict before updating each time.","distribution":[{"@type":"DataDownload","contentSize":"3092013 bytes","contentUrl":"https://openml.org/data/v1/download/2419/electricity.arff","name":"electricity.arff"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/electricity/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.openml.org/d/151","keywords":["Australian energy","Online learning","Electricity","machine learning benchmark"],"name":"Electricity","url":"https://dmoliveira.github.io/bench-atlas/datasets/electricity/","version":"openml-151-v1"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Australian energy / Online learning</div>
       <h1>Electricity</h1>
-      <div class="pills"><span>45,312</span><span>Rolling accuracy ↑</span><span>Medium</span></div>
+      <div class="pills"><span>45,312</span><span>Rolling accuracy ↑</span><span>Medium</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>8 inputs and binary price movement</td></tr>
 <tr><td>Split</td><td>Proposed 1,000 warm-up / 44,312 streamed</td></tr>
 <tr><td>Primary metric</td><td>Rolling accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>File manifest checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,17 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Persistence, incremental SGD. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>scikit-learn</strong> · Cache dependent. Review the <a href="https://www.openml.org/d/151">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)"
+<p><a href="https://www.openml.org/d/151">OpenML · dataset 151 · terms and attribution</a> · 3.09 MB before extraction. Revision: <code>openml-151-v1</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=electricity
+make download ID=electricity
+make verify ID=electricity
 </code></pre>
+<p>Cache directory: <code>data/raw/electricity/openml-151-v1/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://openml.org/data/v1/download/2419/electricity.arff">electricity.arff</a> · 3092013 bytes · SHA-256 <code>2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2</code></li>
+</ul>
+<p><strong>Integrity check:</strong> ARFF file 2419 matched the OpenML MD5 (8ca97867d960ae029ae3a9ac2c923d34) and contained 45,312 data rows. <a href="https://www.openml.org/api/v1/json/data/151">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://github.com/online-ml/river">River · online learning implementations</a></li>

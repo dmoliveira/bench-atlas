@@ -162,6 +162,21 @@
       }
     }
   },
+  "higgs": {
+    "provider": "UCI Machine Learning Repository",
+    "revision": "uci-280-csv-gz",
+    "terms": "https://archive.ics.uci.edu/dataset/280/higgs",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt",
+      "note": "TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest."
+    },
+    "files": {
+      "HIGGS.csv.gz": {
+        "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz",
+        "sha256": "ea302c18164d4e3d916a1e2e83a9a8d07069fa6ebc7771e4c0540d54e593b698"
+      }
+    }
+  },
   "digits": {
     "provider": "scikit-learn 1.8.0 · UCI optical digit recognition test set",
     "revision": "sklearn-1.8.0",
@@ -208,6 +223,124 @@
       }
     }
   },
+  "rel": {
+    "provider": "Stanford STAR Lab · RelBench",
+    "revision": "rel-amazon-21d7284-user-churn",
+    "terms": "https://huggingface.co/datasets/stanford-star/relbench-v1",
+    "verification": {
+      "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon",
+      "note": "The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task."
+    },
+    "files": {
+      "manifest.yaml": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml",
+        "bytes": 474,
+        "sha256": "979c14e9af28ae804bcabdd690b4929145a46e9f940ab556626bedb3581a192f"
+      },
+      "db-customer.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet",
+        "bytes": 27098530,
+        "sha256": "b45076392619a3e68c8fe32b0b1b71f11d20b4ba9bf496b0226937fe962a333c"
+      },
+      "db-product.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet",
+        "bytes": 206232478,
+        "sha256": "5420ce6202d2e3488985b40d83e11b14992cb20462a8e2deadc3a89c0aa95141"
+      },
+      "db-review.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet",
+        "bytes": 7201695122,
+        "sha256": "47babb4b585bd81d784b39321d06bfd9fdc9083fba56c2580fe6ca15f93c5f92"
+      },
+      "user-churn-manifest.yaml": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml",
+        "bytes": 970,
+        "sha256": "850ec709b6ff80523ce7c05d60e03545b57f00db15e3d3c4d17b8a595b099e7b"
+      },
+      "user-churn-train.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet",
+        "bytes": 20962875,
+        "sha256": "5c36bdc532cf4abe63a9ce037d45f272996e6c908ecf7c471b1ba841785eae7c"
+      },
+      "user-churn-val.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet",
+        "bytes": 1979497,
+        "sha256": "e311618033a8107d6b372c1be31c6354071aba3ed24eefabd1bdaec45fb8f842"
+      },
+      "user-churn-test.parquet": {
+        "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet",
+        "bytes": 1738967,
+        "sha256": "a7d86fe285525dddc44289d4f49bc9001a60e34c390ee92a3573bf0753bc6f5e"
+      }
+    }
+  },
+  "amazon": {
+    "provider": "McAuley Lab · UC San Diego",
+    "revision": "amazon-2023-all-beauty",
+    "terms": "https://amazon-reviews-2023.github.io/",
+    "files": {
+      "All_Beauty.jsonl.gz": {
+        "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz",
+        "sha256": "ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349"
+      }
+    }
+  },
+  "cam": {
+    "provider": "WILDS · Camelyon17",
+    "revision": "wilds-labeled-v1.0",
+    "terms": "https://huggingface.co/datasets/pangwei/wilds-camelyon17",
+    "verification": {
+      "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS",
+      "note": "The WILDS data loader, checksum file and Hugging Face metadata identify this labelled archive. The separate unlabelled release is excluded."
+    },
+    "files": {
+      "camelyon17_v1.0.tar.gz": {
+        "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz",
+        "sha256": "9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0"
+      }
+    }
+  },
+  "rcv1": {
+    "provider": "Reuters RCV1-v2 · scikit-learn Figshare mirror",
+    "revision": "rcv1-v2-lyrl2004",
+    "terms": "https://jmlr.org/papers/v5/lewis04a.html",
+    "verification": {
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_rcv1.py",
+      "note": "All six Figshare IDs and compressed-file SHA-256 values follow scikit-learn 1.8.0. Merge by document ID, preserving the LYRL2004 split."
+    },
+    "files": {
+      "lyrl2004_vectors_train.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976057",
+        "bytes": 18594396,
+        "sha256": "5468f656d0ba7a83afc7ad44841cf9a53048a5c083eedc005dcdb5cc768924ae"
+      },
+      "lyrl2004_vectors_test_pt0.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976069",
+        "bytes": 159714548,
+        "sha256": "ed40f7e418d10484091b059703eeb95ae3199fe042891dcec4be6696b9968374"
+      },
+      "lyrl2004_vectors_test_pt1.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976066",
+        "bytes": 161711007,
+        "sha256": "87700668ae45d45d5ca1ef6ae9bd81ab0f5ec88cc95dcef9ae7838f727a13aa6"
+      },
+      "lyrl2004_vectors_test_pt2.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976063",
+        "bytes": 158418861,
+        "sha256": "48143ac703cbe33299f7ae9f4995db49a258690f60e5debbff8995c34841c7f5"
+      },
+      "lyrl2004_vectors_test_pt3.dat.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976060",
+        "bytes": 149356640,
+        "sha256": "dfcb0d658311481523c6e6ca0c3f5a3e1d3d12cde5d7a8ce629a9006ec7dbb39"
+      },
+      "rcv1v2.topics.qrels.gz": {
+        "url": "https://ndownloader.figshare.com/files/5976048",
+        "bytes": 7272130,
+        "sha256": "2a98e5e5d8b770bded93afc8930d88299474317fe14181aee1466cc754d0d1c1"
+      }
+    }
+  },
   "energy": {
     "provider": "UCI Machine Learning Repository",
     "revision": "uci-242",
@@ -215,6 +348,32 @@
     "files": {
       "energy.zip": {
         "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip"
+      }
+    }
+  },
+  "sift": {
+    "provider": "ANN-Benchmarks · SIFT1M",
+    "revision": "sift-128-euclidean",
+    "terms": "https://ann-benchmarks.com/",
+    "files": {
+      "sift-128-euclidean.hdf5": {
+        "url": "https://ann-benchmarks.com/sift-128-euclidean.hdf5",
+        "sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984"
+      }
+    }
+  },
+  "electricity": {
+    "provider": "OpenML · dataset 151",
+    "revision": "openml-151-v1",
+    "terms": "https://www.openml.org/d/151",
+    "verification": {
+      "url": "https://www.openml.org/api/v1/json/data/151",
+      "note": "ARFF file 2419 matched the OpenML MD5 (8ca97867d960ae029ae3a9ac2c923d34) and contained 45,312 data rows."
+    },
+    "files": {
+      "electricity.arff": {
+        "url": "https://openml.org/data/v1/download/2419/electricity.arff",
+        "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2"
       }
     }
   },
@@ -228,6 +387,17 @@
       }
     }
   },
+  "glove": {
+    "provider": "ANN-Benchmarks · GloVe-100",
+    "revision": "glove-100-angular",
+    "terms": "https://ann-benchmarks.com/",
+    "files": {
+      "glove-100-angular.hdf5": {
+        "url": "https://ann-benchmarks.com/glove-100-angular.hdf5",
+        "sha256": "544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4"
+      }
+    }
+  },
   "shuttle": {
     "provider": "ADBench",
     "revision": "adbench-classical-32",
@@ -235,6 +405,47 @@
     "files": {
       "32_shuttle.npz": {
         "url": "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz"
+      }
+    }
+  },
+  "veterans": {
+    "provider": "scikit-survival · original Veterans trial ARFF",
+    "revision": "sksurv-0.25.0",
+    "terms": "https://github.com/sebp/scikit-survival/tree/v0.25.0",
+    "files": {
+      "veteran.arff": {
+        "url": "https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff",
+        "sha256": "71dbc9e235f3cc2ed10b3a254e39f985c092346d1c845736ed21b13fbe263456"
+      }
+    }
+  },
+  "mnist": {
+    "provider": "OpenML · dataset 554",
+    "revision": "openml-554-v1",
+    "terms": "https://www.openml.org/d/554",
+    "verification": {
+      "url": "https://www.openml.org/api/v1/json/data/554",
+      "note": "ARFF file 52667 matched the OpenML MD5 (0298d579eb1b86163de7723944c7e495) and contained 70,000 data rows."
+    },
+    "files": {
+      "mnist_784.arff": {
+        "url": "https://openml.org/data/v1/download/52667/mnist_784.arff",
+        "sha256": "418c0a60d2b4abc95db2e2bbf676f3af93ddaf18f79ba3f640624ab57007fb4b"
+      }
+    }
+  },
+  "uplift": {
+    "provider": "Criteo AI Lab · Hugging Face",
+    "revision": "uplift-v2.1-2424920",
+    "terms": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "verification": {
+      "url": "https://huggingface.co/datasets/criteo/criteo-uplift/tree/2424920019e49d52d72c13ac1143ec5d53af276b",
+      "note": "The Git LFS object identifies the corrected v2.1 gzip file by SHA-256."
+    },
+    "files": {
+      "criteo-research-uplift-v2.1.csv.gz": {
+        "url": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz",
+        "sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc"
       }
     }
   },
@@ -265,6 +476,109 @@
     "files": {
       "rocket.zip": {
         "url": "https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset"
+      }
+    }
+  },
+  "arxiv": {
+    "provider": "Open Graph Benchmark · Stanford SNAP",
+    "revision": "ogbn-arxiv",
+    "terms": "https://ogb.stanford.edu/docs/nodeprop/",
+    "files": {
+      "arxiv.zip": {
+        "url": "https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip",
+        "sha256": "49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276"
+      }
+    }
+  },
+  "esc": {
+    "provider": "Karol J. Piczak · ESC-50",
+    "revision": "esc-50-33c8ce9",
+    "terms": "https://github.com/karolpiczak/ESC-50#license",
+    "verification": {
+      "url": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+      "note": "The commit archive passed ZIP integrity checks and contained 2,000 WAV files under audio/. Check the non-commercial licence and per-clip attribution."
+    },
+    "files": {
+      "esc-50.zip": {
+        "url": "https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+        "sha256": "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f"
+      }
+    }
+  },
+  "speech": {
+    "provider": "TensorFlow · Speech Commands v0.02",
+    "revision": "speech-commands-v0.02",
+    "terms": "https://www.tensorflow.org/datasets/catalog/speech_commands",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/speech_commands/checksums.tsv",
+      "note": "Both compressed archives are pinned to TensorFlow Datasets. The TFDS 12-label transformation is a separate preparation step."
+    },
+    "files": {
+      "speech_commands_v0.02.tar.gz": {
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+        "bytes": 2428923189,
+        "sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58"
+      },
+      "speech_commands_test_set_v0.02.tar.gz": {
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz",
+        "bytes": 112563277,
+        "sha256": "cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df"
+      }
+    }
+  },
+  "mvtec": {
+    "provider": "MVTec Software · original AD",
+    "revision": "mvtec-ad-original",
+    "terms": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+    "verification": {
+      "url": "https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py",
+      "note": "Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms."
+    },
+    "files": {
+      "mvtec_anomaly_detection.tar.xz": {
+        "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz",
+        "sha256": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+      }
+    }
+  },
+  "coco": {
+    "provider": "COCO Consortium · 2017 detection",
+    "revision": "coco-2017-trainval",
+    "terms": "https://cocodataset.org/#termsofuse",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/coco.txt",
+      "note": "These three original COCO archives use the HTTPS S3 endpoint. Lengths and SHA-256 pins come from TensorFlow Datasets."
+    },
+    "files": {
+      "annotations_trainval2017.zip": {
+        "url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+        "bytes": 252907541,
+        "sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268"
+      },
+      "train2017.zip": {
+        "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip",
+        "bytes": 19336861798,
+        "sha256": "69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929"
+      },
+      "val2017.zip": {
+        "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip",
+        "bytes": 815585330,
+        "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05"
+      }
+    }
+  },
+  "click": {
+    "provider": "Criteo AI Lab · Hugging Face",
+    "revision": "click-2015-02-15-part-00015-e11d69a",
+    "terms": "https://huggingface.co/datasets/criteo/CriteoClickLogs",
+    "verification": {
+      "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/tree/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day%3D2015-02-15",
+      "note": "The SHA-256 is the published Git LFS object ID for a single dated shard. It cannot reproduce a 24-day evaluation."
+    },
+    "files": {
+      "part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet": {
+        "url": "https://huggingface.co/datasets/criteo/CriteoClickLogs/resolve/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+        "sha256": "28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc"
       }
     }
   },

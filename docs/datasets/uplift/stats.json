@@ -6,7 +6,7 @@
   "macos_reproduction": null,
   "metric": "AUUC ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 311422618,
   "protocol": "Exclude exposure from inputs. Stratify by assignment and outcome.",
   "repeated_rows": null,
   "size": "13,979,592",

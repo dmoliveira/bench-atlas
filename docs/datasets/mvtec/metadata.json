@@ -15,21 +15,37 @@
     "split": "3,629 train / 1,725 test",
     "shape": "15 categories with defect masks",
     "stat": "Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.",
-    "transfer": "Multi-GB, inspect publisher",
-    "access": "Provider page",
-    "command": "Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.",
-    "evidence": "Published",
+    "transfer": "5.26 GB",
+    "access": "Direct download",
+    "command": "make download ID=mvtec MAX_MIB=5022\nmake verify ID=mvtec",
+    "evidence": "File manifest checked",
     "reference": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
     "links": [
       "https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf",
       "https://github.com/amazon-science/patchcore-inspection"
     ],
     "baseline": "PatchCore",
-    "status": "acquisition recipe",
-    "mode": "manual"
+    "status": "registry pin",
+    "bytes": 5264982680,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "MVTec Software · original AD",
+    "revision": "mvtec-ad-original",
+    "terms": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+    "verification": {
+      "url": "https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py",
+      "note": "Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms."
+    },
+    "files": {
+      "mvtec_anomaly_detection.tar.xz": {
+        "url": "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz",
+        "bytes": 5264982680,
+        "sha256": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+      }
+    }
+  },
   "research": {
     "steward": "MVTec Software GmbH · original MVTec AD",
     "overview": "Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks.",

@@ -17,7 +17,7 @@ Reduce the dimensionality of greyscale handwritten digits and cluster the result
 | Structure | 784 pixels, ten digits |
 | Split | First 60,000 train / last 10,000 test |
 | Primary metric | ARI ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | Measured |
 
 Compare cluster assignments with and without PCA. Record reconstruction error and runtime.
 
@@ -33,11 +33,24 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**scikit-learn** · Cache dependent. Review the [provider's access conditions](https://www.openml.org/d/554) before following this recipe.
+
+[OpenML · dataset 554 · terms and attribution](https://www.openml.org/d/554) · 127.89 MB before extraction. Revision: `openml-554-v1`.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=554,data_home='data/mnist',as_frame=False).data.shape)"
+make plan ID=mnist
+make download ID=mnist
+make verify ID=mnist
 ```
+
+Cache directory: `data/raw/mnist/openml-554-v1/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [mnist_784.arff](https://openml.org/data/v1/download/52667/mnist_784.arff) · 127888265 bytes · SHA-256 `418c0a60d2b4abc95db2e2bbf676f3af93ddaf18f79ba3f640624ab57007fb4b`
+
+**Integrity check:** ARFF file 52667 matched the OpenML MD5 (0298d579eb1b86163de7723944c7e495) and contained 70,000 data rows. [Verification source](https://www.openml.org/api/v1/json/data/554).
+
+
 
 ## 📚 Sources and related work
 

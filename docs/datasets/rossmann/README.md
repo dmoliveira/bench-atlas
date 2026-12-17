@@ -17,9 +17,9 @@ Forecast daily store sales using promotions, holidays, competition and shop attr
 | Structure | 1,115 stores, daily sales |
 | Split | 1,017,209 train / 41,088 blind |
 | Primary metric | RMSPE ↓ · lower is better |
-| Source evidence | Reported • sign-in required |
+| Source evidence | Measured • sign-in required |
 
-Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
+The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
 
 ## 🔬 How to evaluate
 
@@ -33,12 +33,15 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Kaggle competition** · Check live file list. Review the [provider's access conditions](https://www.kaggle.com/competitions/rossmann-store-sales) before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.
+**Kaggle competition.** Review the [competition rules](https://www.kaggle.com/competitions/rossmann-store-sales/rules) in your own account. Configure `KAGGLE_API_TOKEN` [locally](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions). Check access to the archive before downloading. If the probe reports a larger size, append the displayed `MAX_MIB` setting to the download command.
 
 ```sh
-kaggle competitions files rossmann-store-sales --page-size 100
-kaggle competitions download rossmann-store-sales -p data/rossmann --unzip
+make check-access GROUP=rossmann
+make download ID=rossmann
+make verify ID=rossmann
 ```
+
+The Rust downloader keeps the original ZIP in `data/raw/rossmann/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/rossmann/rossmann-store-sales.zip` before running `make download ID=rossmann`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
 
 ## 📚 Sources and related work
 

@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
-const MIB: u64 = 1024 * 1024;
+pub(crate) const MIB: u64 = 1024 * 1024;
+pub(crate) const RESERVE: u64 = 256 * MIB;
 /// Default per-workload transfer limit, before decompression.
 pub const DEFAULT_MAX_MIB: u32 = 128;
 
@@ -20,6 +21,17 @@ pub struct Plan<'a> {
     pub directory: PathBuf,
     pub bytes: u64,
     pub max_bytes: u64,
+}
+
+impl Plan<'_> {
+    pub fn missing_bytes(&self) -> u64 {
+        self.source
+            .files
+            .iter()
+            .filter(|(name, _)| !self.directory.join(name).is_file())
+            .map(|(_, artifact)| artifact.bytes)
+            .sum()
+    }
 }
 
 #[derive(Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -63,8 +75,8 @@ pub struct Receipt {
 pub struct Cache {
     pub(crate) root: PathBuf,
     catalog: Catalog,
-    max_bytes: u64,
-    client: Client,
+    pub(crate) max_bytes: u64,
+    pub(crate) client: Client,
 }
 
 impl Cache {
@@ -86,6 +98,16 @@ impl Cache {
         &self.catalog
     }
 
+    /// Resolve a public or private cache location without reading credentials.
+    pub fn raw_directory(&self, id: &str) -> Result<PathBuf> {
+        let d = self.catalog.get(id)?;
+        if let Some(archive) = crate::local::Archive::for_dataset(d, &self.root) {
+            Ok(archive.directory)
+        } else {
+            Ok(self.plan(id)?.directory)
+        }
+    }
+
     pub fn plan(&self, id: &str) -> Result<Plan<'_>> {
         let dataset = self.catalog.get(id)?;
         let source = dataset.source()?;
@@ -98,30 +120,42 @@ impl Cache {
         })
     }
 
-    /// Read-only integrity check. No provider contact or writes, even on a miss.
+    /// Read-only integrity check. No credential lookup, provider contact or writes.
     pub fn verify(&self, id: &str) -> Result<Receipt> {
         self.acquire(self.catalog.get(id)?, true)
     }
 
-    /// Reuse valid local files, import a legacy P1 cache, or fetch the pinned files.
+    /// Reuse valid files, import an original ZIP, or fetch a supported edition.
     pub fn download(&self, id: &str) -> Result<Receipt> {
         self.acquire(self.catalog.get(id)?, false)
     }
 
     fn acquire(&self, dataset: &Dataset, offline: bool) -> Result<Receipt> {
+        if let Some(source) = crate::local::Archive::for_dataset(dataset, &self.root) {
+            return source.acquire(self, offline);
+        }
         let plan = self.plan(&dataset.info.id)?;
         let dir = &plan.directory;
         let source = plan.source;
         let _lock = if offline {
             None
         } else {
+            let missing = plan.missing_bytes();
             ensure!(
-                plan.bytes <= self.max_bytes,
-                "{} bytes exceed the {} byte dataset limit; review the plan and raise --max-mib explicitly",
+                plan.bytes <= self.max_bytes || missing == 0,
+                "{} bytes exceed the {} byte dataset limit; review the plan, then use MAX_MIB={} or --max-mib {}",
                 plan.bytes,
-                self.max_bytes
+                self.max_bytes,
+                plan.bytes.div_ceil(MIB),
+                plan.bytes.div_ceil(MIB)
             );
             fs::create_dir_all(dir)?;
+            if missing > 0 {
+                ensure!(
+                    fs2::available_space(dir)?.saturating_sub(RESERVE) >= missing,
+                    "not enough free disk space for {missing} missing bytes plus a 256 MiB reserve"
+                );
+            }
             let lock = File::options()
                 .create(true)
                 .truncate(false)
@@ -172,9 +206,8 @@ impl Cache {
                     path.display(),
                     plan.id
                 );
-                let available = fs2::available_space(dir)?;
                 ensure!(
-                    available.saturating_sub(256 * MIB) >= pin.bytes,
+                    fs2::available_space(dir)?.saturating_sub(RESERVE) >= pin.bytes,
                     "not enough free disk space for {} bytes plus a 256 MiB reserve",
                     pin.bytes
                 );
@@ -216,7 +249,7 @@ mod tests {
         let cache = Cache::new(&root)?;
         assert_eq!(cache.plan("bike")?.bytes, 279_992);
         assert!(cache.verify("bike").is_err());
-        assert!(cache.download("ames").is_err());
+        assert!(cache.verify("ames").is_err());
         assert!(
             cache
                 .download("rocket")

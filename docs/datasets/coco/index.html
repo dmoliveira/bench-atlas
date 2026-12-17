@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1405.0312","creator":{"@type":"Organization","name":"COCO Consortium · 2017 release"},"description":"Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Use COCOeval for bounding boxes and masks separately.","image":"https://dmoliveira.github.io/bench-atlas/datasets/coco/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://cocodataset.org/#download","keywords":["Vision","Detection","COCO 2017","machine learning benchmark"],"name":"COCO 2017","url":"https://dmoliveira.github.io/bench-atlas/datasets/coco/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1405.0312","creator":{"@type":"Organization","name":"COCO Consortium · 2017 release"},"description":"Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Use COCOeval for bounding boxes and masks separately.","distribution":[{"@type":"DataDownload","contentSize":"252907541 bytes","contentUrl":"https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip","name":"annotations_trainval2017.zip"},{"@type":"DataDownload","contentSize":"19336861798 bytes","contentUrl":"https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip","name":"train2017.zip"},{"@type":"DataDownload","contentSize":"815585330 bytes","contentUrl":"https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip","name":"val2017.zip"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/coco/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://cocodataset.org/#download","keywords":["Vision","Detection","COCO 2017","machine learning benchmark"],"name":"COCO 2017","url":"https://dmoliveira.github.io/bench-atlas/datasets/coco/","version":"coco-2017-trainval"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Vision / Detection</div>
       <h1>COCO 2017</h1>
-      <div class="pills"><span>118,287 train</span><span>COCO AP ↑</span><span>Extreme</span></div>
+      <div class="pills"><span>118,287 train</span><span>COCO AP ↑</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>80 object categories</td></tr>
 <tr><td>Split</td><td>118,287 train / 5,000 validation</td></tr>
 <tr><td>Primary metric</td><td>COCO AP ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
 <p>Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,20 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Faster R-CNN. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Provider page</strong> · ~18 GB train + ~1 GB validation plus annotations. Review the <a href="https://cocodataset.org/#download">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-text">Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.
+<p><a href="https://cocodataset.org/#termsofuse">COCO Consortium · 2017 detection · terms and attribution</a> · 20.41 GB before extraction. Revision: <code>coco-2017-trainval</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=coco
+make download ID=coco MAX_MIB=19461
+make verify ID=coco
 </code></pre>
+<p>Cache directory: <code>data/raw/coco/coco-2017-trainval/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip">annotations_trainval2017.zip</a> · 252907541 bytes · SHA-256 <code>113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268</code></li>
+<li><a href="https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip">train2017.zip</a> · 19336861798 bytes · SHA-256 <code>69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929</code></li>
+<li><a href="https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip">val2017.zip</a> · 815585330 bytes · SHA-256 <code>4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05</code></li>
+</ul>
+<p><strong>Integrity check:</strong> These three original COCO archives use the HTTPS S3 endpoint. Lengths and SHA-256 pins come from TensorFlow Datasets. <a href="https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/coco.txt">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1405.0312">Lin et al. · Microsoft COCO: Common Objects in Context</a></li>
@@ -74,7 +85,7 @@
       <span class="kicker">Dataset ID · coco</span>
       <a class="primary" href="https:&#x2f;&#x2f;cocodataset.org&#x2f;#download">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;cocodataset.org&#x2f;#download">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;cocodataset.org&#x2f;#termsofuse">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/coco">GitHub folder ↗</a>

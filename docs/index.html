@@ -39,24 +39,9 @@
       <p>Find <strong>50 datasets</strong> across <strong>27 domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
       <div class="actions">
         <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
-        <button id="dimension" type="button" aria-controls="ocean" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
-          <span>3D view</span>
-        </button>
       </div>
-      <div id="turn" hidden>
-        <button type="button" aria-label="Turn islands left">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
-        </button>
-        <span>Drag to rotate</span>
-        <button type="button" aria-label="Turn islands right">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg>
-        </button>
-      </div>
-      <span id="map-status" role="status"></span>
     </div>
-    <div class="ocean" id="ocean" role="group" aria-label="Browse by subject island">
+    <div class="ocean" role="group" aria-label="Browse by subject island">
       <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
            srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
            sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
@@ -101,7 +86,7 @@
       <label>Island<select id="island"><option value="">All islands</option><option value="science">Science &amp; health</option><option value="money">Finance &amp; society</option><option value="places">Places &amp; energy</option><option value="commerce">Commerce &amp; media</option><option value="language">Text &amp; search</option><option value="vision">Vision &amp; audio</option></select></label>
       <label>Task<select id="task"><option value="">All tasks</option><option>Anomaly detection</option><option>Anomaly localisation</option><option>Causal inference</option><option>Classification</option><option>Click prediction</option><option>Clustering</option><option>Detection</option><option>Dimensionality reduction</option><option>Forecasting</option><option>Geospatial regression</option><option>Graphs</option><option>Keyword spotting</option><option>Multi-label</option><option>Multi-output</option><option>Multiclass</option><option>Node classification</option><option>Online learning</option><option>Ranking</option><option>Recommendation</option><option>Regression</option><option>Relational</option><option>Relational classification</option><option>Retrieval</option><option>Sequential recommendation</option><option>Signals</option><option>Sound classification</option><option>Survival</option><option>Text</option><option>Vector retrieval</option><option>Vision</option></select></label>
       <label>Domain<select id="domain"><option value="">All domains</option><option>Advertising</option><option>Aerospace</option><option>Audio</option><option>Australian energy</option><option>Banking</option><option>Brazilian commerce</option><option>Chemistry</option><option>Commerce</option><option>Demographics</option><option>Engineering</option><option>Environment</option><option>Finance</option><option>Health</option><option>Insurance</option><option>Language</option><option>Lending</option><option>Manufacturing</option><option>Media</option><option>News</option><option>Physics</option><option>Property</option><option>Retail</option><option>Science</option><option>Search</option><option>Transport</option><option>Vision</option><option>Wearables</option></select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download (24)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (5)</option><option value="run">Python reference (9)</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Public download (41)</option><option value="verified">Verified public pin (35)</option><option value="registry">Registry pin (6)</option><option value="provider">Account or licence (9)</option><option value="kaggle">Kaggle competition (8)</option><option value="inventory">Source inventory (4)</option><option value="prepared">Rust preparation (12)</option><option value="benchmark">Rust benchmark (5)</option><option value="run">Python reference (9)</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
     </form>
     <noscript><p>All reports are grouped by island. Use your browser’s Find command to search this page.</p></noscript>
@@ -118,14 +103,14 @@ make prepare ID=bike</code></pre>
       <p>How much does preprocessing affect a score? Compare <a href="datasets/news/index.html">cleaned and original Newsgroups posts</a> or <a href="datasets/imdb/index.html">IMDb reviews with and without training matches</a>. Both reports include an <a href="text-crosscheck.json">independent prediction check</a>.</p>
       <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
-      <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
+      <p>Run <code>make access</code> to see download requirements in order. For competitions, <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md#kaggle-competitions">configure a local Kaggle token</a> and run <code>make check-access</code>. Review the reported sizes before raising the transfer limit.</p>
     </details>
     <div class="grid" id="cards">
 
       <noscript><h3 id="island-science">Science &amp; health · 10</h3></noscript>
 
 
-      <article class="card" data-island="science" data-task="Classification" data-level="Easy" data-domain="Health" data-access="rust run prepared" data-keywords="cancer W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. Direct download Logistic regression">
+      <article class="card" data-island="science" data-task="Classification" data-level="Easy" data-domain="Health" data-access="rust verified run prepared" data-keywords="cancer W. N. Street, W. H. Wolberg and O. L. Mangasarian · University of Wisconsin Can measurements of cell nuclei distinguish benign from malignant breast masses? Each case summarises a digitised fine-needle aspirate. Ten measurements appear as means, standard errors and worst values. Direct download Logistic regression">
         <div class="line">
           <img src="datasets/cancer/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -142,7 +127,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Multiclass" data-level="Medium" data-domain="Wearables" data-access="rust prepared benchmark" data-keywords="har Jorge Reyes-Ortiz, Davide Anguita, Alessandro Ghio, Luca Oneto and Xavier Parra · UCI HAR v1.0 Recognise walking, stair use and static postures from a waist-mounted Samsung Galaxy S II. Thirty volunteers aged 19–48 wore the phone while researchers recorded accelerometer and gyroscope readings at 50 Hz and labelled the activities from video. Each window spans 128 readings (2.56 seconds) with 50% overlap. Direct download Standardised SVM Training majority Nearest centroid Standardised nearest centroid Standardised ridge (α = 1)">
+      <article class="card" data-island="science" data-task="Multiclass" data-level="Medium" data-domain="Wearables" data-access="rust verified prepared benchmark" data-keywords="har Jorge Reyes-Ortiz, Davide Anguita, Alessandro Ghio, Luca Oneto and Xavier Parra · UCI HAR v1.0 Recognise walking, stair use and static postures from a waist-mounted Samsung Galaxy S II. Thirty volunteers aged 19–48 wore the phone while researchers recorded accelerometer and gyroscope readings at 50 Hz and labelled the activities from video. Each window spans 128 readings (2.56 seconds) with 50% overlap. Direct download Standardised SVM Training majority Nearest centroid Standardised nearest centroid Standardised ridge (α = 1)">
         <div class="line">
           <img src="datasets/har/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -159,11 +144,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Classification" data-level="Extreme" data-domain="Physics" data-access="provider" data-keywords="higgs Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Direct download Histogram boosting">
+      <article class="card" data-island="science" data-task="Classification" data-level="Extreme" data-domain="Physics" data-access="rust registry" data-keywords="higgs Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Direct download Histogram boosting">
         <div class="line">
           <img src="datasets/higgs/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 2.82 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -176,7 +161,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Anomaly detection" data-level="Medium" data-domain="Health" data-access="rust" data-keywords="thyroid ADBench maintainers · AnnThyroid variant Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem. Direct download Isolation Forest">
+      <article class="card" data-island="science" data-task="Anomaly detection" data-level="Medium" data-domain="Health" data-access="rust verified" data-keywords="thyroid ADBench maintainers · AnnThyroid variant Detect atypical thyroid measurements among predominantly normal records. The ADBench NPZ is a binary outlier task derived from a clinical classification problem. Direct download Isolation Forest">
         <div class="line">
           <img src="datasets/thyroid/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -193,7 +178,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Signals" data-level="Medium" data-domain="Health" data-access="rust" data-keywords="ecg UCR and UEA time series archive · ECG5000 Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length. Direct download 1-NN with DTW">
+      <article class="card" data-island="science" data-task="Signals" data-level="Medium" data-domain="Health" data-access="rust verified" data-keywords="ecg UCR and UEA time series archive · ECG5000 Classify segmented cardiac beats by waveform. The archive contains a single long recording divided into beats and normalised to a common length. Direct download 1-NN with DTW">
         <div class="line">
           <img src="datasets/ecg/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -210,7 +195,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Graphs" data-level="Hard" data-domain="Chemistry" data-access="rust" data-keywords="mol Open Graph Benchmark · MoleculeNet HIV screen Predict whether a compound is active in an HIV replication assay. Atoms are graph nodes and bonds are edges. A scaffold split tests transfer to different chemical structures. Direct download Fingerprint forest, GIN">
+      <article class="card" data-island="science" data-task="Graphs" data-level="Hard" data-domain="Chemistry" data-access="rust verified" data-keywords="mol Open Graph Benchmark · MoleculeNet HIV screen Predict whether a compound is active in an HIV replication assay. Atoms are graph nodes and bonds are edges. A scaffold split tests transfer to different chemical structures. Direct download Fingerprint forest, GIN">
         <div class="line">
           <img src="datasets/mol/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -227,11 +212,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Vision" data-level="Extreme" data-domain="Health" data-access="provider" data-keywords="cam WILDS team · CAMELYON17 challenge data Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. WILDS v1.0 data DenseNet121">
+      <article class="card" data-island="science" data-task="Vision" data-level="Extreme" data-domain="Health" data-access="rust registry" data-keywords="cam WILDS team · CAMELYON17 challenge data Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. WILDS v1.0 data DenseNet121">
         <div class="line">
           <img src="datasets/cam/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 10.66 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -244,11 +229,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Survival" data-level="Medium" data-domain="Health" data-access="provider" data-keywords="veterans Veterans Administration lung cancer trial · scikit-survival distribution Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed. Optional Python package Cox proportional hazards">
+      <article class="card" data-island="science" data-task="Survival" data-level="Medium" data-domain="Health" data-access="rust verified" data-keywords="veterans Veterans Administration lung cancer trial · scikit-survival distribution Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed. GitHub Cox proportional hazards">
         <div class="line">
           <img src="datasets/veterans/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 5.3 kB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Medium</span>
           </div>
         </div>
@@ -261,11 +246,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Node classification" data-level="Hard" data-domain="Science" data-access="provider" data-keywords="arxiv Open Graph Benchmark · Microsoft Academic Graph subset Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. Optional Python package MLP, GraphSAGE">
+      <article class="card" data-island="science" data-task="Node classification" data-level="Hard" data-domain="Science" data-access="rust verified" data-keywords="arxiv Open Graph Benchmark · Microsoft Academic Graph subset Predict the subject area of computer science papers from document features and citation links. Publication year defines the temporal partitions. Direct download MLP, GraphSAGE">
         <div class="line">
           <img src="datasets/arxiv/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 83.06 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -278,7 +263,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="science" data-task="Anomaly detection" data-level="Medium" data-domain="Aerospace" data-access="rust" data-keywords="shuttle ADBench maintainers · Statlog Shuttle variant Detect uncommon operating states from numerical space shuttle measurements. The ADBench edition converts the original multiclass problem to a binary anomaly task. Direct download Isolation Forest">
+      <article class="card" data-island="science" data-task="Anomaly detection" data-level="Medium" data-domain="Aerospace" data-access="rust verified" data-keywords="shuttle ADBench maintainers · Statlog Shuttle variant Detect uncommon operating states from numerical space shuttle measurements. The ADBench edition converts the original multiclass problem to a binary anomaly task. Direct download Isolation Forest">
         <div class="line">
           <img src="datasets/shuttle/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -298,7 +283,7 @@ make prepare ID=bike</code></pre>
       <noscript><h3 id="island-money">Finance &amp; society · 9</h3></noscript>
 
 
-      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Banking" data-access="rust run prepared" data-keywords="bank Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. Direct download Logistic regression, CatBoost">
+      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Banking" data-access="rust verified run prepared" data-keywords="bank Sérgio Moro, Paulo Cortez and Paulo Rita · UCI Machine Learning Repository Predict whether a Portuguese bank customer will subscribe to a term deposit. This task uses the older bank-full.csv in the inner bank.zip, not the smaller sample or the bank-additional edition. Direct download Logistic regression, CatBoost">
         <div class="line">
           <img src="datasets/bank/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -315,7 +300,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Finance" data-access="rust run prepared" data-keywords="fraud Worldline and the Machine Learning Group at Université libre de Bruxelles Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. Kaggle dataset Class-weighted logistic regression">
+      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Finance" data-access="rust verified run prepared" data-keywords="fraud Worldline and the Machine Learning Group at Université libre de Bruxelles Detect fraud in two days of European card transactions from September 2013. Most features are anonymised principal components. Time is elapsed seconds and Amount is the transaction amount. Kaggle dataset Class-weighted logistic regression">
         <div class="line">
           <img src="datasets/fraud/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -400,7 +385,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Demographics" data-access="rust" data-keywords="adult Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values. Direct download Logistic regression, CatBoost">
+      <article class="card" data-island="money" data-task="Classification" data-level="Medium" data-domain="Demographics" data-access="rust verified" data-keywords="adult Barry Becker and Ronny Kohavi · 1994 US Census extract, UCI Predict whether income exceeds USD 50,000 using demographic and employment attributes. The release includes a survey weight and missing categorical values. Direct download Logistic regression, CatBoost">
         <div class="line">
           <img src="datasets/adult/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -417,11 +402,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="money" data-task="Causal inference" data-level="Extreme" data-domain="Advertising" data-access="provider" data-keywords="uplift Criteo AI Lab · corrected uplift modelling release Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables. Direct download Two-model logistic regression">
+      <article class="card" data-island="money" data-task="Causal inference" data-level="Extreme" data-domain="Advertising" data-access="rust verified" data-keywords="uplift Criteo AI Lab · corrected uplift modelling release Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables. Direct download Two-model logistic regression">
         <div class="line">
           <img src="datasets/uplift/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 311.42 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -434,11 +419,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="money" data-task="Click prediction" data-level="Extreme" data-domain="Advertising" data-access="provider" data-keywords="click Criteo AI Lab · Terabyte Click Logs Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Hugging Face Hashed logistic regression, DLRM">
+      <article class="card" data-island="money" data-task="Click prediction" data-level="Extreme" data-domain="Advertising" data-access="rust verified" data-keywords="click Criteo AI Lab · Terabyte Click Logs Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Hugging Face Hashed logistic regression, DLRM">
         <div class="line">
           <img src="datasets/click/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 97.08 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -454,7 +439,7 @@ make prepare ID=bike</code></pre>
       <noscript><h3 id="island-places">Places &amp; energy · 8</h3></noscript>
 
 
-      <article class="card" data-island="places" data-task="Regression" data-level="Easy" data-domain="Property" data-access="rust run prepared" data-keywords="housing R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. Direct download Extra Trees">
+      <article class="card" data-island="places" data-task="Regression" data-level="Easy" data-domain="Property" data-access="rust verified run prepared" data-keywords="housing R. Kelley Pace and Ronald Barry · CSV edition by Aurélien Géron Estimate the median house value of a California census block group using 1990 census attributes and proximity to the ocean. The observation is a neighbourhood, not an individual sale. Direct download Extra Trees">
         <div class="line">
           <img src="datasets/housing/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -471,7 +456,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Regression" data-level="Easy" data-domain="Engineering" data-access="rust run prepared" data-keywords="concrete I-Cheng Yeh · UCI Machine Learning Repository Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals. Direct download Ridge, Extra Trees">
+      <article class="card" data-island="places" data-task="Regression" data-level="Easy" data-domain="Engineering" data-access="rust verified run prepared" data-keywords="concrete I-Cheng Yeh · UCI Machine Learning Repository Predict measured compressive strength from seven concrete constituents and curing age. Constituents are in kilograms per cubic metre, age is in days and strength is in megapascals. Direct download Ridge, Extra Trees">
         <div class="line">
           <img src="datasets/concrete/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -488,7 +473,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Multiclass" data-level="Medium" data-domain="Environment" data-access="rust run prepared" data-keywords="cover Jock Blackard, Denis Dean and Charles Anderson · Colorado State University Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators. Direct download Random forest, LightGBM">
+      <article class="card" data-island="places" data-task="Multiclass" data-level="Medium" data-domain="Environment" data-access="rust verified run prepared" data-keywords="cover Jock Blackard, Denis Dean and Charles Anderson · Colorado State University Classify the dominant forest cover of 30 × 30 metre cells in northern Colorado. Ten continuous terrain variables accompany four wilderness indicators and forty soil indicators. Direct download Random forest, LightGBM">
         <div class="line">
           <img src="datasets/cover/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -505,7 +490,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Forecasting" data-level="Medium" data-domain="Transport" data-access="rust run prepared" data-keywords="bike Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. Direct download Seasonal naive, histogram boosting">
+      <article class="card" data-island="places" data-task="Forecasting" data-level="Medium" data-domain="Transport" data-access="rust verified run prepared" data-keywords="bike Hadi Fanaee-T · Capital Bikeshare data, UCI Machine Learning Repository Forecast hourly bicycle hires in Washington, D.C. during 2011–2012. The release contains day and hour summaries; use hour.csv for this workload. Direct download Seasonal naive, histogram boosting">
         <div class="line">
           <img src="datasets/bike/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -539,7 +524,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Multi-output" data-level="Easy" data-domain="Property" data-access="rust" data-keywords="energy Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution. Direct download Multi-output ridge, forest">
+      <article class="card" data-island="places" data-task="Multi-output" data-level="Easy" data-domain="Property" data-access="rust verified" data-keywords="energy Athanasios Tsanas and Angeliki Xifara · UCI Machine Learning Repository Estimate simulated heating and cooling requirements of residential building designs. Repeated building shapes vary in orientation, glazing area and distribution. Direct download Multi-output ridge, forest">
         <div class="line">
           <img src="datasets/energy/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -556,11 +541,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Online learning" data-level="Medium" data-domain="Australian energy" data-access="provider" data-keywords="electricity NSW electricity market data · OpenML Electricity dataset 151 Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. scikit-learn Persistence, incremental SGD">
+      <article class="card" data-island="places" data-task="Online learning" data-level="Medium" data-domain="Australian energy" data-access="rust verified" data-keywords="electricity NSW electricity market data · OpenML Electricity dataset 151 Predict whether the electricity price moves up or down relative to a recent moving average. Half-hourly observations arrive in time order from the Australian power market. OpenML Persistence, incremental SGD">
         <div class="line">
           <img src="datasets/electricity/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 3.09 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Medium</span>
           </div>
         </div>
@@ -573,7 +558,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="places" data-task="Geospatial regression" data-level="Extreme" data-domain="Transport" data-access="rust" data-keywords="taxi New York City Taxi and Limousine Commission Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories. Direct download Median by pickup zone, GBDT">
+      <article class="card" data-island="places" data-task="Geospatial regression" data-level="Extreme" data-domain="Transport" data-access="rust verified" data-keywords="taxi New York City Taxi and Limousine Commission Estimate yellow taxi trip duration at pickup for January 2024. Timestamps and location codes describe trips, not continuous vehicle trajectories. Direct download Median by pickup zone, GBDT">
         <div class="line">
           <img src="datasets/taxi/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -593,7 +578,7 @@ make prepare ID=bike</code></pre>
       <noscript><h3 id="island-commerce">Commerce &amp; media · 9</h3></noscript>
 
 
-      <article class="card" data-island="commerce" data-task="Vision" data-level="Medium" data-domain="Retail" data-access="rust run prepared" data-keywords="fashion Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. Direct download Extra Trees, small CNN">
+      <article class="card" data-island="commerce" data-task="Vision" data-level="Medium" data-domain="Retail" data-access="rust verified run prepared" data-keywords="fashion Han Xiao, Kashif Rasul and Roland Vollgraf · Zalando Research Recognise clothing categories from small monochrome product images. The IDX files have the same layout as MNIST but contain apparel, footwear and bags. Direct download Extra Trees, small CNN">
         <div class="line">
           <img src="datasets/fashion/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -610,7 +595,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Recommendation" data-level="Medium" data-domain="Media" data-access="rust run prepared benchmark" data-keywords="movies GroupLens Research · University of Minnesota Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. Direct download Item mean, biased SVD Global mean Item mean">
+      <article class="card" data-island="commerce" data-task="Recommendation" data-level="Medium" data-domain="Media" data-access="rust verified run prepared benchmark" data-keywords="movies GroupLens Research · University of Minnesota Predict an explicit film rating from user and item identifiers. The 100K release covers September 1997 to April 1998 and retains users with at least 20 ratings. Direct download Item mean, biased SVD Global mean Item mean">
         <div class="line">
           <img src="datasets/movies/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -678,11 +663,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Relational" data-level="Hard" data-domain="Commerce" data-access="provider" data-keywords="rel RelBench team · Amazon review database Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. RelBench v3 Point-in-time features + GBDT">
+      <article class="card" data-island="commerce" data-task="Relational" data-level="Hard" data-domain="Commerce" data-access="rust registry" data-keywords="rel RelBench team · Amazon review database Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. RelBench v3 Point-in-time features + GBDT">
         <div class="line">
           <img src="datasets/rel/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 7.46 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -695,11 +680,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Recommendation" data-level="Extreme" data-domain="Commerce" data-access="provider" data-keywords="amazon McAuley Lab · University of California San Diego Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus. Direct download Popularity, item similarity">
+      <article class="card" data-island="commerce" data-task="Recommendation" data-level="Extreme" data-domain="Commerce" data-access="rust verified" data-keywords="amazon McAuley Lab · University of California San Diego Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus. Direct download Popularity, item similarity">
         <div class="line">
           <img src="datasets/amazon/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 94.44 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -712,7 +697,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Relational classification" data-level="Medium" data-domain="Brazilian commerce" data-access="rust" data-keywords="olist Olist · Brazilian E-Commerce Public Dataset Predict whether a purchase will arrive later than its estimated delivery date. The release connects orders to products, payments, sellers and customers in Brazil. Kaggle dataset Temporal logistic regression">
+      <article class="card" data-island="commerce" data-task="Relational classification" data-level="Medium" data-domain="Brazilian commerce" data-access="rust verified" data-keywords="olist Olist · Brazilian E-Commerce Public Dataset Predict whether a purchase will arrive later than its estimated delivery date. The release connects orders to products, payments, sellers and customers in Brazil. Kaggle dataset Temporal logistic regression">
         <div class="line">
           <img src="datasets/olist/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -729,7 +714,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="commerce" data-task="Sequential recommendation" data-level="Hard" data-domain="Commerce" data-access="rust" data-keywords="rocket Retail Rocket · e-commerce event logs Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period. Kaggle dataset Popularity, item co-visitation">
+      <article class="card" data-island="commerce" data-task="Sequential recommendation" data-level="Hard" data-domain="Commerce" data-access="rust verified" data-keywords="rocket Retail Rocket · e-commerce event logs Predict the next product interaction from time-ordered views, cart additions and purchases. Product attributes change throughout the observation period. Kaggle dataset Popularity, item co-visitation">
         <div class="line">
           <img src="datasets/rocket/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -749,11 +734,11 @@ make prepare ID=bike</code></pre>
       <noscript><h3 id="island-language">Text &amp; search · 7</h3></noscript>
 
 
-      <article class="card" data-island="language" data-task="Ranking" data-level="Hard" data-domain="Search" data-access="provider" data-keywords="mslr Microsoft Research Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family. Microsoft • manual LambdaMART">
+      <article class="card" data-island="language" data-task="Ranking" data-level="Hard" data-domain="Search" data-access="provider" data-keywords="mslr Microsoft Research Rank URLs for a search query using relevance grades and engineered query-document features. WEB10K is the smaller release from the MSLR family. Microsoft • licensed download LambdaMART">
         <div class="line">
           <img src="datasets/mslr/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label recipe">Licensed ZIP</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -766,7 +751,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory prepared benchmark" data-keywords="news Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary. Direct download TF-IDF + linear SVM Training majority Multinomial NB TF-IDF + linear SVM">
+      <article class="card" data-island="language" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust verified inventory prepared benchmark" data-keywords="news Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary. Direct download TF-IDF + linear SVM Training majority Multinomial NB TF-IDF + linear SVM">
         <div class="line">
           <img src="datasets/news/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -783,7 +768,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust inventory prepared benchmark" data-keywords="imdb Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0 Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task. Direct download TF-IDF + logistic regression Training majority Multinomial NB TF-IDF + logistic regression">
+      <article class="card" data-island="language" data-task="Text" data-level="Medium" data-domain="Media" data-access="rust verified inventory prepared benchmark" data-keywords="imdb Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0 Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task. Direct download TF-IDF + logistic regression Training majority Multinomial NB TF-IDF + logistic regression">
         <div class="line">
           <img src="datasets/imdb/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -800,11 +785,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Multi-label" data-level="Hard" data-domain="News" data-access="provider" data-keywords="rcv1 Reuters and the RCV1-v2 research team · scikit-learn distribution Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions. scikit-learn One-vs-rest SGD">
+      <article class="card" data-island="language" data-task="Multi-label" data-level="Hard" data-domain="News" data-access="rust verified" data-keywords="rcv1 Reuters and the RCV1-v2 research team · scikit-learn distribution Assign multiple topical labels to newswire documents. Sparse term weights and sparse binary topic memberships have very different dimensions. Figshare One-vs-rest SGD">
         <div class="line">
           <img src="datasets/rcv1/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 655.07 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -817,11 +802,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Vector retrieval" data-level="Hard" data-domain="Search" data-access="provider" data-keywords="sift INRIA TEXMEX descriptors · ANN-Benchmarks edition Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours. Direct download Exact kNN vs HNSW">
+      <article class="card" data-island="language" data-task="Vector retrieval" data-level="Hard" data-domain="Search" data-access="rust verified" data-keywords="sift INRIA TEXMEX descriptors · ANN-Benchmarks edition Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours. Direct download Exact kNN vs HNSW">
         <div class="line">
           <img src="datasets/sift/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 525.13 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -834,11 +819,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Vector retrieval" data-level="Hard" data-domain="Language" data-access="provider" data-keywords="glove Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels. Direct download Exact cosine vs HNSW">
+      <article class="card" data-island="language" data-task="Vector retrieval" data-level="Hard" data-domain="Language" data-access="rust verified" data-keywords="glove Stanford NLP Group · GloVe embeddings, ANN-Benchmarks partition Retrieve neighbours of 100-dimensional word embeddings. The benchmark tests an index against reference angular distances rather than semantic similarity labels. Direct download Exact cosine vs HNSW">
         <div class="line">
           <img src="datasets/glove/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 485.41 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -851,7 +836,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="language" data-task="Retrieval" data-level="Hard" data-domain="Search" data-access="rust" data-keywords="beir Allen Institute for AI · SciFact as packaged by BEIR Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself. Direct download BM25, dense retrieval">
+      <article class="card" data-island="language" data-task="Retrieval" data-level="Hard" data-domain="Search" data-access="rust verified" data-keywords="beir Allen Institute for AI · SciFact as packaged by BEIR Retrieve scientific abstracts relevant to a claim. The target is a ranked list of supporting or contradicting evidence, not a verdict about the claim itself. Direct download BM25, dense retrieval">
         <div class="line">
           <img src="datasets/beir/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -871,7 +856,7 @@ make prepare ID=bike</code></pre>
       <noscript><h3 id="island-vision">Vision &amp; audio · 7</h3></noscript>
 
 
-      <article class="card" data-island="vision" data-task="Vision" data-level="Hard" data-domain="Vision" data-access="rust inventory" data-keywords="cifar Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. Direct download Small CNN, linear probe">
+      <article class="card" data-island="vision" data-task="Vision" data-level="Hard" data-domain="Vision" data-access="rust verified inventory" data-keywords="cifar Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. Direct download Small CNN, linear probe">
         <div class="line">
           <img src="datasets/cifar/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -888,7 +873,7 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Clustering" data-level="Easy" data-domain="Vision" data-access="rust inventory benchmark" data-keywords="digits E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Direct download K-means++ and random initialisation k-means++ random">
+      <article class="card" data-island="vision" data-task="Clustering" data-level="Easy" data-domain="Vision" data-access="rust verified inventory benchmark" data-keywords="digits E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Direct download K-means++ and random initialisation k-means++ random">
         <div class="line">
           <img src="datasets/digits/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
@@ -905,11 +890,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Dimensionality reduction" data-level="Medium" data-domain="Vision" data-access="provider" data-keywords="mnist Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. scikit-learn PCA + K-means">
+      <article class="card" data-island="vision" data-task="Dimensionality reduction" data-level="Medium" data-domain="Vision" data-access="rust verified" data-keywords="mnist Yann LeCun, Corinna Cortes and Christopher Burges · OpenML edition Reduce the dimensionality of greyscale handwritten digits and cluster the resulting representation. This workload measures retained structure rather than supervised digit accuracy. OpenML PCA + K-means">
         <div class="line">
           <img src="datasets/mnist/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 127.89 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Medium</span>
           </div>
         </div>
@@ -922,11 +907,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Sound classification" data-level="Medium" data-domain="Audio" data-access="provider" data-keywords="esc Karol J. Piczak · Freesound contributors Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. GitHub Log-mel + linear SVM">
+      <article class="card" data-island="vision" data-task="Sound classification" data-level="Medium" data-domain="Audio" data-access="rust verified" data-keywords="esc Karol J. Piczak · Freesound contributors Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings. GitHub Log-mel + linear SVM">
         <div class="line">
           <img src="datasets/esc/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 645.83 MB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Medium</span>
           </div>
         </div>
@@ -939,11 +924,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Keyword spotting" data-level="Hard" data-domain="Audio" data-access="provider" data-keywords="speech Pete Warden and contributors · TensorFlow Datasets edition Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Optional Python package Log-mel + CNN">
+      <article class="card" data-island="vision" data-task="Keyword spotting" data-level="Hard" data-domain="Audio" data-access="rust registry" data-keywords="speech Pete Warden and contributors · TensorFlow Datasets edition Recognise short spoken keywords in one-second audio clips. The selected TFDS task includes silence and unknown categories alongside ten commands. Direct download Log-mel + CNN">
         <div class="line">
           <img src="datasets/speech/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 2.54 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -956,11 +941,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Anomaly localisation" data-level="Hard" data-domain="Manufacturing" data-access="provider" data-keywords="mvtec MVTec Software GmbH · original MVTec AD Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Provider page PatchCore">
+      <article class="card" data-island="vision" data-task="Anomaly localisation" data-level="Hard" data-domain="Manufacturing" data-access="rust registry" data-keywords="mvtec MVTec Software GmbH · original MVTec AD Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Direct download PatchCore">
         <div class="line">
           <img src="datasets/mvtec/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 5.26 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Hard</span>
           </div>
         </div>
@@ -973,11 +958,11 @@ make prepare ID=bike</code></pre>
       </article>
 
 
-      <article class="card" data-island="vision" data-task="Detection" data-level="Extreme" data-domain="Vision" data-access="provider" data-keywords="coco COCO Consortium · 2017 release Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Provider page Faster R-CNN">
+      <article class="card" data-island="vision" data-task="Detection" data-level="Extreme" data-domain="Vision" data-access="rust registry" data-keywords="coco COCO Consortium · 2017 release Locate objects and segment individual instances in everyday photographs. The object detection and instance segmentation tasks use related annotations but different overlap calculations. Direct download Faster R-CNN">
         <div class="line">
           <img src="datasets/coco/thumb.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
           <div class="badges">
-            <span class="label recipe">Provider recipe</span>
+            <span class="label">Rust · 20.41 GB</span>
             <span class="difficulty"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i>Extreme</span>
           </div>
         </div>
@@ -994,7 +979,6 @@ make prepare ID=bike</code></pre>
     <p id="empty" hidden>No dataset matches those filters. Try a shorter search or clear the filters.</p>
   </section>
   <script src="catalogue.js"></script>
-  <script src="islands.js"></script>
 </main>
   <footer>
     <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>

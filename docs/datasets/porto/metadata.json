@@ -17,14 +17,15 @@
     "stat": "Binary claim outcome. Review the -1 missing-value code before encoding.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100\nkaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip",
+    "competition": "porto-seguro-safe-driver-prediction",
+    "command": "make check-access GROUP=porto\nmake download ID=porto\nmake verify ID=porto",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/MSK-237/porto-seguro-safe-driver-prediction",
     "links": [
       "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
     ],
     "baseline": "LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

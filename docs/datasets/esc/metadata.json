@@ -14,21 +14,37 @@
     "phase": "P5",
     "split": "5 folds of 400 clips",
     "shape": "50 classes, 40 examples each",
-    "stat": "Five-second clips. Only metadata inspected. Check non-commercial terms and source licences.",
-    "transfer": "Audio size unverified",
+    "stat": "The archive contains 2,000 five-second WAV clips. Check non-commercial terms and source licences.",
+    "transfer": "645.83 MB",
     "access": "GitHub",
-    "command": "mkdir -p data && git clone --depth 1 https://github.com/karolpiczak/ESC-50.git data/esc",
-    "evidence": "File manifest checked",
+    "command": "make download ID=esc MAX_MIB=616\nmake verify ID=esc",
+    "evidence": "Measured",
     "reference": "https://github.com/karolpiczak/ESC-50",
     "links": [
       "https://doi.org/10.1145/2733373.2806390"
     ],
     "baseline": "Log-mel + linear SVM",
-    "status": "acquisition recipe",
-    "mode": "git"
+    "status": "verified download",
+    "bytes": 645832161,
+    "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Karol J. Piczak · ESC-50",
+    "revision": "esc-50-33c8ce9",
+    "terms": "https://github.com/karolpiczak/ESC-50#license",
+    "verification": {
+      "url": "https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+      "note": "The commit archive passed ZIP integrity checks and contained 2,000 WAV files under audio/. Check the non-commercial licence and per-clip attribution."
+    },
+    "files": {
+      "esc-50.zip": {
+        "url": "https://codeload.github.com/karolpiczak/ESC-50/zip/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+        "bytes": 645832161,
+        "sha256": "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f"
+      }
+    }
+  },
   "research": {
     "steward": "Karol J. Piczak · Freesound contributors",
     "overview": "Classify environmental sounds such as rain, engines and animal calls from five-second excerpts. The clips are drawn from longer source recordings.",

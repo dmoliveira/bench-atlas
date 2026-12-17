@@ -14,21 +14,33 @@
     "phase": "P3",
     "split": "Choose temporal splits by category",
     "shape": "571.54M reviews across 33 categories",
-    "stat": "Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.",
+    "stat": "Full release spans May 1996 to September 2023. The selected All_Beauty subset has 701,528 JSON lines.",
     "transfer": "94.44 MB subset",
     "access": "Direct download",
-    "command": "mkdir -p data/amazon\ncurl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=amazon\nmake verify ID=amazon",
+    "evidence": "Measured",
     "reference": "https://amazon-reviews-2023.github.io/",
     "links": [
       "https://arxiv.org/abs/2403.03952",
       "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
     ],
     "baseline": "Popularity, item similarity",
-    "status": "acquisition recipe"
+    "status": "verified download",
+    "bytes": 94441517
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "McAuley Lab · UC San Diego",
+    "revision": "amazon-2023-all-beauty",
+    "terms": "https://amazon-reviews-2023.github.io/",
+    "files": {
+      "All_Beauty.jsonl.gz": {
+        "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz",
+        "bytes": 94441517,
+        "sha256": "ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349"
+      }
+    }
+  },
   "research": {
     "steward": "McAuley Lab · University of California San Diego",
     "overview": "Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus.",

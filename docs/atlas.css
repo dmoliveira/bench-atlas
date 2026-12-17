@@ -24,7 +24,7 @@ a:hover { color: #a03e06 }
 :focus-visible { outline: 3px solid #bc5107; outline-offset: 4px }
 .skip { position: absolute; top: -5rem; padding: .8rem; background: white; z-index: 3 }
 .skip:focus { top: .5rem }
-nav, nav div, .brand, footer, footer div:last-child, .line, .actions, .catalogue-head, .pills, .breadcrumbs, #turn {
+nav, nav div, .brand, footer, footer div:last-child, .line, .actions, .catalogue-head, .pills, .breadcrumbs {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
 }
 nav { padding: 17px 0 }
@@ -40,7 +40,7 @@ h1 { font-weight: 590; margin: .4rem 0 }
 .primary { display: inline-block; background: var(--teal); color: white; padding: .75rem 1.2rem; border-radius: 9px; text-align: center }
 .primary:hover { color: white; background: var(--navy) }
 
-/* The six links cover the artwork in both projection modes. */
+/* The six links cover the illustrated islands. */
 .hero, .mast { border-radius: 21px; overflow: hidden; color: white; background: var(--navy); position: relative; isolation: isolate }
 .hero { display: grid; align-items: center; grid-template-columns: 40% 60%; padding: 1.4% 1.8% 1.4% 0 }
 .hero::before {
@@ -60,21 +60,12 @@ h1 { font-weight: 590; margin: .4rem 0 }
 .actions .primary span { font-size: 1.2rem }
 .actions .primary:hover { background: #ffda81 }
 .hero :focus-visible, .mast :focus-visible { outline-color: var(--gold) }
-.hero button { color: #fff4d8; background: #00263bbb; border: 1px solid #93b8b8 }
-.hero button:hover { border-color: #ffd582; background: #135261 }
-#dimension svg:nth-child(2) { display: none }
-.hero:has(.sculpted) #dimension svg:first-child { display: none }
-.hero:has(.sculpted) #dimension svg:nth-child(2) { display: block }
-.hero button:disabled { cursor: wait; opacity: .75 }
-#turn { margin-top: 12px; width: max-content; font-size: .9rem }
-#turn button { line-height: 0; padding: 8px 12px }
-#map-status:not(:empty) { display: block; margin-top: .8rem; font-size: .9rem }
 .ocean {
   position: relative; display: grid; width: 100%; aspect-ratio: 3/2; isolation: isolate;
   grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
 }
-.ocean img, .ocean canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
 .ocean img {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
   mask-image: linear-gradient(to right, transparent, black 4%, black 97%, transparent),
               linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
   mask-composite: intersect;
@@ -94,11 +85,6 @@ h1 { font-weight: 590; margin: .4rem 0 }
 .short { display: none }
 .port:hover .tag, .port:focus-visible .tag, .port[aria-current] .tag { background: var(--gold); border-color: var(--gold); transform: translateY(-3px) }
 .port:hover b, .port:focus-visible b, .port[aria-current] b { color: #2f3a32; border-color: #ab630c }
-.ocean.sculpted { background: url(routes.svg) center / contain no-repeat }
-.ocean.sculpted img { visibility: hidden }
-.sculpted .port { touch-action: pan-y; user-select: none; cursor: grab }
-.sculpted .port:active { cursor: grabbing }
-.sculpted .tag { cursor: pointer }
 
 /* Catalogue */
 #catalogue { margin-top: 2.25rem; scroll-margin-top: 20px; outline: none }
@@ -204,7 +190,6 @@ footer { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 3re
   .intro p { margin: 0 auto; max-width: 52ch }
   .actions { margin-top: 1rem }
   .actions > * { height: 42px }
-  #turn { margin: .7rem auto 0 }
   .ocean { max-width: 680px }
   .layout { grid-template-columns: minmax(0,1fr) }
   aside { flex-flow: row wrap; align-items: center }

@@ -6,27 +6,30 @@ ID ?= digits
 else
 ID ?= cancer
 endif
-GROUP ?= all
+GROUP ?= $(if $(filter check-access,$(MAKECMDGOALS)),kaggle,all)
 DATA_DIR ?= data
 REFERENCE_DIR ?=
-JOBS ?= 3
+JOBS ?= 1
 MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
+.PHONY: help build install list inspect access check-access plan download download-all verify example inventory check-inventory prepare profile read-split parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
 
 help:
 	@printf '%s\n' \
-	  'Bench Atlas  •  make TARGET [ID=bike] [GROUP=p1] [JOBS=3] [MAX_MIB=128]' \
+	  'Bench Atlas  •  make TARGET [ID=bike] [GROUP=p1] [JOBS=1] [MAX_MIB=128]' \
 	  '' \
 	  '🧭  Discover' \
-	  '  list             Catalogue (GROUP=all, native, p1–p5 or ID)' \
+	  '  list             Catalogue (GROUP=all, native, kaggle, p1–p5 or ID)' \
 	  '  inspect          Complete JSON record for ID' \
 	  '  plan             Sizes, destinations and provider terms for ID or phase' \
 	  '' \
 	  '📦  Acquire' \
-	  '  download         Download pinned files for ID or phase; default cancer' \
+	  '  access           Ranked local access and size checks (GROUP=all)' \
+	  '  check-access     Probe remote access without saving data (GROUP=kaggle)' \
+	  '  download         Fetch or import ID, phase or kaggle; default cancer' \
+	  '  download-all     Try every workload in rank order; report all blockers' \
 	  '  verify           Verify the local cache offline' \
 	  '  inventory        Audit raw records (ID=digits, news, imdb, cifar or all)' \
 	  '  check-inventory  Compare local counts and overlaps with the published audit' \
@@ -71,30 +74,36 @@ list:
 	@$(ATLAS) list "$(GROUP)"
 inspect:
 	@$(ATLAS) inspect "$(ID)"
+access:
+	@$(ATLAS) access "$(GROUP)" --data-dir "$(DATA_DIR)" --max-mib "$(MAX_MIB)"
+check-access:
+	@$(ATLAS) access "$(GROUP)" --probe --data-dir "$(DATA_DIR)" --max-mib "$(MAX_MIB)"
 plan:
-	@$(ATLAS) download "$(ID)" --dry-run --jobs 1 --max-mib "$(MAX_MIB)"
+	@$(ATLAS) download "$(ID)" --dry-run --jobs 1 --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
 download:
-	@$(ATLAS) download "$(ID)" --jobs "$(JOBS)" --max-mib "$(MAX_MIB)"
+	@$(ATLAS) download "$(ID)" --jobs "$(JOBS)" --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
+download-all:
+	@$(ATLAS) download all --jobs 1 --max-mib "$(MAX_MIB)" --data-dir "$(DATA_DIR)"
 verify:
-	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)"
+	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)" --data-dir "$(DATA_DIR)"
 inventory:
-	@$(ATLAS) inventory "$(ID)"
+	@$(ATLAS) inventory "$(ID)" --data-dir "$(DATA_DIR)"
 check-inventory:
-	@$(ATLAS) inventory "$(ID)" --check-snapshot
+	@$(ATLAS) inventory "$(ID)" --check-snapshot --data-dir "$(DATA_DIR)"
 example:
-	cargo run --locked --release --example download -- "$(ID)"
+	cargo run --locked --release --example download -- "$(ID)" "$(DATA_DIR)"
 
 prepare:
-	@$(ATLAS) prepare "$(ID)"
+	@$(ATLAS) prepare "$(ID)" --data-dir "$(DATA_DIR)"
 profile:
-	@$(ATLAS) profile "$(ID)"
+	@$(ATLAS) profile "$(ID)" --data-dir "$(DATA_DIR)"
 read-split:
-	@cargo run --locked --quiet --release --example read_split
+	@cargo run --locked --quiet --release --example read_split -- "$(DATA_DIR)"
 
 benchmark:
-	@$(ATLAS) benchmark "$(ID)"
+	@$(ATLAS) benchmark "$(ID)" --data-dir "$(DATA_DIR)"
 reproduce:
-	@$(ATLAS) benchmark "$(ID)" --check-snapshot
+	@$(ATLAS) benchmark "$(ID)" --check-snapshot --data-dir "$(DATA_DIR)"
 audit: export CARGO_NET_OFFLINE := true
 audit: check-site
 	@cargo run --locked --quiet --release --example audit -- "$(GROUP)" --data-dir "$(DATA_DIR)" $(if $(REFERENCE_DIR),--reference-dir "$(REFERENCE_DIR)")
@@ -105,7 +114,7 @@ setup-reference:
 reference:
 	$(PYTHON) atlas.py "$(ID)" --export
 parity:
-	@$(ATLAS) profile "$(ID)" --check-reference
+	@$(ATLAS) profile "$(ID)" --check-reference --data-dir "$(DATA_DIR)"
 compare:
 	@$(ATLAS) compare "$(GROUP)"
 

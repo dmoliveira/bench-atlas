@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/facebookresearch/dlrm","creator":{"@type":"Organization","name":"Criteo AI Lab · Terabyte Click Logs"},"description":"Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Stream partitions in order. Fit categorical dictionaries on training only.","image":"https://dmoliveira.github.io/bench-atlas/datasets/click/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/","keywords":["Advertising","Click prediction","Criteo Click Logs","machine learning benchmark"],"name":"Criteo Click Logs","url":"https://dmoliveira.github.io/bench-atlas/datasets/click/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://github.com/facebookresearch/dlrm","creator":{"@type":"Organization","name":"Criteo AI Lab · Terabyte Click Logs"},"description":"Predict whether an advertising impression leads to a click. Continuous inputs coexist with high-cardinality categorical identifiers. The starter recipe selects one Parquet shard. Stream partitions in order. Fit categorical dictionaries on training only.","distribution":[{"@type":"DataDownload","contentSize":"97084253 bytes","contentUrl":"https://huggingface.co/datasets/criteo/CriteoClickLogs/resolve/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet","name":"part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/click/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/","keywords":["Advertising","Click prediction","Criteo Click Logs","machine learning benchmark"],"name":"Criteo Click Logs","url":"https://dmoliveira.github.io/bench-atlas/datasets/click/","version":"click-2015-02-15-part-00015-e11d69a"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Advertising / Click prediction</div>
       <h1>Criteo Click Logs</h1>
-      <div class="pills"><span>24 days</span><span>Log loss ↓</span><span>Extreme</span></div>
+      <div class="pills"><span>24 days</span><span>Log loss ↓</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -60,9 +60,17 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Hashed logistic regression, DLRM. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Hugging Face</strong> · ~315 GB repository storage, subset varies. Review the <a href="https://ailab.criteo.com/download-criteo-1tb-click-logs-dataset/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install huggingface_hub &amp;&amp; python -c "from huggingface_hub import hf_hub_download as f; print(f('criteo/CriteoClickLogs','data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet',repo_type='dataset',revision='e11d69ae913b16cdd7387706a2133def0fdc6ced',local_dir='data/click'))"
+<p><a href="https://huggingface.co/datasets/criteo/CriteoClickLogs">Criteo AI Lab · Hugging Face · terms and attribution</a> · 97.08 MB before extraction. Revision: <code>click-2015-02-15-part-00015-e11d69a</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=click
+make download ID=click
+make verify ID=click
 </code></pre>
+<p>Cache directory: <code>data/raw/click/click-2015-02-15-part-00015-e11d69a/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/criteo/CriteoClickLogs/resolve/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet">part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet</a> · 97084253 bytes · SHA-256 <code>28e364447b86a1430431fe042a005effabd856348fe29c82ef4700f6ae8ceccc</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The SHA-256 is the published Git LFS object ID for a single dated shard. It cannot reproduce a 24-day evaluation. <a href="https://huggingface.co/datasets/criteo/CriteoClickLogs/tree/e11d69ae913b16cdd7387706a2133def0fdc6ced/data/day%3D2015-02-15">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://github.com/facebookresearch/dlrm">DLRM · reference recommendation and click prediction implementation</a></li>
@@ -74,7 +82,7 @@
       <span class="kicker">Dataset ID · click</span>
       <a class="primary" href="https:&#x2f;&#x2f;ailab.criteo.com&#x2f;download-criteo-1tb-click-logs-dataset&#x2f;">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;ailab.criteo.com&#x2f;download-criteo-1tb-click-logs-dataset&#x2f;">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;huggingface.co&#x2f;datasets&#x2f;criteo&#x2f;CriteoClickLogs">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/click">GitHub folder ↗</a>

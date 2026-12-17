@@ -17,14 +17,15 @@
     "stat": "Atlas uses 1,168 / 292 from train.csv. The blind test is separate.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files house-prices-advanced-regression-techniques --page-size 100\nkaggle competitions download house-prices-advanced-regression-techniques -p data/ames --unzip\npython atlas.py ames --export",
+    "competition": "house-prices-advanced-regression-techniques",
+    "command": "make check-access GROUP=ames\nmake download ID=ames\nmake verify ID=ames",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/Rswcf/houseprices_kaggle",
     "links": [
       "https://jse.amstat.org/v19n3/decock.pdf"
     ],
     "baseline": "Elastic net, CatBoost",
-    "status": "fixture only"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

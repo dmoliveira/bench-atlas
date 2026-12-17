@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html","creator":{"@type":"Organization","name":"Veterans Administration lung cancer trial · scikit-survival distribution"},"description":"Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed. Preserve censoring. Fit encoders inside folds.","image":"https://dmoliveira.github.io/bench-atlas/datasets/veterans/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html","keywords":["Health","Survival","Veterans Lung Cancer","machine learning benchmark"],"name":"Veterans Lung Cancer","url":"https://dmoliveira.github.io/bench-atlas/datasets/veterans/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html","creator":{"@type":"Organization","name":"Veterans Administration lung cancer trial · scikit-survival distribution"},"description":"Study time-to-event prediction in a historical treatment trial. Each outcome contains a follow-up duration in days and an indicator of whether the event was observed. Preserve censoring. Fit encoders inside folds.","distribution":[{"@type":"DataDownload","contentSize":"5260 bytes","contentUrl":"https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff","name":"veteran.arff"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/veterans/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html","keywords":["Health","Survival","Veterans Lung Cancer","machine learning benchmark"],"name":"Veterans Lung Cancer","url":"https://dmoliveira.github.io/bench-atlas/datasets/veterans/","version":"sksurv-0.25.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Health / Survival</div>
       <h1>Veterans Lung Cancer</h1>
-      <div class="pills"><span>137</span><span>C-index ↑</span><span>Medium</span></div>
+      <div class="pills"><span>137</span><span>C-index ↑</span><span>Medium</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>6 features, event flag and time</td></tr>
 <tr><td>Split</td><td>Proposed 5 folds stratified by event</td></tr>
 <tr><td>Primary metric</td><td>C-index ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>128 observed events, 9 censored. Small-sample software test only.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,16 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Cox proportional hazards. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Optional Python package</strong> · Bundled with scikit-survival. Review the <a href="https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install scikit-survival &amp;&amp; python -c "from sksurv.datasets import load_veterans_lung_cancer as f; print(f()[0].shape)"
+<p><a href="https://github.com/sebp/scikit-survival/tree/v0.25.0">scikit-survival · original Veterans trial ARFF · terms and attribution</a> · 5.3 kB before extraction. Revision: <code>sksurv-0.25.0</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=veterans
+make download ID=veterans
+make verify ID=veterans
 </code></pre>
+<p>Cache directory: <code>data/raw/veterans/sksurv-0.25.0/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/sebp/scikit-survival/d45d9e839abceb4edda4d1afbf32f37dd49dc4f2/sksurv/datasets/data/veteran.arff">veteran.arff</a> · 5260 bytes · SHA-256 <code>71dbc9e235f3cc2ed10b3a254e39f985c092346d1c845736ed21b13fbe263456</code></li>
+</ul>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html">scikit-survival · Veterans’ Administration Lung Cancer Trial loader</a></li>
@@ -74,7 +81,7 @@
       <span class="kicker">Dataset ID · veterans</span>
       <a class="primary" href="https:&#x2f;&#x2f;scikit-survival.readthedocs.io&#x2f;en&#x2f;stable&#x2f;api&#x2f;generated&#x2f;sksurv.datasets.load_veterans_lung_cancer.html">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;scikit-survival.readthedocs.io&#x2f;en&#x2f;stable&#x2f;api&#x2f;generated&#x2f;sksurv.datasets.load_veterans_lung_cancer.html">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;github.com&#x2f;sebp&#x2f;scikit-survival&#x2f;tree&#x2f;v0.25.0">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/veterans">GitHub folder ↗</a>

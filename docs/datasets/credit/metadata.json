@@ -17,14 +17,15 @@
     "stat": "24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files home-credit-default-risk --page-size 100\nkaggle competitions download home-credit-default-risk -p data/credit --unzip",
+    "competition": "home-credit-default-risk",
+    "command": "make check-access GROUP=credit\nmake download ID=credit\nmake verify ID=credit",
     "evidence": "Reported • sign-in required",
     "reference": "https://jkunst.com/risk3r/reference/home_credit_application.html",
     "links": [
       "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
     ],
     "baseline": "Aggregations + LightGBM",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

@@ -17,7 +17,7 @@ Locate objects and segment individual instances in everyday photographs. The obj
 | Structure | 80 object categories |
 | Split | 118,287 train / 5,000 validation |
 | Primary metric | COCO AP ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
 Start with val2017 and matching instances annotations. Use train2017 for training. Respect individual image rights.
 
@@ -33,11 +33,28 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Provider page** · ~18 GB train + ~1 GB validation plus annotations. Review the [provider's access conditions](https://cocodataset.org/#download) before following this recipe.
 
-```text
-Select 2017 Train images, 2017 Val images and 2017 Train/Val annotations. Save under data/coco/. Verify image IDs against instances_val2017.json.
+[COCO Consortium · 2017 detection · terms and attribution](https://cocodataset.org/#termsofuse) · 20.41 GB before extraction. Revision: `coco-2017-trainval`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
+
+```sh
+make plan ID=coco
+make download ID=coco MAX_MIB=19461
+make verify ID=coco
 ```
+
+Cache directory: `data/raw/coco/coco-2017-trainval/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [annotations_trainval2017.zip](https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip) · 252907541 bytes · SHA-256 `113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268`
+- [train2017.zip](https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip) · 19336861798 bytes · SHA-256 `69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929`
+- [val2017.zip](https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip) · 815585330 bytes · SHA-256 `4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05`
+
+**Integrity check:** These three original COCO archives use the HTTPS S3 endpoint. Lengths and SHA-256 pins come from TensorFlow Datasets. [Verification source](https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/coco.txt).
+
+
 
 ## 📚 Sources and related work
 

@@ -17,7 +17,7 @@ Localise defects in industrial objects and textures using examples of normal app
 | Structure | 15 categories with defect masks |
 | Split | 3,629 train / 1,725 test |
 | Primary metric | Image AUROC ↑ · higher is better |
-| Source evidence | Published |
+| Source evidence | File manifest checked |
 
 Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.
 
@@ -33,11 +33,26 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Provider page** · Multi-GB, inspect publisher. Review the [provider's access conditions](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) before following this recipe.
 
-```text
-Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.
+[MVTec Software · original AD · terms and attribution](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · 5.26 GB before extraction. Revision: `mvtec-ad-original`.
+
+**Registry pin:** the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. `make verify` checks every byte after download.
+
+From the repository root with Rust and Make:
+
+```sh
+make plan ID=mvtec
+make download ID=mvtec MAX_MIB=5022
+make verify ID=mvtec
 ```
+
+Cache directory: `data/raw/mvtec/mvtec-ad-original/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [mvtec_anomaly_detection.tar.xz](https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz) · 5264982680 bytes · SHA-256 `cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d`
+
+**Integrity check:** Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms. [Verification source](https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py).
+
+
 
 ## 📚 Sources and related work
 

@@ -60,10 +60,12 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Logistic regression, LightGBM. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://www.kaggle.com/competitions/santander-customer-transaction-prediction">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
-<pre><code class="language-sh">kaggle competitions files santander-customer-transaction-prediction --page-size 100
-kaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip
+<p><strong>Kaggle competition.</strong> Review the <a href="https://www.kaggle.com/competitions/santander-customer-transaction-prediction/rules">competition rules</a> in your own account. Configure <code>KAGGLE_API_TOKEN</code> <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions">locally</a>. Check access to the archive before downloading. If the probe reports a larger size, append the displayed <code>MAX_MIB</code> setting to the download command.</p>
+<pre><code class="language-sh">make check-access GROUP=santander
+make download ID=santander
+make verify ID=santander
 </code></pre>
+<p>The Rust downloader keeps the original ZIP in <code>data/raw/santander/kaggle/</code>. To import a ZIP you already obtained from Kaggle, put it in <code>data/santander/santander-customer-transaction-prediction.zip</code> before running <code>make download ID=santander</code>. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard">Santander Customer Transaction Prediction · leaderboard</a></li>

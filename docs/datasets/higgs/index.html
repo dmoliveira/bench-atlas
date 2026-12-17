@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1402.4735","creator":{"@type":"Organization","name":"Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository"},"description":"Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Reserve the last 500k observations as in the source study.","image":"https://dmoliveira.github.io/bench-atlas/datasets/higgs/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/280/higgs","keywords":["Physics","Classification","HIGGS","machine learning benchmark"],"name":"HIGGS","url":"https://dmoliveira.github.io/bench-atlas/datasets/higgs/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1402.4735","creator":{"@type":"Organization","name":"Pierre Baldi, Peter Sadowski and Daniel Whiteson · UCI Machine Learning Repository"},"description":"Separate simulated particle-physics signal events from background using measured kinematics and derived physical quantities. These rows are simulations. Reserve the last 500k observations as in the source study.","distribution":[{"@type":"DataDownload","contentSize":"2816407858 bytes","contentUrl":"https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz","name":"HIGGS.csv.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/higgs/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/280/higgs","keywords":["Physics","Classification","HIGGS","machine learning benchmark"],"name":"HIGGS","url":"https://dmoliveira.github.io/bench-atlas/datasets/higgs/","version":"uci-280-csv-gz"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Physics / Classification</div>
       <h1>HIGGS</h1>
-      <div class="pills"><span>11M rows</span><span>ROC-AUC ↑</span><span>Extreme</span></div>
+      <div class="pills"><span>11M rows</span><span>ROC-AUC ↑</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,19 +51,27 @@
 <tr><td>Structure</td><td>28 predictors plus label</td></tr>
 <tr><td>Split</td><td>10,500,000 train / 500,000 test</td></tr>
 <tr><td>Primary metric</td><td>ROC-AUC ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
-<p>21 low-level and 7 derived features. The ZIP contains a gzip CSV. Stream batches in source order.</p>
+<p>21 low-level and 7 derived features. Download the original gzip CSV directly and stream batches in source order.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Reserve the last 500k observations as in the source study.</p>
 <p>Preserve the original row order when streaming. Hold out the final 500,000 events before shuffling training data. Compare low-level, high-level and combined feature sets at matched training budgets.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Histogram boosting. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · ≈2.6 GB. Review the <a href="https://archive.ics.uci.edu/dataset/280/higgs">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/higgs
-curl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/public/280/higgs.zip'
+<p><a href="https://archive.ics.uci.edu/dataset/280/higgs">UCI Machine Learning Repository · terms and attribution</a> · 2.82 GB before extraction. Revision: <code>uci-280-csv-gz</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=higgs
+make download ID=higgs MAX_MIB=2686
+make verify ID=higgs
 </code></pre>
+<p>Cache directory: <code>data/raw/higgs/uci-280-csv-gz/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://archive.ics.uci.edu/ml/machine-learning-databases/00280/HIGGS.csv.gz">HIGGS.csv.gz</a> · 2816407858 bytes · SHA-256 <code>ea302c18164d4e3d916a1e2e83a9a8d07069fa6ebc7771e4c0540d54e593b698</code></li>
+</ul>
+<p><strong>Integrity check:</strong> TensorFlow Datasets publishes the length and SHA-256 of the original UCI gzip stream. The UCI wrapper ZIP has a different digest. <a href="https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/higgs.txt">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1402.4735">Baldi et al. · Searching for Exotic Particles in High-Energy Physics with Deep Learning</a></li>

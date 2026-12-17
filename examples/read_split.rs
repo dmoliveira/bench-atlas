@@ -2,7 +2,7 @@
 use bench_atlas::Cache;
 
 fn main() -> anyhow::Result<()> {
-    let cache = Cache::new("data")?;
+    let cache = Cache::new(std::env::args_os().nth(1).unwrap_or_else(|| "data".into()))?;
     let dataset = cache.prepare("bike")?;
     let (train, test) = dataset.indices();
     let mut reader = csv::Reader::from_reader(dataset.train_csv());

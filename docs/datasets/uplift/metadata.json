@@ -15,20 +15,36 @@
     "split": "Proposed 80/10/10",
     "shape": "12 covariates, treatment, exposure, visit, conversion",
     "stat": "Use corrected version. Reject 25,309,483-row release. Treatment ~85%, conversion ~0.292%. Record uplift normalisation.",
-    "transfer": "~297 MB CSV.gz",
+    "transfer": "311.42 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/uplift\ncurl -fL --retry 3 -o data/uplift/criteo-research-uplift-v2.1.csv.gz 'https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz'",
+    "command": "make download ID=uplift MAX_MIB=297\nmake verify ID=uplift",
     "evidence": "File manifest checked",
     "reference": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
     "links": [
       "https://huggingface.co/datasets/criteo/criteo-uplift"
     ],
     "baseline": "Two-model logistic regression",
-    "status": "acquisition recipe",
+    "status": "verified download",
+    "bytes": 311422618,
     "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Criteo AI Lab · Hugging Face",
+    "revision": "uplift-v2.1-2424920",
+    "terms": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "verification": {
+      "url": "https://huggingface.co/datasets/criteo/criteo-uplift/tree/2424920019e49d52d72c13ac1143ec5d53af276b",
+      "note": "The Git LFS object identifies the corrected v2.1 gzip file by SHA-256."
+    },
+    "files": {
+      "criteo-research-uplift-v2.1.csv.gz": {
+        "url": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/2424920019e49d52d72c13ac1143ec5d53af276b/criteo-research-uplift-v2.1.csv.gz",
+        "bytes": 311422618,
+        "sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc"
+      }
+    }
+  },
   "research": {
     "steward": "Criteo AI Lab · corrected uplift modelling release",
     "overview": "Estimate incremental visits or conversions from random assignment to an advertising campaign. Assignment and actual exposure are distinct variables.",

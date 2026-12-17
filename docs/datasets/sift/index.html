@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1807.05614","creator":{"@type":"Organization","name":"INRIA TEXMEX descriptors · ANN-Benchmarks edition"},"description":"Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours. Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.","image":"https://dmoliveira.github.io/bench-atlas/datasets/sift/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ann-benchmarks.com/","keywords":["Search","Vector retrieval","SIFT1M","machine learning benchmark"],"name":"SIFT1M","url":"https://dmoliveira.github.io/bench-atlas/datasets/sift/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/1807.05614","creator":{"@type":"Organization","name":"INRIA TEXMEX descriptors · ANN-Benchmarks edition"},"description":"Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours. Use Euclidean distance and provided exact neighbours. Record QPS and index bytes.","distribution":[{"@type":"DataDownload","contentSize":"525128288 bytes","contentUrl":"https://ann-benchmarks.com/sift-128-euclidean.hdf5","name":"sift-128-euclidean.hdf5"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/sift/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://ann-benchmarks.com/","keywords":["Search","Vector retrieval","SIFT1M","machine learning benchmark"],"name":"SIFT1M","url":"https://dmoliveira.github.io/bench-atlas/datasets/sift/","version":"sift-128-euclidean"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Search / Vector retrieval</div>
       <h1>SIFT1M</h1>
-      <div class="pills"><span>1M vectors</span><span>Recall@10 ↑</span><span>Hard</span></div>
+      <div class="pills"><span>1M vectors</span><span>Recall@10 ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>128 dimensions</td></tr>
 <tr><td>Split</td><td>1M base / 10,000 queries</td></tr>
 <tr><td>Primary metric</td><td>Recall@10 ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Header checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
 <p>Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,10 +60,16 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Exact kNN vs HNSW. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · 525.13 MB. Review the <a href="https://ann-benchmarks.com/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/sift
-curl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'
+<p><a href="https://ann-benchmarks.com/">ANN-Benchmarks · SIFT1M · terms and attribution</a> · 525.13 MB before extraction. Revision: <code>sift-128-euclidean</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=sift
+make download ID=sift MAX_MIB=501
+make verify ID=sift
 </code></pre>
+<p>Cache directory: <code>data/raw/sift/sift-128-euclidean/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://ann-benchmarks.com/sift-128-euclidean.hdf5">sift-128-euclidean.hdf5</a> · 525128288 bytes · SHA-256 <code>dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984</code></li>
+</ul>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1807.05614">Aumüller et al. · ANN-Benchmarks</a></li>

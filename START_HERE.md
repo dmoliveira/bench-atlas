@@ -31,6 +31,7 @@ atlas download bike --offline --json
 |---|---|
 | `list p1 --json` | Ranked metadata, links, evaluation guidance and any frozen reference result. |
 | `inspect ID` | Full provider record. `native.files` lists the exact URLs, expected byte counts and SHA-256 pins. |
+| `access all` | Offline requirements by rank. “On disk” checks presence only. `--probe` checks remote access without saving a dataset. |
 | `download ID --dry-run` | Prints the size of the original files, terms URL, revision and local destination. No cache changes. |
 | `download ID` | Fetches only reviewed files over HTTPS. Checks available disk space, status, length and digest before promoting a partial file. |
 | `verify ID` or `download ID --offline` | Reads and hashes local files. Exits unsuccessfully on a missing or invalid artifact. |
@@ -46,14 +47,45 @@ By default, `bike` lands at `data/raw/bike/hour-2011-2012/bike.zip`. Its `receip
 
 ```sh
 atlas download p1 --dry-run --jobs 1
-atlas download p1 --jobs 3
+atlas access p1
+atlas download p1
 atlas verify p1
 atlas download native --dry-run --json
 ```
 
-`p1`–`p5` select phases. `native` selects workloads with reviewed pins. `all` also lists provider-only entries as skips. A direct request for a provider-only ID returns an error with the source link. Batch failures are reported after other items finish. `--json` writes one record per successful dataset to stdout for `download` and `verify`; diagnostics go to stderr.
+`p1`–`p5` select phases, `native` selects public SHA-256 pins and `kaggle` selects competitions. `make download-all` tries the full catalogue in rank order. A blocked account, missing manual file, size limit or bad digest makes the batch exit unsuccessfully after the other items run. `--json` writes a record per success to stdout; diagnostics go to stderr. Use `make access` first to see the local requirements. `make check-access GROUP=all` opens the remote endpoints in order and inspects a 16-byte prefix per file. A probe checks access, not the full file hash.
 
 The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 291` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
+
+`make access` totals known missing files, counts unknown sizes separately and checks the cache volume, leaving 256 MiB in reserve. A partial file is budgeted at full size in case its server restarts the transfer. Already cached files are rechecked without raising the limit. For a different cache, use e.g. `make access DATA_DIR=/Volumes/Research/bench-data`, then pass that same `DATA_DIR` to the Rust download, verification, preparation and benchmark commands.
+
+### Kaggle competitions
+
+1. Generate a token at [Kaggle API settings](https://www.kaggle.com/settings/api). Set `KAGGLE_API_TOKEN` in your process environment or put a single `KAGGLE_API_TOKEN=…` line in `.env` at the project root. Alternatively, save the token alone in `~/.kaggle/access_token`. The Rust SDK checks those locations in that order and respects `KAGGLE_CONFIG_DIR`. Keep the token local. The downloader never sources `.env` as a script.
+2. Run `make access GROUP=kaggle` for the eight rules links in rank order. Review the rules and join each competition you wish to download on Kaggle. An API token authenticates the account; the account must also have competition access.
+3. Run `make check-access` to test access to all eight competitions with that one token, or `make check-access GROUP=ames` for House Prices alone. HTTP 401 indicates a credential problem. For 403, check the rules link and account eligibility. A probe never joins a competition.
+
+```sh
+make plan ID=ames
+make download ID=ames
+make verify ID=ames
+```
+
+If a probe reports more than 128 MiB, set `MAX_MIB` to the displayed value on the individual download command. To use Kaggle's own CLI or website, place the unmodified `<competition-slug>.zip` under `data/<id>/`, then run the same download and verify commands. No credential is needed for local import or offline verification. The download does not unpack private files.
+
+Kaggle's original ZIP is stored in `data/raw/<id>/kaggle/`. Atlas checks the ZIP paths, file list and CRCs before publishing the archive and its receipt together. The first SHA-256 is recorded **locally**, not an independent public pin. A changed archive fails offline verification. `Cache::access(id, false)` plans these transfers in Rust; `Cache::download` and `Cache::verify` handle both kinds of source. `Cache::plan` is for fixed public pins.
+
+### Microsoft Research
+
+For rank 13, read the [MSLR licence and file list](https://www.microsoft.com/en-us/research/project/mslr/). If authorised, set `MSLR_WEB10K_URL` in the environment or `.env` to a direct HTTPS OneDrive link to the ZIP. This link can expire and should stay private. Alternatively, save the original WEB10K file as `data/mslr/MSLR-WEB10K.zip`. Local import needs space for two copies. The WEB30K file is a different workload.
+
+```sh
+make check-access GROUP=mslr
+make download ID=mslr MAX_MIB=1536
+make verify ID=mslr
+```
+
+Both routes check Microsoft's published MD5 and ZIP integrity, then record a SHA-256 locally. The receipt uses the public source locator, never the signed download URL. See [`.env.example`](.env.example) for both account settings. The other 41 editions are public, including the selected Hugging Face and OpenML files.
 
 ### Inspect a source before modelling
 
@@ -77,7 +109,7 @@ In Rust, `cache.inventory("imdb")?` returns the partitions, class counts and con
 - **Interrupted connection:** repeat `download`. A valid partial response resumes the file; a full response starts from zero. If a server keeps returning an incompatible range, move the partial file aside before retrying.
 - **Incorrect digest:** check the edition, filename, provider release and archive format. Save a suspect cached file elsewhere for investigation before downloading again. A new pin requires reviewing the source. Hash the outer ZIP for HAR, Olist and RetailRocket, before extraction.
 
-Repository examples use publicly reachable endpoints without credentials. Account authentication stays in the provider's own tools. Never commit API keys, raw observations, sample rows, derived splits or models.
+The Kaggle token is sent only to `api.kaggle.com`. Signed storage redirects use a separate request without that token. Never commit API keys, raw observations, sample rows, derived splits or models.
 
 ## 4. Prepare data for an experiment with Rust
 
@@ -168,6 +200,6 @@ make download ID=bike
 make audit GROUP=bike
 ```
 
-`make audit` checks the generated site, verifies original files, rebuilds supported profiles and inventories, checks any existing split exports, and refits available Rust baselines. It reads the data and results in place. A missing pinned source fails the check. Entries without a native pin are listed separately and never count as passes. Use `DATA_DIR=/path/to/cache` to select a different cache.
+`make audit` checks the generated site, verifies original files, rebuilds supported profiles and inventories, checks any existing split exports, and refits available Rust baselines. It reads the data and results in place. The aggregate audit requires every published full download. It also checks any locally present registry-only or account archive and names each unavailable entry. A direct ID always requires that dataset. Use `make verify ID=all` for a strict check of all 50 downloads, or `DATA_DIR=/path/to/cache` to select a different cache.
 
 Use `GROUP=p1` for a phase or omit `GROUP` for the entire catalogue. Add `REFERENCE_DIR=out` to also compare P1 cells and require the recorded Mac CSV hashes and rounding counts. For an independent Python run with different CSV formatting, use `make parity ID=p1` to check values and order instead. The [dated audit](AUDIT.md) explains the scope of each result.

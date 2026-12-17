@@ -17,19 +17,31 @@
     "stat": "Use the HDF5 train, test, neighbors and distances arrays. Tune search depth separately.",
     "transfer": "525.13 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/sift\ncurl -fL --retry 3 -o data/sift/sift-128-euclidean.hdf5 'https://ann-benchmarks.com/sift-128-euclidean.hdf5'",
-    "evidence": "Header checked",
+    "command": "make download ID=sift MAX_MIB=501\nmake verify ID=sift",
+    "evidence": "Measured",
     "reference": "https://ann-benchmarks.com/",
     "links": [
       "https://arxiv.org/abs/1807.05614",
       "https://github.com/erikbern/ann-benchmarks"
     ],
     "baseline": "Exact kNN vs HNSW",
-    "status": "acquisition recipe",
+    "status": "verified download",
+    "bytes": 525128288,
     "mode": "direct"
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "ANN-Benchmarks · SIFT1M",
+    "revision": "sift-128-euclidean",
+    "terms": "https://ann-benchmarks.com/",
+    "files": {
+      "sift-128-euclidean.hdf5": {
+        "url": "https://ann-benchmarks.com/sift-128-euclidean.hdf5",
+        "bytes": 525128288,
+        "sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984"
+      }
+    }
+  },
   "research": {
     "steward": "INRIA TEXMEX descriptors · ANN-Benchmarks edition",
     "overview": "Retrieve nearest neighbours of image descriptors in a million-vector base. The HDF5 edition includes query vectors and exact reference neighbours.",

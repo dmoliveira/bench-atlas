@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://wilds.stanford.edu/leaderboard/","creator":{"@type":"Organization","name":"WILDS team · CAMELYON17 challenge data"},"description":"Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. Evaluate on held-out hospitals. Declare pretraining.","image":"https://dmoliveira.github.io/bench-atlas/datasets/cam/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://wilds.stanford.edu/leaderboard/","keywords":["Health","Vision","Camelyon17","machine learning benchmark"],"name":"Camelyon17","url":"https://dmoliveira.github.io/bench-atlas/datasets/cam/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://wilds.stanford.edu/leaderboard/","creator":{"@type":"Organization","name":"WILDS team · CAMELYON17 challenge data"},"description":"Identify lymph node image patches containing tumour tissue across hospitals. Scanner and staining differences provide a test of distribution shift. Evaluate on held-out hospitals. Declare pretraining.","distribution":[{"@type":"DataDownload","contentSize":"10658894493 bytes","contentUrl":"https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz","name":"camelyon17_v1.0.tar.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/cam/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://wilds.stanford.edu/leaderboard/","keywords":["Health","Vision","Camelyon17","machine learning benchmark"],"name":"Camelyon17","url":"https://dmoliveira.github.io/bench-atlas/datasets/cam/","version":"wilds-labeled-v1.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Health / Vision</div>
       <h1>Camelyon17</h1>
-      <div class="pills"><span>455k+ patches</span><span>OOD accuracy ↑</span><span>Extreme</span></div>
+      <div class="pills"><span>455k+ patches</span><span>OOD accuracy ↑</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>455,954 patches of 96 × 96 pixels</td></tr>
 <tr><td>Split</td><td>302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test</td></tr>
 <tr><td>Primary metric</td><td>OOD accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
 <p>Five hospitals. Report out-of-distribution test accuracy separately from in-distribution validation.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,10 +60,18 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> DenseNet121. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>WILDS v1.0 data</strong> · ≈10.66 GB. Review the <a href="https://wilds.stanford.edu/leaderboard/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install wilds
-python -c "from wilds import get_dataset; d=get_dataset(dataset='camelyon17',root_dir='data',download=True); print(len(d))"
+<p><a href="https://huggingface.co/datasets/pangwei/wilds-camelyon17">WILDS · Camelyon17 · terms and attribution</a> · 10.66 GB before extraction. Revision: <code>wilds-labeled-v1.0</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=cam
+make download ID=cam MAX_MIB=10166
+make verify ID=cam
 </code></pre>
+<p>Cache directory: <code>data/raw/cam/wilds-labeled-v1.0/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz">camelyon17_v1.0.tar.gz</a> · 10658894493 bytes · SHA-256 <code>9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The WILDS data loader, checksum file and Hugging Face metadata identify this labelled archive. The separate unlabelled release is excluded. <a href="https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/2ed40cf44d4e63de0e89f756e5ef95108127c1df/SHA256SUMS">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://wilds.stanford.edu/leaderboard/">WILDS · official out-of-distribution leaderboard</a></li>
@@ -78,7 +86,7 @@ python -c "from wilds import get_dataset; d=get_dataset(dataset='camelyon17',roo
       <span class="kicker">Dataset ID · cam</span>
       <a class="primary" href="https:&#x2f;&#x2f;wilds.stanford.edu&#x2f;leaderboard&#x2f;">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;wilds.stanford.edu&#x2f;leaderboard&#x2f;">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;huggingface.co&#x2f;datasets&#x2f;pangwei&#x2f;wilds-camelyon17">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cam">GitHub folder ↗</a>

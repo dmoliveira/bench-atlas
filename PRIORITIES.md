@@ -1,59 +1,59 @@
 # 🧪 Implementation queue
 
-Workloads are ranked within five phases. Acquisition, preparation and model results are separate milestones. A provider recipe can require an account or a specialist SDK.
+Workloads are ranked within five phases. Run `make access` to check your cache and account requirements in the same order. A full check covers every byte of the selected edition. A registry pin has a published checksum and a live endpoint check. See [download instructions and transfer limits](DOWNLOADS.md).
 
 | Rank | Phase | Dataset | Suggested baseline | Acquisition | Local reference |
 |---:|---|---|---|---|---|
-| 1 | P1 | [Breast Cancer Wisconsin](docs/datasets/cancer/) | Logistic regression | Rust | Extra Trees |
-| 2 | P1 | [California Housing](docs/datasets/housing/) | Extra Trees | Rust | Extra Trees |
-| 3 | P1 | [Concrete Strength](docs/datasets/concrete/) | Ridge, Extra Trees | Rust | Extra Trees |
-| 4 | P1 | [Bank Marketing](docs/datasets/bank/) | Logistic regression, CatBoost | Rust | Extra Trees |
-| 5 | P1 | [Forest CoverType](docs/datasets/cover/) | Random forest, LightGBM | Rust | Extra Trees |
-| 6 | P1 | [Credit Card Fraud](docs/datasets/fraud/) | Class-weighted logistic regression | Rust | Extra Trees |
-| 7 | P1 | [Fashion-MNIST](docs/datasets/fashion/) | Extra Trees, small CNN | Rust | Extra Trees |
-| 8 | P1 | [MovieLens 100K](docs/datasets/movies/) | Item mean, biased SVD | Rust | 2 Rust baselines · Item mean (Python) |
-| 9 | P1 | [Bike Sharing](docs/datasets/bike/) | Seasonal naive, histogram boosting | Rust | Extra Trees |
+| 1 | P1 | [Breast Cancer Wisconsin](docs/datasets/cancer/) | Logistic regression | Full check | Extra Trees |
+| 2 | P1 | [California Housing](docs/datasets/housing/) | Extra Trees | Full check | Extra Trees |
+| 3 | P1 | [Concrete Strength](docs/datasets/concrete/) | Ridge, Extra Trees | Full check | Extra Trees |
+| 4 | P1 | [Bank Marketing](docs/datasets/bank/) | Logistic regression, CatBoost | Full check | Extra Trees |
+| 5 | P1 | [Forest CoverType](docs/datasets/cover/) | Random forest, LightGBM | Full check | Extra Trees |
+| 6 | P1 | [Credit Card Fraud](docs/datasets/fraud/) | Class-weighted logistic regression | Full check | Extra Trees |
+| 7 | P1 | [Fashion-MNIST](docs/datasets/fashion/) | Extra Trees, small CNN | Full check | Extra Trees |
+| 8 | P1 | [MovieLens 100K](docs/datasets/movies/) | Item mean, biased SVD | Full check | 2 Rust baselines · Item mean (Python) |
+| 9 | P1 | [Bike Sharing](docs/datasets/bike/) | Seasonal naive, histogram boosting | Full check | Extra Trees |
 | 10 | P1 | [House Prices](docs/datasets/ames/) | Elastic net, CatBoost | Kaggle competition | Fixture only |
 | 11 | P2 | [Home Credit Default Risk](docs/datasets/credit/) | Aggregations + LightGBM | Kaggle competition | Pending |
 | 12 | P2 | [Rossmann Store Sales](docs/datasets/rossmann/) | Seasonal naive, entity embeddings | Kaggle competition | Pending |
-| 13 | P2 | [MSLR-WEB10K](docs/datasets/mslr/) | LambdaMART | Microsoft • manual | Pending |
+| 13 | P2 | [MSLR-WEB10K](docs/datasets/mslr/) | LambdaMART | Microsoft • licensed download | Pending |
 | 14 | P2 | [IEEE-CIS Fraud](docs/datasets/ieee/) | Time-aware LightGBM | Kaggle competition | Pending |
-| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | Rust | 3 Rust baselines |
+| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | Full check | 3 Rust baselines |
 | 16 | P2 | [Santander Transactions](docs/datasets/santander/) | Logistic regression, LightGBM | Kaggle competition | Pending |
 | 17 | P2 | [Porto Seguro](docs/datasets/porto/) | LightGBM | Kaggle competition | Pending |
-| 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Rust | 4 Rust baselines |
-| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Rust | 3 Rust baselines |
-| 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Rust | Pending |
-| 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Direct download | Pending |
+| 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Full check | 4 Rust baselines |
+| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Full check | 3 Rust baselines |
+| 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Full check | Pending |
+| 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Registry pin | Pending |
 | 22 | P3 | [M5 Forecasting](docs/datasets/m5/) | Seasonal naive, pooled LightGBM | Kaggle competition | Pending |
 | 23 | P3 | [OTTO](docs/datasets/otto/) | Co-visitation + ranker | Kaggle competition | Pending |
-| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ and random initialisation | Rust | 2 Rust baselines |
-| 25 | P3 | [AnnThyroid](docs/datasets/thyroid/) | Isolation Forest | Rust | Pending |
-| 26 | P3 | [ECG5000](docs/datasets/ecg/) | 1-NN with DTW | Rust | Pending |
-| 27 | P3 | [OGBG-MolHIV](docs/datasets/mol/) | Fingerprint forest, GIN | Rust | Pending |
-| 28 | P3 | [RelBench Amazon](docs/datasets/rel/) | Point-in-time features + GBDT | RelBench v3 | Pending |
-| 29 | P3 | [Amazon Reviews 2023](docs/datasets/amazon/) | Popularity, item similarity | Direct download | Pending |
-| 30 | P3 | [Camelyon17](docs/datasets/cam/) | DenseNet121 | WILDS v1.0 data | Pending |
-| 31 | P4 | [RCV1-v2](docs/datasets/rcv1/) | One-vs-rest SGD | scikit-learn | Pending |
-| 32 | P4 | [Energy Efficiency](docs/datasets/energy/) | Multi-output ridge, forest | Rust | Pending |
-| 33 | P4 | [SIFT1M](docs/datasets/sift/) | Exact kNN vs HNSW | Direct download | Pending |
-| 34 | P4 | [Electricity](docs/datasets/electricity/) | Persistence, incremental SGD | scikit-learn | Pending |
-| 35 | P4 | [Adult Census Income](docs/datasets/adult/) | Logistic regression, CatBoost | Rust | Pending |
-| 36 | P4 | [GloVe-100](docs/datasets/glove/) | Exact cosine vs HNSW | Direct download | Pending |
-| 37 | P4 | [Shuttle](docs/datasets/shuttle/) | Isolation Forest | Rust | Pending |
-| 38 | P4 | [Veterans Lung Cancer](docs/datasets/veterans/) | Cox proportional hazards | Optional Python package | Pending |
-| 39 | P4 | [MNIST](docs/datasets/mnist/) | PCA + K-means | scikit-learn | Pending |
-| 40 | P4 | [Criteo Uplift v2.1](docs/datasets/uplift/) | Two-model logistic regression | Direct download | Pending |
-| 41 | P5 | [NYC Yellow Taxi](docs/datasets/taxi/) | Median by pickup zone, GBDT | Rust | Pending |
-| 42 | P5 | [Olist](docs/datasets/olist/) | Temporal logistic regression | Rust | Pending |
-| 43 | P5 | [RetailRocket](docs/datasets/rocket/) | Popularity, item co-visitation | Rust | Pending |
-| 44 | P5 | [BEIR / SciFact](docs/datasets/beir/) | BM25, dense retrieval | Rust | Pending |
-| 45 | P5 | [OGBN-Arxiv](docs/datasets/arxiv/) | MLP, GraphSAGE | Optional Python package | Pending |
-| 46 | P5 | [ESC-50](docs/datasets/esc/) | Log-mel + linear SVM | GitHub | Pending |
-| 47 | P5 | [Speech Commands](docs/datasets/speech/) | Log-mel + CNN | Optional Python package | Pending |
-| 48 | P5 | [MVTec AD](docs/datasets/mvtec/) | PatchCore | Provider page | Pending |
-| 49 | P5 | [COCO 2017](docs/datasets/coco/) | Faster R-CNN | Provider page | Pending |
-| 50 | P5 | [Criteo Click Logs](docs/datasets/click/) | Hashed logistic regression, DLRM | Hugging Face | Pending |
+| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ and random initialisation | Full check | 2 Rust baselines |
+| 25 | P3 | [AnnThyroid](docs/datasets/thyroid/) | Isolation Forest | Full check | Pending |
+| 26 | P3 | [ECG5000](docs/datasets/ecg/) | 1-NN with DTW | Full check | Pending |
+| 27 | P3 | [OGBG-MolHIV](docs/datasets/mol/) | Fingerprint forest, GIN | Full check | Pending |
+| 28 | P3 | [RelBench Amazon](docs/datasets/rel/) | Point-in-time features + GBDT | Registry pin | Pending |
+| 29 | P3 | [Amazon Reviews 2023](docs/datasets/amazon/) | Popularity, item similarity | Full check | Pending |
+| 30 | P3 | [Camelyon17](docs/datasets/cam/) | DenseNet121 | Registry pin | Pending |
+| 31 | P4 | [RCV1-v2](docs/datasets/rcv1/) | One-vs-rest SGD | Full check | Pending |
+| 32 | P4 | [Energy Efficiency](docs/datasets/energy/) | Multi-output ridge, forest | Full check | Pending |
+| 33 | P4 | [SIFT1M](docs/datasets/sift/) | Exact kNN vs HNSW | Full check | Pending |
+| 34 | P4 | [Electricity](docs/datasets/electricity/) | Persistence, incremental SGD | Full check | Pending |
+| 35 | P4 | [Adult Census Income](docs/datasets/adult/) | Logistic regression, CatBoost | Full check | Pending |
+| 36 | P4 | [GloVe-100](docs/datasets/glove/) | Exact cosine vs HNSW | Full check | Pending |
+| 37 | P4 | [Shuttle](docs/datasets/shuttle/) | Isolation Forest | Full check | Pending |
+| 38 | P4 | [Veterans Lung Cancer](docs/datasets/veterans/) | Cox proportional hazards | Full check | Pending |
+| 39 | P4 | [MNIST](docs/datasets/mnist/) | PCA + K-means | Full check | Pending |
+| 40 | P4 | [Criteo Uplift v2.1](docs/datasets/uplift/) | Two-model logistic regression | Full check | Pending |
+| 41 | P5 | [NYC Yellow Taxi](docs/datasets/taxi/) | Median by pickup zone, GBDT | Full check | Pending |
+| 42 | P5 | [Olist](docs/datasets/olist/) | Temporal logistic regression | Full check | Pending |
+| 43 | P5 | [RetailRocket](docs/datasets/rocket/) | Popularity, item co-visitation | Full check | Pending |
+| 44 | P5 | [BEIR / SciFact](docs/datasets/beir/) | BM25, dense retrieval | Full check | Pending |
+| 45 | P5 | [OGBN-Arxiv](docs/datasets/arxiv/) | MLP, GraphSAGE | Full check | Pending |
+| 46 | P5 | [ESC-50](docs/datasets/esc/) | Log-mel + linear SVM | Full check | Pending |
+| 47 | P5 | [Speech Commands](docs/datasets/speech/) | Log-mel + CNN | Registry pin | Pending |
+| 48 | P5 | [MVTec AD](docs/datasets/mvtec/) | PatchCore | Registry pin | Pending |
+| 49 | P5 | [COCO 2017](docs/datasets/coco/) | Faster R-CNN | Registry pin | Pending |
+| 50 | P5 | [Criteo Click Logs](docs/datasets/click/) | Hashed logistic regression, DLRM | Full check | Pending |
 
 ## Synthetic specifications
 

@@ -14,18 +14,19 @@
     "phase": "P2",
     "split": "1,017,209 train / 41,088 blind",
     "shape": "1,115 stores, daily sales",
-    "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
-    "transfer": "Check live file list",
+    "stat": "The checked archive contains 1,115 rows of store metadata, nine training columns and eight blind-test columns. Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
+    "transfer": "7.33 MB ZIP at inspection",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files rossmann-store-sales --page-size 100\nkaggle competitions download rossmann-store-sales -p data/rossmann --unzip",
-    "evidence": "Reported • sign-in required",
+    "competition": "rossmann-store-sales",
+    "command": "make check-access GROUP=rossmann\nmake download ID=rossmann\nmake verify ID=rossmann",
+    "evidence": "Measured • sign-in required",
     "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
     "links": [
       "https://arxiv.org/abs/1604.06737",
       "https://www.kaggle.com/competitions/rossmann-store-sales/writeups/neokami-inc-code-sharing-3rd-place-category-embedd"
     ],
     "baseline": "Seasonal naive, entity embeddings",
-    "status": "acquisition recipe"
+    "status": "competition access required"
   },
   "result": null,
   "native": null,

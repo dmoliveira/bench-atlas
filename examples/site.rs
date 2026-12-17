@@ -35,11 +35,8 @@ fn check_map<'a>(
     let mut symbols = BTreeSet::new();
     for asset in [
         "catalogue.js",
-        "islands.js",
-        "vendor/three-187.min.js",
         "telescope.webp",
         "contours.svg",
-        "routes.svg",
         "islands-480.webp",
         "islands-804.webp",
         "islands-1080.webp",
@@ -152,7 +149,9 @@ fn templates() -> Result<Environment<'static>> {
         },
     );
     env.add_filter("bytes", |bytes: u64| {
-        if bytes >= 1_000_000 {
+        if bytes >= 1_000_000_000 {
+            format!("{:.2} GB", bytes as f64 / 1_000_000_000.)
+        } else if bytes >= 1_000_000 {
             format!("{:.2} MB", bytes as f64 / 1_000_000.)
         } else {
             format!("{:.1} kB", bytes as f64 / 1_000.)
@@ -338,8 +337,20 @@ fn valid_hash(hash: &Value) -> bool {
 // pinned transfer size and the adapters available for that edition.
 fn check_downloads(datasets: &[Dataset]) -> Result<()> {
     for d in datasets {
-        let Some(source) = &d.native else { continue };
         let id = &d.info.id;
+        let Some(source) = &d.native else {
+            let expected = if d.download.competition.is_some() {
+                format!("make check-access GROUP={id}\nmake download ID={id}\nmake verify ID={id}")
+            } else {
+                "make access GROUP=mslr\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr"
+                    .to_owned()
+            };
+            ensure!(
+                d.download.command == expected,
+                "stale account acquisition instructions: {id}"
+            );
+            continue;
+        };
         let mib = source.bytes().div_ceil(1 << 20);
         let mut command = format!("make download ID={id}");
         if mib > u64::from(bench_atlas::DEFAULT_MAX_MIB) {
@@ -354,7 +365,14 @@ fn check_downloads(datasets: &[Dataset]) -> Result<()> {
         };
         ensure!(
             d.download.command == format!("{command}\nmake {next} ID={id}")
-                && d.download.status != "acquisition recipe",
+                && matches!(
+                    d.download.status.as_str(),
+                    "verified download"
+                        | "registry pin"
+                        | "measured baseline"
+                        | "measured Rust baselines"
+                )
+                && (d.download.status != "registry pin" || source.verification.is_some()),
             "stale native acquisition instructions: {id}"
         );
     }
@@ -734,6 +752,11 @@ fn main() -> Result<()> {
         );
     }
     let native = datasets.iter().filter(|d| d.native.is_some()).count();
+    let verified = datasets
+        .iter()
+        .filter(|d| d.native.is_some() && d.download.status != "registry pin")
+        .count();
+    let competitions = catalog.select("kaggle")?.len();
     let runs = datasets.iter().filter(|d| d.result.is_some()).count();
     let domains: BTreeSet<_> = datasets.iter().map(|d| &d.info.domain).collect();
     let tasks: BTreeSet<_> = datasets.iter().map(|d| &d.info.task).collect();
@@ -757,7 +780,7 @@ fn main() -> Result<()> {
     ] {
         let text = env
             .get_template(template)?
-            .render(context! {datasets, native, runs, synthetic, profiles, scores, inventories, base => BASE})?;
+            .render(context! {datasets, native, verified, competitions, runs, synthetic, profiles, scores, inventories, base => BASE})?;
         out.write(path, &text)?;
     }
     let mut sitemap = format!(
@@ -805,7 +828,7 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, reports, islands, tasks, domains, runs, native, profiles, scores, inventories, schema => structured(&schema)?,
+        datasets, reports, islands, tasks, domains, runs, native, verified, competitions, profiles, scores, inventories, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(

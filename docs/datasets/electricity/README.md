@@ -17,7 +17,7 @@ Predict whether the electricity price moves up or down relative to a recent movi
 | Structure | 8 inputs and binary price movement |
 | Split | Proposed 1,000 warm-up / 44,312 streamed |
 | Primary metric | Rolling accuracy ↑ · higher is better |
-| Source evidence | File manifest checked |
+| Source evidence | Measured |
 
 NSW electricity market. Compare with persistence. Record drift recovery in a 1,000-row rolling window.
 
@@ -33,11 +33,24 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**scikit-learn** · Cache dependent. Review the [provider's access conditions](https://www.openml.org/d/151) before following this recipe.
+
+[OpenML · dataset 151 · terms and attribution](https://www.openml.org/d/151) · 3.09 MB before extraction. Revision: `openml-151-v1`.
+
+From the repository root with Rust and Make:
 
 ```sh
-python -c "from sklearn.datasets import fetch_openml; print(fetch_openml(data_id=151,data_home='data/electricity').data.shape)"
+make plan ID=electricity
+make download ID=electricity
+make verify ID=electricity
 ```
+
+Cache directory: `data/raw/electricity/openml-151-v1/`. Verify the original bytes before unpacking. The local receipt records retrieval times.
+
+- [electricity.arff](https://openml.org/data/v1/download/2419/electricity.arff) · 3092013 bytes · SHA-256 `2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2`
+
+**Integrity check:** ARFF file 2419 matched the OpenML MD5 (8ca97867d960ae029ae3a9ac2c923d34) and contained 45,312 data rows. [Verification source](https://www.openml.org/api/v1/json/data/151).
+
+
 
 ## 📚 Sources and related work
 

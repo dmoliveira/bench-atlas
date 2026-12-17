@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2407.20060","creator":{"@type":"Organization","name":"RelBench team · Amazon review database"},"description":"Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. Begin with user churn and enforce point-in-time joins.","image":"https://dmoliveira.github.io/bench-atlas/datasets/rel/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/stanford-star/relbench","keywords":["Commerce","Relational","RelBench Amazon","machine learning benchmark"],"name":"RelBench Amazon","url":"https://dmoliveira.github.io/bench-atlas/datasets/rel/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2407.20060","creator":{"@type":"Organization","name":"RelBench team · Amazon review database"},"description":"Predict whether an active user will stop reviewing products in the next 91 days. This task combines user, product and review tables with time-specific prediction cutoffs. Begin with user churn and enforce point-in-time joins.","distribution":[{"@type":"DataDownload","contentSize":"27098530 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet","name":"db-customer.parquet"},{"@type":"DataDownload","contentSize":"206232478 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet","name":"db-product.parquet"},{"@type":"DataDownload","contentSize":"7201695122 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet","name":"db-review.parquet"},{"@type":"DataDownload","contentSize":"474 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml","name":"manifest.yaml"},{"@type":"DataDownload","contentSize":"970 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml","name":"user-churn-manifest.yaml"},{"@type":"DataDownload","contentSize":"1738967 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet","name":"user-churn-test.parquet"},{"@type":"DataDownload","contentSize":"20962875 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet","name":"user-churn-train.parquet"},{"@type":"DataDownload","contentSize":"1979497 bytes","contentUrl":"https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet","name":"user-churn-val.parquet"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/rel/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://github.com/stanford-star/relbench","keywords":["Commerce","Relational","RelBench Amazon","machine learning benchmark"],"name":"RelBench Amazon","url":"https://dmoliveira.github.io/bench-atlas/datasets/rel/","version":"rel-amazon-21d7284-user-churn"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Commerce / Relational</div>
       <h1>RelBench Amazon</h1>
-      <div class="pills"><span>Multiple tables</span><span>ROC-AUC ↑</span><span>Hard</span></div>
+      <div class="pills"><span>Multiple tables</span><span>ROC-AUC ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -60,10 +60,25 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Point-in-time features + GBDT. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>RelBench v3</strong> · 7.44 GB database + 24.68 MB churn. Review the <a href="https://github.com/stanford-star/relbench">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -m pip install 'relbench&gt;=3,&lt;4'
-python -c "import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task('user-churn'); print({s:len(t.get_table(s).df) for s in ('train','val','test')})"
+<p><a href="https://huggingface.co/datasets/stanford-star/relbench-v1">Stanford STAR Lab · RelBench · terms and attribution</a> · 7.46 GB before extraction. Revision: <code>rel-amazon-21d7284-user-churn</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=rel
+make download ID=rel MAX_MIB=7115
+make verify ID=rel
 </code></pre>
+<p>Cache directory: <code>data/raw/rel/rel-amazon-21d7284-user-churn/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/customer.parquet">db-customer.parquet</a> · 27098530 bytes · SHA-256 <code>b45076392619a3e68c8fe32b0b1b71f11d20b4ba9bf496b0226937fe962a333c</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/product.parquet">db-product.parquet</a> · 206232478 bytes · SHA-256 <code>5420ce6202d2e3488985b40d83e11b14992cb20462a8e2deadc3a89c0aa95141</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/db/review.parquet">db-review.parquet</a> · 7201695122 bytes · SHA-256 <code>47babb4b585bd81d784b39321d06bfd9fdc9083fba56c2580fe6ca15f93c5f92</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/manifest.yaml">manifest.yaml</a> · 474 bytes · SHA-256 <code>979c14e9af28ae804bcabdd690b4929145a46e9f940ab556626bedb3581a192f</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/manifest.yaml">user-churn-manifest.yaml</a> · 970 bytes · SHA-256 <code>850ec709b6ff80523ce7c05d60e03545b57f00db15e3d3c4d17b8a595b099e7b</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/test.parquet">user-churn-test.parquet</a> · 1738967 bytes · SHA-256 <code>a7d86fe285525dddc44289d4f49bc9001a60e34c390ee92a3573bf0753bc6f5e</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/train.parquet">user-churn-train.parquet</a> · 20962875 bytes · SHA-256 <code>5c36bdc532cf4abe63a9ce037d45f272996e6c908ecf7c471b1ba841785eae7c</code></li>
+<li><a href="https://huggingface.co/datasets/stanford-star/relbench-v1/resolve/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon/tasks/user-churn/val.parquet">user-churn-val.parquet</a> · 1979497 bytes · SHA-256 <code>e311618033a8107d6b372c1be31c6354071aba3ed24eefabd1bdaec45fb8f842</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The six Parquet checksums are Git LFS SHA-256 identifiers. The two YAML manifests were hashed separately. Local prefixes distinguish database tables from the user-churn task. <a href="https://huggingface.co/datasets/stanford-star/relbench-v1/tree/21d7284df2a9621c71f21bc4a1a30b7e8effb8dd/rel-amazon">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2407.20060">Robinson et al. · RelBench: A Benchmark for Deep Learning on Relational Databases</a></li>
@@ -75,7 +90,7 @@ python -c "import relbench; d=relbench.load_dataset('rel-amazon'); t=d.load_task
       <span class="kicker">Dataset ID · rel</span>
       <a class="primary" href="https:&#x2f;&#x2f;github.com&#x2f;stanford-star&#x2f;relbench">Original source ↗</a>
 
-      <a href="https:&#x2f;&#x2f;github.com&#x2f;stanford-star&#x2f;relbench">Provider terms & access</a>
+      <a href="https:&#x2f;&#x2f;huggingface.co&#x2f;datasets&#x2f;stanford-star&#x2f;relbench-v1">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/rel">GitHub folder ↗</a>

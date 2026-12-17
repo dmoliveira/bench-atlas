@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2403.03952","creator":{"@type":"Organization","name":"McAuley Lab · University of California San Diego"},"description":"Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus. Start with one category and freeze time cut-offs and candidate sets.","image":"https://dmoliveira.github.io/bench-atlas/datasets/amazon/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://amazon-reviews-2023.github.io/","keywords":["Commerce","Recommendation","Amazon Reviews 2023","machine learning benchmark"],"name":"Amazon Reviews 2023","url":"https://dmoliveira.github.io/bench-atlas/datasets/amazon/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://arxiv.org/abs/2403.03952","creator":{"@type":"Organization","name":"McAuley Lab · University of California San Diego"},"description":"Study product recommendation using reviews, ratings and item metadata. All_Beauty is the starter category from the 2023 release. Its size and population differ from the full corpus. Start with one category and freeze time cut-offs and candidate sets.","distribution":[{"@type":"DataDownload","contentSize":"94441517 bytes","contentUrl":"https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz","name":"All_Beauty.jsonl.gz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/amazon/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://amazon-reviews-2023.github.io/","keywords":["Commerce","Recommendation","Amazon Reviews 2023","machine learning benchmark"],"name":"Amazon Reviews 2023","url":"https://dmoliveira.github.io/bench-atlas/datasets/amazon/","version":"amazon-2023-all-beauty"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Commerce / Recommendation</div>
       <h1>Amazon Reviews 2023</h1>
-      <div class="pills"><span>571M+ reviews</span><span>NDCG@10 ↑</span><span>Extreme</span></div>
+      <div class="pills"><span>571M+ reviews</span><span>NDCG@10 ↑</span><span>Extreme</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,19 +51,25 @@
 <tr><td>Structure</td><td>571.54M reviews across 33 categories</td></tr>
 <tr><td>Split</td><td>Choose temporal splits by category</td></tr>
 <tr><td>Primary metric</td><td>NDCG@10 ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Header checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
-<p>Full release spans May 1996 to September 2023. Command downloads only All_Beauty with about 701,500 reviews.</p>
+<p>Full release spans May 1996 to September 2023. The selected All_Beauty subset has 701,528 JSON lines.</p>
 <h2>🔬 How to evaluate</h2>
 <p>Start with one category and freeze time cut-offs and candidate sets.</p>
 <p>Specify whether items are individual ASINs or parent products. Freeze the candidate universe at each cutoff. Report cold-start users, repeat purchases and negative sampling rules with ranking results.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Popularity, item similarity. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · 94.44 MB subset. Review the <a href="https://amazon-reviews-2023.github.io/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/amazon
-curl -fL --retry 3 -o data/amazon/All_Beauty.jsonl.gz 'https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz'
+<p><a href="https://amazon-reviews-2023.github.io/">McAuley Lab · UC San Diego · terms and attribution</a> · 94.44 MB before extraction. Revision: <code>amazon-2023-all-beauty</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=amazon
+make download ID=amazon
+make verify ID=amazon
 </code></pre>
+<p>Cache directory: <code>data/raw/amazon/amazon-2023-all-beauty/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz">All_Beauty.jsonl.gz</a> · 94441517 bytes · SHA-256 <code>ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349</code></li>
+</ul>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2403.03952">Hou et al. · Bridging Language and Items for Retrieval and Recommendation</a></li>

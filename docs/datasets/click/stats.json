@@ -6,7 +6,7 @@
   "macos_reproduction": null,
   "metric": "Log loss ↓",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 97084253,
   "protocol": "Stream partitions in order. Fit categorical dictionaries on training only.",
   "repeated_rows": null,
   "size": "24 days",

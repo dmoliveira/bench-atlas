@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.mvtec.com/research-teaching/datasets/mvtec-ad","creator":{"@type":"Organization","name":"MVTec Software GmbH · original MVTec AD"},"description":"Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Fit on normal training images only. Report pixel AUROC separately.","image":"https://dmoliveira.github.io/bench-atlas/datasets/mvtec/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.mvtec.com/research-teaching/datasets/mvtec-ad","keywords":["Manufacturing","Anomaly localisation","MVTec AD","machine learning benchmark"],"name":"MVTec AD","url":"https://dmoliveira.github.io/bench-atlas/datasets/mvtec/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.mvtec.com/research-teaching/datasets/mvtec-ad","creator":{"@type":"Organization","name":"MVTec Software GmbH · original MVTec AD"},"description":"Localise defects in industrial objects and textures using examples of normal appearance. Image labels and pixel masks support distinct evaluation tasks. Fit on normal training images only. Report pixel AUROC separately.","distribution":[{"@type":"DataDownload","contentSize":"5264982680 bytes","contentUrl":"https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz","name":"mvtec_anomaly_detection.tar.xz"}],"image":"https://dmoliveira.github.io/bench-atlas/datasets/mvtec/symbol.webp","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.mvtec.com/research-teaching/datasets/mvtec-ad","keywords":["Manufacturing","Anomaly localisation","MVTec AD","machine learning benchmark"],"name":"MVTec AD","url":"https://dmoliveira.github.io/bench-atlas/datasets/mvtec/","version":"mvtec-ad-original"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <div class="identity">
       <div class="kicker">Manufacturing / Anomaly localisation</div>
       <h1>MVTec AD</h1>
-      <div class="pills"><span>5,354 images</span><span>Image AUROC ↑</span><span>Hard</span></div>
+      <div class="pills"><span>5,354 images</span><span>Image AUROC ↑</span><span>Hard</span><span>Rust download</span></div>
     </div>
   </header>
   <div class="layout">
@@ -51,7 +51,7 @@
 <tr><td>Structure</td><td>15 categories with defect masks</td></tr>
 <tr><td>Split</td><td>3,629 train / 1,725 test</td></tr>
 <tr><td>Primary metric</td><td>Image AUROC ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Published</td></tr>
+<tr><td>Source evidence</td><td>File manifest checked</td></tr>
 </tbody></table>
 <p>Use original AD, not AD 2. Start with bottle. Review non-commercial terms before use.</p>
 <h2>🔬 How to evaluate</h2>
@@ -60,9 +60,18 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> PatchCore. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Provider page</strong> · Multi-GB, inspect publisher. Review the <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-text">Choose original MVTec AD and download the category or complete archive to data/mvtec/. Keep train, test and ground_truth directories.
+<p><a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">MVTec Software · original AD · terms and attribution</a> · 5.26 GB before extraction. Revision: <code>mvtec-ad-original</code>.</p>
+<p><strong>Registry pin:</strong> the provider endpoint was checked against published file metadata. The entire release has not been verified locally by Bench Atlas. <code>make verify</code> checks every byte after download.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=mvtec
+make download ID=mvtec MAX_MIB=5022
+make verify ID=mvtec
 </code></pre>
+<p>Cache directory: <code>data/raw/mvtec/mvtec-ad-original/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz">mvtec_anomaly_detection.tar.xz</a> · 5264982680 bytes · SHA-256 <code>cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d</code></li>
+</ul>
+<p><strong>Integrity check:</strong> Anomalib records the publisher's tar.xz URL and SHA-256 for the original AD release. Review the non-commercial CC BY-NC-SA 4.0 terms. <a href="https://github.com/open-edge-platform/anomalib/blob/88bf561abde42e6302b2fb31237456f640744688/src/anomalib/data/datamodules/image/mvtecad.py">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad">Bergmann et al. · MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection</a></li>
