@@ -14,26 +14,44 @@
     "phase": "P2",
     "split": "25,000 train / 25,000 test",
     "shape": "50,000 labelled reviews, binary",
-    "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+    "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
     "transfer": "84.13 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=imdb\nmake inventory ID=imdb",
+    "evidence": "Measured",
     "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
     "links": [
       "https://aclanthology.org/P11-1015/",
+      "https://aclanthology.org/P12-2018/",
+      "https://aclanthology.org/2022.acl-long.577/",
       "https://huggingface.co/datasets/stanfordnlp/imdb"
     ],
     "baseline": "TF-IDF + logistic regression",
-    "status": "acquisition recipe"
+    "status": "verified download",
+    "bytes": 84125825
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "Andrew Maas and collaborators · Stanford AI Lab",
+    "revision": "acl-imdb-v1",
+    "terms": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/imdb_reviews/checksums.tsv",
+      "note": "The Stanford archive matches the TensorFlow Datasets size and SHA-256 for IMDb Reviews v1."
+    },
+    "files": {
+      "aclImdb_v1.tar.gz": {
+        "url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz",
+        "bytes": 84125825,
+        "sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe"
+      }
+    }
+  },
   "research": {
-    "steward": "Andrew Maas and collaborators · Stanford AI Lab",
-    "overview": "Classify positive and negative movie reviews. The labelled corpus uses polarised reviews and controls film overlap across the train and test partitions.",
-    "design": "Read the label from the directory, never from the file name or numeric rating. Use the separate unlabelled corpus only in a declared semi-supervised track. Keep tokenisation and truncation rules fixed across models.",
-    "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis",
+    "steward": "Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0",
+    "overview": "Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task.",
+    "design": "Derive the target from the pos or neg directory. Exclude filenames, ratings and URL lists from the features. Fit the vocabulary on labelled training data and declare any use of the separate unlabelled corpus. Report official accuracy first and add a sensitivity check excluding repeated test inputs. Keep the two denominators separate.",
+    "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis (ACL 2011, §4.3.2 and Table 2)",
     "url": "https://aclanthology.org/P11-1015/"
   }
 }

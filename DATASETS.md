@@ -20,16 +20,16 @@ Choose a report for the source, steward, splits, task design, statistics and rel
 | [Rossmann Store Sales](docs/datasets/rossmann/) | Retail | Forecasting | 1M rows | RMSPE ↓ | Kaggle competition |
 | [MSLR-WEB10K](docs/datasets/mslr/) | Search | Ranking | 10k queries | NDCG@10 ↑ | Microsoft • manual |
 | [IEEE-CIS Fraud](docs/datasets/ieee/) | Commerce | Classification | 591k train | ROC-AUC ↑ | Kaggle competition |
-| [20 Newsgroups](docs/datasets/news/) | Media | Text | 18.8k documents | Macro-F1 ↑ | scikit-learn download |
+| [20 Newsgroups](docs/datasets/news/) | Media | Text | 18.8k documents | Macro-F1 ↑ | Rust · 14.46 MB |
 | [Santander Transactions](docs/datasets/santander/) | Banking | Classification | 200k train | ROC-AUC ↑ | Kaggle competition |
 | [Porto Seguro](docs/datasets/porto/) | Insurance | Classification | 595k train | Gini ↑ | Kaggle competition |
 | [Human Activity Recognition](docs/datasets/har/) | Wearables | Multiclass | 10.3k windows | Macro-F1 ↑ | Rust · 61.01 MB |
-| [IMDb Reviews](docs/datasets/imdb/) | Media | Text | 50k labelled | Accuracy ↑ | Direct download |
-| [CIFAR-10](docs/datasets/cifar/) | Vision | Vision | 60k images | Accuracy ↑ | Direct download |
+| [IMDb Reviews](docs/datasets/imdb/) | Media | Text | 50k labelled | Accuracy ↑ | Rust · 84.13 MB |
+| [CIFAR-10](docs/datasets/cifar/) | Vision | Vision | 60k images | Accuracy ↑ | Rust · 170.05 MB |
 | [HIGGS](docs/datasets/higgs/) | Physics | Classification | 11M rows | ROC-AUC ↑ | Direct download |
 | [M5 Forecasting](docs/datasets/m5/) | Retail | Forecasting | 30,490 series | WRMSSE ↓ | Kaggle competition |
 | [OTTO](docs/datasets/otto/) | Commerce | Recommendation | 12M+ sessions | Weighted Recall@20 ↑ | Kaggle competition |
-| [Digits](docs/datasets/digits/) | Vision | Clustering | 1,797 | ARI ↑ | scikit-learn built in |
+| [Digits](docs/datasets/digits/) | Vision | Clustering | 1,797 | ARI ↑ | Rust · 57.5 kB |
 | [AnnThyroid](docs/datasets/thyroid/) | Health | Anomaly detection | 7,200 | AP ↑ | Rust · 66.5 kB |
 | [ECG5000](docs/datasets/ecg/) | Health | Signals | 5,000 beats | Macro-F1 ↑ | Rust · 10.61 MB |
 | [OGBG-MolHIV](docs/datasets/mol/) | Chemistry | Graphs | 41,127 molecules | ROC-AUC ↑ | Rust · 2.06 MB |

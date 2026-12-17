@@ -5,6 +5,9 @@
 - Added UCI HAR as the tenth preparation. Check disjoint participants, retain all 561 features and report per-participant variation.
 - Run and reproduce six [Rust baselines](BENCHMARKS.md#rust-baselines) on MovieLens 100K and HAR. The guide includes a searchable benchmark filter, per-class diagnostics and a comparison with the original HAR paper.
 - Save checked CSV comparisons to `out/ID/parity.json` so ordinary profiling preserves the evidence.
+- Added Rust downloads and [streaming source inventories](BENCHMARKS.md#source-inventories) for 20 Newsgroups, IMDb Reviews, CIFAR-10 binary and Digits. Counts cover the original partitions before preprocessing.
+- Measured exact review and film overlap in IMDb. The official 25,000-review test set has 123 matches in labelled training and 269 others in the unlabelled pool.
+- Verified the Rust Newsgroups cleaner against all 18,846 scikit-learn outputs. Of 226 test-to-training matches after cleaning, 212 were blank. Use `make check-inventory ID=news` to reproduce the comparison.
 
 # v0.3.0 · Verified dataset acquisition
 

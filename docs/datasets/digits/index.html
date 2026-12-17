@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Digits dataset: Clustering benchmark, splits and ARI | Bench Atlas</title>
-  <meta name="description" content="Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
+  <meta name="description" content="Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
   <meta name="theme-color" content="#092c38">
   <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;digits&#x2f;">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bench Atlas">
   <meta property="og:title" content="Digits dataset: Clustering benchmark, splits and ARI | Bench Atlas">
-  <meta property="og:description" content="Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
+  <meta property="og:description" content="Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Full set for clustering. Use labels only for scoring. Repeat clustering across seeds.">
   <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;digits&#x2f;">
   <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
   <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html","creator":{"@type":"Organization","name":"Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset"},"description":"Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark. Use labels only for scoring. Repeat clustering across seeds.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html","keywords":["Vision","Clustering","Digits","machine learning benchmark"],"name":"Digits","url":"https://dmoliveira.github.io/bench-atlas/datasets/digits/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://scikit-learn.org/1.8/auto_examples/cluster/plot_kmeans_digits.html","creator":{"@type":"Organization","name":"E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset"},"description":"Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0). Use labels only for scoring. Repeat clustering across seeds.","distribution":[{"@type":"DataDownload","contentSize":"57523 bytes","contentUrl":"https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz","name":"digits.csv.gz"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits","keywords":["Vision","Clustering","Digits","machine learning benchmark"],"name":"Digits","url":"https://dmoliveira.github.io/bench-atlas/datasets/digits/","version":"sklearn-1.8.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,11 +31,11 @@
     <a href="../../index.html#catalogue">← All datasets</a>
     <div class="kicker">Vision / Clustering · P3</div>
     <h1>Digits</h1>
-    <div class="pills"><span>1,797</span><span>ARI ↑</span><span>Easy</span></div>
+    <div class="pills"><span>1,797</span><span>ARI ↑</span><span>Easy</span><span>Rust download</span></div>
   </header>
   <div class="layout">
-    <article class="report"><p>Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.</p>
-<p><strong>Steward &amp; edition:</strong> Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset · <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">Original source</a></p>
+    <article class="report"><p>Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0).</p>
+<p><strong>Steward &amp; edition:</strong> E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset · <a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">Original source</a></p>
 <h2>📊 Dataset profile</h2>
 <table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
 <tr><td>Domain</td><td>Vision · Clustering</td></tr>
@@ -45,30 +45,57 @@
 <tr><td>Primary metric</td><td>ARI ↑ · higher is better</td></tr>
 <tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
-<p>8 × 8 greyscale, ten classes. Use labels only for scoring.</p>
+<p>The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.</p>
+<h3>Measured source inventory</h3>
+<table><thead><tr><th>Partition</th><th style="text-align: right">Records</th><th style="text-align: right">Distinct inputs</th><th style="text-align: right">Uncompressed bytes</th></tr></thead><tbody>
+<tr><td>All</td><td style="text-align: right">1,797</td><td style="text-align: right">1,797</td><td style="text-align: right">264,712</td></tr>
+</tbody></table>
+<p>We compared SHA-256 digests of the original pixel values, excluding labels. All 1,797 inputs are distinct. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#source-inventories">Audit method</a> · <a href="stats.json">Full counts</a>.</p>
+<table><thead><tr><th>Label</th><th style="text-align: right">Images</th></tr></thead><tbody>
+<tr><td>0</td><td style="text-align: right">178</td></tr>
+<tr><td>1</td><td style="text-align: right">182</td></tr>
+<tr><td>2</td><td style="text-align: right">177</td></tr>
+<tr><td>3</td><td style="text-align: right">183</td></tr>
+<tr><td>4</td><td style="text-align: right">181</td></tr>
+<tr><td>5</td><td style="text-align: right">182</td></tr>
+<tr><td>6</td><td style="text-align: right">181</td></tr>
+<tr><td>7</td><td style="text-align: right">179</td></tr>
+<tr><td>8</td><td style="text-align: right">174</td></tr>
+<tr><td>9</td><td style="text-align: right">180</td></tr>
+</tbody></table>
 <h2>🔬 How to evaluate</h2>
 <p>Use labels only for scoring. Repeat clustering across seeds.</p>
-<p>Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.</p>
+<p>Read the headerless compressed CSV. Cluster the first 64 columns only. Treat the final digit labels as external evaluation data. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits. The scikit-learn 1.8 example reports ARI 0.469 with k-means++ and 0.574 with random initialisation, using standardised columns, ten clusters, four restarts and random state 0. Repeat across seeds before ranking either method.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> K-means++. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>scikit-learn built in</strong> · Bundled. Review the <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">python -c "from sklearn.datasets import load_digits; print(load_digits().data.shape)"
+<p><a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">scikit-learn 1.8.0 · UCI optical digit recognition test set · terms and attribution</a> · 57.5 kB before extraction. Revision: <code>sklearn-1.8.0</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=digits
+make download ID=digits
+make verify ID=digits
+make inventory ID=digits
 </code></pre>
+<p>Cache directory: <code>data/raw/digits/sklearn-1.8.0/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz">digits.csv.gz</a> · 57523 bytes · SHA-256 <code>09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The compressed CSV matches digits.csv.gz in scikit-learn 1.8.0. Its decompressed bytes match UCI’s optdigits.tes, including the order of all 1,797 rows. <a href="https://pypi.org/project/scikit-learn/1.8.0/">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
-<li><a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html">scikit-learn · benchmarking K-means on handwritten digits</a></li>
+<li><a href="https://scikit-learn.org/1.8/auto_examples/cluster/plot_kmeans_digits.html">scikit-learn 1.8 · benchmarking K-means on handwritten digits</a></li>
 <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Statistics and edition reference · scikit-learn.org</a></li>
+<li><a href="https://doi.org/10.24432/C50P49">Related resource · doi.org</a></li>
 <li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
 </ul>
 </article>
     <aside aria-label="Dataset resources">
       <span class="kicker">Dataset ID · digits</span>
-      <a class="primary" href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;cluster&#x2f;plot_kmeans_digits.html">Original source ↗</a>
-      <a href="https:&#x2f;&#x2f;scikit-learn.org&#x2f;stable&#x2f;auto_examples&#x2f;cluster&#x2f;plot_kmeans_digits.html">Provider terms & access</a>
+      <a class="primary" href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;80&#x2f;optical+recognition+of+handwritten+digits">Original source ↗</a>
+      <a href="https:&#x2f;&#x2f;archive.ics.uci.edu&#x2f;dataset&#x2f;80&#x2f;optical+recognition+of+handwritten+digits">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/digits">GitHub folder ↗</a>
+      <a href="../../source-inventories.json">Source inventories</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/digits">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>

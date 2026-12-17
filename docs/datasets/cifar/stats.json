@@ -1,17 +1,72 @@
 {
   "distribution": null,
-  "evidence": "Header checked",
+  "evidence": "Measured",
   "id": "cifar",
   "linux_reference": null,
   "macos_reproduction": null,
   "metric": "Accuracy ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 170052171,
   "protocol": "Separate raw pixels and pretrained embeddings in reports.",
   "repeated_rows": null,
   "size": "60k images",
   "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "source_inventory": {
+    "archive_sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+    "content": {
+      "distinct_inputs": 60000,
+      "extra_copies": 0,
+      "inputs_with_conflicting_labels": 0,
+      "overlap": {
+        "shared_train_test_inputs": 0,
+        "test_records_matching_train": 0
+      }
+    },
+    "id": "cifar",
+    "measurements": {
+      "blue_sum": 7006015842,
+      "green_sum": 7561835263,
+      "red_sum": 7706206532
+    },
+    "partitions": {
+      "test": {
+        "counts": {
+          "airplane": 1000,
+          "automobile": 1000,
+          "bird": 1000,
+          "cat": 1000,
+          "deer": 1000,
+          "dog": 1000,
+          "frog": 1000,
+          "horse": 1000,
+          "ship": 1000,
+          "truck": 1000
+        },
+        "distinct_inputs": 10000,
+        "payload_bytes": 30730000,
+        "records": 10000
+      },
+      "train": {
+        "counts": {
+          "airplane": 5000,
+          "automobile": 5000,
+          "bird": 5000,
+          "cat": 5000,
+          "deer": 5000,
+          "dog": 5000,
+          "frog": 5000,
+          "horse": 5000,
+          "ship": 5000,
+          "truck": 5000
+        },
+        "distinct_inputs": 50000,
+        "payload_bytes": 153650000,
+        "records": 50000
+      }
+    },
+    "revision": "cifar-10-binary"
+  },
   "split": "50,000 train / 10,000 test",
-  "statistics": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
+  "statistics": "The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.",
   "structure": "32 × 32 RGB, 10 classes"
 }

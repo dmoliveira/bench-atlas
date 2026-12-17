@@ -1,6 +1,6 @@
 //! Offline, deterministic publication of the same records used by the SDK.
 use anyhow::{Context, Result, ensure};
-use bench_atlas::{Catalog, Dataset, benchmark, prepare};
+use bench_atlas::{Catalog, Dataset, benchmark, inventory, prepare};
 use minijinja::{Environment, UndefinedBehavior, context};
 use pulldown_cmark::{Event, Options, Parser, html};
 use serde_json::{Value, json};
@@ -59,6 +59,15 @@ fn templates() -> Result<Environment<'static>> {
     env.add_filter("score", |s: f64| format!("{s:.6}"));
     env.add_filter("decimal", |s: f64| format!("{s:.3}"));
     env.add_filter("percent", |s: f64| format!("{:.3}%", s * 100.));
+    env.add_filter("integer", |n: u64| {
+        let mut text = n.to_string();
+        let mut pos = text.len();
+        while pos > 3 {
+            pos -= 3;
+            text.insert(pos, ',');
+        }
+        text
+    });
     env.add_filter(
         "total_bytes",
         |files: minijinja::value::ViaDeserialize<BTreeMap<String, bench_atlas::Artifact>>| {
@@ -132,15 +141,26 @@ fn checked_confusion(matrix: &Value, profile: &Value) -> Result<benchmark::Confu
     Ok(summary)
 }
 
+struct Evidence<'a> {
+    mac: Option<&'a Value>,
+    profile: Option<&'a Value>,
+    scores: Option<&'a Value>,
+    inventory: Option<&'a Value>,
+}
+
 fn publish_dataset(
     env: &Environment<'_>,
     out: &mut Output,
     d: &Dataset,
-    mac: Option<&Value>,
-    profile: Option<&Value>,
-    scores: Option<&Value>,
+    evidence: Evidence<'_>,
     url: &str,
 ) -> Result<()> {
+    let Evidence {
+        mac,
+        profile,
+        scores,
+        inventory,
+    } = evidence;
     let id = &d.info.id;
     let dir = Path::new("docs/datasets").join(id);
     let guide = &d.download;
@@ -158,6 +178,9 @@ fn publish_dataset(
     if let Some(run) = scores {
         stats["rust_benchmark"] = run.clone();
     }
+    if let Some(raw) = inventory {
+        stats["source_inventory"] = raw.clone();
+    }
     if let Some(paper) = guide.extra.get("published_matrix") {
         let summary = checked_confusion(&paper["confusion"], profile.context("missing profile")?)?;
         stats["literature"] =
@@ -166,7 +189,7 @@ fn publish_dataset(
     out.json(dir.join("metadata.json"), d)?;
     out.json(dir.join("stats.json"), &stats)?;
     let body = env.get_template("report.md")?.render(
-        context! { d, mac, profile, scores, literature => &stats["literature"], repo => REPO },
+        context! { d, mac, profile, scores, inventory, literature => &stats["literature"], repo => REPO },
     )?;
     out.write(dir.join("README.md"), &format!(
         "# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
@@ -184,7 +207,7 @@ fn publish_dataset(
         d.research.overview, guide.split, d.info.protocol
     );
     let page = env.get_template("dataset.html")?.render(context! {
-        d, terms, title, description, url, scores, body => markdown(&body),
+        d, terms, title, description, url, scores, inventory, body => markdown(&body),
         base => BASE, repo => REPO, root => "../../", version => VERSION,
         schema => structured(&dataset_schema(d, url))?,
     })?;
@@ -196,6 +219,145 @@ fn publish_dataset(
 fn valid_hash(hash: &Value) -> bool {
     hash.as_str()
         .is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit()))
+}
+
+fn checked_content(
+    value: &Value,
+    total: usize,
+    test: Option<usize>,
+    has_unlabelled: bool,
+) -> Result<inventory::ContentAudit> {
+    let audit: inventory::ContentAudit = serde_json::from_value(value.clone())?;
+    ensure!(
+        (1..=total).contains(&audit.distinct_inputs)
+            && audit.extra_copies == total - audit.distinct_inputs
+            && audit.inputs_with_conflicting_labels
+                <= audit.extra_copies.min(audit.distinct_inputs)
+            && audit.overlap.is_some() == test.is_some(),
+        "invalid source input totals"
+    );
+    if let (Some(n), Some(hits)) = (test, &audit.overlap) {
+        let train = hits.test_records_matching_train;
+        let other = hits.test_records_matching_unlabelled;
+        let both = hits.test_records_matching_both;
+        ensure!(
+            hits.shared_train_test_inputs <= train
+                && (hits.shared_train_test_inputs == 0) == (train == 0)
+                && train <= n.min(audit.extra_copies)
+                && other.is_some() == has_unlabelled
+                && both.is_some() == has_unlabelled,
+            "invalid training overlap"
+        );
+        if let (Some(other), Some(both)) = (other, both) {
+            ensure!(
+                both <= train.min(other) && other - both <= n.min(audit.extra_copies) - train,
+                "invalid unlabelled overlap"
+            );
+        }
+    }
+    Ok(audit)
+}
+
+fn audited_inventories<'a>(
+    catalog: &Catalog,
+    snapshots: &'a [Value],
+) -> Result<BTreeMap<&'a str, &'a Value>> {
+    let mut by_id = BTreeMap::new();
+    for snapshot in snapshots {
+        let id = snapshot["id"].as_str().context("missing inventory ID")?;
+        let d = catalog.get(id)?;
+        let source = d.source()?;
+        ensure!(
+            inventory::supported(id) && by_id.insert(id, snapshot).is_none(),
+            "unsupported or duplicate source inventory: {id}"
+        );
+        ensure!(
+            source.files.len() == 1
+                && source
+                    .files
+                    .values()
+                    .all(|file| snapshot["archive_sha256"] == file.sha256)
+                && snapshot["revision"] == source.revision,
+            "inventory pin mismatch: {id}"
+        );
+        let parts = snapshot["partitions"]
+            .as_object()
+            .context("missing inventory partitions")?;
+        let mut total = 0usize;
+        let mut unique_total = 0usize;
+        let mut largest = 0usize;
+        for (name, p) in parts {
+            let records: usize = serde_json::from_value(p["records"].clone())?;
+            let unique: usize = serde_json::from_value(p["distinct_inputs"].clone())?;
+            let counts: BTreeMap<String, usize> = serde_json::from_value(p["counts"].clone())?;
+            ensure!(
+                unique > 0
+                    && unique <= records
+                    && p["payload_bytes"].as_u64().is_some_and(|b| b > 0)
+                    && if name == "unlabelled" {
+                        counts.is_empty()
+                    } else {
+                        counts.values().sum::<usize>() == records
+                    },
+                "bad source counts: {id} {name}"
+            );
+            total += records;
+            unique_total += unique;
+            largest = largest.max(unique);
+        }
+        let test = parts
+            .get("test")
+            .map(|p| serde_json::from_value(p["records"].clone()))
+            .transpose()?;
+        let has_unlabelled = parts.contains_key("unlabelled");
+        let audit = checked_content(&snapshot["content"], total, test, has_unlabelled)
+            .with_context(|| format!("checking raw inputs for {id}"))?;
+        let shared = audit
+            .overlap
+            .as_ref()
+            .map_or(0, |v| v.shared_train_test_inputs);
+        ensure!(
+            (largest..=unique_total).contains(&audit.distinct_inputs)
+                && shared <= unique_total - audit.distinct_inputs
+                && (has_unlabelled || shared == unique_total - audit.distinct_inputs),
+            "inconsistent partition overlap: {id}"
+        );
+        let cleaned = &snapshot["after_cleaning"];
+        if let Some(reference) = d.download.extra.get("cleaning_reference") {
+            let n = test.context("missing cleaning test split")?;
+            let post = checked_content(&cleaned["content"], total, test, false)?;
+            let matches = post
+                .overlap
+                .context("missing cleaned overlap")?
+                .test_records_matching_train;
+            let nonblank: usize =
+                serde_json::from_value(cleaned["nonblank_test_records_matching_train"].clone())?;
+            let blanks: usize = serde_json::from_value(cleaned["blank_test"].clone())?;
+            ensure!(
+                valid_hash(&cleaned["utf8_sha256"])
+                    && cleaned["utf8_sha256"] == reference["utf8_sha256"]
+                    && reference["documents"] == total
+                    && cleaned["blank_train"]
+                        .as_u64()
+                        .is_some_and(|b| b <= (total - n) as u64)
+                    && blanks <= n
+                    && nonblank <= matches.min(n - blanks)
+                    && matches - nonblank <= blanks,
+                "cleaning parity or blank counts changed: {id}"
+            );
+        } else {
+            ensure!(cleaned.is_null(), "missing cleaning reference for {id}");
+        }
+    }
+    ensure!(
+        catalog
+            .datasets()
+            .iter()
+            .filter(|d| inventory::supported(&d.info.id))
+            .all(|d| by_id.contains_key(d.info.id.as_str())),
+        "missing source inventory"
+    );
+    Ok(by_id)
 }
 
 fn audited_profiles<'a>(
@@ -400,6 +562,8 @@ fn main() -> Result<()> {
     let profiles = audited_profiles(&catalog, &snapshots, &pairs)?;
     let results: Vec<Value> = serde_json::from_str(include_str!("../docs/rust-results.json"))?;
     let scores = audited_benchmarks(&catalog, &profiles, &results)?;
+    let raw: Vec<Value> = serde_json::from_str(include_str!("../docs/source-inventories.json"))?;
+    let inventories = audited_inventories(&catalog, &raw)?;
     out.json("docs/profiles.json", &snapshots)?;
     let mut observed = BTreeMap::new();
     for pair in &pairs {
@@ -422,6 +586,7 @@ fn main() -> Result<()> {
     out.json(
         "docs/manifest.json",
         &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
+            "source_inventory":{"results":"source-inventories.json","datasets":inventories.keys().collect::<Vec<_>>()},
             "rust_preparation": {"profiles":"profiles.json","datasets":profiles.keys().collect::<Vec<_>>()},
             "rust_benchmarks": {"results":"rust-results.json","datasets":scores.keys().collect::<Vec<_>>()}}),
     )?;
@@ -432,7 +597,7 @@ fn main() -> Result<()> {
     ] {
         let text = env
             .get_template(template)?
-            .render(context! {datasets, native, runs, synthetic, profiles, scores, base => BASE})?;
+            .render(context! {datasets, native, runs, synthetic, profiles, scores, inventories, base => BASE})?;
         out.write(path, &text)?;
     }
     let mut sitemap = format!(
@@ -448,9 +613,12 @@ fn main() -> Result<()> {
             &env,
             &mut out,
             d,
-            observed.get(id).copied(),
-            profiles.get(id).copied(),
-            scores.get(id).copied(),
+            Evidence {
+                mac: observed.get(id).copied(),
+                profile: profiles.get(id).copied(),
+                scores: scores.get(id).copied(),
+                inventory: inventories.get(id).copied(),
+            },
             &url,
         )
         .with_context(|| format!("publishing {id}"))?;
@@ -476,13 +644,14 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, tasks, domains, runs, native, profiles, scores, schema => structured(&schema)?,
+        datasets, tasks, domains, runs, native, profiles, scores, inventories, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(
-        "{} files · {} dataset reports · {native} native sources · {} preparations · {} Rust suites · {runs} Python runs",
+        "{} files · {} dataset reports · {native} native sources · {} inventories · {} preparations · {} Rust suites · {runs} Python runs",
         out.count,
         datasets.len(),
+        inventories.len(),
         profiles.len(),
         scores.len()
     );

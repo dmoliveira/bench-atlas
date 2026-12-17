@@ -7,32 +7,50 @@
   "difficulty": "Easy",
   "metric": "ARI ↑",
   "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
-  "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+  "source": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
   "phase": "P3",
   "download": {
     "rank": 24,
     "phase": "P3",
     "split": "Full set for clustering",
     "shape": "1,797 images × 64 features",
-    "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
-    "transfer": "Bundled",
-    "access": "scikit-learn built in",
-    "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
+    "stat": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
+    "transfer": "57.52 kB",
+    "access": "Direct download",
+    "command": "make download ID=digits\nmake inventory ID=digits",
     "evidence": "Measured",
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+      "https://doi.org/10.24432/C50P49",
+      "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
     ],
     "baseline": "K-means++",
-    "status": "acquisition recipe"
+    "status": "verified download",
+    "bytes": 57523
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "scikit-learn 1.8.0 · UCI optical digit recognition test set",
+    "revision": "sklearn-1.8.0",
+    "terms": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "verification": {
+      "url": "https://pypi.org/project/scikit-learn/1.8.0/",
+      "note": "The compressed CSV matches digits.csv.gz in scikit-learn 1.8.0. Its decompressed bytes match UCI’s optdigits.tes, including the order of all 1,797 rows."
+    },
+    "files": {
+      "digits.csv.gz": {
+        "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz",
+        "bytes": 57523,
+        "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22"
+      }
+    }
+  },
   "research": {
-    "steward": "Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset",
-    "overview": "Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.",
-    "design": "Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.",
-    "reading": "scikit-learn · benchmarking K-means on handwritten digits",
-    "url": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html"
+    "steward": "E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset",
+    "overview": "Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0).",
+    "design": "Read the headerless compressed CSV. Cluster the first 64 columns only. Treat the final digit labels as external evaluation data. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits. The scikit-learn 1.8 example reports ARI 0.469 with k-means++ and 0.574 with random initialisation, using standardised columns, ten clusters, four restarts and random state 0. Repeat across seeds before ranking either method.",
+    "reading": "scikit-learn 1.8 · benchmarking K-means on handwritten digits",
+    "url": "https://scikit-learn.org/1.8/auto_examples/cluster/plot_kmeans_digits.html"
   }
 }

@@ -6,12 +6,45 @@
   "macos_reproduction": null,
   "metric": "ARI ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 57523,
   "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
   "repeated_rows": null,
   "size": "1,797",
-  "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+  "source": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+  "source_inventory": {
+    "archive_sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "content": {
+      "distinct_inputs": 1797,
+      "extra_copies": 0,
+      "inputs_with_conflicting_labels": 0
+    },
+    "id": "digits",
+    "measurements": {
+      "pixels": 115008,
+      "zero_pixels": 56272
+    },
+    "partitions": {
+      "all": {
+        "counts": {
+          "0": 178,
+          "1": 182,
+          "2": 177,
+          "3": 183,
+          "4": 181,
+          "5": 182,
+          "6": 181,
+          "7": 179,
+          "8": 174,
+          "9": 180
+        },
+        "distinct_inputs": 1797,
+        "payload_bytes": 264712,
+        "records": 1797
+      }
+    },
+    "revision": "sklearn-1.8.0"
+  },
   "split": "Full set for clustering",
-  "statistics": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
+  "statistics": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
   "structure": "1,797 images × 64 features"
 }

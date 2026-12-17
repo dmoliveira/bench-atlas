@@ -1,5 +1,49 @@
 # Benchmark protocol
 
+## Source inventories
+
+Use `make inventory ID=imdb` to inspect the original archive after download. The Rust reader checks the pinned bytes, visits the members without extracting them to disk and counts the records by partition and class. Compare the resulting `out/imdb/inventory.json` with the [frozen inventories](docs/source-inventories.json) using `make check-inventory ID=imdb`. Counts and hashes must match exactly.
+
+**What counts as the same input?** We hash the complete raw document bytes for 20 Newsgroups and IMDb, the 3,072 channel bytes for CIFAR-10 and the 64 decoded pixel values for Digits. Labels, file names and paths are excluded. The inventory counts every copy after the first across all partitions. A cross-split match counts each test record whose input occurs at least once in training. Different spellings, crops, quotes and formatting changes can evade this check. The P1 split audit below answers a different question about complete projected rows, including the target.
+
+### IMDb · texts and films
+
+The Stanford v1.0 archive holds 100,000 reviews including unlabelled data. We found 98,469 distinct texts. None of the identical labelled inputs had conflicting polarities. A separate comparison of the decompressed byte strings reproduced the digest counts.
+
+| Partition | Reviews | Distinct texts | Bytes of review text |
+|---|---:|---:|---:|
+| Labelled train | 25,000 | 24,904 | 33,132,823 |
+| Official test | 25,000 | 24,801 | 32,350,685 |
+| Unlabelled | 50,000 | 49,507 | 66,506,794 |
+
+- **Text overlap:** 123 test reviews (0.492%) appear in labelled training, and 269 (1.076%) in the unlabelled pool. None match both. To measure sensitivity, keep predictions fixed and report accuracy on all 25,000 test reviews, then on the 24,877 without a training match. If unlabelled data was used, the subset excluding both sources contains 24,608 reviews.
+- **Film overlap:** the release README and [Maas et al.](https://aclanthology.org/P11-1015/) describe disjoint films. The supplied `urls_pos.txt` and `urls_neg.txt` lists identify 3,456 training films and 3,581 test films. One film ID appears in both (two training reviews and 23 test reviews). Intersecting the unmodified URL strings gave the same result. This is a metadata discrepancy; the URLs identify film pages and cannot establish that two reviews are identical.
+
+Keep the official files intact and report sensitivity results as separate analyses. Do not add the film and text overlap counts: they measure different things. No source text, individual URLs, review IDs or per-input hashes appear in the published inventory.
+
+### Newsgroups cleaning
+
+All 18,846 documents in the MIT by-date archive are distinct before preprocessing. A second pass over the same 11,314 training and 7,532 test documents shows how the [scikit-learn 1.8.0 cleaning rules](https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159) change the inputs.
+
+| Measure | Original | Headers, footers and quotes removed |
+|---|---:|---:|
+| Distinct documents | 18,846 | 18,287 |
+| Distinct inputs with multiple topic labels | 0 | 22 |
+| Distinct inputs shared by both splits | 0 | 18 |
+| Test posts matching training | 0 | 226 |
+| Nonblank test posts matching training | 0 | 14 |
+
+The cleaner decodes Latin-1 and applies the three heuristics in order. After cleaning, 300 training posts and 215 test posts are empty or whitespace-only. Of the 226 test matches, 212 are blank. Different whitespace sequences remain distinct. Matching an empty document says little about whether a classifier has seen the original message.
+
+**Parity check:** the Rust implementation and a separate run of scikit-learn 1.8.0 produced the same SHA-256 over all cleaned documents. In original TAR order, feed each UTF-8 byte length as an unsigned 64-bit big-endian integer, then the bytes themselves. `make check-inventory ID=news` verifies the digest and counts. The [report](docs/datasets/news/) links the source and the [snapshot](docs/source-inventories.json) includes the aggregate digest.
+
+**Scoring rule:** keep all 7,532 test posts in the primary macro-F1, including those with no remaining words. If reporting a nonblank sensitivity analysis, score the same predictions on the 7,317 nonblank test posts. Use all 20 topic labels in both calculations. The cleaned matches are a property of the preprocessing, not evidence by themselves that any score is inflated.
+
+### Image checks
+
+- **Digits:** the compressed file matches scikit-learn 1.8.0 byte for byte. Its 264,712 decompressed bytes are identical to `optdigits.tes` in the [UCI archive](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) (SHA-256 `6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8`). All 1,797 images are distinct. The clustering track uses the whole set, with labels reserved for scoring.
+- **CIFAR-10:** all 60,000 images have distinct pixel arrays. A separate comparison of the decompressed arrays confirmed the digest counts and RGB channel sums. The binary edition uses one label byte per image and three row-major planes. The inventory checks the label dictionary and batch dimensions. Pixel sums over the full archive are descriptive; normalise models using training statistics only. [Barz and Denzler](https://arxiv.org/abs/1902.00423) show why exact matches alone cannot establish visual independence.
+
 ## Rust baselines
 
 The [frozen Rust runs](docs/rust-results.json) use the provider splits in the [ten prepared profiles](docs/profiles.json). We ran the six deterministic baselines on an Apple M5 Pro, macOS 26.4.1 arm64, with Rust 1.100.1 in release mode and [locked dependencies](Cargo.lock). All aggregate outputs matched on a repeat run. These single-split experiments measure predictive quality; they do not estimate training speed or uncertainty across new samples.

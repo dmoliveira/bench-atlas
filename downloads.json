@@ -342,37 +342,49 @@
   "news": {
     "split": "11,314 train / 7,532 test",
     "shape": "18,846 documents, 20 topics",
-    "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
-    "transfer": "Unverified",
-    "access": "scikit-learn download",
-    "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
-    "evidence": "Reported • host blocked",
+    "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
+    "transfer": "14.46 MB",
+    "access": "Direct download",
+    "command": "make download ID=news\nmake inventory ID=news",
+    "evidence": "Measured",
+    "bytes": 14464277,
+    "cleaning_reference": {
+      "library": "scikit-learn 1.8.0",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159",
+      "documents": 18846,
+      "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb"
+    },
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
     "rank": 15,
     "baseline": "TF-IDF + linear SVM",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+      "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+      "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "imdb": {
     "split": "25,000 train / 25,000 test",
     "shape": "50,000 labelled reviews, binary",
-    "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+    "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
     "transfer": "84.13 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=imdb\nmake inventory ID=imdb",
+    "evidence": "Measured",
+    "bytes": 84125825,
     "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
     "rank": 19,
     "baseline": "TF-IDF + logistic regression",
     "links": [
       "https://aclanthology.org/P11-1015/",
+      "https://aclanthology.org/P12-2018/",
+      "https://aclanthology.org/2022.acl-long.577/",
       "https://huggingface.co/datasets/stanfordnlp/imdb"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "har": {
     "split": "7,352 train / 2,947 test",
@@ -428,20 +440,23 @@
   "cifar": {
     "split": "50,000 train / 10,000 test",
     "shape": "32 × 32 RGB, 10 classes",
-    "stat": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
-    "transfer": "170.50 MB",
+    "stat": "The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.",
+    "transfer": "170.05 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/cifar\ncurl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=cifar MAX_MIB=163\nmake inventory ID=cifar",
+    "bytes": 170052171,
+    "evidence": "Measured",
     "reference": "https://www.cs.toronto.edu/~kriz/cifar.html",
     "rank": 20,
     "baseline": "Small CNN, linear probe",
     "links": [
       "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
+      "https://arxiv.org/abs/1512.03385",
+      "https://arxiv.org/abs/1902.00423",
       "https://huggingface.co/datasets/uoft-cs/cifar10"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "mslr": {
     "split": "Five folds with train / validation / test",
@@ -631,19 +646,22 @@
   "digits": {
     "split": "Full set for clustering",
     "shape": "1,797 images × 64 features",
-    "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
-    "transfer": "Bundled",
-    "access": "scikit-learn built in",
-    "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
+    "stat": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
+    "transfer": "57.52 kB",
+    "access": "Direct download",
+    "command": "make download ID=digits\nmake inventory ID=digits",
     "evidence": "Measured",
+    "bytes": 57523,
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
     "rank": 24,
     "baseline": "K-means++",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+      "https://doi.org/10.24432/C50P49",
+      "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
     ],
     "phase": "P3",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "rcv1": {
     "split": "23,149 train / 781,265 test",

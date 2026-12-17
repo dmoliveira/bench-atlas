@@ -852,38 +852,62 @@
       "difficulty": "Medium",
       "domain": "Media",
       "download": {
-        "access": "scikit-learn download",
+        "access": "Direct download",
         "baseline": "TF-IDF + linear SVM",
-        "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
-        "evidence": "Reported • host blocked",
+        "bytes": 14464277,
+        "cleaning_reference": {
+          "documents": 18846,
+          "library": "scikit-learn 1.8.0",
+          "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159",
+          "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb"
+        },
+        "command": "make download ID=news\nmake inventory ID=news",
+        "evidence": "Measured",
         "links": [
-          "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
+          "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+          "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+          "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
         ],
         "phase": "P2",
         "rank": 15,
         "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
         "shape": "18,846 documents, 20 topics",
         "split": "11,314 train / 7,532 test",
-        "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
-        "status": "acquisition recipe",
-        "transfer": "Unverified"
+        "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
+        "status": "verified download",
+        "transfer": "14.46 MB"
       },
       "id": "news",
       "metric": "Macro-F1 ↑",
       "name": "20 Newsgroups",
-      "native": null,
+      "native": {
+        "files": {
+          "20news-bydate.tar.gz": {
+            "bytes": 14464277,
+            "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+            "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz"
+          }
+        },
+        "provider": "20 Newsgroups · Jason Rennie, MIT CSAIL",
+        "revision": "20news-bydate",
+        "terms": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+        "verification": {
+          "note": "The MIT archive matches the SHA-256 in scikit-learn 1.8.0 for the by-date edition.",
+          "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L59-L64"
+        }
+      },
       "phase": "P2",
       "protocol": "Use official split and strip headers, footers and quotes.",
       "research": {
-        "design": "Use the date-based split. Header fields, signatures and repeated quotations can name the group or author directly. Fit the vocabulary and inverse document frequencies on cleaned training posts. Inspect per-topic F1.",
-        "overview": "Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems.",
-        "reading": "scikit-learn · classification of text documents using sparse features",
-        "steward": "20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn",
-        "url": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+        "design": "Use the supplied 20news-bydate-train and 20news-bydate-test directories. Derive labels from the topic directory and keep paths out of the model. Header fields, signatures and repeated quotations can identify a group or author. Clean before fitting the training vocabulary and IDF. Retain empty cleaned posts in the denominator. Inspect per-topic F1. The linked scikit-learn example reports logistic regression accuracy of 0.772 on just four topics. This protocol requires macro-F1 over all twenty.",
+        "overview": "Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary.",
+        "reading": "scikit-learn 1.8 · classification of text documents using sparse features",
+        "steward": "Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL",
+        "url": "https://scikit-learn.org/1.8/auto_examples/text/plot_document_classification_20newsgroups.html"
       },
       "result": null,
       "size": "18.8k documents",
-      "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+      "source": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
       "task": "Text"
     },
     {
@@ -1093,10 +1117,13 @@
       "download": {
         "access": "Direct download",
         "baseline": "TF-IDF + logistic regression",
-        "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
-        "evidence": "Header checked",
+        "bytes": 84125825,
+        "command": "make download ID=imdb\nmake inventory ID=imdb",
+        "evidence": "Measured",
         "links": [
           "https://aclanthology.org/P11-1015/",
+          "https://aclanthology.org/P12-2018/",
+          "https://aclanthology.org/2022.acl-long.577/",
           "https://huggingface.co/datasets/stanfordnlp/imdb"
         ],
         "phase": "P2",
@@ -1104,21 +1131,36 @@
         "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
         "shape": "50,000 labelled reviews, binary",
         "split": "25,000 train / 25,000 test",
-        "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
-        "status": "acquisition recipe",
+        "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
+        "status": "verified download",
         "transfer": "84.13 MB"
       },
       "id": "imdb",
       "metric": "Accuracy ↑",
       "name": "IMDb Reviews",
-      "native": null,
+      "native": {
+        "files": {
+          "aclImdb_v1.tar.gz": {
+            "bytes": 84125825,
+            "sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+            "url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz"
+          }
+        },
+        "provider": "Andrew Maas and collaborators · Stanford AI Lab",
+        "revision": "acl-imdb-v1",
+        "terms": "https://ai.stanford.edu/~amaas/data/sentiment/",
+        "verification": {
+          "note": "The Stanford archive matches the TensorFlow Datasets size and SHA-256 for IMDb Reviews v1.",
+          "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/imdb_reviews/checksums.tsv"
+        }
+      },
       "phase": "P2",
       "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
       "research": {
-        "design": "Read the label from the directory, never from the file name or numeric rating. Use the separate unlabelled corpus only in a declared semi-supervised track. Keep tokenisation and truncation rules fixed across models.",
-        "overview": "Classify positive and negative movie reviews. The labelled corpus uses polarised reviews and controls film overlap across the train and test partitions.",
-        "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis",
-        "steward": "Andrew Maas and collaborators · Stanford AI Lab",
+        "design": "Derive the target from the pos or neg directory. Exclude filenames, ratings and URL lists from the features. Fit the vocabulary on labelled training data and declare any use of the separate unlabelled corpus. Report official accuracy first and add a sensitivity check excluding repeated test inputs. Keep the two denominators separate.",
+        "overview": "Classify polarised movie reviews. The labelled corpus includes ratings of 1–4 as negative and 7–10 as positive, with at most 30 reviews per film in each labelled split. Neutral reviews are excluded from the supervised task.",
+        "reading": "Maas et al. · Learning Word Vectors for Sentiment Analysis (ACL 2011, §4.3.2 and Table 2)",
+        "steward": "Andrew Maas and collaborators · Stanford AI Lab, Large Movie Review Dataset v1.0",
         "url": "https://aclanthology.org/P11-1015/"
       },
       "result": null,
@@ -1132,10 +1174,13 @@
       "download": {
         "access": "Direct download",
         "baseline": "Small CNN, linear probe",
-        "command": "mkdir -p data/cifar\ncurl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'",
-        "evidence": "Header checked",
+        "bytes": 170052171,
+        "command": "make download ID=cifar MAX_MIB=163\nmake inventory ID=cifar",
+        "evidence": "Measured",
         "links": [
           "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
+          "https://arxiv.org/abs/1512.03385",
+          "https://arxiv.org/abs/1902.00423",
           "https://huggingface.co/datasets/uoft-cs/cifar10"
         ],
         "phase": "P2",
@@ -1143,19 +1188,34 @@
         "reference": "https://www.cs.toronto.edu/~kriz/cifar.html",
         "shape": "32 × 32 RGB, 10 classes",
         "split": "50,000 train / 10,000 test",
-        "stat": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
-        "status": "acquisition recipe",
-        "transfer": "170.50 MB"
+        "stat": "The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.",
+        "status": "verified download",
+        "transfer": "170.05 MB"
       },
       "id": "cifar",
       "metric": "Accuracy ↑",
       "name": "CIFAR-10",
-      "native": null,
+      "native": {
+        "files": {
+          "cifar-10-binary.tar.gz": {
+            "bytes": 170052171,
+            "sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd",
+            "url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz"
+          }
+        },
+        "provider": "Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto",
+        "revision": "cifar-10-binary",
+        "terms": "https://www.cs.toronto.edu/~kriz/cifar.html",
+        "verification": {
+          "note": "The binary edition matches the TensorFlow Datasets size and SHA-256 and the University of Toronto’s published MD5 (c32a1d4ab5d03f1284b67883e8d87530).",
+          "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/cifar10.txt"
+        }
+      },
       "phase": "P2",
       "protocol": "Separate raw pixels and pretrained embeddings in reports.",
       "research": {
-        "design": "Reserve validation images from the training batches. Document crop, flip, normalisation and pretraining choices. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.",
-        "overview": "Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release.",
+        "design": "Read data_batch_1.bin through data_batch_5.bin for training. Reserve validation images from those batches. Compute any channel normalisation on training images only and keep test_batch.bin for final scoring. Document augmentation and pretraining. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.",
+        "overview": "Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout.",
         "reading": "Krizhevsky · Learning Multiple Layers of Features from Tiny Images",
         "steward": "Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto",
         "url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"
@@ -1286,38 +1346,56 @@
       "difficulty": "Easy",
       "domain": "Vision",
       "download": {
-        "access": "scikit-learn built in",
+        "access": "Direct download",
         "baseline": "K-means++",
-        "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
+        "bytes": 57523,
+        "command": "make download ID=digits\nmake inventory ID=digits",
         "evidence": "Measured",
         "links": [
-          "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+          "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+          "https://doi.org/10.24432/C50P49",
+          "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
         ],
         "phase": "P3",
         "rank": 24,
         "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
         "shape": "1,797 images × 64 features",
         "split": "Full set for clustering",
-        "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
-        "status": "acquisition recipe",
-        "transfer": "Bundled"
+        "stat": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
+        "status": "verified download",
+        "transfer": "57.52 kB"
       },
       "id": "digits",
       "metric": "ARI ↑",
       "name": "Digits",
-      "native": null,
+      "native": {
+        "files": {
+          "digits.csv.gz": {
+            "bytes": 57523,
+            "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+            "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz"
+          }
+        },
+        "provider": "scikit-learn 1.8.0 · UCI optical digit recognition test set",
+        "revision": "sklearn-1.8.0",
+        "terms": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+        "verification": {
+          "note": "The compressed CSV matches digits.csv.gz in scikit-learn 1.8.0. Its decompressed bytes match UCI’s optdigits.tes, including the order of all 1,797 rows.",
+          "url": "https://pypi.org/project/scikit-learn/1.8.0/"
+        }
+      },
       "phase": "P3",
       "protocol": "Use labels only for scoring. Repeat clustering across seeds.",
       "research": {
-        "design": "Treat the digit labels only as external evaluation data. Report scaling, initialisation, restarts and seeds. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits.",
-        "overview": "Cluster low-resolution scans of handwritten numerals. The scikit-learn set is a small subset of the optical recognition collection, not the 28 × 28 MNIST benchmark.",
-        "reading": "scikit-learn · benchmarking K-means on handwritten digits",
-        "steward": "Optical digit recognition data from E. Alpaydın and C. Kaynak · scikit-learn subset",
-        "url": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html"
+        "design": "Read the headerless compressed CSV. Cluster the first 64 columns only. Treat the final digit labels as external evaluation data. Adjusted Rand index compares pairs of assignments without requiring a fixed mapping of cluster numbers to digits. The scikit-learn 1.8 example reports ARI 0.469 with k-means++ and 0.574 with random initialisation, using standardised columns, ten clusters, four restarts and random state 0. Repeat across seeds before ranking either method.",
+        "overview": "Cluster low-resolution scans of handwritten numerals from 13 writers. Each 8 × 8 image records the count of active pixels in each 4 × 4 block of a 32 × 32 bitmap. The 1,797 examples in scikit-learn are the test file of the 5,620-example UCI collection (CC BY 4.0).",
+        "reading": "scikit-learn 1.8 · benchmarking K-means on handwritten digits",
+        "steward": "E. Alpaydın and C. Kaynak · UCI Optical Recognition of Handwritten Digits, scikit-learn 1.8.0 subset",
+        "url": "https://scikit-learn.org/1.8/auto_examples/cluster/plot_kmeans_digits.html"
       },
       "result": null,
       "size": "1,797",
-      "source": "https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html",
+      "source": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
       "task": "Clustering"
     },
     {
@@ -2496,6 +2574,15 @@
       "movies"
     ],
     "profiles": "profiles.json"
+  },
+  "source_inventory": {
+    "datasets": [
+      "cifar",
+      "digits",
+      "imdb",
+      "news"
+    ],
+    "results": "source-inventories.json"
   },
   "synthetic": [
     {

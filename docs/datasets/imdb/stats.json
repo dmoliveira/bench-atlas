@@ -1,17 +1,66 @@
 {
   "distribution": null,
-  "evidence": "Header checked",
+  "evidence": "Measured",
   "id": "imdb",
   "linux_reference": null,
   "macos_reproduction": null,
   "metric": "Accuracy ↑",
   "missing_cells": null,
-  "native_archive_bytes": null,
+  "native_archive_bytes": 84125825,
   "protocol": "Use the supplied split. Fit vocabulary on training reviews.",
   "repeated_rows": null,
   "size": "50k labelled",
   "source": "https://ai.stanford.edu/~amaas/data/sentiment/",
+  "source_inventory": {
+    "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+    "content": {
+      "distinct_inputs": 98469,
+      "extra_copies": 1531,
+      "inputs_with_conflicting_labels": 0,
+      "overlap": {
+        "shared_train_test_inputs": 123,
+        "test_records_matching_both": 0,
+        "test_records_matching_train": 123,
+        "test_records_matching_unlabelled": 269
+      }
+    },
+    "id": "imdb",
+    "measurements": {
+      "shared_films": 1,
+      "test_films": 3581,
+      "test_reviews_of_shared_films": 23,
+      "train_films": 3456,
+      "train_reviews_of_shared_films": 2
+    },
+    "partitions": {
+      "test": {
+        "counts": {
+          "negative": 12500,
+          "positive": 12500
+        },
+        "distinct_inputs": 24801,
+        "payload_bytes": 32350685,
+        "records": 25000
+      },
+      "train": {
+        "counts": {
+          "negative": 12500,
+          "positive": 12500
+        },
+        "distinct_inputs": 24904,
+        "payload_bytes": 33132823,
+        "records": 25000
+      },
+      "unlabelled": {
+        "counts": {},
+        "distinct_inputs": 49507,
+        "payload_bytes": 66506794,
+        "records": 50000
+      }
+    },
+    "revision": "acl-imdb-v1"
+  },
   "split": "25,000 train / 25,000 test",
-  "statistics": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+  "statistics": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
   "structure": "50,000 labelled reviews, binary"
 }

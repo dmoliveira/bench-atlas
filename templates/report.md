@@ -21,6 +21,46 @@
 {% if d.download.missing is defined %}
 Missing cells and repeats are measured on prepared rows including the target, before imputation. Identical projected rows need not identify the same event.
 {% endif %}
+{% if inventory -%}
+### Measured source inventory
+
+{% set parts = inventory.partitions -%}
+{% set inputs = inventory.content -%}
+| Partition | Records | Distinct inputs | Uncompressed bytes |
+|---|---:|---:|---:|
+{% for name in ['train','test','unlabelled','all'] if name in parts -%}
+| {{ name|capitalize }} | {{ parts[name].records|integer }} | {{ parts[name].distinct_inputs|integer }} | {{ parts[name].payload_bytes|integer }} |
+{% endfor %}
+We compared SHA-256 digests of {% if d.id in ['imdb','news'] %}the original text bytes before cleaning{% else %}the original pixel values{% endif %}, excluding labels. {% if inputs.extra_copies == 0 %}All {{ inputs.distinct_inputs|integer }} inputs are distinct.{% else %}Across all partitions, {{ inputs.extra_copies|integer }} records repeat an input. {% if inputs.inputs_with_conflicting_labels == 0 %}No identical inputs have conflicting labels.{% else %}{{ inputs.inputs_with_conflicting_labels|integer }} inputs have conflicting labels.{% endif %}{% endif %} [Audit method]({{ repo }}/blob/main/BENCHMARKS.md#source-inventories) · [Full counts](stats.json).
+
+{% if d.id == 'imdb' -%}
+**Two kinds of overlap.** {{ inputs.overlap.test_records_matching_train }} of the 25,000 test texts also occur in labelled training, and {{ inputs.overlap.test_records_matching_unlabelled }} occur in the unlabelled pool. No test text matches both. The release README describes disjoint movies, but the supplied URL lists share one film ID: {{ inventory.measurements.train_reviews_of_shared_films }} training and {{ inventory.measurements.test_reviews_of_shared_films }} test reviews. A common film need not imply a common review.
+
+{% elif d.id == 'news' -%}
+{% set clean = inventory.after_cleaning -%}
+{% set matched = clean.content.overlap.test_records_matching_train -%}
+**What changes after cleaning?** Removing headers, footers and quotations leaves {{ clean.blank_train }} training posts and {{ clean.blank_test }} test posts blank. Of the {{ matched }} test posts that now match training, {{ matched - clean.nonblank_test_records_matching_train }} are blank and {{ clean.nonblank_test_records_matching_train }} contain text. Across both splits, {{ clean.content.inputs_with_conflicting_labels }} distinct cleaned inputs have more than one topic label. A blank post provides no textual evidence of its topic.
+
+The Rust cleaner matched the [{{ d.download.cleaning_reference.library }} implementation]({{ d.download.cleaning_reference.url }}) on all 18,846 documents. See the [matched comparison]({{ repo }}/blob/main/BENCHMARKS.md#newsgroups-cleaning) for the digest method and scoring rule.
+
+{% elif d.id == 'cifar' -%}
+**Near-duplicates need a different check.** [Barz and Denzler](https://arxiv.org/abs/1902.00423) used feature similarity and visual review to find 286 duplicate test images in training and 39 within test (3.25% combined). Small crops and colour changes can escape exact pixel matching.
+
+{% endif -%}
+{% if 'all' in parts -%}
+| Label | Images |
+|---|---:|
+{% for label,n in parts.all.counts|items -%}
+| {{ label }} | {{ n|integer }} |
+{% endfor %}
+{% else -%}
+| Class | Training | Test |
+|---|---:|---:|
+{% for label,n in parts.train.counts|items -%}
+| {{ label }} | {{ n|integer }} | {{ parts.test.counts[label]|integer }} |
+{% endfor %}
+{% endif -%}
+{% endif -%}
 {% if profile -%}
 ### Measured train and test partitions
 
@@ -57,6 +97,13 @@ Missing cells and repeats are measured on prepared rows including the target, be
 {{ d.protocol }}
 
 {{ d.research.design }}
+{% if d.id == 'imdb' %}
+**Published comparisons:** [Maas et al., Table 2]({{ d.research.url }}) report 87.80% accuracy with binary bag-of-words features and 88.89% with their full model, additional unlabelled reviews and bag-of-words features. [Wang and Manning, Table 3](https://aclanthology.org/P12-2018/) report 91.22% with NB-SVM and bigrams. Match the feature and supervision choices before comparing scores.
+{% elif d.id == 'news' %}
+**Historical context:** [Lang’s NewsWeeder paper (1995)](https://doi.org/10.1016/B978-1-55860-377-6.50048-7) studied filtering netnews for a reader. Predicting the discussion group of a post is a separate task.
+{% elif d.id == 'cifar' %}
+**Published comparisons:** the [Toronto baseline]({{ d.source }}) reports 18% test error without augmentation and 11% with it. [He et al., §4.2 and Table 6](https://arxiv.org/abs/1512.03385) report 6.61% mean test error (standard deviation 0.16 percentage points) for five ResNet-110 runs with random crops and flips. That corresponds to 93.39% mean accuracy. Their best run reached 6.43% error.
+{% endif -%}
 {% if scores %}
 ### Rust baseline results
 
@@ -123,6 +170,9 @@ From the repository root with Rust and Make:
 make plan ID={{ d.id }}
 make download ID={{ d.id }}{% if size > 134217728 %} MAX_MIB={{ (size + 1048575) // 1048576 }}{% endif %}
 make verify ID={{ d.id }}
+{% if inventory -%}
+make inventory ID={{ d.id }}
+{% endif -%}
 {% if profile -%}
 make prepare ID={{ d.id }}
 {% endif -%}
@@ -136,6 +186,10 @@ Cache directory: `data/raw/{{ d.id }}/{{ d.native.revision }}/`. Verify the orig
 {% for name, file in d.native.files|items -%}
 - [{{ name }}]({{ file.url }}) · {{ file.bytes }} bytes · SHA-256 `{{ file.sha256 }}`
 {% endfor %}
+{% if d.native.verification is defined -%}
+**Integrity check:** {{ d.native.verification.note }} [Verification source]({{ d.native.verification.url }}).
+
+{% endif -%}
 {% if profile -%}
 The Rust preparation writes `train.csv`, `test.csv`, zero-based row IDs and `schema.json` under `data/prepared/{{ d.id }}/{{ d.native.revision }}/`. `make profile ID={{ d.id }}` computes statistics without exporting data.
 

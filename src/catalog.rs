@@ -261,6 +261,10 @@ impl Catalog {
             {
                 https(url).with_context(|| format!("{id}: invalid link"))?;
             }
+            if let Some(cleaner) = guide.extra.get("cleaning_reference") {
+                https(cleaner["url"].as_str().context("missing cleaner URL")?)
+                    .with_context(|| format!("{id}: invalid cleaning reference"))?;
+            }
             let mut native = sources.remove(id);
             if let Some(source) = &mut native {
                 resolve(source, &guide, &checksums)

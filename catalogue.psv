@@ -14,7 +14,7 @@ santander|Santander Transactions|Banking|Classification|200k train|Hard|ROC-AUC 
 porto|Porto Seguro|Insurance|Classification|595k train|Hard|Gini ↑|Track normalised Gini and handle missing-value codes.|https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction
 rossmann|Rossmann Store Sales|Retail|Forecasting|1M rows|Hard|RMSPE ↓|Backtest the final six weeks. Exclude zero sales when scoring.|https://www.kaggle.com/competitions/rossmann-store-sales
 ieee|IEEE-CIS Fraud|Commerce|Classification|591k train|Hard|ROC-AUC ↑|Join identity data by transaction and reserve future events.|https://www.kaggle.com/competitions/ieee-fraud-detection
-news|20 Newsgroups|Media|Text|18.8k documents|Medium|Macro-F1 ↑|Use official split and strip headers, footers and quotes.|https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
+news|20 Newsgroups|Media|Text|18.8k documents|Medium|Macro-F1 ↑|Use official split and strip headers, footers and quotes.|https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset
 imdb|IMDb Reviews|Media|Text|50k labelled|Medium|Accuracy ↑|Use the supplied split. Fit vocabulary on training reviews.|https://ai.stanford.edu/~amaas/data/sentiment/
 har|Human Activity Recognition|Wearables|Multiclass|10.3k windows|Medium|Macro-F1 ↑|Keep the official participant split.|https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
 cifar|CIFAR-10|Vision|Vision|60k images|Hard|Accuracy ↑|Separate raw pixels and pretrained embeddings in reports.|https://www.cs.toronto.edu/~kriz/cifar.html
@@ -28,7 +28,7 @@ mol|OGBG-MolHIV|Chemistry|Graphs|41,127 molecules|Hard|ROC-AUC ↑|Use the scaff
 cam|Camelyon17|Health|Vision|455k+ patches|Extreme|OOD accuracy ↑|Evaluate on held-out hospitals. Declare pretraining.|https://wilds.stanford.edu/leaderboard/
 ecg|ECG5000|Health|Signals|5,000 beats|Medium|Macro-F1 ↑|Preserve supplied split and report per-class recall.|https://www.timeseriesclassification.com/description.php?Dataset=ECG5000
 thyroid|AnnThyroid|Health|Anomaly detection|7,200|Medium|AP ↑|Keep labels hidden during unsupervised fitting.|https://github.com/Minqi824/ADBench
-digits|Digits|Vision|Clustering|1,797|Easy|ARI ↑|Use labels only for scoring. Repeat clustering across seeds.|https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html
+digits|Digits|Vision|Clustering|1,797|Easy|ARI ↑|Use labels only for scoring. Repeat clustering across seeds.|https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
 rcv1|RCV1-v2|News|Multi-label|804,414 docs|Hard|Micro-F1 ↑|Tune thresholds on training folds. Never densify.|https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_rcv1.html
 energy|Energy Efficiency|Property|Multi-output|768|Easy|Per-target RMSE ↓|Group by building geometry. Preserve both outputs.|https://archive.ics.uci.edu/dataset/242/energy+efficiency
 veterans|Veterans Lung Cancer|Health|Survival|137|Medium|C-index ↑|Preserve censoring. Fit encoders inside folds.|https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_veterans_lung_cancer.html

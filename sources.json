@@ -168,7 +168,7 @@
     "terms": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
     "verification": {
       "url": "https://pypi.org/project/scikit-learn/1.8.0/",
-      "note": "The compressed CSV is byte-identical to digits.csv.gz in the installed scikit-learn 1.8.0 package. All ten class counts agree with UCI’s test file."
+      "note": "The compressed CSV matches digits.csv.gz in scikit-learn 1.8.0. Its decompressed bytes match UCI’s optdigits.tes, including the order of all 1,797 rows."
     },
     "files": {
       "digits.csv.gz": {
