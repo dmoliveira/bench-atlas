@@ -17,7 +17,7 @@
     "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
     "transfer": "2.063 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/mol\ncurl -fL --retry 3 -o data/mol/hiv.zip 'https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip'",
+    "command": "make download ID=mol\nmake verify ID=mol",
     "evidence": "Measured",
     "reference": "https://ogb.stanford.edu/docs/graphprop/",
     "links": [
@@ -25,7 +25,7 @@
       "https://ogb.stanford.edu/docs/leader_graphprop/"
     ],
     "baseline": "Fingerprint forest, GIN",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 2062527,
     "sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b"
   },

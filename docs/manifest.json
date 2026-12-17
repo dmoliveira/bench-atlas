@@ -4,10 +4,10 @@
       "difficulty": "Easy",
       "domain": "Health",
       "download": {
-        "access": "Atlas • built in",
+        "access": "Direct download",
         "baseline": "Logistic regression",
-        "bytes": 0,
-        "command": "python atlas.py cancer --export",
+        "bytes": 51284,
+        "command": "make download ID=cancer\nmake prepare ID=cancer",
         "dist": {
           "0": 357,
           "1": 212
@@ -25,7 +25,7 @@
         "split": "455 train / 114 test",
         "stat": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
         "status": "measured baseline",
-        "transfer": "Bundled"
+        "transfer": "51.28 kB"
       },
       "id": "cancer",
       "metric": "ROC-AUC ↑",
@@ -73,10 +73,10 @@
       "difficulty": "Easy",
       "domain": "Property",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Extra Trees",
         "bytes": 1423529,
-        "command": "python atlas.py housing --export",
+        "command": "make download ID=housing\nmake prepare ID=housing",
         "dist": {
           "max": 500001.0,
           "mean": 206855.81690891474,
@@ -143,10 +143,10 @@
       "difficulty": "Easy",
       "domain": "Engineering",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Ridge, Extra Trees",
         "bytes": 34444,
-        "command": "python atlas.py concrete --export",
+        "command": "make download ID=concrete\nmake prepare ID=concrete",
         "dist": {
           "max": 82.5992248,
           "mean": 35.81783582611361,
@@ -213,10 +213,10 @@
       "difficulty": "Medium",
       "domain": "Banking",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Logistic regression, CatBoost",
         "bytes": 1023843,
-        "command": "python atlas.py bank --export",
+        "command": "make download ID=bank\nmake prepare ID=bank",
         "dist": {
           "0": 39922,
           "1": 5289
@@ -282,10 +282,10 @@
       "difficulty": "Medium",
       "domain": "Environment",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Random forest, LightGBM",
         "bytes": 11251206,
-        "command": "python atlas.py cover --export",
+        "command": "make download ID=cover\nmake prepare ID=cover",
         "dist": {
           "1": 211840,
           "2": 283301,
@@ -356,10 +356,10 @@
       "difficulty": "Medium",
       "domain": "Finance",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Kaggle dataset",
         "baseline": "Class-weighted logistic regression",
         "bytes": 69155672,
-        "command": "python atlas.py fraud --export",
+        "command": "make download ID=fraud\nmake prepare ID=fraud",
         "dist": {
           "0": 284315,
           "1": 492
@@ -425,10 +425,10 @@
       "difficulty": "Medium",
       "domain": "Retail",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Extra Trees, small CNN",
         "bytes": 30878645,
-        "command": "python atlas.py fashion --export",
+        "command": "make download ID=fashion\nmake prepare ID=fashion",
         "dist": {
           "0": 7000,
           "1": 7000,
@@ -518,10 +518,10 @@
       "difficulty": "Medium",
       "domain": "Media",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Item mean, biased SVD",
         "bytes": 4924029,
-        "command": "python atlas.py movies --export",
+        "command": "make download ID=movies\nmake prepare ID=movies",
         "dist": {
           "1": 6110,
           "2": 11370,
@@ -591,10 +591,10 @@
       "difficulty": "Medium",
       "domain": "Transport",
       "download": {
-        "access": "Atlas • on demand",
+        "access": "Direct download",
         "baseline": "Seasonal naive, histogram boosting",
         "bytes": 279992,
-        "command": "python atlas.py bike --export",
+        "command": "make download ID=bike\nmake prepare ID=bike",
         "dist": {
           "max": 977.0,
           "mean": 189.46308763450142,
@@ -1405,7 +1405,7 @@
         "access": "Direct download",
         "baseline": "Isolation Forest",
         "bytes": 66547,
-        "command": "mkdir -p data/thyroid\ncurl -fL --retry 3 -o data/thyroid/2_annthyroid.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz'",
+        "command": "make download ID=thyroid\nmake verify ID=thyroid",
         "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2206.09426",
@@ -1418,7 +1418,7 @@
         "shape": "7,200 examples × 6 features",
         "split": "No fixed split in NPZ",
         "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "66.55 kB"
       },
       "id": "thyroid",
@@ -1457,7 +1457,7 @@
         "access": "Direct download",
         "baseline": "1-NN with DTW",
         "bytes": 10614407,
-        "command": "mkdir -p data/ecg\ncurl -fL --retry 3 -o data/ecg/ECG5000.zip 'https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip'",
+        "command": "make download ID=ecg\nmake verify ID=ecg",
         "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/1810.07758"
@@ -1469,7 +1469,7 @@
         "shape": "140 time steps per beat",
         "split": "500 train / 4,500 test",
         "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "10.614 MB"
       },
       "id": "ecg",
@@ -1508,7 +1508,7 @@
         "access": "Direct download",
         "baseline": "Fingerprint forest, GIN",
         "bytes": 2062527,
-        "command": "mkdir -p data/mol\ncurl -fL --retry 3 -o data/mol/hiv.zip 'https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip'",
+        "command": "make download ID=mol\nmake verify ID=mol",
         "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2005.00687",
@@ -1521,7 +1521,7 @@
         "shape": "41,127 molecular graphs",
         "split": "32,901 train / 4,113 valid / 4,113 test",
         "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "2.063 MB"
       },
       "id": "mol",
@@ -1717,7 +1717,7 @@
         "access": "Direct download",
         "baseline": "Multi-output ridge, forest",
         "bytes": 76321,
-        "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
+        "command": "make download ID=energy\nmake verify ID=energy",
         "evidence": "Measured",
         "links": [
           "https://doi.org/10.1016/j.enbuild.2012.03.003"
@@ -1730,7 +1730,7 @@
         "shape": "8 features and 2 responses",
         "split": "Proposed 5 grouped folds",
         "stat": "Heating and cooling loads. Remove empty spreadsheet padding only.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "0.076 MB"
       },
       "id": "energy",
@@ -1848,7 +1848,7 @@
         "access": "Direct download",
         "baseline": "Logistic regression, CatBoost",
         "bytes": 620237,
-        "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
+        "command": "make download ID=adult\nmake verify ID=adult",
         "evidence": "Measured",
         "links": [
           "https://github.com/fairlearn/fairlearn"
@@ -1861,7 +1861,7 @@
         "shape": "14 inputs, two income bands",
         "split": "32,561 train / 16,281 test",
         "stat": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "0.620 MB"
       },
       "id": "adult",
@@ -1940,7 +1940,7 @@
         "access": "Direct download",
         "baseline": "Isolation Forest",
         "bytes": 332929,
-        "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
+        "command": "make download ID=shuttle\nmake verify ID=shuttle",
         "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2206.09426",
@@ -1954,7 +1954,7 @@
         "shape": "9 numerical features",
         "split": "No predefined split in NPZ",
         "stat": "3,511 anomalies (7.15%). Use ADBench binary variant.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "0.333 MB"
       },
       "id": "shuttle",
@@ -2110,7 +2110,7 @@
         "access": "Direct download",
         "baseline": "Median by pickup zone, GBDT",
         "bytes": 49961641,
-        "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
+        "command": "make download ID=taxi\nmake verify ID=taxi",
         "evidence": "Measured",
         "links": [
           "https://github.com/duckdb/duckdb"
@@ -2123,7 +2123,7 @@
         "shape": "19 raw columns",
         "split": "January 2024, proposed last 7 days held out",
         "stat": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "49.962 MB"
       },
       "id": "taxi",
@@ -2162,7 +2162,7 @@
         "access": "Kaggle dataset",
         "baseline": "Temporal logistic regression",
         "bytes": 44717580,
-        "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
+        "command": "make download ID=olist\nmake verify ID=olist",
         "evidence": "Measured",
         "links": [
           "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
@@ -2175,7 +2175,7 @@
         "shape": "9 CSV tables, 112,650 order items",
         "split": "Proposed time-based 80/10/10",
         "stat": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "44.718 MB"
       },
       "id": "olist",
@@ -2214,7 +2214,7 @@
         "access": "Kaggle dataset",
         "baseline": "Popularity, item co-visitation",
         "bytes": 304719974,
-        "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
+        "command": "make download ID=rocket MAX_MIB=291\nmake verify ID=rocket",
         "evidence": "Measured",
         "links": [
           "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
@@ -2227,7 +2227,7 @@
         "shape": "4 CSVs covering events, categories and item properties",
         "split": "Proposed last 14 days test, preceding 14 validation",
         "stat": "Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "304.720 MB"
       },
       "id": "rocket",
@@ -2266,7 +2266,7 @@
         "access": "Direct download",
         "baseline": "BM25, dense retrieval",
         "bytes": 2816079,
-        "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
+        "command": "make download ID=beir\nmake verify ID=beir",
         "evidence": "Measured",
         "links": [
           "https://arxiv.org/abs/2104.08663",
@@ -2281,7 +2281,7 @@
         "shape": "1,109 queries in total",
         "split": "809 train / 300 test queries",
         "stat": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
-        "status": "acquisition recipe",
+        "status": "verified download",
         "transfer": "2.816 MB"
       },
       "id": "beir",

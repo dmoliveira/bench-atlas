@@ -203,13 +203,10 @@ fn resolve(source: &mut Source, guide: &Guide, checksums: &BTreeMap<String, Stri
         );
         total = total.checked_add(file.bytes).context("size overflow")?;
     }
-    // The optional sklearn cancer loader is bundled; native acquisition uses UCI.
-    if let Some(bytes) = guide.bytes.filter(|&n| n > 0) {
-        ensure!(
-            total == bytes,
-            "files total {total} bytes, expected {bytes}"
-        );
-    }
+    ensure!(
+        Some(total) == guide.bytes,
+        "files total {total} bytes, expected a matching download size"
+    );
     Ok(())
 }
 

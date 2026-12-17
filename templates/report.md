@@ -168,7 +168,7 @@ From the repository root with Rust and Make:
 
 ```sh
 make plan ID={{ d.id }}
-make download ID={{ d.id }}{% if size > 134217728 %} MAX_MIB={{ (size + 1048575) // 1048576 }}{% endif %}
+{{ d.download.command|first_line }}
 make verify ID={{ d.id }}
 {% if inventory -%}
 make inventory ID={{ d.id }}

@@ -17,7 +17,7 @@
     "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
     "transfer": "66.55 kB",
     "access": "Direct download",
-    "command": "mkdir -p data/thyroid\ncurl -fL --retry 3 -o data/thyroid/2_annthyroid.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz'",
+    "command": "make download ID=thyroid\nmake verify ID=thyroid",
     "evidence": "Measured",
     "reference": "https://github.com/Minqi824/ADBench",
     "links": [
@@ -25,7 +25,7 @@
       "https://github.com/Minqi824/ADBench"
     ],
     "baseline": "Isolation Forest",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 66547,
     "sha256": "e738f7c58a8740d2c4aac4c71ff49ce5e1d1aa16f44178135fc9c09df05fad1b"
   },

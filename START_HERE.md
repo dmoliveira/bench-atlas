@@ -53,7 +53,7 @@ atlas download native --dry-run --json
 
 `p1`–`p5` select phases. `native` selects workloads with reviewed pins. `all` also lists provider-only entries as skips. A direct request for a provider-only ID returns an error with the source link. Batch failures are reported after other items finish. `--json` writes one record per successful dataset to stdout for `download` and `verify`; diagnostics go to stderr.
 
-The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 300` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
+The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 291` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
 
 ### Inspect a source before modelling
 

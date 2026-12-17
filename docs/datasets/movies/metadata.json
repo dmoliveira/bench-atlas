@@ -16,8 +16,8 @@
     "shape": "943 users, 1,682 films",
     "stat": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
     "transfer": "4.924 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py movies --export",
+    "access": "Direct download",
+    "command": "make download ID=movies\nmake prepare ID=movies",
     "evidence": "Measured",
     "reference": "https://grouplens.org/datasets/movielens/100k/",
     "links": [

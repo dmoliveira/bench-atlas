@@ -16,8 +16,8 @@
     "shape": "30 predictors including Time and Amount",
     "stat": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
     "transfer": "69.156 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py fraud --export",
+    "access": "Kaggle dataset",
+    "command": "make download ID=fraud\nmake prepare ID=fraud",
     "evidence": "Measured",
     "reference": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
     "links": [

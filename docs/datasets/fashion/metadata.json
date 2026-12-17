@@ -16,8 +16,8 @@
     "shape": "28 × 28 greyscale, 10 classes",
     "stat": "7,000 images per class overall. Keep the official train and test archives separate.",
     "transfer": "30.879 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py fashion --export",
+    "access": "Direct download",
+    "command": "make download ID=fashion\nmake prepare ID=fashion",
     "evidence": "Measured",
     "reference": "https://github.com/zalandoresearch/fashion-mnist",
     "links": [

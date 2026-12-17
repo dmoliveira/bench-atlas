@@ -15,9 +15,9 @@
     "split": "455 train / 114 test",
     "shape": "30 numeric features",
     "stat": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
-    "transfer": "Bundled",
-    "access": "Atlas • built in",
-    "command": "python atlas.py cancer --export",
+    "transfer": "51.28 kB",
+    "access": "Direct download",
+    "command": "make download ID=cancer\nmake prepare ID=cancer",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
     "links": [
@@ -25,7 +25,7 @@
     ],
     "baseline": "Logistic regression",
     "status": "measured baseline",
-    "bytes": 0,
+    "bytes": 51284,
     "missing": 0,
     "duplicates": 0,
     "dist": {

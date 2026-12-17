@@ -39,7 +39,7 @@ enum Command {
         #[arg(long)]
         dry_run: bool,
         /// Maximum total size of each dataset in MiB
-        #[arg(long, default_value_t = 128)]
+        #[arg(long, default_value_t = bench_atlas::DEFAULT_MAX_MIB)]
         max_mib: u32,
     },
     /// Recompute local SHA-256 digests offline

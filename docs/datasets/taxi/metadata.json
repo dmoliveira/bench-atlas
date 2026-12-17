@@ -17,14 +17,14 @@
     "stat": "260 distinct pickup IDs before cleaning. Filter out-of-month and invalid trips. Report exclusions. Use a time embargo for trips crossing cut-off.",
     "transfer": "49.962 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
+    "command": "make download ID=taxi\nmake verify ID=taxi",
     "evidence": "Measured",
     "reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
     "links": [
       "https://github.com/duckdb/duckdb"
     ],
     "baseline": "Median by pickup zone, GBDT",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 49961641,
     "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
     "mode": "direct"

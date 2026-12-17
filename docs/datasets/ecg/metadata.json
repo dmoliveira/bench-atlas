@@ -17,14 +17,14 @@
     "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
     "transfer": "10.614 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/ecg\ncurl -fL --retry 3 -o data/ecg/ECG5000.zip 'https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip'",
+    "command": "make download ID=ecg\nmake verify ID=ecg",
     "evidence": "Measured",
     "reference": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
     "links": [
       "https://arxiv.org/abs/1810.07758"
     ],
     "baseline": "1-NN with DTW",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 10614407,
     "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4"
   },

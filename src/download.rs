@@ -9,6 +9,8 @@ use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
 const MIB: u64 = 1024 * 1024;
+/// Default per-workload transfer limit, before decompression.
+pub const DEFAULT_MAX_MIB: u32 = 128;
 
 /// Paths and sizes are known before opening any files or making network requests.
 #[derive(Debug, Serialize)]
@@ -70,7 +72,7 @@ impl Cache {
         Ok(Self {
             root: root.as_ref().to_owned(),
             catalog: Catalog::load()?,
-            max_bytes: 128 * MIB,
+            max_bytes: u64::from(DEFAULT_MAX_MIB) * MIB,
             client: transfer::client()?,
         })
     }

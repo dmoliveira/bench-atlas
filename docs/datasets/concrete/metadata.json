@@ -16,8 +16,8 @@
     "shape": "8 numeric features",
     "stat": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
     "transfer": "0.034 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py concrete --export",
+    "access": "Direct download",
+    "command": "make download ID=concrete\nmake prepare ID=concrete",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
     "links": [

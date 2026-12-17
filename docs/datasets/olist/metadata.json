@@ -17,14 +17,14 @@
     "stat": "Aggregate items and payments before joining orders. Check customer_unique_id. Handle undelivered orders separately.",
     "transfer": "44.718 MB",
     "access": "Kaggle dataset",
-    "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
+    "command": "make download ID=olist\nmake verify ID=olist",
     "evidence": "Measured",
     "reference": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
     "links": [
       "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
     ],
     "baseline": "Temporal logistic regression",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 44717580,
     "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
     "mode": "kaggle"

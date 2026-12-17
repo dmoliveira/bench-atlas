@@ -16,8 +16,8 @@
     "shape": "15 features after removing duration",
     "stat": "5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.",
     "transfer": "1.024 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py bank --export",
+    "access": "Direct download",
+    "command": "make download ID=bank\nmake prepare ID=bank",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
     "links": [

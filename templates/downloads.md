@@ -29,7 +29,7 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 ```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
 {% if d.native -%}
 make plan ID={{ d.id }}
-make download ID={{ d.id }}{% if d.native.files|total_bytes > 134217728 %} MAX_MIB={{ (d.native.files|total_bytes + 1048575) // 1048576 }}{% endif %}
+{{ d.download.command|first_line }}
 make verify ID={{ d.id }}{% if d.id in inventories %}
 make inventory ID={{ d.id }}{% endif %}{% if d.id in profiles %}
 make prepare ID={{ d.id }}{% endif %}{% if d.id in scores %}

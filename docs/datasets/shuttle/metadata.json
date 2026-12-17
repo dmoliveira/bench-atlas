@@ -17,7 +17,7 @@
     "stat": "3,511 anomalies (7.15%). Use ADBench binary variant.",
     "transfer": "0.333 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
+    "command": "make download ID=shuttle\nmake verify ID=shuttle",
     "evidence": "Measured",
     "reference": "https://github.com/Minqi824/ADBench/tree/main/adbench/datasets",
     "links": [
@@ -25,7 +25,7 @@
       "https://github.com/Minqi824/ADBench"
     ],
     "baseline": "Isolation Forest",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 332929,
     "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
     "mode": "direct"

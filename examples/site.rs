@@ -59,6 +59,9 @@ fn templates() -> Result<Environment<'static>> {
     env.add_filter("score", |s: f64| format!("{s:.6}"));
     env.add_filter("decimal", |s: f64| format!("{s:.3}"));
     env.add_filter("percent", |s: f64| format!("{:.3}%", s * 100.));
+    env.add_filter("first_line", |s: &str| {
+        s.lines().next().unwrap_or_default().to_owned()
+    });
     env.add_filter("integer", |n: u64| {
         let mut text = n.to_string();
         let mut pos = text.len();
@@ -219,6 +222,33 @@ fn publish_dataset(
 fn valid_hash(hash: &Value) -> bool {
     hash.as_str()
         .is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit()))
+}
+
+// A dataset's SDK commands and the two rendered guides must agree with the
+// pinned transfer size and the adapters available for that edition.
+fn check_downloads(datasets: &[Dataset]) -> Result<()> {
+    for d in datasets {
+        let Some(source) = &d.native else { continue };
+        let id = &d.info.id;
+        let mib = source.bytes().div_ceil(1 << 20);
+        let mut command = format!("make download ID={id}");
+        if mib > u64::from(bench_atlas::DEFAULT_MAX_MIB) {
+            command.push_str(&format!(" MAX_MIB={mib}"));
+        }
+        let next = if prepare::supported(d) {
+            "prepare"
+        } else if inventory::supported(id) {
+            "inventory"
+        } else {
+            "verify"
+        };
+        ensure!(
+            d.download.command == format!("{command}\nmake {next} ID={id}")
+                && d.download.status != "acquisition recipe",
+            "stale native acquisition instructions: {id}"
+        );
+    }
+    Ok(())
 }
 
 fn checked_content(
@@ -541,6 +571,7 @@ fn main() -> Result<()> {
     let env = templates()?;
     let catalog = Catalog::load()?;
     let datasets = catalog.datasets();
+    check_downloads(datasets)?;
     let ids: BTreeSet<_> = datasets.iter().map(|d| d.info.id.as_str()).collect();
     let synthetic = csv::ReaderBuilder::new()
         .delimiter(b'|')
