@@ -36,6 +36,7 @@ atlas download bike --offline --json
 | `verify ID` or `download ID --offline` | Reads and hashes local files. Exits unsuccessfully on a missing or invalid artifact. |
 | `profile ID` | Verifies and parses the local cache, then writes aggregate statistics to `out/ID/profile.json`. |
 | `prepare ID` | Also saves training and test CSVs, source ordinals and a feature schema. |
+| `benchmark ID` | Trains and evaluates Rust models offline, writing `out/ID/benchmark.json`. Add `--check-snapshot` to verify the result. |
 | `compare ID` | Compares an existing local reference run with its Linux snapshot. [Interpretation](BENCHMARKS.md). |
 
 By default, `bike` lands at `data/raw/bike/hour-2011-2012/bike.zip`. Its `receipt.json` records the provider, URLs, digests, paths, revision and retrieval times. Use `--data-dir /path/to/cache` for a shared cache. The original P1 reference code looks in `data/` at the project root; compatible artifacts are hard-linked there. Keep original files read-only in your own workflows.
@@ -82,7 +83,36 @@ CSV fields are UTF-8. Empty fields denote missing data. No encoders, scaling or 
 
 The [Rust SDK example](examples/read_split.rs) opens the training partition directly in memory. `Cache::prepare` first checks the cache; call `Cache::download` to populate it. `Prepared::train_csv()` and `test_csv()` implement `std::io::Read`. Use `Prepared::indices()` to align a second representation with these rows.
 
-## 5. Compare with the Python reference
+For [Human Activity Recognition](docs/datasets/har/), `make prepare ID=har` also writes `train.groups` and `test.groups`. Each line holds the participant ID for the corresponding CSV record. Use the training IDs to build participant-disjoint validation folds. In the SDK, `Prepared::groups()` returns the IDs in **source order**; index them with `indices()`. Treat IDs only as grouping information.
+
+## 5. Run a Rust benchmark
+
+```sh
+atlas benchmark all --dry-run
+make download ID=movies
+make reproduce ID=movies
+make download ID=har
+make reproduce ID=har
+```
+
+`make benchmark ID=movies` fits global and item means; `make benchmark ID=har` fits four activity classifiers. The CLI verifies the original bytes and prepares data in memory. You can skip CSV export. `make reproduce` also checks against the frozen outputs and returns an error on any mismatch outside the [tolerance](BENCHMARKS.md#rust-baselines). Inspect `out/ID/benchmark.json` for your local scores, platform and hashes.
+
+Use `atlas benchmark all --check-snapshot --json` for one result per line, with diagnostics on stderr. Both `--data-dir` and `--out-dir` are supported. To do the same in a Rust project with the `bench-atlas` dependency:
+
+```rust
+use bench_atlas::{Cache, benchmark};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let cache = Cache::new("data")?;
+    cache.download("movies")?;
+    let scores = benchmark::run(&cache.prepare("movies")?)?;
+    let difference = benchmark::check_snapshot(&scores)?;
+    println!("{} models, max |Δ| {difference:e}", scores.models.len());
+    Ok(())
+}
+```
+
+## 6. Compare with the Python reference
 
 ```sh
 make setup-reference
@@ -91,6 +121,6 @@ make parity ID=bike
 make compare GROUP=bike
 ```
 
-The optional Python reference produces `out/bike/train.csv`, `out/bike/test.csv` and `out/bike/result.json`. `make parity` compares Rust to these local CSVs in row order. `make compare` checks the model run against the Linux snapshot. Train on the first CSV, use `target` as the response, and reserve the second CSV for final evaluation. For Bike, the newest 3,476 observations form the test set. Evaluate mean absolute error in rentals per hour. A random split answers a different question.
+The optional Python reference produces `out/bike/train.csv`, `out/bike/test.csv` and `out/bike/result.json`. `make parity` compares Rust to these local CSVs in row order and saves the checked profile to `out/bike/parity.json`. This keeps the comparison available when `make profile` updates `profile.json`. `make compare` checks the model run against the Linux snapshot. Train on the first CSV, use `target` as the response, and reserve the second CSV for final evaluation. For Bike, the newest 3,476 observations form the test set. Evaluate mean absolute error in rentals per hour. A random split answers a different question.
 
 To use the SDK in another Rust project, add `bench-atlas` from Git, recording the exact revision in your lockfile. See the [minimal example](examples/download.rs) and run `cargo doc --locked --no-deps --open` inside this repository for the API.

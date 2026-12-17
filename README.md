@@ -5,7 +5,8 @@
 [![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
 [![Rust](https://img.shields.io/badge/Rust_SDK-20_downloads-a84912)](examples/download.rs)
-[![Splits](https://img.shields.io/badge/native_splits-9-0b696b)](docs/p1-profiles.json)
+[![Splits](https://img.shields.io/badge/native_splits-10-0b696b)](docs/profiles.json)
+[![Baselines](https://img.shields.io/badge/Rust_baselines-6-a84912)](docs/rust-results.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
 [![Integrity](https://img.shields.io/badge/integrity-SHA--256-684881)](sources.json)
 
@@ -32,6 +33,24 @@ make read-split
 `make help` lists the commands. `make install` puts `atlas` on your Cargo path. Try `atlas list native`, `atlas inspect bank` or `atlas download p1 --dry-run`. The Rust downloader checks lengths and SHA-256, resumes interrupted transfers and keeps upstream files in `data/raw/<id>/<revision>/`.
 
 **Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
+
+## 🔬 Reproduce a full experiment in Rust
+
+```sh
+make download ID=movies
+make reproduce ID=movies
+make download ID=har
+make reproduce ID=har
+```
+
+Each experiment rebuilds the official split from the local cache, trains fixed baselines and checks the results against [published scores and split hashes](docs/rust-results.json).
+
+| Dataset | Held-out comparison | Finding |
+|---|---|---|
+| [MovieLens 100K](docs/datasets/movies/) | Global mean → item mean | RMSE fell from 1.153676 to 1.033411 on the same 20,000 ratings. |
+| [Human Activity Recognition](docs/datasets/har/) | Nearest centroid → standardised ridge | Macro-F1 rose from 0.836953 to 0.962370 on nine unseen participants. Sitting and standing accounted for 79 of 113 ridge errors. |
+
+`make benchmark ID=all` runs both suites without enforcing score agreement. See the [protocol](BENCHMARKS.md#rust-baselines) for participant-level scores, confusion matrices and comparisons with published work.
 
 ## 🦀 Rust SDK
 
@@ -108,7 +127,7 @@ The other loaders use scikit-learn's bundled data or download on demand. The fir
 ## 🗺️ Roadmap
 
 1. **P1 · Core**. Nine native preparations with reference parity. Validate Ames with authorised competition data.
-2. **P2 · Industry**. Start with [Home Credit's winning solution](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR. Add leak checks and fixed evaluation folds before publishing scores.
+2. **P2 · Industry**. HAR has four measured classifiers and a participant audit. Extend the coverage to [Home Credit](https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821), Rossmann and MSLR with leak checks and fixed evaluation folds.
 3. **P3 · Research**. Start with HIGGS, [M5 winning code](https://github.com/Mcompetitions/M5-methods) and [OTTO](https://github.com/otto-de/recsys-dataset). Record memory requirements and provide small development subsets where permitted.
 
 4. **P4 · Advanced ML**. Sparse multi-label, survival, online learning, causal effects and approximate search.

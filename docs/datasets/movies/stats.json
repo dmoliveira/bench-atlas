@@ -41,6 +41,38 @@
   "native_archive_bytes": 4924029,
   "protocol": "Official u1 split. Predict explicit ratings using training item means.",
   "repeated_rows": 0,
+  "rust_benchmark": {
+    "engine": "bench-atlas/rust",
+    "id": "movies",
+    "metric": "RMSE",
+    "models": [
+      {
+        "mae": 0.9680487749999698,
+        "model": "Global mean",
+        "score": 1.1536759477860183,
+        "task": "recommendation",
+        "training_items": 1650,
+        "unseen_item_ratings": 32
+      },
+      {
+        "mae": 0.827568403288998,
+        "model": "Item mean",
+        "score": 1.0334113714152866,
+        "task": "recommendation",
+        "training_items": 1650,
+        "unseen_item_ratings": 32
+      }
+    ],
+    "platform": "macos-aarch64",
+    "revision": "ml-100k",
+    "test_csv_sha256": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+    "test_ids_sha256": "df2aea23f363047c57feed27d5eccd906480edea4db8f04cee5e17a0b93004af",
+    "test_rows": 20000,
+    "train_csv_sha256": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e",
+    "train_ids_sha256": "bc8ef3353c2e6335b2aa316661aec449fa1f32f5e7b38ba8295dc0049c352061",
+    "train_rows": 80000,
+    "version": "0.4.0-dev"
+  },
   "rust_profile": {
     "feature_types": {
       "integer": 2

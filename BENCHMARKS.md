@@ -1,5 +1,45 @@
 # Benchmark protocol
 
+## Rust baselines
+
+The [frozen Rust runs](docs/rust-results.json) use the provider splits in the [ten prepared profiles](docs/profiles.json). We ran the six deterministic baselines on an Apple M5 Pro, macOS 26.4.1 arm64, with Rust 1.100.1 in release mode and [locked dependencies](Cargo.lock). All aggregate outputs matched on a repeat run. These single-split experiments measure predictive quality; they do not estimate training speed or uncertainty across new samples.
+
+```sh
+make download ID=movies
+make download ID=har
+make reproduce ID=all
+```
+
+`make reproduce` rebuilds each data split and refits the models. It checks revision, row counts, ordered CSV and source-ID SHA-256 hashes, group hashes where present, model identities, confusion matrices and all reported metrics. Integer counts must match exactly; the absolute tolerance for floating-point results is 10⁻¹². The platform and package version are recorded separately. To inspect a new run without enforcing the snapshot, use `make benchmark ID=all`.
+
+### MovieLens 100K · predicting ratings
+
+Use the 80,000 ratings in `u1.base` to predict the 20,000 in `u1.test`. The global baseline predicts 3.52835 for every rating. The second model uses the training mean for each of 1,650 observed films, falling back to 3.52835 for 32 test ratings of unseen films. Neither model uses user identity. Errors are in rating points on the 1–5 scale.
+
+| Model | RMSE ↓ | MAE ↓ |
+|---|---:|---:|
+| Global mean | 1.153676 | 0.968049 |
+| Item mean | 1.033411 | 0.827568 |
+
+The item mean reduced RMSE by 10.42% versus the constant prediction. Both CSV hashes matched the Mac Python exports. Rust RMSE was 1.0334113714152866; both Python runs returned 1.0334113714152895. This checks the item-mean calculation. Ranking, personalisation and generalisation to new users need other experiments.
+
+### UCI HAR v1.0 · predicting activities for unseen participants
+
+The [HAR report](docs/datasets/har/) uses the 561 supplied features per window. UCI assigns 21 people to training (7,352 windows) and nine to test (2,947 windows). The loader checks both subject files, rejects any shared participant and excludes the IDs from the predictors. This matters because adjacent 2.56-second windows overlap by 50%.
+
+| Model | Macro-F1 ↑ | Accuracy ↑ | Mean participant F1 ↑ | Participant F1 range |
+|---|---:|---:|---:|---:|
+| Training majority | 0.051378 | 0.182219 | 0.051269 | 0.046–0.055 |
+| Nearest centroid | 0.836953 | 0.845266 | 0.827497 | 0.735–0.911 |
+| Standardised nearest centroid | 0.813256 | 0.822531 | 0.804150 | 0.694–0.916 |
+| Standardised ridge, α = 1 | 0.962370 | 0.961656 | 0.959599 | 0.875–1.000 |
+
+**Fitting.** Predict the most frequent training class, or choose the nearest training class mean by squared Euclidean distance. The two centroid variants use the same rows and differ only in scaling. Standardised models subtract each training column mean and divide by its population standard deviation (one for constant columns). Ridge uses centred one-hot labels and solves `(XᵀX + I)W = XᵀY` by Cholesky factorisation in `f64`. Add training class proportions as unpenalised intercepts. Choose the largest score, breaking ties by the smallest class ID. There was no hyperparameter search.
+
+**Scoring.** For each class, F1 is twice the true positives divided by actual plus predicted support; a zero denominator gives zero. The primary score is the mean of the six F1 values from a single pooled confusion matrix. Individuals contributed 288–381 windows each. For a second view, compute macro-F1 separately for each person and average the nine scores equally. All nine contributed every activity. The range describes these participants, not a confidence interval.
+
+**Error analysis.** Standardising reduced centroid macro-F1 by 0.023697. Ridge correctly classified 2,834 windows, with 79 of the 113 mistakes between sitting and standing. The [source paper, Table 4](https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf) reports 96% accuracy for a one-vs-all Gaussian SVM tuned by ten-fold cross-validation. We transcribed the matrix and checked all six class totals against the official test set. The same Rust scoring function gives 2,840 correct, accuracy 0.963692 and macro-F1 0.963850. The latter is **derived here**, not a score quoted by the authors. Different tuning budgets and no paired predictions preclude a significance claim. The [statistics JSON](docs/datasets/har/stats.json) contains both the published matrix and local measurements.
+
 ## Native split audit
 
 The Rust SDK prepared all nine public P1 workloads directly from verified provider files. The [aggregate profiles](docs/p1-profiles.json) compare those rows with the [Apple Silicon Python exports](docs/reproduction-macos-arm64.json). Both checks cover **1,120,648 rows**. The original Linux run lacks split fingerprints and is outside this cell-level comparison.
@@ -31,7 +71,7 @@ make reference ID=public
 make parity ID=p1
 ```
 
-For a clean comparison, generate Python exports and model results together. Check the input and output hashes before interpreting a score difference. `make profile ID=p1` computes profiles without Python and omits the optional reference check.
+For a clean comparison, generate Python exports and model results together. Check the input and output hashes before interpreting a score difference. `make parity` writes `out/ID/parity.json`, while `make profile ID=p1` writes `profile.json` without the Python comparison.
 
 ## 🔁 Reproduction log · P1 · 17 December 2026
 

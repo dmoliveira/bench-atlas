@@ -43,6 +43,17 @@ Official u1 split. Predict explicit ratings using training item means.
 
 Use u1.base and u1.test. Estimate each movie mean on training ratings only; use the training global mean for unseen items. Report the fallback count. Surprise reports five-fold SVD RMSE 0.934 and SVD++ 0.919, which use a different protocol from u1. GroupLens requires attribution and separate permission for redistribution or commercial use.
 
+### Rust baseline results
+
+| Model | RMSE ↓ | MAE ↓ |
+|---|---:|---:|
+| Global mean | 1.153676 | 0.968049 |
+| Item mean | 1.033411 | 0.827568 |
+
+The training set contains ratings for 1650 films. The item-mean model used the training global mean for 32 test ratings of unseen films. It reduced RMSE by 10.42% relative to predicting the same mean for every rating. Its RMSE agrees with both Python reference scores within 3 × 10⁻¹⁵.
+
+Run `make reproduce ID=movies` to check the split hashes and scores against this macos-aarch64 run. [Methods and limits](https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#rust-baselines) · [Full diagnostics](stats.json).
+
 ### Reference results
 
 | Run | Model | Training | Test | RMSE |
@@ -68,6 +79,7 @@ make plan ID=movies
 make download ID=movies
 make verify ID=movies
 make prepare ID=movies
+make reproduce ID=movies
 ```
 
 Cache directory: `data/raw/movies/ml-100k/`. Verify the original bytes before unpacking. The local receipt records retrieval times.

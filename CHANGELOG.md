@@ -1,7 +1,10 @@
-# v0.4.0-dev · Native P1 preparation
+# v0.4.0-dev · Native preparation and Rust experiments
 
 - Nine offline Rust loaders and split readers. Export CSVs, ordered source positions, schema and aggregate train/test statistics.
 - Verified all 97,130,394 cells against the Python outputs within the documented tolerance. [Methods and results](BENCHMARKS.md#native-split-audit).
+- Added UCI HAR as the tenth preparation. Check disjoint participants, retain all 561 features and report per-participant variation.
+- Run and reproduce six [Rust baselines](BENCHMARKS.md#rust-baselines) on MovieLens 100K and HAR. The guide includes a searchable benchmark filter, per-class diagnostics and a comparison with the original HAR paper.
+- Save checked CSV comparisons to `out/ID/parity.json` so ordinary profiling preserves the evidence.
 
 # v0.3.0 · Verified dataset acquisition
 

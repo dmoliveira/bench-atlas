@@ -6,7 +6,7 @@
       <div><strong>{{ datasets|length }}</strong>Datasets</div>
       <div><strong>{{ domains|length }}</strong>Domains</div>
       <div><strong>{{ native }}</strong>Rust downloads</div>
-      <div><strong>{{ runs }}</strong>Reference runs</div>
+      <div><strong>{{ profiles|length }}</strong>Rust preparations</div>
     </div>
   </header>
   <section id="catalogue" aria-labelledby="heading">
@@ -23,9 +23,10 @@
 make download ID=bike
 make verify ID=bike
 make prepare ID=bike</code></pre>
-      <p>The <a href="p1-profiles.json">{{ profiles|length }} prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
+      <p>The <a href="profiles.json">{{ profiles|length }} prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
+      <p>For a complete Rust experiment, run <code>make download ID=movies</code> then <code>make reproduce ID=movies</code>. This checks the official MovieLens split and two RMSE scores. See <a href="datasets/har/index.html">Human Activity Recognition</a> for participant-level evaluation and <a href="rust-results.json">all Rust scores</a> for diagnostics.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
-      <p>The Rust SDK verifies source files. Only records labelled “Reference run” have a local score. Large transfers require a higher size limit; use the plan command first.</p>
+      <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
     </details>
     <form id="filters" role="search" hidden>
       <label class="query">Search
@@ -33,7 +34,7 @@ make prepare ID=bike</code></pre>
       </label>
       <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
       <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="prepared">Rust preparation</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option><option value="run">Reference run</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="prepared">Rust preparation</option><option value="benchmark">Rust benchmark</option><option value="run">Python reference</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
       <div class="filterbar">
         <div id="tabs" role="group" aria-label="Implementation phase">
@@ -46,7 +47,7 @@ make prepare ID=bike</code></pre>
     <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
     <div class="grid" id="cards">
     {% for d in datasets %}
-      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in profiles %} prepared{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}">
+      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
         <div class="line"><span class="kicker">{{ d.phase }} · {{ d.difficulty }}</span>
           {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
         </div>
@@ -55,6 +56,7 @@ make prepare ID=bike</code></pre>
         <p>{{ d.protocol }}</p>
         <div class="line measure"><span>{{ d.size }}</span><b>{{ d.metric }}</b></div>
         {% if d.result %}<div class="line run"><span>Reference run · {{ d.result.model }}</span><b>{{ d.result.score|score }}</b></div>{% endif %}
+        {% if d.id in scores %}<div class="line run"><span>Rust · {{ scores[d.id].models|length }} baselines</span><b>{{ scores[d.id].metric }}</b></div>{% endif %}
       </article>
     {% endfor %}
     </div>
