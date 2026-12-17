@@ -27,6 +27,9 @@ pub struct Benchmark {
     /// Print the planned tasks without opening any upstream data
     #[arg(long)]
     dry_run: bool,
+    /// Require matching split hashes, model scores, counts and diagnostics
+    #[arg(long, conflicts_with = "dry_run")]
+    check_snapshot: bool,
     /// Emit one aggregate result per workload
     #[arg(long)]
     json: bool,
@@ -59,6 +62,18 @@ impl Benchmark {
             match cache.prepare(id).and_then(|p| benchmark::run(&p)) {
                 Ok(scores) => {
                     write_record(&output, &scores)?;
+                    if self.check_snapshot {
+                        match benchmark::check_snapshot(&scores) {
+                            Ok(delta) => {
+                                eprintln!("PASS {id}: snapshot matched · max |Δ| {delta:.3e}")
+                            }
+                            Err(e) => {
+                                failed += 1;
+                                eprintln!("FAIL {id}: {e:#} · local result: {}", output.display());
+                                continue;
+                            }
+                        }
+                    }
                     if self.json {
                         println!("{}", serde_json::to_string(&scores)?);
                     } else {
@@ -133,7 +148,12 @@ impl Tables {
 
     fn process(&self, cache: &Cache, id: &str, export: bool) -> Result<()> {
         let dir = self.out_dir.join(id);
-        let profile = dir.join("profile.json");
+        // A subsequent profile-only run must not erase a checked comparison.
+        let profile = dir.join(if self.check_reference {
+            "parity.json"
+        } else {
+            "profile.json"
+        });
         let destination = cache.prepared_path(id)?;
         if self.dry_run {
             let d = cache.catalog().get(id)?;

@@ -1,8 +1,9 @@
 //! Fixed-budget classifiers for the official UCI HAR feature-vector split.
-use super::{ClassScore, Details, Measurement};
+use super::{ClassScore, Details, GroupScores, Measurement};
 use crate::prepare::Prepared;
 use anyhow::{Context, Result, ensure};
 use nalgebra::DMatrix;
+use std::collections::BTreeMap;
 use std::io::Read;
 
 const CLASSES: usize = 6;
@@ -113,26 +114,10 @@ fn ratio(n: usize, d: usize) -> f64 {
     if d == 0 { 0.0 } else { n as f64 / d as f64 }
 }
 
-fn evaluate(
-    model: &'static str,
-    truth: &[usize],
-    predicted: &[usize],
-    k: usize,
-) -> Result<Measurement> {
-    ensure!(
-        !truth.is_empty() && truth.len() == predicted.len(),
-        "misaligned predictions"
-    );
-    let mut confusion = vec![vec![0; k]; k];
-    for (&actual, &guess) in truth.iter().zip(predicted) {
-        ensure!(actual < k && guess < k, "label outside confusion matrix");
-        confusion[actual][guess] += 1;
-    }
-    let mut correct = 0;
-    let mut classes = Vec::with_capacity(k);
+fn class_scores(confusion: &[Vec<usize>]) -> Vec<ClassScore> {
+    let mut classes = Vec::with_capacity(confusion.len());
     for (label, row) in confusion.iter().enumerate() {
         let tp = row[label];
-        correct += tp;
         let support = row.iter().sum();
         let predicted_count = confusion.iter().map(|r| r[label]).sum();
         classes.push(ClassScore {
@@ -143,14 +128,61 @@ fn evaluate(
             f1: ratio(2 * tp, support + predicted_count),
         });
     }
-    let score = classes.iter().map(|c| c.f1).sum::<f64>() / k as f64;
+    classes
+}
+
+fn macro_f1(classes: &[ClassScore]) -> f64 {
+    classes.iter().map(|c| c.f1).sum::<f64>() / classes.len() as f64
+}
+
+fn evaluate(
+    model: &'static str,
+    truth: &[usize],
+    predicted: &[usize],
+    participants: &[u32],
+    k: usize,
+) -> Result<Measurement> {
+    ensure!(
+        !truth.is_empty() && truth.len() == predicted.len() && truth.len() == participants.len(),
+        "misaligned predictions or participants"
+    );
+    let empty = || vec![vec![0; k]; k];
+    let mut confusion = empty();
+    let mut grouped = BTreeMap::new();
+    let mut correct = 0;
+    for ((&actual, &guess), &participant) in truth.iter().zip(predicted).zip(participants) {
+        ensure!(actual < k && guess < k, "label outside confusion matrix");
+        confusion[actual][guess] += 1;
+        grouped.entry(participant).or_insert_with(empty)[actual][guess] += 1;
+        correct += usize::from(actual == guess);
+    }
+    let mut summary = GroupScores {
+        count: grouped.len(),
+        min: 1.,
+        mean: 0.,
+        max: 0.,
+    };
+    for matrix in grouped.values() {
+        let classes = class_scores(matrix);
+        ensure!(
+            classes.iter().all(|c| c.support > 0),
+            "participant missing an activity"
+        );
+        let f1 = macro_f1(&classes);
+        summary.mean += f1;
+        summary.min = summary.min.min(f1);
+        summary.max = summary.max.max(f1);
+    }
+    summary.mean /= summary.count as f64;
+    let classes = class_scores(&confusion);
     Ok(Measurement {
         model,
-        score,
+        score: macro_f1(&classes),
         details: Details::Multiclass {
             accuracy: ratio(correct, truth.len()),
             classes,
             confusion,
+            participant_macro_f1: summary,
         },
     })
 }
@@ -169,6 +201,9 @@ pub(super) fn run(prepared: &Prepared) -> Result<Vec<Measurement>> {
     standardize(&mut train, &mut test);
     let scaled = centroid(&train, &y, &counts, &test);
     let linear = ridge(&train, &y, &counts, &test)?;
+    // Resolve participant IDs only for evaluation. Never append them to x.
+    let groups = prepared.groups().context("missing HAR participants")?;
+    let participants: Vec<_> = prepared.indices().1.iter().map(|&i| groups[i]).collect();
     [
         ("Training majority", vec![majority; test.nrows()]),
         ("Nearest centroid", raw),
@@ -176,7 +211,7 @@ pub(super) fn run(prepared: &Prepared) -> Result<Vec<Measurement>> {
         ("Standardised ridge (α = 1)", linear),
     ]
     .into_iter()
-    .map(|(name, preds)| evaluate(name, &truth, &preds, CLASSES))
+    .map(|(name, preds)| evaluate(name, &truth, &preds, &participants, CLASSES))
     .collect()
 }
 
@@ -186,13 +221,14 @@ mod tests {
 
     #[test]
     fn reports_macro_f1_not_accuracy_with_unpredicted_class() -> Result<()> {
-        let run = evaluate("fixture", &[0, 0, 1, 1, 2], &[0, 1, 1, 1, 0], 3)?;
+        let run = evaluate("fixture", &[0, 0, 1, 1, 2], &[0, 1, 1, 1, 0], &[42; 5], 3)?;
         // F1 classes = 2/(2+2), 4/(2+3), 0/(1+0).
         assert!((run.score - 1.3 / 3.).abs() < 1e-14);
         let Details::Multiclass {
             accuracy,
             classes,
             confusion,
+            ..
         } = run.details
         else {
             unreachable!()
@@ -200,6 +236,28 @@ mod tests {
         assert_eq!(accuracy, 0.6);
         assert_eq!(classes[2].precision, 0.);
         assert_eq!(confusion[2], [1, 0, 0]);
+        Ok(())
+    }
+
+    #[test]
+    fn participant_average_does_not_weight_by_window_count() -> Result<()> {
+        // Subject 7: four correct. Subject 5: two incorrect. Interleaved rows.
+        let y = [0, 0, 1, 0, 1, 1];
+        let preds = [0, 1, 1, 0, 0, 1];
+        let result = evaluate("fixture", &y, &preds, &[7, 5, 7, 7, 5, 7], 2)?;
+        let Details::Multiclass {
+            participant_macro_f1: summary,
+            ..
+        } = result.details
+        else {
+            unreachable!()
+        };
+        assert_eq!(result.score, 2. / 3.);
+        assert_eq!(
+            (summary.count, summary.min, summary.mean, summary.max),
+            (2, 0., 0.5, 1.)
+        );
+        assert!(evaluate("fixture", &y, &preds, &[7, 5, 7, 7, 7, 7], 2).is_err());
         Ok(())
     }
 

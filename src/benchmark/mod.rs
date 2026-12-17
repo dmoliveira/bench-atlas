@@ -2,6 +2,9 @@
 //! Metrics describe model quality only. No timings, raw rows or predictions are exported.
 mod classification;
 mod ratings;
+mod snapshot;
+
+pub use snapshot::check_snapshot;
 
 use crate::prepare::Prepared;
 use anyhow::{Result, bail};
@@ -18,6 +21,12 @@ pub struct Scores {
     pub test_rows: usize,
     pub train_csv_sha256: String,
     pub test_csv_sha256: String,
+    pub train_ids_sha256: String,
+    pub test_ids_sha256: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub train_groups_sha256: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub test_groups_sha256: Option<String>,
     pub metric: &'static str,
     pub models: Vec<Measurement>,
 }
@@ -38,12 +47,22 @@ pub enum Details {
         classes: Vec<ClassScore>,
         /// Rows = true, columns = predicted, both in `classes` order.
         confusion: Vec<Vec<usize>>,
+        participant_macro_f1: GroupScores,
     },
     Recommendation {
         mae: f64,
         unseen_item_ratings: usize,
         training_items: usize,
     },
+}
+
+/// Descriptive variation across held-out participants, with equal weight per person.
+#[derive(Serialize, Debug)]
+pub struct GroupScores {
+    pub count: usize,
+    pub min: f64,
+    pub mean: f64,
+    pub max: f64,
 }
 
 #[derive(Serialize, Debug)]
@@ -76,6 +95,10 @@ pub fn run(prepared: &Prepared) -> Result<Scores> {
         test_rows: p.test.target.rows,
         train_csv_sha256: p.train.csv_sha256.clone(),
         test_csv_sha256: p.test.csv_sha256.clone(),
+        train_ids_sha256: p.train.ids_sha256.clone(),
+        test_ids_sha256: p.test.ids_sha256.clone(),
+        train_groups_sha256: p.train.groups_sha256.clone(),
+        test_groups_sha256: p.test.groups_sha256.clone(),
         metric,
         models,
     })
