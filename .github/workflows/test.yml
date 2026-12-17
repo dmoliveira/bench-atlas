@@ -11,7 +11,8 @@ jobs:
           persist-credentials: false
       - run: make check
       - run: cargo run --locked -- download p1 --dry-run
-      - run: cargo run --locked -- prepare p1 --dry-run
+      - run: cargo run --locked -- prepare native --dry-run
+      - run: cargo run --locked -- benchmark all --dry-run
   reference:
     runs-on: ubuntu-latest
     steps:

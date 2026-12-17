@@ -1,6 +1,6 @@
 //! Offline, deterministic publication of the same records used by the SDK.
 use anyhow::{Context, Result, ensure};
-use bench_atlas::{Catalog, Dataset, prepare};
+use bench_atlas::{Catalog, Dataset, benchmark, prepare};
 use minijinja::{Environment, UndefinedBehavior, context};
 use pulldown_cmark::{Event, Options, Parser, html};
 use serde_json::{Value, json};
@@ -115,12 +115,30 @@ fn dataset_schema(dataset: &Dataset, url: &str) -> Value {
     schema
 }
 
+// Require the same number of held-out observations for each class before
+// placing a published confusion matrix alongside the local run.
+fn checked_confusion(matrix: &Value, profile: &Value) -> Result<benchmark::ConfusionSummary> {
+    let counts: Vec<Vec<usize>> = serde_json::from_value(matrix.clone())?;
+    let summary = benchmark::summarize_confusion(&counts)?;
+    let test = &profile["test"]["target"];
+    ensure!(
+        test["rows"] == summary.rows
+            && summary
+                .classes
+                .iter()
+                .all(|c| test["counts"][c.label.to_string()] == c.support),
+        "confusion matrix class supports do not match the held-out labels"
+    );
+    Ok(summary)
+}
+
 fn publish_dataset(
     env: &Environment<'_>,
     out: &mut Output,
     d: &Dataset,
     mac: Option<&Value>,
     profile: Option<&Value>,
+    scores: Option<&Value>,
     url: &str,
 ) -> Result<()> {
     let id = &d.info.id;
@@ -137,11 +155,19 @@ fn publish_dataset(
     if let Some(p) = profile {
         stats["rust_profile"] = p.clone();
     }
+    if let Some(run) = scores {
+        stats["rust_benchmark"] = run.clone();
+    }
+    if let Some(paper) = guide.extra.get("published_matrix") {
+        let summary = checked_confusion(&paper["confusion"], profile.context("missing profile")?)?;
+        stats["literature"] =
+            json!({"source": d.research.url, "reported": paper, "derived": summary});
+    }
     out.json(dir.join("metadata.json"), d)?;
     out.json(dir.join("stats.json"), &stats)?;
-    let body = env
-        .get_template("report.md")?
-        .render(context! { d, mac, profile, repo => REPO })?;
+    let body = env.get_template("report.md")?.render(
+        context! { d, mac, profile, scores, literature => &stats["literature"], repo => REPO },
+    )?;
     out.write(dir.join("README.md"), &format!(
         "# {}\n\n[Interactive atlas]({url}) · [Metadata](metadata.json) · [Statistics](stats.json) · [All datasets](../../../DATASETS.md)\n\n{body}",
         d.info.name
@@ -158,7 +184,7 @@ fn publish_dataset(
         d.research.overview, guide.split, d.info.protocol
     );
     let page = env.get_template("dataset.html")?.render(context! {
-        d, terms, title, description, url, body => markdown(&body),
+        d, terms, title, description, url, scores, body => markdown(&body),
         base => BASE, repo => REPO, root => "../../", version => VERSION,
         schema => structured(&dataset_schema(d, url))?,
     })?;
@@ -167,6 +193,11 @@ fn publish_dataset(
 
 // Publishing is entirely offline. A changed source pin, edition or reference
 // must invalidate old evidence rather than attach it to the new preparation.
+fn valid_hash(hash: &Value) -> bool {
+    hash.as_str()
+        .is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit()))
+}
+
 fn audited_profiles<'a>(
     catalog: &Catalog,
     profiles: &'a [Value],
@@ -177,7 +208,6 @@ fn audited_profiles<'a>(
         let id = p["id"].as_str().context("missing profile ID")?;
         let d = catalog.get(id)?;
         let source = d.source()?;
-        let r = d.result.as_ref().context("profile without reference")?;
         ensure!(
             prepare::supported(d) && by_id.insert(id, p).is_none(),
             "unsupported or duplicate profile: {id}"
@@ -192,7 +222,64 @@ fn audited_profiles<'a>(
                 })),
             "source mismatch: {id}"
         );
+        let train = p["train"]["target"]["rows"]
+            .as_u64()
+            .context("missing training count")?;
+        let test = p["test"]["target"]["rows"]
+            .as_u64()
+            .context("missing test count")?;
+        ensure!(
+            train > 0
+                && test > 0
+                && p["rows"] == train + test
+                && p["shared_row_ids"] == 0
+                && p["repeated_rows"].as_u64() == d.download.duplicates
+                && p["missing_cells"].as_u64() == d.download.missing,
+            "invalid partition summary: {id}"
+        );
+        for part in ["train", "test"] {
+            ensure!(
+                valid_hash(&p[part]["csv_sha256"]) && valid_hash(&p[part]["ids_sha256"]),
+                "missing {part} fingerprint: {id}"
+            );
+            if !p["groups"].is_null() {
+                ensure!(
+                    p["groups"]["shared"] == 0 && valid_hash(&p[part]["groups_sha256"]),
+                    "invalid {part} group audit: {id}"
+                );
+            }
+        }
+        if id == "har" {
+            ensure!(
+                p["groups"] == json!({"train":21,"test":9,"shared":0})
+                    && (train, test) == (7352, 2947)
+                    && p["features"] == 561,
+                "stale HAR partition"
+            );
+            let dist = d
+                .download
+                .extra
+                .get("dist")
+                .context("missing HAR distribution")?
+                .as_object()
+                .context("missing class counts")?;
+            ensure!(
+                dist.len() == 6
+                    && dist.iter().all(|(label, count)| {
+                        let sum = p["train"]["target"]["counts"][label]
+                            .as_u64()
+                            .zip(p["test"]["target"]["counts"][label].as_u64())
+                            .map(|(a, b)| a + b);
+                        sum.is_some() && sum == count.as_u64()
+                    }),
+                "HAR class counts changed"
+            );
+        }
         let check = &p["reference_check"];
+        let Some(r) = d.result.as_ref() else {
+            ensure!(check.is_null(), "unpaired reference comparison: {id}");
+            continue;
+        };
         let pair = pairs
             .iter()
             .find(|pair| pair["reference"]["id"] == id)
@@ -202,15 +289,85 @@ fn audited_profiles<'a>(
                 && p["features"] == r.features
                 && p["train"]["target"]["rows"] == r.train
                 && p["test"]["target"]["rows"] == r.test
-                && p["shared_row_ids"] == 0
                 && p["missing_cells"] == r.missing
-                && p["repeated_rows"].as_u64() == d.download.duplicates
                 && check["cells"] == (r.train + r.test) * (r.features + 1)
                 && check["reference_csv_sha256"]["train"] == pair["train_csv_sha256"]
                 && check["reference_csv_sha256"]["test"] == pair["test_csv_sha256"],
             "split or reference mismatch: {id}"
         );
     }
+    ensure!(
+        catalog
+            .datasets()
+            .iter()
+            .filter(|d| prepare::supported(d))
+            .all(|d| by_id.contains_key(d.info.id.as_str())),
+        "missing native profile"
+    );
+    Ok(by_id)
+}
+
+fn audited_benchmarks<'a>(
+    catalog: &Catalog,
+    profiles: &BTreeMap<&str, &Value>,
+    runs: &'a [Value],
+) -> Result<BTreeMap<&'a str, &'a Value>> {
+    let mut by_id = BTreeMap::new();
+    for run in runs {
+        let id = run["id"].as_str().context("missing benchmark ID")?;
+        let d = catalog.get(id)?;
+        let profile = profiles.get(id).context("benchmark without profile")?;
+        ensure!(
+            benchmark::supported(id) && by_id.insert(id, run).is_none(),
+            "unsupported or duplicate benchmark: {id}"
+        );
+        ensure!(
+            run["engine"] == "bench-atlas/rust"
+                && run["revision"] == profile["revision"]
+                && run["metric"] == d.info.metric.trim_end_matches(['↑', '↓']).trim(),
+            "benchmark edition or metric changed: {id}"
+        );
+        for part in ["train", "test"] {
+            ensure!(
+                run[format!("{part}_rows")] == profile[part]["target"]["rows"]
+                    && ["csv_sha256", "ids_sha256", "groups_sha256"]
+                        .iter()
+                        .all(|key| run[format!("{part}_{key}")] == profile[part][key]),
+                "benchmark does not match {id} {part} partition"
+            );
+        }
+        let models = run["models"]
+            .as_array()
+            .context("missing model measurements")?;
+        let mut names = BTreeSet::new();
+        ensure!(!models.is_empty(), "missing baselines for {id}");
+        for m in models {
+            let name = m["model"].as_str().context("missing model name")?;
+            ensure!(
+                !name.is_empty() && names.insert(name) && m["score"].is_f64(),
+                "duplicate model or missing score: {id} {name}"
+            );
+            if id == "har" {
+                let summary = checked_confusion(&m["confusion"], profile)?;
+                ensure!(
+                    summary.classes.len() == 6
+                        && m["score"] == summary.macro_f1
+                        && m["accuracy"] == summary.accuracy
+                        && m["participant_macro_f1"]["count"] == profile["groups"]["test"]
+                        && m["classes"] == serde_json::to_value(&summary.classes)?,
+                    "scores do not match the HAR confusion matrix for {name}"
+                );
+            }
+        }
+    }
+    ensure!(
+        catalog
+            .datasets()
+            .iter()
+            .filter(|d| benchmark::supported(&d.info.id))
+            .all(|d| by_id.contains_key(d.info.id.as_str())),
+        "missing Rust benchmark snapshot"
+    );
     Ok(by_id)
 }
 
@@ -231,9 +388,19 @@ fn main() -> Result<()> {
     ensure!(synthetic.len() == 15, "unexpected synthetic study count");
     let pairs: Vec<Value> =
         serde_json::from_str(include_str!("../docs/reproduction-macos-arm64.json"))?;
-    let snapshots: Vec<Value> = serde_json::from_str(include_str!("../docs/p1-profiles.json"))?;
+    let mut snapshots: Vec<Value> = serde_json::from_str(include_str!("../docs/p1-profiles.json"))?;
+    ensure!(
+        snapshots.len() == 9 && snapshots.iter().all(|p| !p["reference_check"].is_null()),
+        "incomplete P1 audit"
+    );
+    snapshots.extend(serde_json::from_str::<Vec<Value>>(include_str!(
+        "../docs/extended-profiles.json"
+    ))?);
+    snapshots.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
     let profiles = audited_profiles(&catalog, &snapshots, &pairs)?;
-    ensure!(profiles.len() == 9, "incomplete P1 audit");
+    let results: Vec<Value> = serde_json::from_str(include_str!("../docs/rust-results.json"))?;
+    let scores = audited_benchmarks(&catalog, &profiles, &results)?;
+    out.json("docs/profiles.json", &snapshots)?;
     let mut observed = BTreeMap::new();
     for pair in &pairs {
         let id = pair["observed"]["id"]
@@ -255,7 +422,8 @@ fn main() -> Result<()> {
     out.json(
         "docs/manifest.json",
         &json!({"version":VERSION,"datasets": datasets, "synthetic": synthetic,
-            "rust_preparation": {"profiles":"p1-profiles.json","datasets":profiles.keys().collect::<Vec<_>>()}}),
+            "rust_preparation": {"profiles":"profiles.json","datasets":profiles.keys().collect::<Vec<_>>()},
+            "rust_benchmarks": {"results":"rust-results.json","datasets":scores.keys().collect::<Vec<_>>()}}),
     )?;
     for (template, path) in [
         ("guide.md", "DATASETS.md"),
@@ -264,7 +432,7 @@ fn main() -> Result<()> {
     ] {
         let text = env
             .get_template(template)?
-            .render(context! {datasets, native, runs, synthetic, profiles, base => BASE})?;
+            .render(context! {datasets, native, runs, synthetic, profiles, scores, base => BASE})?;
         out.write(path, &text)?;
     }
     let mut sitemap = format!(
@@ -282,6 +450,7 @@ fn main() -> Result<()> {
             d,
             observed.get(id).copied(),
             profiles.get(id).copied(),
+            scores.get(id).copied(),
             &url,
         )
         .with_context(|| format!("publishing {id}"))?;
@@ -307,13 +476,15 @@ fn main() -> Result<()> {
     let page = env.get_template("index.html")?.render(context! {
         title => "Bench Atlas · Machine learning datasets and reproducible benchmarks",
         description, url => BASE, base => BASE, root => "", repo => REPO, version => VERSION,
-        datasets, tasks, domains, runs, native, profiles, schema => structured(&schema)?,
+        datasets, tasks, domains, runs, native, profiles, scores, schema => structured(&schema)?,
     })?;
     out.write("docs/index.html", &page)?;
     println!(
-        "{} files · {} dataset reports · {native} native sources · {runs} reference runs",
+        "{} files · {} dataset reports · {native} native sources · {} preparations · {} Rust suites · {runs} Python runs",
         out.count,
-        datasets.len()
+        datasets.len(),
+        profiles.len(),
+        scores.len()
     );
     Ok(())
 }

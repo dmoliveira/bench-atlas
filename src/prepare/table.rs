@@ -25,6 +25,8 @@ pub(super) struct Table {
     pub fields: Vec<Field>,
     pub targets: Vec<f64>,
     pub windows: Option<[String; 2]>,
+    /// Per-source group IDs are never predictors. Retain only for disjoint splits.
+    pub groups: Option<Vec<u32>>,
     pub unit: &'static str,
     pub discrete: bool,
     response: usize,
@@ -73,6 +75,7 @@ impl Table {
             fields,
             targets: Vec::new(),
             windows: None,
+            groups: None,
             unit,
             discrete,
             response,

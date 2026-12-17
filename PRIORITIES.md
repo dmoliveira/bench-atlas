@@ -11,7 +11,7 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | 5 | P1 | [Forest CoverType](docs/datasets/cover/) | Random forest, LightGBM | Rust | Extra Trees |
 | 6 | P1 | [Credit Card Fraud](docs/datasets/fraud/) | Class-weighted logistic regression | Rust | Extra Trees |
 | 7 | P1 | [Fashion-MNIST](docs/datasets/fashion/) | Extra Trees, small CNN | Rust | Extra Trees |
-| 8 | P1 | [MovieLens 100K](docs/datasets/movies/) | Item mean, biased SVD | Rust | Item mean |
+| 8 | P1 | [MovieLens 100K](docs/datasets/movies/) | Item mean, biased SVD | Rust | 2 Rust baselines · Item mean (Python) |
 | 9 | P1 | [Bike Sharing](docs/datasets/bike/) | Seasonal naive, histogram boosting | Rust | Extra Trees |
 | 10 | P1 | [House Prices](docs/datasets/ames/) | Elastic net, CatBoost | Kaggle competition | Fixture only |
 | 11 | P2 | [Home Credit Default Risk](docs/datasets/credit/) | Aggregations + LightGBM | Kaggle competition | Pending |
@@ -21,7 +21,7 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | scikit-learn download | Pending |
 | 16 | P2 | [Santander Transactions](docs/datasets/santander/) | Logistic regression, LightGBM | Kaggle competition | Pending |
 | 17 | P2 | [Porto Seguro](docs/datasets/porto/) | LightGBM | Kaggle competition | Pending |
-| 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Rust | Pending |
+| 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Rust | 4 Rust baselines |
 | 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Direct download | Pending |
 | 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Direct download | Pending |
 | 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Direct download | Pending |

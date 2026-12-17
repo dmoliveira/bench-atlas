@@ -1,12 +1,12 @@
 .DEFAULT_GOAL := help
-ID ?= cancer
+ID ?= $(if $(filter benchmark reproduce,$(MAKECMDGOALS)),movies,cancer)
 GROUP ?= all
 JOBS ?= 3
 MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
-.PHONY: help build install list inspect plan download verify example prepare profile read-split parity setup-reference reference compare test test-reference fmt lint check site check-site preview
+.PHONY: help build install list inspect plan download verify example prepare profile read-split parity benchmark reproduce setup-reference reference compare test test-reference fmt lint check site check-site preview
 
 help:
 	@printf '%s\n' \
@@ -26,11 +26,15 @@ help:
 	  '  prepare          Write train/test CSVs, row IDs, schema and profile' \
 	  '  profile          Calculate the aggregate profile only' \
 	  '  read-split       Read the Bike training set with the Rust SDK' \
-	  '  parity           Compare Rust rows with local Python exports' \
+	  '' \
+	  '🦀  Rust experiments (offline)' \
+	  '  benchmark        Fit and evaluate baselines (ID=movies, har or all)' \
+	  '  reproduce        Also check the published splits and scores' \
 	  '' \
 	  '🔬  Reference experiments (optional Python 3.12)' \
 	  '  setup-reference  Install pinned dependencies into .venv' \
 	  '  reference        Export splits and run the reference (ID=public for nine)' \
+	  '  parity           Compare Rust rows with local Python exports' \
 	  '  compare          Compare local scores with the frozen snapshot (GROUP=p1)' \
 	  '' \
 	  '🛠  Develop' \
@@ -69,14 +73,19 @@ profile:
 	@$(ATLAS) profile "$(ID)"
 read-split:
 	@cargo run --locked --quiet --release --example read_split
-parity:
-	@$(ATLAS) profile "$(ID)" --check-reference
+
+benchmark:
+	@$(ATLAS) benchmark "$(ID)"
+reproduce:
+	@$(ATLAS) benchmark "$(ID)" --check-snapshot
 
 setup-reference:
 	python3.12 -m venv .venv
 	$(PYTHON) -m pip install -r requirements.txt
 reference:
 	$(PYTHON) atlas.py "$(ID)" --export
+parity:
+	@$(ATLAS) profile "$(ID)" --check-reference
 compare:
 	@$(ATLAS) compare "$(GROUP)"
 

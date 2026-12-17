@@ -8,6 +8,7 @@
 //! # Ok::<(), anyhow::Error>(())
 //! ```
 
+pub mod benchmark;
 mod catalog;
 mod download;
 pub mod prepare;

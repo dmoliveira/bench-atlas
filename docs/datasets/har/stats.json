@@ -1,17 +1,652 @@
 {
-  "distribution": null,
+  "distribution": {
+    "1": 1722,
+    "2": 1544,
+    "3": 1406,
+    "4": 1777,
+    "5": 1906,
+    "6": 1944
+  },
   "evidence": "Measured",
   "id": "har",
   "linux_reference": null,
+  "literature": {
+    "derived": {
+      "accuracy": 0.9636918900576857,
+      "classes": [
+        {
+          "f1": 0.9742574257425742,
+          "label": 1,
+          "precision": 0.9571984435797666,
+          "recall": 0.9919354838709677,
+          "support": 496
+        },
+        {
+          "f1": 0.9688506981740065,
+          "label": 2,
+          "precision": 0.9804347826086957,
+          "recall": 0.9575371549893843,
+          "support": 471
+        },
+        {
+          "f1": 0.9820359281437125,
+          "label": 3,
+          "precision": 0.9879518072289156,
+          "recall": 0.9761904761904762,
+          "support": 420
+        },
+        {
+          "f1": 0.9220917822838848,
+          "label": 4,
+          "precision": 0.968609865470852,
+          "recall": 0.879837067209776,
+          "support": 491
+        },
+        {
+          "f1": 0.935862691960253,
+          "label": 5,
+          "precision": 0.9008695652173913,
+          "recall": 0.9736842105263158,
+          "support": 532
+        },
+        {
+          "f1": 1.0,
+          "label": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 537
+        }
+      ],
+      "correct": 2840,
+      "macro_f1": 0.9638497543840718,
+      "rows": 2947
+    },
+    "reported": {
+      "axes": "Rows: actual activity, columns: predicted activity, both in label order 1–6",
+      "citation": "Anguita et al. (ESANN 2013), Table 4",
+      "confusion": [
+        [
+          492,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          451,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          6,
+          410,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          432,
+          57,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          518,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ],
+      "model": "One-vs-all Gaussian-kernel SVM, ten-fold cross-validation",
+      "reported_accuracy": "96%"
+    },
+    "source": "https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf"
+  },
   "macos_reproduction": null,
   "metric": "Macro-F1 ↑",
-  "missing_cells": null,
+  "missing_cells": 0,
   "native_archive_bytes": 61005872,
   "protocol": "Keep the official participant split.",
-  "repeated_rows": null,
+  "repeated_rows": 0,
+  "rust_benchmark": {
+    "engine": "bench-atlas/rust",
+    "id": "har",
+    "metric": "Macro-F1",
+    "models": [
+      {
+        "accuracy": 0.18221920597217509,
+        "classes": [
+          {
+            "f1": 0.0,
+            "label": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 496
+          },
+          {
+            "f1": 0.0,
+            "label": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 471
+          },
+          {
+            "f1": 0.0,
+            "label": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 420
+          },
+          {
+            "f1": 0.0,
+            "label": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 491
+          },
+          {
+            "f1": 0.0,
+            "label": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 532
+          },
+          {
+            "f1": 0.3082663605051665,
+            "label": 6,
+            "precision": 0.18221920597217509,
+            "recall": 1.0,
+            "support": 537
+          }
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            496
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            471
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            420
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            491
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            532
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ],
+        "model": "Training majority",
+        "participant_macro_f1": {
+          "count": 9,
+          "max": 0.054924242424242424,
+          "mean": 0.05126918144558859,
+          "min": 0.045714285714285714
+        },
+        "score": 0.05137772675086108,
+        "task": "multiclass"
+      },
+      {
+        "accuracy": 0.8452663725822871,
+        "classes": [
+          {
+            "f1": 0.8322274881516588,
+            "label": 1,
+            "precision": 0.7853309481216458,
+            "recall": 0.8850806451612904,
+            "support": 496
+          },
+          {
+            "f1": 0.8836251287332647,
+            "label": 2,
+            "precision": 0.858,
+            "recall": 0.910828025477707,
+            "support": 471
+          },
+          {
+            "f1": 0.6932270916334662,
+            "label": 3,
+            "precision": 0.7837837837837838,
+            "recall": 0.6214285714285714,
+            "support": 420
+          },
+          {
+            "f1": 0.7855579868708972,
+            "label": 4,
+            "precision": 0.8486997635933806,
+            "recall": 0.7311608961303462,
+            "support": 491
+          },
+          {
+            "f1": 0.8280141843971631,
+            "label": 5,
+            "precision": 0.7835570469798657,
+            "recall": 0.8778195488721805,
+            "support": 532
+          },
+          {
+            "f1": 0.9990680335507922,
+            "label": 6,
+            "precision": 1.0,
+            "recall": 0.9981378026070763,
+            "support": 537
+          }
+        ],
+        "confusion": [
+          [
+            439,
+            7,
+            50,
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            429,
+            22,
+            0,
+            0,
+            0
+          ],
+          [
+            100,
+            59,
+            261,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            359,
+            129,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            64,
+            467,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            536
+          ]
+        ],
+        "model": "Nearest centroid",
+        "participant_macro_f1": {
+          "count": 9,
+          "max": 0.9105687883170573,
+          "mean": 0.8274967217445746,
+          "min": 0.7351126885172258
+        },
+        "score": 0.8369533188895405,
+        "task": "multiclass"
+      },
+      {
+        "accuracy": 0.8225313878520529,
+        "classes": [
+          {
+            "f1": 0.7874015748031497,
+            "label": 1,
+            "precision": 0.7692307692307693,
+            "recall": 0.8064516129032258,
+            "support": 496
+          },
+          {
+            "f1": 0.8413926499032882,
+            "label": 2,
+            "precision": 0.7726465364120781,
+            "recall": 0.9235668789808917,
+            "support": 471
+          },
+          {
+            "f1": 0.663013698630137,
+            "label": 3,
+            "precision": 0.7806451612903226,
+            "recall": 0.5761904761904761,
+            "support": 420
+          },
+          {
+            "f1": 0.7807017543859649,
+            "label": 4,
+            "precision": 0.8456057007125891,
+            "recall": 0.725050916496945,
+            "support": 491
+          },
+          {
+            "f1": 0.8396551724137931,
+            "label": 5,
+            "precision": 0.7754777070063694,
+            "recall": 0.9154135338345865,
+            "support": 532
+          },
+          {
+            "f1": 0.9673704414587332,
+            "label": 6,
+            "precision": 0.998019801980198,
+            "recall": 0.9385474860335196,
+            "support": 537
+          }
+        ],
+        "confusion": [
+          [
+            400,
+            48,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            435,
+            20,
+            0,
+            0,
+            0
+          ],
+          [
+            104,
+            74,
+            242,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            356,
+            130,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            44,
+            487,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            21,
+            11,
+            504
+          ]
+        ],
+        "model": "Standardised nearest centroid",
+        "participant_macro_f1": {
+          "count": 9,
+          "max": 0.9162032632170125,
+          "mean": 0.8041500759058552,
+          "min": 0.6936990896745389
+        },
+        "score": 0.813255881932511,
+        "task": "multiclass"
+      },
+      {
+        "accuracy": 0.9616559212758737,
+        "classes": [
+          {
+            "f1": 0.982982982982983,
+            "label": 1,
+            "precision": 0.9761431411530815,
+            "recall": 0.9899193548387096,
+            "support": 496
+          },
+          {
+            "f1": 0.9714285714285714,
+            "label": 2,
+            "precision": 0.9683544303797469,
+            "recall": 0.9745222929936306,
+            "support": 471
+          },
+          {
+            "f1": 0.9891696750902527,
+            "label": 3,
+            "precision": 1.0,
+            "recall": 0.9785714285714285,
+            "support": 420
+          },
+          {
+            "f1": 0.9127659574468086,
+            "label": 4,
+            "precision": 0.955456570155902,
+            "recall": 0.8737270875763747,
+            "support": 491
+          },
+          {
+            "f1": 0.9234923492349235,
+            "label": 5,
+            "precision": 0.8860103626943006,
+            "recall": 0.9642857142857143,
+            "support": 532
+          },
+          {
+            "f1": 0.9943820224719101,
+            "label": 6,
+            "precision": 1.0,
+            "recall": 0.9888268156424581,
+            "support": 537
+          }
+        ],
+        "confusion": [
+          [
+            491,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            459,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            411,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            429,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            19,
+            513,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            531
+          ]
+        ],
+        "model": "Standardised ridge (α = 1)",
+        "participant_macro_f1": {
+          "count": 9,
+          "max": 1.0,
+          "mean": 0.9595989091902987,
+          "min": 0.8752679973099236
+        },
+        "score": 0.9623702597759082,
+        "task": "multiclass"
+      }
+    ],
+    "platform": "macos-aarch64",
+    "revision": "uci-har-v1",
+    "test_csv_sha256": "6cda15435a2483e4e32b6fa241e7bbb1e917a17b9abbcf7760f84b6d3bf802b7",
+    "test_groups_sha256": "63b8c577f4a85431c06bd87f6384608c90a9f72f05c7956dd21255dc63515c07",
+    "test_ids_sha256": "c04de1dba283bd2a5eb804744d01e8bb66003967dc0c12306df9d12b20e14a56",
+    "test_rows": 2947,
+    "train_csv_sha256": "3d1796e7f1dc54de73b4e4e747940fd4dbe9b33d32b8c951010a3ff59df1ff79",
+    "train_groups_sha256": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+    "train_ids_sha256": "981e67c04fdc37252acf9ea8d1edbd507ec05c861b95443cfd7eeccf29a04fd8",
+    "train_rows": 7352,
+    "version": "0.4.0-dev"
+  },
+  "rust_profile": {
+    "feature_types": {
+      "float": 561
+    },
+    "features": 561,
+    "groups": {
+      "shared": 0,
+      "test": 9,
+      "train": 21
+    },
+    "id": "har",
+    "inputs": [
+      {
+        "bytes": 61005872,
+        "retrieved_at": "2026-12-17T06:14:42.903113Z",
+        "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+        "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "repeated_rows": 0,
+    "revision": "uci-har-v1",
+    "rows": 10299,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "split": "official participant split (train followed by test)",
+    "target_unit": "activity (1–6)",
+    "terms": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "test": {
+      "csv_bytes": 26153496,
+      "csv_sha256": "6cda15435a2483e4e32b6fa241e7bbb1e917a17b9abbcf7760f84b6d3bf802b7",
+      "groups_sha256": "63b8c577f4a85431c06bd87f6384608c90a9f72f05c7956dd21255dc63515c07",
+      "ids_sha256": "c04de1dba283bd2a5eb804744d01e8bb66003967dc0c12306df9d12b20e14a56",
+      "target": {
+        "counts": {
+          "1": 496,
+          "2": 471,
+          "3": 420,
+          "4": 491,
+          "5": 532,
+          "6": 537
+        },
+        "max": 6.0,
+        "mean": 3.5778758059043105,
+        "min": 1.0,
+        "rows": 2947,
+        "standard_deviation": 1.7400526830680667
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 65207470,
+      "csv_sha256": "3d1796e7f1dc54de73b4e4e747940fd4dbe9b33d32b8c951010a3ff59df1ff79",
+      "groups_sha256": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+      "ids_sha256": "981e67c04fdc37252acf9ea8d1edbd507ec05c861b95443cfd7eeccf29a04fd8",
+      "target": {
+        "counts": {
+          "1": 1226,
+          "2": 1073,
+          "3": 986,
+          "4": 1286,
+          "5": 1374,
+          "6": 1407
+        },
+        "max": 6.0,
+        "mean": 3.6433623503808565,
+        "min": 1.0,
+        "rows": 7352,
+        "standard_deviation": 1.7446832058977348
+      },
+      "window": null
+    }
+  },
   "size": "10.3k windows",
   "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
   "split": "7,352 train / 2,947 test",
-  "statistics": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
+  "statistics": "21 training and 9 held-out participants. The 561 source columns use 477 distinct names. Atlas prefixes each name with its one-based feature index to keep every column.",
   "structure": "561 features per window"
 }

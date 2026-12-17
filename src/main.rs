@@ -48,6 +48,8 @@ enum Command {
     Prepare(tables::Tables),
     /// Compute aggregate split and target statistics from the verified cache
     Profile(tables::Tables),
+    /// Fit fixed Rust baselines on verified local datasets and score the held-out rows
+    Benchmark(tables::Benchmark),
     /// Compare existing local reference runs to the frozen Linux snapshot
     Compare {
         #[arg(default_value = "p1")]
@@ -188,6 +190,7 @@ fn main() -> Result<()> {
         Command::Verify(batch) => run(batch, true, false, 0)?,
         Command::Prepare(t) => t.run(true)?,
         Command::Profile(t) => t.run(false)?,
+        Command::Benchmark(b) => b.run()?,
         Command::Compare {
             selection,
             results_dir,

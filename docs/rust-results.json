@@ -1,0 +1,476 @@
+[
+  {
+    "id": "har",
+    "revision": "uci-har-v1",
+    "engine": "bench-atlas/rust",
+    "version": "0.4.0-dev",
+    "platform": "macos-aarch64",
+    "train_rows": 7352,
+    "test_rows": 2947,
+    "train_csv_sha256": "3d1796e7f1dc54de73b4e4e747940fd4dbe9b33d32b8c951010a3ff59df1ff79",
+    "test_csv_sha256": "6cda15435a2483e4e32b6fa241e7bbb1e917a17b9abbcf7760f84b6d3bf802b7",
+    "train_ids_sha256": "981e67c04fdc37252acf9ea8d1edbd507ec05c861b95443cfd7eeccf29a04fd8",
+    "test_ids_sha256": "c04de1dba283bd2a5eb804744d01e8bb66003967dc0c12306df9d12b20e14a56",
+    "train_groups_sha256": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+    "test_groups_sha256": "63b8c577f4a85431c06bd87f6384608c90a9f72f05c7956dd21255dc63515c07",
+    "metric": "Macro-F1",
+    "models": [
+      {
+        "model": "Training majority",
+        "score": 0.05137772675086108,
+        "task": "multiclass",
+        "accuracy": 0.18221920597217509,
+        "classes": [
+          {
+            "label": 1,
+            "support": 496,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": 2,
+            "support": 471,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": 3,
+            "support": 420,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": 4,
+            "support": 491,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": 5,
+            "support": 532,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "label": 6,
+            "support": 537,
+            "precision": 0.18221920597217509,
+            "recall": 1.0,
+            "f1": 0.3082663605051665
+          }
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            496
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            471
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            420
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            491
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            532
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ],
+        "participant_macro_f1": {
+          "count": 9,
+          "min": 0.045714285714285714,
+          "mean": 0.05126918144558859,
+          "max": 0.054924242424242424
+        }
+      },
+      {
+        "model": "Nearest centroid",
+        "score": 0.8369533188895405,
+        "task": "multiclass",
+        "accuracy": 0.8452663725822871,
+        "classes": [
+          {
+            "label": 1,
+            "support": 496,
+            "precision": 0.7853309481216458,
+            "recall": 0.8850806451612904,
+            "f1": 0.8322274881516588
+          },
+          {
+            "label": 2,
+            "support": 471,
+            "precision": 0.858,
+            "recall": 0.910828025477707,
+            "f1": 0.8836251287332647
+          },
+          {
+            "label": 3,
+            "support": 420,
+            "precision": 0.7837837837837838,
+            "recall": 0.6214285714285714,
+            "f1": 0.6932270916334662
+          },
+          {
+            "label": 4,
+            "support": 491,
+            "precision": 0.8486997635933806,
+            "recall": 0.7311608961303462,
+            "f1": 0.7855579868708972
+          },
+          {
+            "label": 5,
+            "support": 532,
+            "precision": 0.7835570469798657,
+            "recall": 0.8778195488721805,
+            "f1": 0.8280141843971631
+          },
+          {
+            "label": 6,
+            "support": 537,
+            "precision": 1.0,
+            "recall": 0.9981378026070763,
+            "f1": 0.9990680335507922
+          }
+        ],
+        "confusion": [
+          [
+            439,
+            7,
+            50,
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            429,
+            22,
+            0,
+            0,
+            0
+          ],
+          [
+            100,
+            59,
+            261,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            359,
+            129,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            64,
+            467,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            536
+          ]
+        ],
+        "participant_macro_f1": {
+          "count": 9,
+          "min": 0.7351126885172258,
+          "mean": 0.8274967217445746,
+          "max": 0.9105687883170573
+        }
+      },
+      {
+        "model": "Standardised nearest centroid",
+        "score": 0.813255881932511,
+        "task": "multiclass",
+        "accuracy": 0.8225313878520529,
+        "classes": [
+          {
+            "label": 1,
+            "support": 496,
+            "precision": 0.7692307692307693,
+            "recall": 0.8064516129032258,
+            "f1": 0.7874015748031497
+          },
+          {
+            "label": 2,
+            "support": 471,
+            "precision": 0.7726465364120781,
+            "recall": 0.9235668789808917,
+            "f1": 0.8413926499032882
+          },
+          {
+            "label": 3,
+            "support": 420,
+            "precision": 0.7806451612903226,
+            "recall": 0.5761904761904761,
+            "f1": 0.663013698630137
+          },
+          {
+            "label": 4,
+            "support": 491,
+            "precision": 0.8456057007125891,
+            "recall": 0.725050916496945,
+            "f1": 0.7807017543859649
+          },
+          {
+            "label": 5,
+            "support": 532,
+            "precision": 0.7754777070063694,
+            "recall": 0.9154135338345865,
+            "f1": 0.8396551724137931
+          },
+          {
+            "label": 6,
+            "support": 537,
+            "precision": 0.998019801980198,
+            "recall": 0.9385474860335196,
+            "f1": 0.9673704414587332
+          }
+        ],
+        "confusion": [
+          [
+            400,
+            48,
+            48,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            435,
+            20,
+            0,
+            0,
+            0
+          ],
+          [
+            104,
+            74,
+            242,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            356,
+            130,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            44,
+            487,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            21,
+            11,
+            504
+          ]
+        ],
+        "participant_macro_f1": {
+          "count": 9,
+          "min": 0.6936990896745389,
+          "mean": 0.8041500759058552,
+          "max": 0.9162032632170125
+        }
+      },
+      {
+        "model": "Standardised ridge (α = 1)",
+        "score": 0.9623702597759082,
+        "task": "multiclass",
+        "accuracy": 0.9616559212758737,
+        "classes": [
+          {
+            "label": 1,
+            "support": 496,
+            "precision": 0.9761431411530815,
+            "recall": 0.9899193548387096,
+            "f1": 0.982982982982983
+          },
+          {
+            "label": 2,
+            "support": 471,
+            "precision": 0.9683544303797469,
+            "recall": 0.9745222929936306,
+            "f1": 0.9714285714285714
+          },
+          {
+            "label": 3,
+            "support": 420,
+            "precision": 1.0,
+            "recall": 0.9785714285714285,
+            "f1": 0.9891696750902527
+          },
+          {
+            "label": 4,
+            "support": 491,
+            "precision": 0.955456570155902,
+            "recall": 0.8737270875763747,
+            "f1": 0.9127659574468086
+          },
+          {
+            "label": 5,
+            "support": 532,
+            "precision": 0.8860103626943006,
+            "recall": 0.9642857142857143,
+            "f1": 0.9234923492349235
+          },
+          {
+            "label": 6,
+            "support": 537,
+            "precision": 1.0,
+            "recall": 0.9888268156424581,
+            "f1": 0.9943820224719101
+          }
+        ],
+        "confusion": [
+          [
+            491,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            459,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            411,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            429,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            19,
+            513,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            531
+          ]
+        ],
+        "participant_macro_f1": {
+          "count": 9,
+          "min": 0.8752679973099236,
+          "mean": 0.9595989091902987,
+          "max": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "id": "movies",
+    "revision": "ml-100k",
+    "engine": "bench-atlas/rust",
+    "version": "0.4.0-dev",
+    "platform": "macos-aarch64",
+    "train_rows": 80000,
+    "test_rows": 20000,
+    "train_csv_sha256": "0e78f454eeefac1d32bd1323b14ca13097abc4e795ddfdf9aea4fd6efccd163e",
+    "test_csv_sha256": "e31615b7eb53441e4ae35ba6a7beefdd90d39bb567204d7f52ba58f197cd5b09",
+    "train_ids_sha256": "bc8ef3353c2e6335b2aa316661aec449fa1f32f5e7b38ba8295dc0049c352061",
+    "test_ids_sha256": "df2aea23f363047c57feed27d5eccd906480edea4db8f04cee5e17a0b93004af",
+    "metric": "RMSE",
+    "models": [
+      {
+        "model": "Global mean",
+        "score": 1.1536759477860183,
+        "task": "recommendation",
+        "mae": 0.9680487749999698,
+        "unseen_item_ratings": 32,
+        "training_items": 1650
+      },
+      {
+        "model": "Item mean",
+        "score": 1.0334113714152866,
+        "task": "recommendation",
+        "mae": 0.827568403288998,
+        "unseen_item_ratings": 32,
+        "training_items": 1650
+      }
+    ]
+  }
+]

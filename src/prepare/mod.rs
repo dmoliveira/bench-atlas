@@ -1,6 +1,7 @@
 //! Native table preparation. Source rows remain local. Only aggregate
 //! summaries and hashes of ordered splits belong in the public guide.
 mod archive;
+mod har;
 mod p1;
 mod split;
 mod table;
@@ -11,7 +12,7 @@ use csv::StringRecord;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use split::Split;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::fs::{self, File};
 use std::io::{BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
@@ -36,6 +37,15 @@ pub struct Partition {
     pub csv_bytes: u64,
     pub csv_sha256: String,
     pub ids_sha256: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub groups_sha256: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct GroupAudit {
+    pub train: usize,
+    pub test: usize,
+    pub shared: usize,
 }
 
 #[derive(Debug, Serialize)]
@@ -55,6 +65,8 @@ pub struct Profile {
     pub missing_by_column: BTreeMap<String, usize>,
     pub repeated_rows: usize,
     pub shared_row_ids: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub groups: Option<GroupAudit>,
     pub test_rows_matching_training: usize,
     pub target_unit: &'static str,
     pub train: Partition,
@@ -104,7 +116,11 @@ impl Cache {
             "native preparation unavailable for {id}; see atlas inspect {id}"
         );
         let receipt = self.verify(id)?;
-        let (table, split) = p1::load(&receipt).with_context(|| format!("parsing {id}"))?;
+        let (table, split) = match id {
+            "har" => har::load(&receipt),
+            _ => p1::load(&receipt),
+        }
+        .with_context(|| format!("parsing {id}"))?;
         Prepared::new(d, receipt, table, split)
     }
 
@@ -130,6 +146,7 @@ pub fn supported(dataset: &Dataset) -> bool {
             | "fashion"
             | "movies"
             | "bike"
+            | "har"
     )
 }
 
@@ -147,6 +164,7 @@ fn summarize(t: &Table, ids: &[usize], part: usize) -> Partition {
     csv.update(t.header());
     let mut size = t.header().len();
     let mut index = Sha256::new();
+    let mut group_hash = t.groups.as_ref().map(|_| Sha256::new());
     for (i, &id) in ids.iter().enumerate() {
         let value = t.targets[id];
         target.min = target.min.min(value);
@@ -160,6 +178,9 @@ fn summarize(t: &Table, ids: &[usize], part: usize) -> Partition {
         size += t.row(id).len();
         csv.update(t.row(id));
         writeln!(index, "{id}").expect("digest writes are infallible");
+        if let (Some(hash), Some(groups)) = (&mut group_hash, &t.groups) {
+            writeln!(hash, "{}", groups[id]).expect("digest writes are infallible");
+        }
     }
     target.standard_deviation = (m2 / ids.len() as f64).sqrt();
     Partition {
@@ -168,12 +189,35 @@ fn summarize(t: &Table, ids: &[usize], part: usize) -> Partition {
         csv_bytes: size as u64,
         csv_sha256: format!("{:x}", csv.finalize()),
         ids_sha256: format!("{:x}", index.finalize()),
+        groups_sha256: group_hash.map(|h| format!("{:x}", h.finalize())),
     }
+}
+
+fn check_groups(groups: &[u32], split: &Split) -> Result<GroupAudit> {
+    ensure!(
+        groups.len() == split.train.len() + split.test.len(),
+        "group IDs do not align with rows"
+    );
+    let unique = |rows: &[usize]| rows.iter().map(|&i| groups[i]).collect::<HashSet<_>>();
+    let train = unique(&split.train);
+    let test = unique(&split.test);
+    let shared = train.intersection(&test).count();
+    ensure!(shared == 0, "{shared} groups cross the train/test boundary");
+    Ok(GroupAudit {
+        train: train.len(),
+        test: test.len(),
+        shared,
+    })
 }
 
 impl Prepared {
     fn new(d: &Dataset, receipt: Receipt, table: Table, split: Split) -> Result<Self> {
         split.validate(table.len())?;
+        let groups = table
+            .groups
+            .as_deref()
+            .map(|g| check_groups(g, &split))
+            .transpose()?;
         let (repeated_rows, test_rows_matching_training) = table.overlaps(&split);
         let mut feature_types = BTreeMap::new();
         let mut missing_by_column = BTreeMap::new();
@@ -215,6 +259,7 @@ impl Prepared {
             missing_by_column,
             repeated_rows,
             shared_row_ids: 0,
+            groups,
             test_rows_matching_training,
             target_unit: table.unit,
             train: summarize(&table, &split.train, 0),
@@ -274,6 +319,12 @@ impl Prepared {
         (&self.split.train, &self.split.test)
     }
 
+    /// Optional local group IDs in source order. Index with `indices()` when
+    /// forming participant-disjoint validation folds within training.
+    pub fn groups(&self) -> Option<&[u32]> {
+        self.table.groups.as_deref()
+    }
+
     fn stream<'a>(&'a self, ids: &'a [usize]) -> CsvStream<'a> {
         CsvStream {
             table: &self.table,
@@ -313,6 +364,12 @@ impl Prepared {
                         path.display()
                     );
                 }
+                if let Some(expected) = &stats.groups_sha256 {
+                    ensure!(
+                        digest(&dest.join(format!("{name}.groups")))? == *expected,
+                        "modified {name} group IDs"
+                    );
+                }
             }
             let saved: serde_json::Value =
                 serde_json::from_reader(File::open(dest.join("schema.json"))?)?;
@@ -345,6 +402,14 @@ impl Prepared {
             }
             csv.flush()?;
             ids.flush()?;
+            if let Some(groups) = &self.table.groups {
+                let mut output =
+                    BufWriter::new(File::create(temp.path().join(format!("{name}.groups")))?);
+                for &i in rows {
+                    writeln!(output, "{}", groups[i])?;
+                }
+                output.flush()?;
+            }
         }
         fs::write(
             temp.path().join("schema.json"),
@@ -496,6 +561,16 @@ mod tests {
             fs::write(&reference, format!("value,category,target\n{row}\n"))?;
             assert!(dataset.compare_csv(&path).is_err());
         }
+        Ok(())
+    }
+
+    #[test]
+    fn disjoint_ordinals_are_not_enough_for_grouped_data() -> Result<()> {
+        let split = Split::official(5, 3, "participants")?;
+        assert!(check_groups(&[1, 1, 2, 3, 1], &split).is_err());
+        assert!(check_groups(&[1, 1, 2, 3], &split).is_err());
+        let counts = check_groups(&[1, 1, 2, 3, 3], &split)?;
+        assert_eq!((counts.train, counts.test, counts.shared), (2, 1, 0));
         Ok(())
     }
 }

@@ -377,21 +377,53 @@
   "har": {
     "split": "7,352 train / 2,947 test",
     "shape": "561 features per window",
-    "stat": "30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.",
+    "stat": "21 training and 9 held-out participants. The 561 source columns use 477 distinct names. Atlas prefixes each name with its one-based feature index to keep every column.",
     "transfer": "61.006 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/har\ncurl -fL --retry 3 -o data/har/har.zip 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip'",
+    "command": "make download ID=har\nmake prepare ID=har",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
     "bytes": 61005872,
     "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
     "rank": 18,
+    "classes": {
+      "1": "Walking",
+      "2": "Walking upstairs",
+      "3": "Walking downstairs",
+      "4": "Sitting",
+      "5": "Standing",
+      "6": "Lying down"
+    },
+    "published_matrix": {
+      "citation": "Anguita et al. (ESANN 2013), Table 4",
+      "model": "One-vs-all Gaussian-kernel SVM, ten-fold cross-validation",
+      "reported_accuracy": "96%",
+      "axes": "Rows: actual activity, columns: predicted activity, both in label order 1–6",
+      "confusion": [
+        [492, 1, 3, 0, 0, 0],
+        [18, 451, 2, 0, 0, 0],
+        [4, 6, 410, 0, 0, 0],
+        [0, 2, 0, 432, 57, 0],
+        [0, 0, 0, 14, 518, 0],
+        [0, 0, 0, 0, 0, 537]
+      ]
+    },
+    "dist": {
+      "1": 1722,
+      "2": 1544,
+      "3": 1406,
+      "4": 1777,
+      "5": 1906,
+      "6": 1944
+    },
+    "missing": 0,
+    "duplicates": 0,
     "baseline": "Standardised SVM",
     "links": [
       "https://doi.org/10.24432/C54S4K"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "measured Rust baselines"
   },
   "cifar": {
     "split": "50,000 train / 10,000 test",

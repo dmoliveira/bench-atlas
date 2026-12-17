@@ -1,0 +1,79 @@
+[
+  {
+    "feature_types": {
+      "float": 561
+    },
+    "features": 561,
+    "groups": {
+      "shared": 0,
+      "test": 9,
+      "train": 21
+    },
+    "id": "har",
+    "inputs": [
+      {
+        "bytes": 61005872,
+        "retrieved_at": "2026-12-17T06:14:42.903113Z",
+        "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+        "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+      }
+    ],
+    "missing_by_column": {},
+    "missing_cells": 0,
+    "provider": "UCI Machine Learning Repository",
+    "repeated_rows": 0,
+    "revision": "uci-har-v1",
+    "rows": 10299,
+    "seed": null,
+    "shared_row_ids": 0,
+    "source": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "split": "official participant split (train followed by test)",
+    "target_unit": "activity (1–6)",
+    "terms": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "test": {
+      "csv_bytes": 26153496,
+      "csv_sha256": "6cda15435a2483e4e32b6fa241e7bbb1e917a17b9abbcf7760f84b6d3bf802b7",
+      "groups_sha256": "63b8c577f4a85431c06bd87f6384608c90a9f72f05c7956dd21255dc63515c07",
+      "ids_sha256": "c04de1dba283bd2a5eb804744d01e8bb66003967dc0c12306df9d12b20e14a56",
+      "target": {
+        "counts": {
+          "1": 496,
+          "2": 471,
+          "3": 420,
+          "4": 491,
+          "5": 532,
+          "6": 537
+        },
+        "max": 6.0,
+        "mean": 3.5778758059043105,
+        "min": 1.0,
+        "rows": 2947,
+        "standard_deviation": 1.7400526830680667
+      },
+      "window": null
+    },
+    "test_rows_matching_training": 0,
+    "train": {
+      "csv_bytes": 65207470,
+      "csv_sha256": "3d1796e7f1dc54de73b4e4e747940fd4dbe9b33d32b8c951010a3ff59df1ff79",
+      "groups_sha256": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+      "ids_sha256": "981e67c04fdc37252acf9ea8d1edbd507ec05c861b95443cfd7eeccf29a04fd8",
+      "target": {
+        "counts": {
+          "1": 1226,
+          "2": 1073,
+          "3": 986,
+          "4": 1286,
+          "5": 1374,
+          "6": 1407
+        },
+        "max": 6.0,
+        "mean": 3.6433623503808565,
+        "min": 1.0,
+        "rows": 7352,
+        "standard_deviation": 1.7446832058977348
+      },
+      "window": null
+    }
+  }
+]

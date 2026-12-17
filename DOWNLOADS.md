@@ -4,7 +4,7 @@
 
 `make help` lists the commands. The 20 **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
 
-The 9 public P1 workloads support `make prepare ID=bike` for local CSVs, schema and ordered split IDs. [Native profiles and split fingerprints](docs/p1-profiles.json).
+Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There are [10 native profiles](docs/profiles.json) and [2 workloads with Rust baselines](docs/rust-results.json).
 
 ## Account and provider access
 
@@ -12,7 +12,7 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 
 ## How to read the evidence
 
-**Measured** means the handover inspected a local file or table. **Header checked** and **File manifest checked** refer to provider metadata. Other figures are reported by the linked sources. A verified download confirms bytes, not a trained model. The 9 original score records are available in [results.json](docs/results.json).
+**Measured** means a local file or table was inspected. **Header checked** and **File manifest checked** refer to provider metadata. Other figures are reported by the linked sources. A verified download confirms bytes, not a trained model. The 9 original score records are available in [results.json](docs/results.json).
 
 ## 1 · [Breast Cancer Wisconsin](docs/datasets/cancer/) (`cancer`)
 
@@ -148,6 +148,7 @@ make plan ID=movies
 make download ID=movies
 make verify ID=movies
 make prepare ID=movies
+make reproduce ID=movies
 ```
 
 ## 9 · [Bike Sharing](docs/datasets/bike/) (`bike`)
@@ -293,13 +294,15 @@ kaggle competitions download porto-seguro-safe-driver-prediction -p data/porto -
 - **Access:** UCI Machine Learning Repository · Rust · 61.01 MB
 - **Structure:** 561 features per window
 - **Split:** 7,352 train / 2,947 test
-- **Summary:** 30 participants, six activities. Extract the inner UCI HAR Dataset.zip as well.
+- **Summary:** 21 training and 9 held-out participants. The 561 source columns use 477 distinct names. Atlas prefixes each name with its one-based feature index to keep every column.
 - **Evaluation:** Macro-F1 ↑ · Keep the official participant split.
 
 ```sh
 make plan ID=har
 make download ID=har
 make verify ID=har
+make prepare ID=har
+make reproduce ID=har
 ```
 
 ## 19 · [IMDb Reviews](docs/datasets/imdb/) (`imdb`)

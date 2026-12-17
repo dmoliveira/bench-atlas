@@ -62,6 +62,13 @@
 <h2>🔬 How to evaluate</h2>
 <p>Official u1 split. Predict explicit ratings using training item means.</p>
 <p>Use u1.base and u1.test. Estimate each movie mean on training ratings only; use the training global mean for unseen items. Report the fallback count. Surprise reports five-fold SVD RMSE 0.934 and SVD++ 0.919, which use a different protocol from u1. GroupLens requires attribution and separate permission for redistribution or commercial use.</p>
+<h3>Rust baseline results</h3>
+<table><thead><tr><th>Model</th><th style="text-align: right">RMSE ↓</th><th style="text-align: right">MAE ↓</th></tr></thead><tbody>
+<tr><td>Global mean</td><td style="text-align: right">1.153676</td><td style="text-align: right">0.968049</td></tr>
+<tr><td>Item mean</td><td style="text-align: right">1.033411</td><td style="text-align: right">0.827568</td></tr>
+</tbody></table>
+<p>The training set contains ratings for 1650 films. The item-mean model used the training global mean for 32 test ratings of unseen films. It reduced RMSE by 10.42% relative to predicting the same mean for every rating. Its RMSE agrees with both Python reference scores within 3 × 10⁻¹⁵.</p>
+<p>Run <code>make reproduce ID=movies</code> to check the split hashes and scores against this macos-aarch64 run. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#rust-baselines">Methods and limits</a> · <a href="stats.json">Full diagnostics</a>.</p>
 <h3>Reference results</h3>
 <table><thead><tr><th>Run</th><th>Model</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th><th style="text-align: right">RMSE</th></tr></thead><tbody>
 <tr><td>Linux x86_64</td><td>Item mean</td><td style="text-align: right">80000</td><td style="text-align: right">20000</td><td style="text-align: right">1.033411</td></tr>
@@ -77,6 +84,7 @@
 make download ID=movies
 make verify ID=movies
 make prepare ID=movies
+make reproduce ID=movies
 </code></pre>
 <p>Cache directory: <code>data/raw/movies/ml-100k/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
 <ul>
@@ -103,7 +111,7 @@ make compare GROUP=movies
       <a href="https:&#x2f;&#x2f;files.grouplens.org&#x2f;datasets&#x2f;movielens&#x2f;ml-100k-README.txt">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/movies">GitHub folder ↗</a>
+      <a href="../../rust-results.json">Rust benchmark results</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/movies">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>

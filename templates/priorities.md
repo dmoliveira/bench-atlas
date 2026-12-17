@@ -5,7 +5,7 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | Rank | Phase | Dataset | Suggested baseline | Acquisition | Local reference |
 |---:|---|---|---|---|---|
 {% for d in datasets -%}
-| {{ d.download.rank }} | {{ d.phase }} | [{{ d.name }}](docs/datasets/{{ d.id }}/) | {{ d.download.baseline }} | {% if d.native %}Rust{% else %}{{ d.download.access }}{% endif %} | {% if d.result %}{{ d.result.model }}{% elif d.id == 'ames' %}Fixture only{% else %}Pending{% endif %} |
+| {{ d.download.rank }} | {{ d.phase }} | [{{ d.name }}](docs/datasets/{{ d.id }}/) | {{ d.download.baseline }} | {% if d.native %}Rust{% else %}{{ d.download.access }}{% endif %} | {% if d.id in scores %}{{ scores[d.id].models|length }} Rust baselines{% if d.result %} · {{ d.result.model }} (Python){% endif %}{% elif d.result %}{{ d.result.model }}{% elif d.id == 'ames' %}Fixture only{% else %}Pending{% endif %} |
 {% endfor %}
 ## Synthetic specifications
 
