@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "science", "name": "Science & health", "short": "Science",
+    "ids": ["cancer", "har", "higgs", "thyroid", "ecg", "mol", "cam", "veterans", "arxiv", "shuttle"]
+  },
+  {
+    "slug": "money", "name": "Finance & society", "short": "Finance",
+    "ids": ["bank", "fraud", "credit", "ieee", "santander", "porto", "adult", "uplift", "click"]
+  },
+  {
+    "slug": "places", "name": "Places & energy", "short": "Places",
+    "ids": ["housing", "concrete", "cover", "bike", "ames", "energy", "electricity", "taxi"]
+  },
+  {
+    "slug": "commerce", "name": "Commerce & media", "short": "Commerce",
+    "ids": ["fashion", "movies", "rossmann", "m5", "otto", "rel", "amazon", "olist", "rocket"]
+  },
+  {
+    "slug": "language", "name": "Text & search", "short": "Text",
+    "ids": ["mslr", "news", "imdb", "rcv1", "sift", "glove", "beir"]
+  },
+  {
+    "slug": "vision", "name": "Vision & audio", "short": "Vision",
+    "ids": ["cifar", "digits", "mnist", "esc", "speech", "mvtec", "coco"]
+  }
+]
