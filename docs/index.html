@@ -39,24 +39,9 @@
       <p>Find <strong>50 datasets</strong> across <strong>27 domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
       <div class="actions">
         <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
-        <button id="dimension" type="button" aria-controls="ocean" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>
-          <span>3D view</span>
-        </button>
       </div>
-      <div id="turn" hidden>
-        <button type="button" aria-label="Turn islands left">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
-        </button>
-        <span>Drag to rotate</span>
-        <button type="button" aria-label="Turn islands right">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg>
-        </button>
-      </div>
-      <span id="map-status" role="status"></span>
     </div>
-    <div class="ocean" id="ocean" role="group" aria-label="Browse by subject island">
+    <div class="ocean" role="group" aria-label="Browse by subject island">
       <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
            srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
            sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
@@ -994,7 +979,6 @@ make prepare ID=bike</code></pre>
     <p id="empty" hidden>No dataset matches those filters. Try a shorter search or clear the filters.</p>
   </section>
   <script src="catalogue.js"></script>
-  <script src="islands.js"></script>
 </main>
   <footer>
     <div><b>Bench Atlas</b> · v0.4.0-dev<br>Data stays with its providers. Check each source for use and attribution terms.</div>

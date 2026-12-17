@@ -14,7 +14,7 @@ Find a research dataset, check which split a published score used, and reproduce
 
 **[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Illustrated field map](https://dmoliveira.github.io/bench-atlas/field-map.svg) · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
-Choose a subject on the map, or switch to **3D view** and turn the islands by dragging or using the arrow keys. The same symbol follows each dataset from the [printable chart](docs/field-map.svg) to its report.
+Choose a subject on the illustrated map to filter the catalogue. The same symbol follows each dataset from the [printable chart](docs/field-map.svg) to its report.
 
 <details>
 <summary>🏝️ Browse the six islands</summary>

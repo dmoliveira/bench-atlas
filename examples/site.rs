@@ -35,11 +35,8 @@ fn check_map<'a>(
     let mut symbols = BTreeSet::new();
     for asset in [
         "catalogue.js",
-        "islands.js",
-        "vendor/three-187.min.js",
         "telescope.webp",
         "contours.svg",
-        "routes.svg",
         "islands-480.webp",
         "islands-804.webp",
         "islands-1080.webp",
