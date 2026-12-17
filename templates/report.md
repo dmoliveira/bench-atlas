@@ -285,12 +285,23 @@ make compare GROUP={{ d.id }}
 
 The labelled CSV splits and score are written to `out/{{ d.id }}/`.
 {% endif %}
+{% elif d.download.competition is defined %}
+**Kaggle competition.** Review the [competition rules](https://www.kaggle.com/competitions/{{ d.download.competition }}/rules) in your own account. Configure `KAGGLE_API_TOKEN` [locally]({{ repo }}/blob/main/START_HERE.md#kaggle-competitions). Check access to the archive before downloading. If the probe reports a larger size, append the displayed `MAX_MIB` setting to the download command.
+
+```sh
+{{ d.download.command }}
+```
+
+The Rust downloader keeps the original ZIP in `data/raw/{{ d.id }}/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/{{ d.id }}/{{ d.download.competition }}.zip` before running `make download ID={{ d.id }}`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
 {% else %}
-**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [provider's access conditions]({{ d.source }}) before following this recipe. {% if d.download.access == 'Kaggle competition' %}Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.{% endif %}
+**{{ d.download.access }}** · {{ d.download.transfer }}. Review the [provider's access conditions]({{ d.source }}) before following this recipe.
 
 ```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
 {{ d.download.command }}
-```
+```{% if d.id == 'mslr' %}
+
+The importer checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
+{%- endif %}
 {% endif %}
 ## 📚 Sources and related work
 

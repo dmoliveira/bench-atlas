@@ -45,6 +45,17 @@ make read-split
 
 `make help` lists the commands. `make install` puts `atlas` on your Cargo path. Try `atlas list native`, `atlas inspect bank` or `atlas download p1 --dry-run`. The Rust downloader checks lengths and SHA-256, resumes interrupted transfers and keeps upstream files in `data/raw/<id>/<revision>/`.
 
+### Download in rank order
+
+```sh
+make access                  # Local requirements and sizes, all 50 entries
+make check-access            # Test the eight Kaggle competition permissions
+make download-all            # Serial, 128 MiB per dataset by default
+make verify ID=all           # Offline verification, including local receipts
+```
+
+Set `KAGGLE_API_TOKEN` in the ignored `.env` or use `~/.kaggle/access_token`. [Account setup and rules](START_HERE.md#kaggle-competitions) · [Microsoft WEB10K import](START_HERE.md#microsoft-research). A batch continues after an unavailable entry and reports failure if anything is missing. For a larger transfer, review its size first and raise `MAX_MIB` for that ID only.
+
 **Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
 
 ## 🔍 Check a dataset for overlap

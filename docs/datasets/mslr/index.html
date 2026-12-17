@@ -61,8 +61,11 @@
 <p><strong>Suggested comparison:</strong> LambdaMART. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
 <p><strong>Microsoft • manual</strong> · ≈1.2 GB. Review the <a href="https://www.microsoft.com/en-us/research/project/mslr/">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-text">Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.
+<pre><code class="language-text">After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.
+make download ID=mslr MAX_MIB=1536
+make verify ID=mslr
 </code></pre>
+<p>The importer checks Microsoft's MD5 <code>97c5d4e7c171e475c91d7031e4fd8e79</code>, validates the archive members and records a local SHA-256 in <code>data/raw/mslr/web10k/</code>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank">LightGBM · LambdaRank example</a></li>

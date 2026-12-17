@@ -31,6 +31,7 @@ atlas download bike --offline --json
 |---|---|
 | `list p1 --json` | Ranked metadata, links, evaluation guidance and any frozen reference result. |
 | `inspect ID` | Full provider record. `native.files` lists the exact URLs, expected byte counts and SHA-256 pins. |
+| `access all` | Offline requirements by rank. “On disk” checks presence only. `--probe` checks remote access without saving a dataset. |
 | `download ID --dry-run` | Prints the size of the original files, terms URL, revision and local destination. No cache changes. |
 | `download ID` | Fetches only reviewed files over HTTPS. Checks available disk space, status, length and digest before promoting a partial file. |
 | `verify ID` or `download ID --offline` | Reads and hashes local files. Exits unsuccessfully on a missing or invalid artifact. |
@@ -46,14 +47,35 @@ By default, `bike` lands at `data/raw/bike/hour-2011-2012/bike.zip`. Its `receip
 
 ```sh
 atlas download p1 --dry-run --jobs 1
-atlas download p1 --jobs 3
+atlas access p1
+atlas download p1
 atlas verify p1
 atlas download native --dry-run --json
 ```
 
-`p1`–`p5` select phases. `native` selects workloads with reviewed pins. `all` also lists provider-only entries as skips. A direct request for a provider-only ID returns an error with the source link. Batch failures are reported after other items finish. `--json` writes one record per successful dataset to stdout for `download` and `verify`; diagnostics go to stderr.
+`p1`–`p5` select phases, `native` selects public SHA-256 pins and `kaggle` selects competitions. `make download-all` tries the full catalogue in rank order. A blocked account, missing manual file, size limit or bad digest makes the batch exit unsuccessfully after the other items run. `--json` writes a record per success to stdout; diagnostics go to stderr. Use `make access` first to see the local requirements. `make check-access GROUP=all` opens the remote endpoints in order and inspects a 16-byte prefix per file. A probe checks access, not the full file hash.
 
 The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 291` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
+
+### Kaggle competitions
+
+1. Generate a token at [Kaggle API settings](https://www.kaggle.com/settings/api). Set `KAGGLE_API_TOKEN` in your process environment or put a single `KAGGLE_API_TOKEN=…` line in `.env` at the project root. Alternatively, save the token alone in `~/.kaggle/access_token`. The Rust SDK checks those locations in that order and respects `KAGGLE_CONFIG_DIR`. Keep the token local. The downloader never sources `.env` as a script.
+2. Run `make access GROUP=kaggle` for the eight rules links in rank order. Review the rules and join each competition you wish to download on Kaggle. An API token authenticates the account; the account must also have competition access.
+3. Run `make check-access` to test access to all eight competitions with that one token, or `make check-access GROUP=ames` for House Prices alone. HTTP 401 indicates a credential problem. For 403, check the rules link and account eligibility. A probe never joins a competition.
+
+```sh
+make plan ID=ames
+make download ID=ames
+make verify ID=ames
+```
+
+If a probe reports more than 128 MiB, set `MAX_MIB` to the displayed value on the individual download command. To use Kaggle's own CLI or website, place the unmodified `<competition-slug>.zip` under `data/<id>/`, then run the same download and verify commands. No credential is needed for local import or offline verification. The download does not unpack private files.
+
+Kaggle's original ZIP is stored in `data/raw/<id>/kaggle/`. Atlas checks the ZIP paths, file list and CRCs before publishing the archive and its receipt together. The first SHA-256 is recorded **locally**, not an independent public pin. A changed archive fails offline verification. `Cache::access(id, false)` plans these transfers in Rust; `Cache::download` and `Cache::verify` handle both kinds of source. `Cache::plan` is for fixed public pins.
+
+### Microsoft Research
+
+For rank 13, read the [MSLR licence and file list](https://www.microsoft.com/en-us/research/project/mslr/). If authorised, save the original WEB10K file as `data/mslr/MSLR-WEB10K.zip`, then run `make download ID=mslr MAX_MIB=1536` and `make verify ID=mslr`. Import checks Microsoft's published MD5 plus ZIP integrity, then records a SHA-256 locally. This needs space for both copies. The WEB30K file is a different workload.
 
 ### Inspect a source before modelling
 

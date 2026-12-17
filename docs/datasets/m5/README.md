@@ -33,12 +33,15 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Kaggle competition** · Check live file list. Review the [provider's access conditions](https://github.com/Mcompetitions/M5-methods) before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.
+**Kaggle competition.** Review the [competition rules](https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules) in your own account. Configure `KAGGLE_API_TOKEN` [locally](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions). Check access to the archive before downloading. If the probe reports a larger size, append the displayed `MAX_MIB` setting to the download command.
 
 ```sh
-kaggle competitions files m5-forecasting-accuracy --page-size 100
-kaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip
+make check-access GROUP=m5
+make download ID=m5
+make verify ID=m5
 ```
+
+The Rust downloader keeps the original ZIP in `data/raw/m5/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/m5/m5-forecasting-accuracy.zip` before running `make download ID=m5`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
 
 ## 📚 Sources and related work
 

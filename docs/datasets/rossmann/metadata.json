@@ -17,7 +17,8 @@
     "stat": "Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files rossmann-store-sales --page-size 100\nkaggle competitions download rossmann-store-sales -p data/rossmann --unzip",
+    "competition": "rossmann-store-sales",
+    "command": "make check-access GROUP=rossmann\nmake download ID=rossmann\nmake verify ID=rossmann",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/paulhendricks/kaggle-rossmann-store-sales/blob/master/data/original/README.md",
     "links": [

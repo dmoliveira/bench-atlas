@@ -17,7 +17,8 @@
     "stat": "216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files otto-recommender-system --page-size 100\nkaggle competitions download otto-recommender-system -p data/otto --unzip\n# Alternative research release, separate directory\nkaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip",
+    "competition": "otto-recommender-system",
+    "command": "make check-access GROUP=otto\nmake download ID=otto\nmake verify ID=otto",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/otto-de/recsys-dataset/blob/main/KAGGLE.md",
     "links": [

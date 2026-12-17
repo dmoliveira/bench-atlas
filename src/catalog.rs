@@ -26,6 +26,9 @@ pub struct Guide {
     pub stat: String,
     pub transfer: String,
     pub access: String,
+    /// Stable Kaggle identifier. Never derive the API target from a shell recipe.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub competition: Option<String>,
     pub command: String,
     pub evidence: String,
     pub reference: String,
@@ -263,6 +266,24 @@ impl Catalog {
                     .with_context(|| format!("{id}: invalid cleaning reference"))?;
             }
             let mut native = sources.remove(id);
+            ensure!(
+                guide.competition.is_some() == (guide.access == "Kaggle competition"),
+                "missing or unexpected competition: {id}"
+            );
+            if let Some(slug) = &guide.competition {
+                let page = format!("https://www.kaggle.com/competitions/{slug}");
+                ensure!(
+                    native.is_none()
+                        && !slug.is_empty()
+                        && slug
+                            .bytes()
+                            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+                        && std::iter::once(&info.source)
+                            .chain(&guide.links)
+                            .any(|url| url == &page || url.starts_with(&format!("{page}/"))),
+                    "unexpected competition slug: {id}"
+                );
+            }
             if let Some(source) = &mut native {
                 resolve(source, &guide, &checksums)
                     .with_context(|| format!("invalid source: {id}"))?;
@@ -303,7 +324,7 @@ impl Catalog {
             .with_context(|| format!("unknown dataset '{id}'; see atlas list"))
     }
 
-    /// `native` selects all pinned sources. `p1`–`p5` include provider-only records.
+    /// `native` selects pinned sources and `kaggle` the eight competitions.
     pub fn select(&self, selector: &str) -> Result<Vec<&Dataset>> {
         let selected: Vec<_> = self
             .0
@@ -311,6 +332,7 @@ impl Catalog {
             .filter(|d| {
                 selector == "all"
                     || (selector == "native" && d.native.is_some())
+                    || (selector == "kaggle" && d.download.competition.is_some())
                     || d.phase.eq_ignore_ascii_case(selector)
                     || d.info.id == selector
             })

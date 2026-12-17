@@ -10,6 +10,10 @@ use std::path::Path;
 use std::time::Duration;
 
 pub(crate) fn client() -> Result<Client> {
+    with_redirects(Policy::limited(8))
+}
+
+pub(crate) fn with_redirects(policy: Policy) -> Result<Client> {
     Ok(Client::builder()
         .user_agent(concat!(
             "bench-atlas/",
@@ -17,10 +21,10 @@ pub(crate) fn client() -> Result<Client> {
             " (+https://github.com/dmoliveira/bench-atlas)"
         ))
         .https_only(true)
-        .redirect(Policy::limited(8))
+        .redirect(policy)
         .referer(false)
         .connect_timeout(Duration::from_secs(15))
-        .timeout(Duration::from_secs(300))
+        .timeout(Duration::from_secs(1800))
         .build()?)
 }
 
@@ -129,7 +133,7 @@ fn request(client: &Client, pin: &Artifact, part: &Path) -> Result<()> {
     Ok(())
 }
 
-fn temporary(err: &anyhow::Error) -> bool {
+pub(crate) fn temporary(err: &anyhow::Error) -> bool {
     if let Some(http) = err.downcast_ref::<reqwest::Error>() {
         return http.is_timeout()
             || http.is_connect()

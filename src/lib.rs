@@ -8,13 +8,17 @@
 //! # Ok::<(), anyhow::Error>(())
 //! ```
 
+mod access;
 pub mod benchmark;
 mod catalog;
 mod download;
 pub mod inventory;
+mod kaggle;
+mod local;
 pub mod prepare;
 mod transfer;
 
+pub use access::Access;
 pub use catalog::{
     Artifact, Catalog, Dataset, Description, Guide, ReferenceRun, Research, Source, Verification,
 };

@@ -36,8 +36,12 @@ No local reference score is published for this workload. External numbers, where
 **Microsoft • manual** · ≈1.2 GB. Review the [provider's access conditions](https://www.microsoft.com/en-us/research/project/mslr/) before following this recipe.
 
 ```text
-Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.
+After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.
+make download ID=mslr MAX_MIB=1536
+make verify ID=mslr
 ```
+
+The importer checks Microsoft's MD5 `97c5d4e7c171e475c91d7031e4fd8e79`, validates the archive members and records a local SHA-256 in `data/raw/mslr/web10k/`.
 
 ## 📚 Sources and related work
 

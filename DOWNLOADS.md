@@ -10,7 +10,9 @@ Run `make inventory ID=imdb` to count classes and detect exact input matches bef
 
 ## Account and provider access
 
-Use the official Kaggle CLI with `kaggle auth login` locally and check each competition's terms. Inspect the file list first. Account access and permission to redistribute are distinct. If verifying a pinned archive manually, keep the outer ZIP. Never publish credentials or private test labels.
+`make access` lists all 50 entries in rank order. `make check-access GROUP=kaggle` checks the eight competition downloads with a [local token](START_HERE.md#kaggle-competitions). Check the rules for each competition in your account. A token alone does not grant permission. The first download records a local SHA-256 after checking the archive; `make verify ID=ames` checks it offline. Keep the original ZIP, credentials and blind test data private.
+
+`make download-all` tries each workload in order, continues past blocked entries and returns a failure if any were missed. Review the per-dataset transfer limit before increasing it. `make verify ID=all` checks what you have locally.
 
 ## How to read the evidence
 
@@ -179,11 +181,12 @@ make prepare ID=bike
 - **Split:** 1,460 labelled / 1,459 blind
 - **Summary:** Atlas uses 1,168 / 292 from train.csv. The blind test is separate.
 - **Evaluation:** Log RMSE ↓ · Local holdout on labelled train.csv only. Drop Id. Requires competition access.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files house-prices-advanced-regression-techniques --page-size 100
-kaggle competitions download house-prices-advanced-regression-techniques -p data/ames --unzip
-python atlas.py ames --export
+make check-access GROUP=ames
+make download ID=ames
+make verify ID=ames
 ```
 
 ## 11 · [Home Credit Default Risk](docs/datasets/credit/) (`credit`)
@@ -195,10 +198,12 @@ python atlas.py ames --export
 - **Split:** 307,511 labelled / 48,744 blind
 - **Summary:** 24,825 positives (8.07%). Count applicants separately from their bureau and loan histories.
 - **Evaluation:** ROC-AUC ↑ · Split by applicant before joining credit histories.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/home-credit-default-risk/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files home-credit-default-risk --page-size 100
-kaggle competitions download home-credit-default-risk -p data/credit --unzip
+make check-access GROUP=credit
+make download ID=credit
+make verify ID=credit
 ```
 
 ## 12 · [Rossmann Store Sales](docs/datasets/rossmann/) (`rossmann`)
@@ -210,10 +215,12 @@ kaggle competitions download home-credit-default-risk -p data/credit --unzip
 - **Split:** 1,017,209 train / 41,088 blind
 - **Summary:** Join store.csv by Store. Customers is absent at forecast time. Hold back the last six weeks.
 - **Evaluation:** RMSPE ↓ · Backtest the final six weeks. Exclude zero sales when scoring.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/rossmann-store-sales/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files rossmann-store-sales --page-size 100
-kaggle competitions download rossmann-store-sales -p data/rossmann --unzip
+make check-access GROUP=rossmann
+make download ID=rossmann
+make verify ID=rossmann
 ```
 
 ## 13 · [MSLR-WEB10K](docs/datasets/mslr/) (`mslr`)
@@ -227,7 +234,9 @@ kaggle competitions download rossmann-store-sales -p data/rossmann --unzip
 - **Evaluation:** NDCG@10 ↑ · Use provided folds and keep each query intact.
 
 ```text
-Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.
+After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.
+make download ID=mslr MAX_MIB=1536
+make verify ID=mslr
 ```
 
 ## 14 · [IEEE-CIS Fraud](docs/datasets/ieee/) (`ieee`)
@@ -239,10 +248,12 @@ Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Ve
 - **Split:** 590,540 train / 506,691 blind
 - **Summary:** 144,233 train identity rows. Left join on TransactionID to retain missing identities.
 - **Evaluation:** ROC-AUC ↑ · Join identity data by transaction and reserve future events.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/ieee-fraud-detection/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files ieee-fraud-detection --page-size 100
-kaggle competitions download ieee-fraud-detection -p data/ieee --unzip
+make check-access GROUP=ieee
+make download ID=ieee
+make verify ID=ieee
 ```
 
 ## 15 · [20 Newsgroups](docs/datasets/news/) (`news`)
@@ -273,10 +284,12 @@ make reproduce ID=news
 - **Split:** 200,000 labelled / 200,000 blind
 - **Summary:** 202 training columns including ID_code and target. Exclude ID_code from features.
 - **Evaluation:** ROC-AUC ↑ · Stratify folds and fit distribution features within each fold.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/santander-customer-transaction-prediction/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files santander-customer-transaction-prediction --page-size 100
-kaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip
+make check-access GROUP=santander
+make download ID=santander
+make verify ID=santander
 ```
 
 ## 17 · [Porto Seguro](docs/datasets/porto/) (`porto`)
@@ -288,10 +301,12 @@ kaggle competitions download santander-customer-transaction-prediction -p data/s
 - **Split:** 595,212 labelled / 892,816 blind
 - **Summary:** Binary claim outcome. Review the -1 missing-value code before encoding.
 - **Evaluation:** Gini ↑ · Track normalised Gini and handle missing-value codes.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100
-kaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip
+make check-access GROUP=porto
+make download ID=porto
+make verify ID=porto
 ```
 
 ## 18 · [Human Activity Recognition](docs/datasets/har/) (`har`)
@@ -372,10 +387,12 @@ curl -fL --retry 3 -o data/higgs/higgs.zip 'https://archive.ics.uci.edu/static/p
 - **Split:** 1,913 days + 28 validation + 28 evaluation
 - **Summary:** 30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.
 - **Evaluation:** WRMSSE ↓ · Use the official hierarchy, weights and 28-day horizon.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files m5-forecasting-accuracy --page-size 100
-kaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip
+make check-access GROUP=m5
+make download ID=m5
+make verify ID=m5
 ```
 
 ## 23 · [OTTO](docs/datasets/otto/) (`otto`)
@@ -387,12 +404,12 @@ kaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip
 - **Split:** 12,899,779 train / 1,671,803 test sessions
 - **Summary:** 216,716,096 training events. The research release has complete sessions. Kaggle hides test suffixes.
 - **Evaluation:** Weighted Recall@20 ↑ · Hold out session suffixes and score clicks, carts and orders.
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/otto-recommender-system/rules) · `KAGGLE_API_TOKEN`
 
 ```sh
-kaggle competitions files otto-recommender-system --page-size 100
-kaggle competitions download otto-recommender-system -p data/otto --unzip
-# Alternative research release, separate directory
-kaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip
+make check-access GROUP=otto
+make download ID=otto
+make verify ID=otto
 ```
 
 ## 24 · [Digits](docs/datasets/digits/) (`digits`)

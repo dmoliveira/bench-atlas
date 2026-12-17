@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
-const MIB: u64 = 1024 * 1024;
+pub(crate) const MIB: u64 = 1024 * 1024;
 /// Default per-workload transfer limit, before decompression.
 pub const DEFAULT_MAX_MIB: u32 = 128;
 
@@ -63,8 +63,8 @@ pub struct Receipt {
 pub struct Cache {
     pub(crate) root: PathBuf,
     catalog: Catalog,
-    max_bytes: u64,
-    client: Client,
+    pub(crate) max_bytes: u64,
+    pub(crate) client: Client,
 }
 
 impl Cache {
@@ -98,17 +98,20 @@ impl Cache {
         })
     }
 
-    /// Read-only integrity check. No provider contact or writes, even on a miss.
+    /// Read-only integrity check. No credential lookup, provider contact or writes.
     pub fn verify(&self, id: &str) -> Result<Receipt> {
         self.acquire(self.catalog.get(id)?, true)
     }
 
-    /// Reuse valid local files, import a legacy P1 cache, or fetch the pinned files.
+    /// Reuse valid files, import an original ZIP, or fetch a supported edition.
     pub fn download(&self, id: &str) -> Result<Receipt> {
         self.acquire(self.catalog.get(id)?, false)
     }
 
     fn acquire(&self, dataset: &Dataset, offline: bool) -> Result<Receipt> {
+        if let Some(source) = crate::local::Archive::for_dataset(dataset, &self.root) {
+            return source.acquire(self, offline);
+        }
         let plan = self.plan(&dataset.info.id)?;
         let dir = &plan.directory;
         let source = plan.source;
@@ -116,7 +119,8 @@ impl Cache {
             None
         } else {
             ensure!(
-                plan.bytes <= self.max_bytes,
+                plan.bytes <= self.max_bytes
+                    || source.files.keys().all(|name| dir.join(name).is_file()),
                 "{} bytes exceed the {} byte dataset limit; review the plan and raise --max-mib explicitly",
                 plan.bytes,
                 self.max_bytes
@@ -216,7 +220,7 @@ mod tests {
         let cache = Cache::new(&root)?;
         assert_eq!(cache.plan("bike")?.bytes, 279_992);
         assert!(cache.verify("bike").is_err());
-        assert!(cache.download("ames").is_err());
+        assert!(cache.verify("ames").is_err());
         assert!(
             cache
                 .download("rocket")

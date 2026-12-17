@@ -17,7 +17,8 @@
     "stat": "30,490 bottom series, 42,840 including aggregates. The evaluation training file contains 1,941 days. See source for the organisers’ Dataset folder and scoring code.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files m5-forecasting-accuracy --page-size 100\nkaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip",
+    "competition": "m5-forecasting-accuracy",
+    "command": "make check-access GROUP=m5\nmake download ID=m5\nmake verify ID=m5",
     "evidence": "Reported • sign-in required",
     "reference": "https://github.com/Mcompetitions/M5-methods",
     "links": [

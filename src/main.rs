@@ -1,5 +1,5 @@
 use anyhow::{Result, ensure};
-use bench_atlas::{Cache, Catalog};
+use bench_atlas::{Access, Cache, Catalog};
 use clap::{Args, Parser, Subcommand};
 use rayon::prelude::*;
 use std::path::PathBuf;
@@ -20,7 +20,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// List all datasets, one phase (p1–p5) or the native download queue
+    /// List all datasets, one phase (p1–p5), native pins or Kaggle competitions
     List {
         #[arg(default_value = "all")]
         selection: String,
@@ -29,7 +29,21 @@ enum Command {
     },
     /// Print the complete dataset record, including provider steps and results
     Inspect { id: String },
-    /// Fetch pinned files. Use --dry-run to preview size, provenance and paths
+    /// Check local requirements in rank order; --probe also checks remote access
+    Access {
+        #[arg(default_value = "all")]
+        selection: String,
+        #[arg(long, default_value = "data")]
+        data_dir: PathBuf,
+        #[arg(long, default_value_t = bench_atlas::DEFAULT_MAX_MIB)]
+        max_mib: u32,
+        /// Contact download endpoints; discard the response after a short prefix
+        #[arg(long)]
+        probe: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Fetch pinned files or original account archives. Preview with --dry-run
     Download {
         #[command(flatten)]
         batch: Batch,
@@ -68,42 +82,56 @@ enum Command {
 
 #[derive(Args)]
 struct Batch {
-    /// Dataset ID, phase (p1–p5), native or all
+    /// Dataset ID, phase (p1–p5), native, kaggle or all
     selection: String,
     /// Cache root
     #[arg(long, default_value = "data")]
     data_dir: PathBuf,
     /// Concurrent workloads (1–8)
-    #[arg(short, long, default_value_t = 3, value_parser = clap::value_parser!(u8).range(1..=8))]
+    #[arg(short, long, default_value_t = 1, value_parser = clap::value_parser!(u8).range(1..=8))]
     jobs: u8,
     /// One machine-readable record per line
     #[arg(long)]
     json: bool,
 }
 
+fn show_access(record: &Access, json: bool) -> Result<()> {
+    if json {
+        println!("{}", serde_json::to_string(record)?);
+    } else {
+        let size = record.bytes.map(|n| format!("{n} B")).unwrap_or_default();
+        let cap = record
+            .bytes
+            .filter(|n| *n > record.max_bytes && record.status != "on disk")
+            .map(|n| format!(" · MAX_MIB={}", n.div_ceil(1 << 20)))
+            .unwrap_or_default();
+        println!(
+            "{:02} {:12} {:9} {:12} {size}{cap} {}",
+            record.rank, record.id, record.method, record.status, record.hint
+        );
+        if record.method != "pinned" {
+            println!("   {}", record.terms);
+        }
+    }
+    Ok(())
+}
+
 fn run(batch: Batch, offline: bool, dry_run: bool, max_mib: u32) -> Result<()> {
     let cache = Cache::new(&batch.data_dir)?.with_max_bytes(u64::from(max_mib) * 1024 * 1024);
     let items = cache.catalog().select(&batch.selection)?;
-    let mut ids = Vec::new();
-    for item in items {
-        if item.native.is_none() && item.info.id != batch.selection {
-            eprintln!(
-                "SKIP {:12} {} · atlas inspect {}",
-                item.info.id, item.download.access, item.info.id
-            );
-        } else {
-            ids.push(item.info.id.as_str());
-        }
-    }
-    ensure!(!ids.is_empty(), "no native sources in selection");
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(batch.jobs.into())
         .build()?;
-    let results = pool.install(|| {
-        ids.par_iter()
-            .map(|&id| -> Result<()> {
-                let plan = cache.plan(id)?;
+    let failed: usize = pool.install(|| {
+        items
+            .par_iter()
+            .map(|item| -> Result<()> {
+                let id = &item.info.id;
                 if dry_run {
+                    if item.native.is_none() {
+                        return show_access(&cache.access(id, false)?, batch.json);
+                    }
+                    let plan = cache.plan(id)?;
                     if batch.json {
                         println!("{}", serde_json::to_string(&plan)?);
                     } else {
@@ -141,19 +169,20 @@ fn run(batch: Batch, offline: bool, dry_run: bool, max_mib: u32) -> Result<()> {
                 }
                 Ok(())
             })
-            .collect::<Vec<_>>()
+            .zip(items.par_iter())
+            .map(|(result, item)| match result {
+                Ok(()) => 0,
+                Err(err) => {
+                    eprintln!("FAIL {:12} {err:#}", item.info.id);
+                    1
+                }
+            })
+            .sum()
     });
-    let mut failed = 0;
-    for (id, result) in ids.iter().zip(results) {
-        if let Err(err) = result {
-            eprintln!("FAIL {id:12} {err:#}");
-            failed += 1;
-        }
-    }
     ensure!(
         failed == 0,
         "{failed} of {} selected sources failed",
-        ids.len()
+        items.len()
     );
     Ok(())
 }
@@ -183,6 +212,32 @@ fn main() -> Result<()> {
             "{}",
             serde_json::to_string_pretty(Catalog::load()?.get(&id)?)?
         ),
+        Command::Access {
+            selection,
+            data_dir,
+            max_mib,
+            probe,
+            json,
+        } => {
+            let cache = Cache::new(data_dir)?.with_max_bytes(u64::from(max_mib) * 1024 * 1024);
+            let mut blocked = 0;
+            for item in cache.catalog().select(&selection)? {
+                let id = &item.info.id;
+                match cache.access(id, probe) {
+                    Ok(entry) => {
+                        if probe && !matches!(entry.status, "reachable" | "local ZIP") {
+                            blocked += 1;
+                        }
+                        show_access(&entry, json)?;
+                    }
+                    Err(e) => {
+                        blocked += 1;
+                        eprintln!("{:02} {id:12} FAIL {e:#}", item.download.rank);
+                    }
+                }
+            }
+            ensure!(blocked == 0, "{blocked} access checks blocked");
+        }
         Command::Download {
             batch,
             offline,

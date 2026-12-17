@@ -17,7 +17,8 @@
     "stat": "202 training columns including ID_code and target. Exclude ID_code from features.",
     "transfer": "Check live file list",
     "access": "Kaggle competition",
-    "command": "kaggle competitions files santander-customer-transaction-prediction --page-size 100\nkaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip",
+    "competition": "santander-customer-transaction-prediction",
+    "command": "make check-access GROUP=santander\nmake download ID=santander\nmake verify ID=santander",
     "evidence": "Reported • sign-in required",
     "reference": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction",
     "links": [

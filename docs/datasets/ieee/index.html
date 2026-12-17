@@ -60,10 +60,12 @@
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Time-aware LightGBM. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Kaggle competition</strong> · Check live file list. Review the <a href="https://www.kaggle.com/competitions/ieee-fraud-detection">provider's access conditions</a> before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.</p>
-<pre><code class="language-sh">kaggle competitions files ieee-fraud-detection --page-size 100
-kaggle competitions download ieee-fraud-detection -p data/ieee --unzip
+<p><strong>Kaggle competition.</strong> Review the <a href="https://www.kaggle.com/competitions/ieee-fraud-detection/rules">competition rules</a> in your own account. Configure <code>KAGGLE_API_TOKEN</code> <a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions">locally</a>. Check access to the archive before downloading. If the probe reports a larger size, append the displayed <code>MAX_MIB</code> setting to the download command.</p>
+<pre><code class="language-sh">make check-access GROUP=ieee
+make download ID=ieee
+make verify ID=ieee
 </code></pre>
+<p>The Rust downloader keeps the original ZIP in <code>data/raw/ieee/kaggle/</code>. To import a ZIP you already obtained from Kaggle, put it in <code>data/ieee/ieee-fraud-detection.zip</code> before running <code>make download ID=ieee</code>. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.kaggle.com/competitions/ieee-fraud-detection/discussion">IEEE-CIS · competition solution discussions</a></li>

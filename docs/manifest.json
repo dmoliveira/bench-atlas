@@ -663,7 +663,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Elastic net, CatBoost",
-        "command": "kaggle competitions files house-prices-advanced-regression-techniques --page-size 100\nkaggle competitions download house-prices-advanced-regression-techniques -p data/ames --unzip\npython atlas.py ames --export",
+        "command": "make check-access GROUP=ames\nmake download ID=ames\nmake verify ID=ames",
+        "competition": "house-prices-advanced-regression-techniques",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://jse.amstat.org/v19n3/decock.pdf"
@@ -701,7 +702,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Aggregations + LightGBM",
-        "command": "kaggle competitions files home-credit-default-risk --page-size 100\nkaggle competitions download home-credit-default-risk -p data/credit --unzip",
+        "command": "make check-access GROUP=credit\nmake download ID=credit\nmake verify ID=credit",
+        "competition": "home-credit-default-risk",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64821"
@@ -739,7 +741,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Seasonal naive, entity embeddings",
-        "command": "kaggle competitions files rossmann-store-sales --page-size 100\nkaggle competitions download rossmann-store-sales -p data/rossmann --unzip",
+        "command": "make check-access GROUP=rossmann\nmake download ID=rossmann\nmake verify ID=rossmann",
+        "competition": "rossmann-store-sales",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://arxiv.org/abs/1604.06737",
@@ -778,7 +781,7 @@
       "download": {
         "access": "Microsoft • manual",
         "baseline": "LambdaMART",
-        "command": "Open the Microsoft source and select MSLR-WEB10K. Save the ZIP to data/mslr/. Verify MD5 97c5d4e7c171e475c91d7031e4fd8e79.",
+        "command": "After accepting the Microsoft licence, save the original ZIP to data/mslr/MSLR-WEB10K.zip.\nmake download ID=mslr MAX_MIB=1536\nmake verify ID=mslr",
         "evidence": "Published",
         "links": [
           "https://github.com/microsoft/LightGBM/tree/master/examples/lambdarank"
@@ -816,7 +819,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Time-aware LightGBM",
-        "command": "kaggle competitions files ieee-fraud-detection --page-size 100\nkaggle competitions download ieee-fraud-detection -p data/ieee --unzip",
+        "command": "make check-access GROUP=ieee\nmake download ID=ieee\nmake verify ID=ieee",
+        "competition": "ieee-fraud-detection",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion"
@@ -918,7 +922,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Logistic regression, LightGBM",
-        "command": "kaggle competitions files santander-customer-transaction-prediction --page-size 100\nkaggle competitions download santander-customer-transaction-prediction -p data/santander --unzip",
+        "command": "make check-access GROUP=santander\nmake download ID=santander\nmake verify ID=santander",
+        "competition": "santander-customer-transaction-prediction",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/leaderboard"
@@ -956,7 +961,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "LightGBM",
-        "command": "kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100\nkaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip",
+        "command": "make check-access GROUP=porto\nmake download ID=porto\nmake verify ID=porto",
+        "competition": "porto-seguro-safe-driver-prediction",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard"
@@ -1273,7 +1279,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Seasonal naive, pooled LightGBM",
-        "command": "kaggle competitions files m5-forecasting-accuracy --page-size 100\nkaggle competitions download m5-forecasting-accuracy -p data/m5 --unzip",
+        "command": "make check-access GROUP=m5\nmake download ID=m5\nmake verify ID=m5",
+        "competition": "m5-forecasting-accuracy",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/m5-forecasting-accuracy",
@@ -1312,7 +1319,8 @@
       "download": {
         "access": "Kaggle competition",
         "baseline": "Co-visitation + ranker",
-        "command": "kaggle competitions files otto-recommender-system --page-size 100\nkaggle competitions download otto-recommender-system -p data/otto --unzip\n# Alternative research release, separate directory\nkaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip",
+        "command": "make check-access GROUP=otto\nmake download ID=otto\nmake verify ID=otto",
+        "competition": "otto-recommender-system",
         "evidence": "Reported • sign-in required",
         "links": [
           "https://www.kaggle.com/competitions/otto-recommender-system",

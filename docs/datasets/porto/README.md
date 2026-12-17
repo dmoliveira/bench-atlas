@@ -33,12 +33,15 @@ No local reference score is published for this workload. External numbers, where
 
 ## 📦 Access and preparation
 
-**Kaggle competition** · Check live file list. Review the [provider's access conditions](https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction) before following this recipe. Use your Kaggle account and check the file list before downloading. Keep labels and competition archives local.
+**Kaggle competition.** Review the [competition rules](https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/rules) in your own account. Configure `KAGGLE_API_TOKEN` [locally](https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md#kaggle-competitions). Check access to the archive before downloading. If the probe reports a larger size, append the displayed `MAX_MIB` setting to the download command.
 
 ```sh
-kaggle competitions files porto-seguro-safe-driver-prediction --page-size 100
-kaggle competitions download porto-seguro-safe-driver-prediction -p data/porto --unzip
+make check-access GROUP=porto
+make download ID=porto
+make verify ID=porto
 ```
+
+The Rust downloader keeps the original ZIP in `data/raw/porto/kaggle/`. To import a ZIP you already obtained from Kaggle, put it in `data/porto/porto-seguro-safe-driver-prediction.zip` before running `make download ID=porto`. The first local receipt records its SHA-256. The verification step rechecks those bytes offline. A successful transfer does not establish a benchmark score or redistribution rights.
 
 ## 📚 Sources and related work
 

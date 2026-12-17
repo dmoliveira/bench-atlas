@@ -10,7 +10,9 @@ Run `make inventory ID=imdb` to count classes and detect exact input matches bef
 
 ## Account and provider access
 
-Use the official Kaggle CLI with `kaggle auth login` locally and check each competition's terms. Inspect the file list first. Account access and permission to redistribute are distinct. If verifying a pinned archive manually, keep the outer ZIP. Never publish credentials or private test labels.
+`make access` lists all 50 entries in rank order. `make check-access GROUP=kaggle` checks the eight competition downloads with a [local token](START_HERE.md#kaggle-competitions). Check the rules for each competition in your account. A token alone does not grant permission. The first download records a local SHA-256 after checking the archive; `make verify ID=ames` checks it offline. Keep the original ZIP, credentials and blind test data private.
+
+`make download-all` tries each workload in order, continues past blocked entries and returns a failure if any were missed. Review the per-dataset transfer limit before increasing it. `make verify ID=all` checks what you have locally.
 
 ## How to read the evidence
 
@@ -24,9 +26,10 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 - **Structure:** {{ d.download.shape }}
 - **Split:** {{ d.download.split }}
 - **Summary:** {{ d.download.stat }}
-- **Evaluation:** {{ d.metric }} · {{ d.protocol }}
+- **Evaluation:** {{ d.metric }} · {{ d.protocol }}{% if d.download.competition is defined %}
+- **Account:** [Competition rules](https://www.kaggle.com/competitions/{{ d.download.competition }}/rules) · `KAGGLE_API_TOKEN`{% endif %}
 
-```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
+```{% if d.id not in ['mslr','mvtec','coco'] or d.native %}sh{% else %}text{% endif %}
 {% if d.native -%}
 make plan ID={{ d.id }}
 {{ d.download.command|first_line }}

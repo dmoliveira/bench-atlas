@@ -103,7 +103,7 @@ make prepare ID=bike</code></pre>
       <p>How much does preprocessing affect a score? Compare <a href="datasets/news/index.html">cleaned and original Newsgroups posts</a> or <a href="datasets/imdb/index.html">IMDb reviews with and without training matches</a>. Both reports include an <a href="text-crosscheck.json">independent prediction check</a>.</p>
       <p>For clustering, run <code>make download ID=digits</code> and <code>make reproduce ID=digits</code>. The <a href="datasets/digits/index.html">Digits study</a> compares two ways to initialise K-means across 30 seeds. All images are clustered together, with labels used only for scoring.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
-      <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
+      <p>Run <code>make access</code> to see download requirements in order. For competitions, <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md#kaggle-competitions">configure a local Kaggle token</a> and run <code>make check-access</code>. Review the reported sizes before raising the transfer limit.</p>
     </details>
     <div class="grid" id="cards">
 
