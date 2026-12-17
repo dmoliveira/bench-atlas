@@ -24,6 +24,7 @@ make download ID=bike
 make verify ID=bike
 make prepare ID=bike</code></pre>
       <p>The <a href="profiles.json">{{ profiles|length }} prepared datasets</a> include CSV splits, row IDs and a feature schema. <code>make read-split</code> opens Bike Sharing directly in Rust.</p>
+      <p><a href="source-inventories.json">{{ inventories|length }} source inventories</a> count records, classes and exact input matches before preprocessing. Try <code>make download ID=imdb</code> and <code>make inventory ID=imdb</code>.</p>
       <p>For a complete Rust experiment, run <code>make download ID=movies</code> then <code>make reproduce ID=movies</code>. This checks the official MovieLens split and two RMSE scores. See <a href="datasets/har/index.html">Human Activity Recognition</a> for participant-level evaluation and <a href="rust-results.json">all Rust scores</a> for diagnostics.</p>
       <p>Use <code>make setup-reference</code> with Python 3.12, then <code>make reference ID=bike</code> and <code>make compare GROUP=bike</code>. See the <a href="datasets/bike/index.html">Bike report</a> for the feature restrictions. ↑ means higher is better; ↓ means lower is better.</p>
       <p>Filter by Rust benchmark or Python reference to find measured scores. Large transfers require a higher size limit; use the plan command first.</p>
@@ -34,7 +35,7 @@ make prepare ID=bike</code></pre>
       </label>
       <label>Task<select id="task"><option value="">All tasks</option>{% for task in tasks %}<option>{{ task }}</option>{% endfor %}</select></label>
       <label>Domain<select id="domain"><option value="">All domains</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
-      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="prepared">Rust preparation</option><option value="benchmark">Rust benchmark</option><option value="run">Python reference</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
+      <label>Access<select id="access"><option value="">All access</option><option value="rust">Rust download</option><option value="inventory">Source inventory</option><option value="prepared">Rust preparation</option><option value="benchmark">Rust benchmark</option><option value="run">Python reference</option><option value="provider">Provider recipe</option><option value="kaggle">Competition</option></select></label>
       <label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Extreme</option></select></label>
       <div class="filterbar">
         <div id="tabs" role="group" aria-label="Implementation phase">
@@ -47,7 +48,7 @@ make prepare ID=bike</code></pre>
     <noscript><p>All reports are listed below. Use your browser's Find command to search this page.</p></noscript>
     <div class="grid" id="cards">
     {% for d in datasets %}
-      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
+      <article class="card" data-phase="{{ d.phase }}" data-task="{{ d.task }}" data-level="{{ d.difficulty }}" data-domain="{{ d.domain }}" data-access="{% if d.native %}rust{% else %}provider{% if d.download.access == 'Kaggle competition' %} kaggle{% endif %}{% endif %}{% if d.result %} run{% endif %}{% if d.id in inventories %} inventory{% endif %}{% if d.id in profiles %} prepared{% endif %}{% if d.id in scores %} benchmark{% endif %}" data-keywords="{{ d.id }} {{ d.research.steward }} {{ d.research.overview }} {{ d.download.access }} {{ d.download.baseline }}{% if d.id in scores %}{% for m in scores[d.id].models %} {{ m.model }}{% endfor %}{% endif %}">
         <div class="line"><span class="kicker">{{ d.phase }} · {{ d.difficulty }}</span>
           {% if d.native %}<span class="label">Rust · {{ d.native.files|total_bytes|bytes }}</span>{% elif d.download.access == 'Kaggle competition' %}<span class="label gated">Competition</span>{% else %}<span class="label recipe">Provider recipe</span>{% endif %}
         </div>
@@ -55,6 +56,7 @@ make prepare ID=bike</code></pre>
         <div class="category">{{ d.domain }} / {{ d.task }}</div>
         <p>{{ d.protocol }}</p>
         <div class="line measure"><span>{{ d.size }}</span><b>{{ d.metric }}</b></div>
+        {% if d.id in inventories %}<div class="line run"><span>Source inventory</span><b>{{ inventories[d.id].content.distinct_inputs|integer }} distinct inputs</b></div>{% endif -%}
         {% if d.result %}<div class="line run"><span>Reference run · {{ d.result.model }}</span><b>{{ d.result.score|score }}</b></div>{% endif %}
         {% if d.id in scores %}<div class="line run"><span>Rust · {{ scores[d.id].models|length }} baselines</span><b>{{ scores[d.id].metric }}</b></div>{% endif %}
       </article>

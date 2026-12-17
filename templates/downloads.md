@@ -6,6 +6,8 @@
 
 Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There are [{{ profiles|length }} native profiles](docs/profiles.json) and [{{ scores|length }} workloads with Rust baselines](docs/rust-results.json).
 
+Run `make inventory ID=imdb` to count classes and detect exact input matches before preprocessing. [{{ inventories|length }} source inventories](docs/source-inventories.json) cover text and vision archives.
+
 ## Account and provider access
 
 Use the official Kaggle CLI with `kaggle auth login` locally and check each competition's terms. Inspect the file list first. Account access and permission to redistribute are distinct. If verifying a pinned archive manually, keep the outer ZIP. Never publish credentials or private test labels.
@@ -27,8 +29,9 @@ Use the official Kaggle CLI with `kaggle auth login` locally and check each comp
 ```{% if d.id not in ['mslr','mvtec','coco'] %}sh{% else %}text{% endif %}
 {% if d.native -%}
 make plan ID={{ d.id }}
-make download ID={{ d.id }}{% if d.native.files|total_bytes > 134217728 %} MAX_MIB={{ (d.native.files|total_bytes + 1048575) // 1048576 }}{% endif %}
-make verify ID={{ d.id }}{% if d.id in profiles %}
+{{ d.download.command|first_line }}
+make verify ID={{ d.id }}{% if d.id in inventories %}
+make inventory ID={{ d.id }}{% endif %}{% if d.id in profiles %}
 make prepare ID={{ d.id }}{% endif %}{% if d.id in scores %}
 make reproduce ID={{ d.id }}{% endif %}
 {%- else -%}

@@ -7,32 +7,56 @@
   "difficulty": "Medium",
   "metric": "Macro-F1 ↑",
   "protocol": "Use official split and strip headers, footers and quotes.",
-  "source": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html",
+  "source": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
   "phase": "P2",
   "download": {
     "rank": 15,
     "phase": "P2",
     "split": "11,314 train / 7,532 test",
     "shape": "18,846 documents, 20 topics",
-    "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
-    "transfer": "Unverified",
-    "access": "scikit-learn download",
-    "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
-    "evidence": "Reported • host blocked",
+    "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
+    "transfer": "14.46 MB",
+    "access": "Direct download",
+    "command": "make download ID=news\nmake inventory ID=news",
+    "evidence": "Measured",
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+      "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+      "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
     ],
     "baseline": "TF-IDF + linear SVM",
-    "status": "acquisition recipe"
+    "status": "verified download",
+    "bytes": 14464277,
+    "cleaning_reference": {
+      "documents": 18846,
+      "library": "scikit-learn 1.8.0",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159",
+      "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb"
+    }
   },
   "result": null,
-  "native": null,
+  "native": {
+    "provider": "20 Newsgroups · Jason Rennie, MIT CSAIL",
+    "revision": "20news-bydate",
+    "terms": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+    "verification": {
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L59-L64",
+      "note": "The MIT archive matches the SHA-256 in scikit-learn 1.8.0 for the by-date edition."
+    },
+    "files": {
+      "20news-bydate.tar.gz": {
+        "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz",
+        "bytes": 14464277,
+        "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610"
+      }
+    }
+  },
   "research": {
-    "steward": "20 Newsgroups corpus · Ken Lang, with the 20news-bydate edition distributed by scikit-learn",
-    "overview": "Assign Usenet messages to one of twenty discussion topics. Some groups have closely related vocabularies, such as computer hardware and operating systems.",
-    "design": "Use the date-based split. Header fields, signatures and repeated quotations can name the group or author directly. Fit the vocabulary and inverse document frequencies on cleaned training posts. Inspect per-topic F1.",
-    "reading": "scikit-learn · classification of text documents using sparse features",
-    "url": "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+    "steward": "Ken Lang · Jason Rennie’s 20news-bydate edition, hosted by MIT CSAIL",
+    "overview": "Assign Usenet messages to one of twenty discussion topics. The by-date release separates early posts from later discussions and removes duplicates. Several computer hardware and operating system groups use closely related vocabulary.",
+    "design": "Use the supplied 20news-bydate-train and 20news-bydate-test directories. Derive labels from the topic directory and keep paths out of the model. Header fields, signatures and repeated quotations can identify a group or author. Clean before fitting the training vocabulary and IDF. Retain empty cleaned posts in the denominator. Inspect per-topic F1. The linked scikit-learn example reports logistic regression accuracy of 0.772 on just four topics. This protocol requires macro-F1 over all twenty.",
+    "reading": "scikit-learn 1.8 · classification of text documents using sparse features",
+    "url": "https://scikit-learn.org/1.8/auto_examples/text/plot_document_classification_20newsgroups.html"
   }
 }

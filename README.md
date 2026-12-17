@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml/badge.svg)](https://github.com/dmoliveira/bench-atlas/actions/workflows/test.yml)
 [![Catalogue](https://img.shields.io/badge/datasets-50-0b696b)](DATASETS.md)
-[![Rust](https://img.shields.io/badge/Rust_SDK-20_downloads-a84912)](examples/download.rs)
+[![Rust](https://img.shields.io/badge/Rust_SDK-24_downloads-a84912)](examples/download.rs)
 [![Splits](https://img.shields.io/badge/native_splits-10-0b696b)](docs/profiles.json)
 [![Baselines](https://img.shields.io/badge/Rust_baselines-6-a84912)](docs/rust-results.json)
 [![Results](https://img.shields.io/badge/reference_runs-9-174361)](BENCHMARKS.md)
@@ -33,6 +33,15 @@ make read-split
 `make help` lists the commands. `make install` puts `atlas` on your Cargo path. Try `atlas list native`, `atlas inspect bank` or `atlas download p1 --dry-run`. The Rust downloader checks lengths and SHA-256, resumes interrupted transfers and keeps upstream files in `data/raw/<id>/<revision>/`.
 
 **Ready to train:** `data/prepared/bike/hour-2011-2012/` contains `train.csv`, `test.csv`, their row ID files and `schema.json`. The `target` is hourly hires. Training stops on 7 August 2012 at 11:00; testing begins at noon. See [the Rust split reader](examples/read_split.rs).
+
+## 🔍 Check a dataset for overlap
+
+```sh
+make download ID=imdb
+make inventory ID=imdb
+```
+
+In [IMDb Reviews](docs/datasets/imdb/), 123 of the 25,000 test texts also occur in labelled training. A further 269 occur in the unlabelled pool. The [source inventories](docs/source-inventories.json) compare raw inputs without using the labels. They also cover [20 Newsgroups](docs/datasets/news/), [CIFAR-10](docs/datasets/cifar/) and [Digits](docs/datasets/digits/). See the [audit and sensitivity protocol](BENCHMARKS.md#source-inventories).
 
 ## 🔬 Reproduce a full experiment in Rust
 
@@ -75,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The first 20 pinned workloads cover 23 original files (596,016,758 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
+The 24 pinned workloads cover 27 original files (864,716,554 bytes). Other entries have provider recipes. Data stays with the original providers. Follow each dataset's access, attribution and reuse terms. [SDK example](examples/download.rs) · [Limits, credentials and offline use](START_HERE.md)
 
 Nine public P1 datasets support **offline Rust preparation**, from nested ZIP archives and spreadsheets to raw IDX images. The [split audit](BENCHMARKS.md#native-split-audit) compares 97,130,394 ordered cells against the Mac reference exports. Run `make profile ID=p1` for statistics without writing the split files.
 

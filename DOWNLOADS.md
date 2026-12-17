@@ -2,9 +2,11 @@
 
 [Quickstart](START_HERE.md) · [All reports](DATASETS.md) · [Evaluation](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
-`make help` lists the commands. The 20 **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
+`make help` lists the commands. The 24 **Rust** entries have pinned original files. Run `make plan ID=bike` before `make download ID=bike`, then `make verify ID=bike`. The default cap is 128 MiB per workload. Sizes exclude dependencies, extraction and prepared data. The reports link to the original provider and describe one specific edition.
 
 Use `make prepare ID=bike` for local CSVs, schema and ordered split IDs. There are [10 native profiles](docs/profiles.json) and [2 workloads with Rust baselines](docs/rust-results.json).
+
+Run `make inventory ID=imdb` to count classes and detect exact input matches before preprocessing. [4 source inventories](docs/source-inventories.json) cover text and vision archives.
 
 ## Account and provider access
 
@@ -245,16 +247,19 @@ kaggle competitions download ieee-fraud-detection -p data/ieee --unzip
 
 ## 15 · [20 Newsgroups](docs/datasets/news/) (`news`)
 
-[Source](https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html) · [Statistics](docs/datasets/news/stats.json) · Reported • host blocked
+[Source](https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset) · [Statistics](docs/datasets/news/stats.json) · Measured
 
-- **Access:** scikit-learn download · Unverified
+- **Access:** 20 Newsgroups · Jason Rennie, MIT CSAIL · Rust · 14.46 MB
 - **Structure:** 18,846 documents, 20 topics
 - **Split:** 11,314 train / 7,532 test
-- **Summary:** Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.
+- **Summary:** The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.
 - **Evaluation:** Macro-F1 ↑ · Use official split and strip headers, footers and quotes.
 
 ```sh
-python -c "from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])"
+make plan ID=news
+make download ID=news
+make verify ID=news
+make inventory ID=news
 ```
 
 ## 16 · [Santander Transactions](docs/datasets/santander/) (`santander`)
@@ -307,32 +312,36 @@ make reproduce ID=har
 
 ## 19 · [IMDb Reviews](docs/datasets/imdb/) (`imdb`)
 
-[Source](https://ai.stanford.edu/~amaas/data/sentiment/) · [Statistics](docs/datasets/imdb/stats.json) · Header checked
+[Source](https://ai.stanford.edu/~amaas/data/sentiment/) · [Statistics](docs/datasets/imdb/stats.json) · Measured
 
-- **Access:** Direct download · 84.13 MB
+- **Access:** Andrew Maas and collaborators · Stanford AI Lab · Rust · 84.13 MB
 - **Structure:** 50,000 labelled reviews, binary
 - **Split:** 25,000 train / 25,000 test
-- **Summary:** A further 50,000 unlabelled reviews are separate. The full transfer timed out here.
+- **Summary:** Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.
 - **Evaluation:** Accuracy ↑ · Use the supplied split. Fit vocabulary on training reviews.
 
 ```sh
-mkdir -p data/imdb
-curl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'
+make plan ID=imdb
+make download ID=imdb
+make verify ID=imdb
+make inventory ID=imdb
 ```
 
 ## 20 · [CIFAR-10](docs/datasets/cifar/) (`cifar`)
 
-[Source](https://www.cs.toronto.edu/~kriz/cifar.html) · [Statistics](docs/datasets/cifar/stats.json) · Header checked
+[Source](https://www.cs.toronto.edu/~kriz/cifar.html) · [Statistics](docs/datasets/cifar/stats.json) · Measured
 
-- **Access:** Direct download · 170.50 MB
+- **Access:** Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto · Rust · 170.05 MB
 - **Structure:** 32 × 32 RGB, 10 classes
 - **Split:** 50,000 train / 10,000 test
-- **Summary:** 6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.
+- **Summary:** The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.
 - **Evaluation:** Accuracy ↑ · Separate raw pixels and pretrained embeddings in reports.
 
 ```sh
-mkdir -p data/cifar
-curl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'
+make plan ID=cifar
+make download ID=cifar MAX_MIB=163
+make verify ID=cifar
+make inventory ID=cifar
 ```
 
 ## 21 · [HIGGS](docs/datasets/higgs/) (`higgs`)
@@ -384,16 +393,19 @@ kaggle datasets download -d otto/recsys-dataset -p data/otto-research --unzip
 
 ## 24 · [Digits](docs/datasets/digits/) (`digits`)
 
-[Source](https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_digits.html) · [Statistics](docs/datasets/digits/stats.json) · Measured
+[Source](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) · [Statistics](docs/datasets/digits/stats.json) · Measured
 
-- **Access:** scikit-learn built in · Bundled
+- **Access:** scikit-learn 1.8.0 · UCI optical digit recognition test set · Rust · 57.5 kB
 - **Structure:** 1,797 images × 64 features
 - **Split:** Full set for clustering
-- **Summary:** 8 × 8 greyscale, ten classes. Use labels only for scoring.
+- **Summary:** The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.
 - **Evaluation:** ARI ↑ · Use labels only for scoring. Repeat clustering across seeds.
 
 ```sh
-python -c "from sklearn.datasets import load_digits; print(load_digits().data.shape)"
+make plan ID=digits
+make download ID=digits
+make verify ID=digits
+make inventory ID=digits
 ```
 
 ## 25 · [AnnThyroid](docs/datasets/thyroid/) (`thyroid`)

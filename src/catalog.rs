@@ -88,6 +88,14 @@ pub struct Artifact {
     pub sha256: String,
 }
 
+/// How the selected archive was cross-checked with another release or registry.
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Verification {
+    pub url: String,
+    pub note: String,
+}
+
 /// Reviewed provider and exact files supported by the native SDK.
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -95,6 +103,8 @@ pub struct Source {
     pub provider: String,
     pub revision: String,
     pub terms: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub verification: Option<Verification>,
     pub files: BTreeMap<String, Artifact>,
 }
 
@@ -153,6 +163,13 @@ fn resolve(source: &mut Source, guide: &Guide, checksums: &BTreeMap<String, Stri
     ensure!(component(&source.revision), "invalid revision");
     ensure!(!source.files.is_empty(), "missing files");
     https(&source.terms)?;
+    if let Some(reference) = &source.verification {
+        https(&reference.url)?;
+        ensure!(
+            !reference.note.trim().is_empty(),
+            "missing verification method"
+        );
+    }
     let single = source.files.len() == 1;
     let mut total = 0u64;
     for (name, file) in &mut source.files {
@@ -186,13 +203,10 @@ fn resolve(source: &mut Source, guide: &Guide, checksums: &BTreeMap<String, Stri
         );
         total = total.checked_add(file.bytes).context("size overflow")?;
     }
-    // The optional sklearn cancer loader is bundled; native acquisition uses UCI.
-    if let Some(bytes) = guide.bytes.filter(|&n| n > 0) {
-        ensure!(
-            total == bytes,
-            "files total {total} bytes, expected {bytes}"
-        );
-    }
+    ensure!(
+        Some(total) == guide.bytes,
+        "files total {total} bytes, expected a matching download size"
+    );
     Ok(())
 }
 
@@ -243,6 +257,10 @@ impl Catalog {
                 .chain(&guide.links)
             {
                 https(url).with_context(|| format!("{id}: invalid link"))?;
+            }
+            if let Some(cleaner) = guide.extra.get("cleaning_reference") {
+                https(cleaner["url"].as_str().context("missing cleaner URL")?)
+                    .with_context(|| format!("{id}: invalid cleaning reference"))?;
             }
             let mut native = sources.remove(id);
             if let Some(source) = &mut native {

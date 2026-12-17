@@ -17,7 +17,7 @@
     "stat": "SciFact starter subset only. Rank against all abstracts. Do not report as an aggregate BEIR score.",
     "transfer": "2.816 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
+    "command": "make download ID=beir\nmake verify ID=beir",
     "evidence": "Measured",
     "reference": "https://github.com/beir-cellar/beir",
     "links": [
@@ -26,7 +26,7 @@
       "https://huggingface.co/datasets/BeIR/scifact"
     ],
     "baseline": "BM25, dense retrieval",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 2816079,
     "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
     "mode": "direct"

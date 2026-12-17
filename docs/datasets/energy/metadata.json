@@ -17,14 +17,14 @@
     "stat": "Heating and cooling loads. Remove empty spreadsheet padding only.",
     "transfer": "0.076 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
+    "command": "make download ID=energy\nmake verify ID=energy",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
     "links": [
       "https://doi.org/10.1016/j.enbuild.2012.03.003"
     ],
     "baseline": "Multi-output ridge, forest",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 76321,
     "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
     "mode": "direct"

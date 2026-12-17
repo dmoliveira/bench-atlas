@@ -3,12 +3,12 @@
     "split": "455 train / 114 test",
     "shape": "30 numeric features",
     "stat": "212 malignant (37.26%), 357 benign. Atlas treats malignant as 1.",
-    "transfer": "Bundled",
-    "access": "Atlas • built in",
-    "command": "python atlas.py cancer --export",
+    "transfer": "51.28 kB",
+    "access": "Direct download",
+    "command": "make download ID=cancer\nmake prepare ID=cancer",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
-    "bytes": 0,
+    "bytes": 51284,
     "dist": {
       "0": 357,
       "1": 212
@@ -28,8 +28,8 @@
     "shape": "9 features including ocean proximity",
     "stat": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
     "transfer": "1.424 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py housing --export",
+    "access": "Direct download",
+    "command": "make download ID=housing\nmake prepare ID=housing",
     "evidence": "Measured",
     "reference": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
     "bytes": 1423529,
@@ -53,8 +53,8 @@
     "shape": "8 numeric features",
     "stat": "Mean 35.82 MPa. Range 2.33 to 82.60. Six test rows also occur in training. Report a separate grouped split by mix for robustness.",
     "transfer": "0.034 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py concrete --export",
+    "access": "Direct download",
+    "command": "make download ID=concrete\nmake prepare ID=concrete",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
     "bytes": 34444,
@@ -78,8 +78,8 @@
     "shape": "15 features after removing duration",
     "stat": "5,289 subscriptions (11.70%). Five exact test matches in training. The string unknown is a category.",
     "transfer": "1.024 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py bank --export",
+    "access": "Direct download",
+    "command": "make download ID=bank\nmake prepare ID=bank",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
     "bytes": 1023843,
@@ -119,8 +119,8 @@
     "shape": "30 predictors including Time and Amount",
     "stat": "492 frauds (0.173%). No exact test matches in training. Compare AP with the held-out prevalence.",
     "transfer": "69.156 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py fraud --export",
+    "access": "Kaggle dataset",
+    "command": "make download ID=fraud\nmake prepare ID=fraud",
     "evidence": "Measured",
     "reference": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
     "bytes": 69155672,
@@ -143,8 +143,8 @@
     "shape": "54 predictors, 7 classes",
     "stat": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
     "transfer": "11.251 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py cover --export",
+    "access": "Direct download",
+    "command": "make download ID=cover\nmake prepare ID=cover",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/31/covertype",
     "bytes": 11251206,
@@ -172,8 +172,8 @@
     "shape": "28 × 28 greyscale, 10 classes",
     "stat": "7,000 images per class overall. Keep the official train and test archives separate.",
     "transfer": "30.879 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py fashion --export",
+    "access": "Direct download",
+    "command": "make download ID=fashion\nmake prepare ID=fashion",
     "evidence": "Measured",
     "reference": "https://github.com/zalandoresearch/fashion-mnist",
     "bytes": 30878645,
@@ -205,8 +205,8 @@
     "shape": "943 users, 1,682 films",
     "stat": "100,000 ratings from 1 to 5. About 6.30% of the user–film matrix is observed.",
     "transfer": "4.924 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py movies --export",
+    "access": "Direct download",
+    "command": "make download ID=movies\nmake prepare ID=movies",
     "evidence": "Measured",
     "reference": "https://grouplens.org/datasets/movielens/100k/",
     "bytes": 4924029,
@@ -233,8 +233,8 @@
     "shape": "7 calendar features",
     "stat": "Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.",
     "transfer": "0.280 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py bike --export",
+    "access": "Direct download",
+    "command": "make download ID=bike\nmake prepare ID=bike",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
     "bytes": 279992,
@@ -342,37 +342,49 @@
   "news": {
     "split": "11,314 train / 7,532 test",
     "shape": "18,846 documents, 20 topics",
-    "stat": "Vocabulary size depends on tokenisation. Fit TF-IDF on training only. The download returned HTTP 403 here.",
-    "transfer": "Unverified",
-    "access": "scikit-learn download",
-    "command": "python -c \"from sklearn.datasets import fetch_20newsgroups as f; print([len(f(subset=s, data_home='data/news', remove=('headers','footers','quotes')).data) for s in ('train','test')])\"",
-    "evidence": "Reported • host blocked",
+    "stat": "The by-date archive contains 18,846 nonempty posts, 35,855,003 bytes before cleaning. Training topics have 377–600 posts each; test topics have 251–399. Fit TF-IDF on the cleaned training posts only.",
+    "transfer": "14.46 MB",
+    "access": "Direct download",
+    "command": "make download ID=news\nmake inventory ID=news",
+    "evidence": "Measured",
+    "bytes": 14464277,
+    "cleaning_reference": {
+      "library": "scikit-learn 1.8.0",
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L103-L159",
+      "documents": 18846,
+      "utf8_sha256": "03f50d77e0ed2c57544b895a0e0db1f2d28e7cdbb182c6cafd312cbef09f36bb"
+    },
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
     "rank": 15,
     "baseline": "TF-IDF + linear SVM",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_20newsgroups.html",
+      "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+      "https://doi.org/10.1016/B978-1-55860-377-6.50048-7"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "imdb": {
     "split": "25,000 train / 25,000 test",
     "shape": "50,000 labelled reviews, binary",
-    "stat": "A further 50,000 unlabelled reviews are separate. The full transfer timed out here.",
+    "stat": "Each labelled split has 12,500 positive and 12,500 negative reviews. The separate unlabelled corpus contains 50,000 more. Across all three partitions, 98,469 raw review texts are distinct.",
     "transfer": "84.13 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/imdb\ncurl -fL --retry 3 -o data/imdb/aclImdb_v1.tar.gz 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=imdb\nmake inventory ID=imdb",
+    "evidence": "Measured",
+    "bytes": 84125825,
     "reference": "https://ai.stanford.edu/~amaas/data/sentiment/",
     "rank": 19,
     "baseline": "TF-IDF + logistic regression",
     "links": [
       "https://aclanthology.org/P11-1015/",
+      "https://aclanthology.org/P12-2018/",
+      "https://aclanthology.org/2022.acl-long.577/",
       "https://huggingface.co/datasets/stanfordnlp/imdb"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "har": {
     "split": "7,352 train / 2,947 test",
@@ -428,20 +440,23 @@
   "cifar": {
     "split": "50,000 train / 10,000 test",
     "shape": "32 × 32 RGB, 10 classes",
-    "stat": "6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.",
-    "transfer": "170.50 MB",
+    "stat": "The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.",
+    "transfer": "170.05 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/cifar\ncurl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'",
-    "evidence": "Header checked",
+    "command": "make download ID=cifar MAX_MIB=163\nmake inventory ID=cifar",
+    "bytes": 170052171,
+    "evidence": "Measured",
     "reference": "https://www.cs.toronto.edu/~kriz/cifar.html",
     "rank": 20,
     "baseline": "Small CNN, linear probe",
     "links": [
       "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
+      "https://arxiv.org/abs/1512.03385",
+      "https://arxiv.org/abs/1902.00423",
       "https://huggingface.co/datasets/uoft-cs/cifar10"
     ],
     "phase": "P2",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "mslr": {
     "split": "Five folds with train / validation / test",
@@ -556,7 +571,7 @@
     "stat": "1,443 positives (3.51%). Keep the three scaffold index files intact.",
     "transfer": "2.063 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/mol\ncurl -fL --retry 3 -o data/mol/hiv.zip 'https://snap.stanford.edu/ogb/data/graphproppred/csv_mol_download/hiv.zip'",
+    "command": "make download ID=mol\nmake verify ID=mol",
     "evidence": "Measured",
     "reference": "https://ogb.stanford.edu/docs/graphprop/",
     "bytes": 2062527,
@@ -568,7 +583,7 @@
       "https://ogb.stanford.edu/docs/leader_graphprop/"
     ],
     "phase": "P3",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "cam": {
     "split": "302,436 train / 33,560 ID validation / 34,904 OOD validation / 85,054 test",
@@ -595,7 +610,7 @@
     "stat": "Five classes. Each TXT row starts with the label. The archive has multiple formats of the same beats.",
     "transfer": "10.614 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/ecg\ncurl -fL --retry 3 -o data/ecg/ECG5000.zip 'https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip'",
+    "command": "make download ID=ecg\nmake verify ID=ecg",
     "evidence": "Measured",
     "reference": "https://www.timeseriesclassification.com/description.php?Dataset=ECG5000",
     "bytes": 10614407,
@@ -606,7 +621,7 @@
       "https://arxiv.org/abs/1810.07758"
     ],
     "phase": "P3",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "thyroid": {
     "split": "No fixed split in NPZ",
@@ -614,7 +629,7 @@
     "stat": "534 anomalies (7.42%). Keep y out of the input features. Record the split and contamination protocol.",
     "transfer": "66.55 kB",
     "access": "Direct download",
-    "command": "mkdir -p data/thyroid\ncurl -fL --retry 3 -o data/thyroid/2_annthyroid.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/2_annthyroid.npz'",
+    "command": "make download ID=thyroid\nmake verify ID=thyroid",
     "evidence": "Measured",
     "reference": "https://github.com/Minqi824/ADBench",
     "bytes": 66547,
@@ -626,24 +641,27 @@
       "https://github.com/Minqi824/ADBench"
     ],
     "phase": "P3",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "digits": {
     "split": "Full set for clustering",
     "shape": "1,797 images × 64 features",
-    "stat": "8 × 8 greyscale, ten classes. Use labels only for scoring.",
-    "transfer": "Bundled",
-    "access": "scikit-learn built in",
-    "command": "python -c \"from sklearn.datasets import load_digits; print(load_digits().data.shape)\"",
+    "stat": "The 8 × 8 images contain integer intensities from 0 to 16. Of 115,008 pixel values, 56,272 are zero (48.93%). Each label occurs 174–183 times. Column 65 is reserved for scoring.",
+    "transfer": "57.52 kB",
+    "access": "Direct download",
+    "command": "make download ID=digits\nmake inventory ID=digits",
     "evidence": "Measured",
+    "bytes": 57523,
     "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
     "rank": 24,
     "baseline": "K-means++",
     "links": [
-      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+      "https://doi.org/10.24432/C50P49",
+      "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
     ],
     "phase": "P3",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "rcv1": {
     "split": "23,149 train / 781,265 test",
@@ -672,7 +690,7 @@
     "evidence": "Measured",
     "bytes": 76321,
     "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
-    "command": "mkdir -p data/energy\ncurl -fL --retry 3 -o data/energy/energy+efficiency.zip 'https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip'",
+    "command": "make download ID=energy\nmake verify ID=energy",
     "transfer": "0.076 MB",
     "mode": "direct",
     "rank": 32,
@@ -681,7 +699,7 @@
       "https://doi.org/10.1016/j.enbuild.2012.03.003"
     ],
     "phase": "P4",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "veterans": {
     "split": "Proposed 5 folds stratified by event",
@@ -802,7 +820,7 @@
     "evidence": "Measured",
     "bytes": 332929,
     "sha256": "26900b0f6be45d9ddb7a402c9b2f956ceda42d23a8ca4cf4406b8bc1352823d1",
-    "command": "mkdir -p data/shuttle\ncurl -fL --retry 3 -o data/shuttle/32_shuttle.npz 'https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/32_shuttle.npz'",
+    "command": "make download ID=shuttle\nmake verify ID=shuttle",
     "transfer": "0.333 MB",
     "mode": "direct",
     "rank": 37,
@@ -812,7 +830,7 @@
       "https://github.com/Minqi824/ADBench"
     ],
     "phase": "P4",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "adult": {
     "split": "32,561 train / 16,281 test",
@@ -823,7 +841,7 @@
     "evidence": "Measured",
     "bytes": 620237,
     "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
-    "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
+    "command": "make download ID=adult\nmake verify ID=adult",
     "transfer": "0.620 MB",
     "mode": "direct",
     "rank": 35,
@@ -832,7 +850,7 @@
       "https://github.com/fairlearn/fairlearn"
     ],
     "phase": "P4",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "coco": {
     "split": "118,287 train / 5,000 validation",
@@ -917,7 +935,7 @@
     "evidence": "Measured",
     "bytes": 49961641,
     "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
-    "command": "mkdir -p data/taxi\ncurl -fL --retry 3 -o data/taxi/yellow_tripdata_2024-01.parquet 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet'",
+    "command": "make download ID=taxi\nmake verify ID=taxi",
     "transfer": "49.962 MB",
     "mode": "direct",
     "rank": 41,
@@ -926,7 +944,7 @@
       "https://github.com/duckdb/duckdb"
     ],
     "phase": "P5",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "olist": {
     "split": "Proposed time-based 80/10/10",
@@ -937,7 +955,7 @@
     "evidence": "Measured",
     "bytes": 44717580,
     "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
-    "command": "kaggle datasets download -d olistbr/brazilian-ecommerce -p data/olist --unzip",
+    "command": "make download ID=olist\nmake verify ID=olist",
     "transfer": "44.718 MB",
     "mode": "kaggle",
     "rank": 42,
@@ -946,7 +964,7 @@
       "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data"
     ],
     "phase": "P5",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "rocket": {
     "split": "Proposed last 14 days test, preceding 14 validation",
@@ -957,7 +975,7 @@
     "evidence": "Measured",
     "bytes": 304719974,
     "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
-    "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
+    "command": "make download ID=rocket MAX_MIB=291\nmake verify ID=rocket",
     "transfer": "304.720 MB",
     "mode": "kaggle",
     "rank": 43,
@@ -966,7 +984,7 @@
       "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
     ],
     "phase": "P5",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "click": {
     "split": "Proposed days 1–22 train, 23 validation, 24 test",
@@ -996,7 +1014,7 @@
     "evidence": "Measured",
     "bytes": 2816079,
     "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
-    "command": "mkdir -p data/beir\ncurl -fL --retry 3 -o data/beir/scifact.zip 'https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip'",
+    "command": "make download ID=beir\nmake verify ID=beir",
     "transfer": "2.816 MB",
     "mode": "direct",
     "rank": 44,
@@ -1007,7 +1025,7 @@
       "https://huggingface.co/datasets/BeIR/scifact"
     ],
     "phase": "P5",
-    "status": "acquisition recipe"
+    "status": "verified download"
   },
   "arxiv": {
     "split": "90,941 train / 29,799 valid / 48,603 test",

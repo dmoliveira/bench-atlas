@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CIFAR-10 dataset: Vision benchmark, splits and Accuracy | Bench Atlas</title>
-  <meta name="description" content="Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
+  <meta name="description" content="Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
   <meta name="theme-color" content="#092c38">
   <link rel="canonical" href="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cifar&#x2f;">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bench Atlas">
   <meta property="og:title" content="CIFAR-10 dataset: Vision benchmark, splits and Accuracy | Bench Atlas">
-  <meta property="og:description" content="Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
+  <meta property="og:description" content="Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. 50,000 train &#x2f; 10,000 test. Separate raw pixels and pretrained embeddings in reports.">
   <meta property="og:url" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;datasets&#x2f;cifar&#x2f;">
   <meta property="og:image" content="https:&#x2f;&#x2f;dmoliveira.github.io&#x2f;bench-atlas&#x2f;hero.png">
   <meta property="og:image:alt" content="Bench Atlas · mountain contours at sunrise">
@@ -18,7 +18,7 @@
   <link rel="icon" href="..&#x2f;..&#x2f;peak.svg" type="image/svg+xml">
   <link rel="stylesheet" href="..&#x2f;..&#x2f;atlas.css">
   <link rel="alternate" type="application/json" title="Bench Atlas manifest" href="..&#x2f;..&#x2f;manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf","creator":{"@type":"Organization","name":"Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto"},"description":"Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release. Separate raw pixels and pretrained embeddings in reports.","includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.cs.toronto.edu/~kriz/cifar.html","keywords":["Vision","Vision","CIFAR-10","machine learning benchmark"],"name":"CIFAR-10","url":"https://dmoliveira.github.io/bench-atlas/datasets/cifar/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","citation":"https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf","creator":{"@type":"Organization","name":"Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto"},"description":"Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout. Separate raw pixels and pretrained embeddings in reports.","distribution":[{"@type":"DataDownload","contentSize":"170052171 bytes","contentUrl":"https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz","name":"cifar-10-binary.tar.gz"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Bench Atlas","url":"https://dmoliveira.github.io/bench-atlas/"},"isBasedOn":"https://www.cs.toronto.edu/~kriz/cifar.html","keywords":["Vision","Vision","CIFAR-10","machine learning benchmark"],"name":"CIFAR-10","url":"https://dmoliveira.github.io/bench-atlas/datasets/cifar/","version":"cifar-10-binary"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,10 +31,10 @@
     <a href="../../index.html#catalogue">← All datasets</a>
     <div class="kicker">Vision / Vision · P2</div>
     <h1>CIFAR-10</h1>
-    <div class="pills"><span>60k images</span><span>Accuracy ↑</span><span>Hard</span></div>
+    <div class="pills"><span>60k images</span><span>Accuracy ↑</span><span>Hard</span><span>Rust download</span></div>
   </header>
   <div class="layout">
-    <article class="report"><p>Classify small colour photographs into ten object categories. CIFAR-10 uses five training batches and one test batch, unlike the hundred-class companion release.</p>
+    <article class="report"><p>Classify small colour photographs into ten object categories. The CIFAR-10 binary edition has five training batches and one test batch, each containing 10,000 records. The companion CIFAR-100 release uses a different record layout.</p>
 <p><strong>Steward &amp; edition:</strong> Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto · <a href="https://www.cs.toronto.edu/~kriz/cifar.html">Original source</a></p>
 <h2>📊 Dataset profile</h2>
 <table><thead><tr><th>Property</th><th>Details</th></tr></thead><tbody>
@@ -43,22 +43,52 @@
 <tr><td>Structure</td><td>32 × 32 RGB, 10 classes</td></tr>
 <tr><td>Split</td><td>50,000 train / 10,000 test</td></tr>
 <tr><td>Primary metric</td><td>Accuracy ↑ · higher is better</td></tr>
-<tr><td>Source evidence</td><td>Header checked</td></tr>
+<tr><td>Source evidence</td><td>Measured</td></tr>
 </tbody></table>
-<p>6,000 examples per class overall. Python archive MD5 c58f30108f718f92721af3b95e74349a.</p>
+<p>The binary archive stores one class byte and 3,072 pixel bytes per image. The red, green and blue planes each contain 1,024 row-major values. Each class has 5,000 training and 1,000 test images.</p>
+<h3>Measured source inventory</h3>
+<table><thead><tr><th>Partition</th><th style="text-align: right">Records</th><th style="text-align: right">Distinct inputs</th><th style="text-align: right">Uncompressed bytes</th></tr></thead><tbody>
+<tr><td>Train</td><td style="text-align: right">50,000</td><td style="text-align: right">50,000</td><td style="text-align: right">153,650,000</td></tr>
+<tr><td>Test</td><td style="text-align: right">10,000</td><td style="text-align: right">10,000</td><td style="text-align: right">30,730,000</td></tr>
+</tbody></table>
+<p>We compared SHA-256 digests of the original pixel values, excluding labels. All 60,000 inputs are distinct. <a href="https://github.com/dmoliveira/bench-atlas/blob/main/BENCHMARKS.md#source-inventories">Audit method</a> · <a href="stats.json">Full counts</a>.</p>
+<p><strong>Near-duplicates need a different check.</strong> <a href="https://arxiv.org/abs/1902.00423">Barz and Denzler</a> used feature similarity and visual review to find 286 duplicate test images in training and 39 within test (3.25% combined). Small crops and colour changes can escape exact pixel matching.</p>
+<table><thead><tr><th>Class</th><th style="text-align: right">Training</th><th style="text-align: right">Test</th></tr></thead><tbody>
+<tr><td>airplane</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>automobile</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>bird</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>cat</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>deer</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>dog</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>frog</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>horse</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>ship</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+<tr><td>truck</td><td style="text-align: right">5,000</td><td style="text-align: right">1,000</td></tr>
+</tbody></table>
 <h2>🔬 How to evaluate</h2>
 <p>Separate raw pixels and pretrained embeddings in reports.</p>
-<p>Reserve validation images from the training batches. Document crop, flip, normalisation and pretraining choices. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.</p>
+<p>Read data_batch_1.bin through data_batch_5.bin for training. Reserve validation images from those batches. Compute any channel normalisation on training images only and keep test_batch.bin for final scoring. Document augmentation and pretraining. A linear probe on pretrained embeddings and a network trained from scratch answer different questions.</p>
+<p><strong>Published comparisons:</strong> the <a href="https://www.cs.toronto.edu/~kriz/cifar.html">Toronto baseline</a> reports 18% test error without augmentation and 11% with it. <a href="https://arxiv.org/abs/1512.03385">He et al., §4.2 and Table 6</a> report 6.61% mean test error (standard deviation 0.16 percentage points) for five ResNet-110 runs with random crops and flips. That corresponds to 93.39% mean accuracy. Their best run reached 6.43% error.</p>
 <p>No local reference score is published for this workload. External numbers, where cited, depend on the source study's split and training budget.</p>
 <p><strong>Suggested comparison:</strong> Small CNN, linear probe. Select hyperparameters without using the final evaluation labels.</p>
 <h2>📦 Access and preparation</h2>
-<p><strong>Direct download</strong> · 170.50 MB. Review the <a href="https://www.cs.toronto.edu/~kriz/cifar.html">provider's access conditions</a> before following this recipe.</p>
-<pre><code class="language-sh">mkdir -p data/cifar
-curl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz'
+<p><a href="https://www.cs.toronto.edu/~kriz/cifar.html">Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto · terms and attribution</a> · 170.05 MB before extraction. Revision: <code>cifar-10-binary</code>.</p>
+<p>From the repository root with Rust and Make:</p>
+<pre><code class="language-sh">make plan ID=cifar
+make download ID=cifar MAX_MIB=163
+make verify ID=cifar
+make inventory ID=cifar
 </code></pre>
+<p>Cache directory: <code>data/raw/cifar/cifar-10-binary/</code>. Verify the original bytes before unpacking. The local receipt records retrieval times.</p>
+<ul>
+<li><a href="https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz">cifar-10-binary.tar.gz</a> · 170052171 bytes · SHA-256 <code>c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd</code></li>
+</ul>
+<p><strong>Integrity check:</strong> The binary edition matches the TensorFlow Datasets size and SHA-256 and the University of Toronto’s published MD5 (c32a1d4ab5d03f1284b67883e8d87530). <a href="https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/cifar10.txt">Verification source</a>.</p>
 <h2>📚 Sources and related work</h2>
 <ul>
 <li><a href="https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf">Krizhevsky · Learning Multiple Layers of Features from Tiny Images</a></li>
+<li><a href="https://arxiv.org/abs/1512.03385">Related resource · arxiv.org</a></li>
+<li><a href="https://arxiv.org/abs/1902.00423">Related resource · arxiv.org</a></li>
 <li><a href="https://huggingface.co/datasets/uoft-cs/cifar10">Related resource · huggingface.co</a></li>
 <li><a href="https://github.com/dmoliveira/bench-atlas/blob/main/START_HERE.md">SDK, access notes and troubleshooting</a></li>
 </ul>
@@ -69,7 +99,7 @@ curl -fL --retry 3 -o data/cifar/cifar-10-python.tar.gz 'https://www.cs.toronto.
       <a href="https:&#x2f;&#x2f;www.cs.toronto.edu&#x2f;~kriz&#x2f;cifar.html">Provider terms & access</a>
       <a href="metadata.json">Metadata JSON</a>
       <a href="stats.json">Statistics JSON</a>
-      <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cifar">GitHub folder ↗</a>
+      <a href="../../source-inventories.json">Source inventories</a><a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/tree/main/docs/datasets/cifar">GitHub folder ↗</a>
       <a href="https:&#x2f;&#x2f;github.com&#x2f;dmoliveira&#x2f;bench-atlas/blob/main/START_HERE.md">SDK quickstart ↗</a>
     </aside>
   </div>

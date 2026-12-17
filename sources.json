@@ -104,6 +104,22 @@
       }
     }
   },
+  "news": {
+    "provider": "20 Newsgroups · Jason Rennie, MIT CSAIL",
+    "revision": "20news-bydate",
+    "terms": "https://scikit-learn.org/stable/datasets/real_world.html#the-20-newsgroups-text-dataset",
+    "verification": {
+      "url": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/_twenty_newsgroups.py#L59-L64",
+      "note": "The MIT archive matches the SHA-256 in scikit-learn 1.8.0 for the by-date edition."
+    },
+    "files": {
+      "20news-bydate.tar.gz": {
+        "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz",
+        "bytes": 14464277,
+        "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610"
+      }
+    }
+  },
   "har": {
     "provider": "UCI Machine Learning Repository",
     "revision": "uci-har-v1",
@@ -111,6 +127,54 @@
     "files": {
       "har.zip": {
         "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+      }
+    }
+  },
+  "imdb": {
+    "provider": "Andrew Maas and collaborators · Stanford AI Lab",
+    "revision": "acl-imdb-v1",
+    "terms": "https://ai.stanford.edu/~amaas/data/sentiment/",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/imdb_reviews/checksums.tsv",
+      "note": "The Stanford archive matches the TensorFlow Datasets size and SHA-256 for IMDb Reviews v1."
+    },
+    "files": {
+      "aclImdb_v1.tar.gz": {
+        "url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz",
+        "bytes": 84125825,
+        "sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe"
+      }
+    }
+  },
+  "cifar": {
+    "provider": "Alex Krizhevsky, Vinod Nair and Geoffrey Hinton · University of Toronto",
+    "revision": "cifar-10-binary",
+    "terms": "https://www.cs.toronto.edu/~kriz/cifar.html",
+    "verification": {
+      "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/url_checksums/cifar10.txt",
+      "note": "The binary edition matches the TensorFlow Datasets size and SHA-256 and the University of Toronto’s published MD5 (c32a1d4ab5d03f1284b67883e8d87530)."
+    },
+    "files": {
+      "cifar-10-binary.tar.gz": {
+        "url": "https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz",
+        "bytes": 170052171,
+        "sha256": "c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd"
+      }
+    }
+  },
+  "digits": {
+    "provider": "scikit-learn 1.8.0 · UCI optical digit recognition test set",
+    "revision": "sklearn-1.8.0",
+    "terms": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "verification": {
+      "url": "https://pypi.org/project/scikit-learn/1.8.0/",
+      "note": "The compressed CSV matches digits.csv.gz in scikit-learn 1.8.0. Its decompressed bytes match UCI’s optdigits.tes, including the order of all 1,797 rows."
+    },
+    "files": {
+      "digits.csv.gz": {
+        "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz",
+        "bytes": 57523,
+        "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22"
       }
     }
   },

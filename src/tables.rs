@@ -1,5 +1,5 @@
 use anyhow::{Result, ensure};
-use bench_atlas::{Cache, benchmark, prepare};
+use bench_atlas::{Cache, benchmark, inventory, prepare};
 use clap::Args;
 use serde_json::json;
 use std::fs;
@@ -14,6 +14,102 @@ fn write_record(path: &Path, record: &impl serde::Serialize) -> Result<()> {
     writeln!(temp)?;
     temp.persist(path)?;
     Ok(())
+}
+
+#[derive(Args)]
+pub struct Inventory {
+    /// Dataset ID, phase or all supported source inventories
+    selection: String,
+    #[arg(long, default_value = "data")]
+    data_dir: PathBuf,
+    #[arg(long, default_value = "out")]
+    out_dir: PathBuf,
+    /// Print one aggregate JSON record per workload
+    #[arg(long)]
+    json: bool,
+    /// Require the same archive, class counts and input overlap as the published inventory
+    #[arg(long)]
+    check_snapshot: bool,
+}
+
+impl Inventory {
+    pub fn run(&self) -> Result<()> {
+        let cache = Cache::new(&self.data_dir)?;
+        let frozen: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../docs/source-inventories.json"))?;
+        let mut attempted = 0;
+        let mut failed = 0;
+        for d in cache.catalog().select(&self.selection)? {
+            let id = &d.info.id;
+            if !inventory::supported(id) {
+                continue;
+            }
+            attempted += 1;
+            match cache.inventory(id) {
+                Ok(report) => {
+                    let output = self.out_dir.join(id).join("inventory.json");
+                    write_record(&output, &report)?;
+                    if self.check_snapshot {
+                        let actual = serde_json::to_value(&report)?;
+                        if frozen.iter().find(|s| s["id"] == *id) != Some(&actual) {
+                            failed += 1;
+                            eprintln!(
+                                "FAIL {id}: inventory differs from snapshot · {}",
+                                output.display()
+                            );
+                            continue;
+                        }
+                        eprintln!("PASS {id}: source inventory matched");
+                    }
+                    if self.json {
+                        println!("{}", serde_json::to_string(&report)?);
+                    } else {
+                        let parts = report
+                            .partitions
+                            .iter()
+                            .map(|(part, counts)| format!("{part}: {}", counts.records))
+                            .collect::<Vec<_>>();
+                        println!(
+                            "OK   {id:12} {} · {} distinct inputs · {}",
+                            parts.join(" · "),
+                            report.content.distinct_inputs,
+                            output.display()
+                        );
+                        if let Some(hits) = &report.content.overlap {
+                            println!(
+                                "     Raw test records matching training: {}",
+                                hits.test_records_matching_train
+                            );
+                            if let Some(n) = hits.test_records_matching_unlabelled {
+                                println!("     Raw test records matching the unlabelled pool: {n}");
+                            }
+                        }
+                        if let Some(cleaned) = &report.after_cleaning
+                            && let Some(hits) = &cleaned.content.overlap
+                        {
+                            println!(
+                                "     After cleaning: {} matches ({} nonblank) · blank posts: {} train, {} test",
+                                hits.test_records_matching_train,
+                                cleaned.nonblank_test_records_matching_train,
+                                cleaned.blank_train,
+                                cleaned.blank_test
+                            );
+                        }
+                    }
+                }
+                Err(e) => {
+                    failed += 1;
+                    eprintln!("FAIL {id}: {e:#}");
+                }
+            }
+        }
+        ensure!(
+            attempted > 0,
+            "no source inventories for this selection; try news, imdb, cifar or digits"
+        );
+        ensure!(failed == 0, "{failed} of {attempted} inventories failed");
+        Ok(())
+    }
 }
 
 #[derive(Args)]

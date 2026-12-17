@@ -16,8 +16,8 @@
     "shape": "9 features including ocean proximity",
     "stat": "Target mean US$206,855.82. Range US$14,999 to US$500,001. Missing bedrooms in 207 rows.",
     "transfer": "1.424 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py housing --export",
+    "access": "Direct download",
+    "command": "make download ID=housing\nmake prepare ID=housing",
     "evidence": "Measured",
     "reference": "https://github.com/ageron/handson-ml2/tree/master/datasets/housing",
     "links": [

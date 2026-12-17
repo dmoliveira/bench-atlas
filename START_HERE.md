@@ -34,6 +34,7 @@ atlas download bike --offline --json
 | `download ID --dry-run` | Prints the size of the original files, terms URL, revision and local destination. No cache changes. |
 | `download ID` | Fetches only reviewed files over HTTPS. Checks available disk space, status, length and digest before promoting a partial file. |
 | `verify ID` or `download ID --offline` | Reads and hashes local files. Exits unsuccessfully on a missing or invalid artifact. |
+| `inventory ID` | Streams verified source records, measures class counts and exact input matches, and writes `out/ID/inventory.json`. |
 | `profile ID` | Verifies and parses the local cache, then writes aggregate statistics to `out/ID/profile.json`. |
 | `prepare ID` | Also saves training and test CSVs, source ordinals and a feature schema. |
 | `benchmark ID` | Trains and evaluates Rust models offline, writing `out/ID/benchmark.json`. Add `--check-snapshot` to verify the result. |
@@ -52,7 +53,22 @@ atlas download native --dry-run --json
 
 `p1`–`p5` select phases. `native` selects workloads with reviewed pins. `all` also lists provider-only entries as skips. A direct request for a provider-only ID returns an error with the source link. Batch failures are reported after other items finish. `--json` writes one record per successful dataset to stdout for `download` and `verify`; diagnostics go to stderr.
 
-The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 300` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
+The default limit is **128 MiB per dataset**, prior to decompression. A batch can exceed that in total. Check the plan before raising the cap; for example, `atlas download rocket --max-mib 291` requests the 304,719,974-byte original ZIP. Use `--jobs 1` for serial transfers or up to eight workers for separate datasets. Keep space for additional prepared data. The Mac reference CSV exports alone occupied about 386 MiB.
+
+### Inspect a source before modelling
+
+```sh
+make download ID=digits
+make inventory ID=digits
+make download ID=imdb
+atlas inventory imdb --check-snapshot --json
+```
+
+`inventory` counts records and measures [exact input overlap](BENCHMARKS.md#source-inventories) directly in the original files. It supports `digits`, `news`, `imdb` and `cifar`. For the 170,052,171-byte CIFAR-10 binary archive, use `make plan ID=cifar` then `make download ID=cifar MAX_MIB=163`. Once all four are cached, `make check-inventory ID=all` verifies their measurements offline.
+
+For 20 Newsgroups, `make inventory ID=news` also measures [how cleaning changes exact matches](BENCHMARKS.md#newsgroups-cleaning). The SDK exposes the cleaner as `bench_atlas::inventory::clean_newsgroup(&raw_bytes)`. It expects the original Latin-1 bytes and returns a UTF-8 string.
+
+In Rust, `cache.inventory("imdb")?` returns the partitions, class counts and content audit. `payload_bytes` counts the uncompressed record data, excluding supporting dictionaries, URL lists and archive headers. CIFAR records include the label byte, and Digits records include the label field and CSV separators. Input comparisons exclude those labels.
 
 ## 3. Access and failure recovery
 

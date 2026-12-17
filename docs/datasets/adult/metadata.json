@@ -17,14 +17,14 @@
     "stat": "Ignore test preamble, remove trailing label periods and trim whitespace. Treat ? as missing.",
     "transfer": "0.620 MB",
     "access": "Direct download",
-    "command": "mkdir -p data/adult\ncurl -fL --retry 3 -o data/adult/adult.zip 'https://archive.ics.uci.edu/static/public/2/adult.zip'",
+    "command": "make download ID=adult\nmake verify ID=adult",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/2/adult",
     "links": [
       "https://github.com/fairlearn/fairlearn"
     ],
     "baseline": "Logistic regression, CatBoost",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 620237,
     "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
     "mode": "direct"

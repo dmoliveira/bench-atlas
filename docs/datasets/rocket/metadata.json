@@ -17,14 +17,14 @@
     "stat": "Views, add-to-cart and transactions. Report purchase-only results separately. No future catalogue data.",
     "transfer": "304.720 MB",
     "access": "Kaggle dataset",
-    "command": "kaggle datasets download -d retailrocket/ecommerce-dataset -p data/rocket --unzip",
+    "command": "make download ID=rocket MAX_MIB=291\nmake verify ID=rocket",
     "evidence": "Measured",
     "reference": "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset",
     "links": [
       "https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset/data"
     ],
     "baseline": "Popularity, item co-visitation",
-    "status": "acquisition recipe",
+    "status": "verified download",
     "bytes": 304719974,
     "sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
     "mode": "kaggle"

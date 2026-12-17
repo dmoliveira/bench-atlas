@@ -16,8 +16,8 @@
     "shape": "7 calendar features",
     "stat": "Mean 189.46 hires per hour. Range 1 to 977. Fifteen test rows match training after calendar projection.",
     "transfer": "0.280 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py bike --export",
+    "access": "Direct download",
+    "command": "make download ID=bike\nmake prepare ID=bike",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
     "links": [

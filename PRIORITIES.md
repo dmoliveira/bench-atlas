@@ -18,16 +18,16 @@ Workloads are ranked within five phases. Acquisition, preparation and model resu
 | 12 | P2 | [Rossmann Store Sales](docs/datasets/rossmann/) | Seasonal naive, entity embeddings | Kaggle competition | Pending |
 | 13 | P2 | [MSLR-WEB10K](docs/datasets/mslr/) | LambdaMART | Microsoft • manual | Pending |
 | 14 | P2 | [IEEE-CIS Fraud](docs/datasets/ieee/) | Time-aware LightGBM | Kaggle competition | Pending |
-| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | scikit-learn download | Pending |
+| 15 | P2 | [20 Newsgroups](docs/datasets/news/) | TF-IDF + linear SVM | Rust | Pending |
 | 16 | P2 | [Santander Transactions](docs/datasets/santander/) | Logistic regression, LightGBM | Kaggle competition | Pending |
 | 17 | P2 | [Porto Seguro](docs/datasets/porto/) | LightGBM | Kaggle competition | Pending |
 | 18 | P2 | [Human Activity Recognition](docs/datasets/har/) | Standardised SVM | Rust | 4 Rust baselines |
-| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Direct download | Pending |
-| 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Direct download | Pending |
+| 19 | P2 | [IMDb Reviews](docs/datasets/imdb/) | TF-IDF + logistic regression | Rust | Pending |
+| 20 | P2 | [CIFAR-10](docs/datasets/cifar/) | Small CNN, linear probe | Rust | Pending |
 | 21 | P3 | [HIGGS](docs/datasets/higgs/) | Histogram boosting | Direct download | Pending |
 | 22 | P3 | [M5 Forecasting](docs/datasets/m5/) | Seasonal naive, pooled LightGBM | Kaggle competition | Pending |
 | 23 | P3 | [OTTO](docs/datasets/otto/) | Co-visitation + ranker | Kaggle competition | Pending |
-| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ | scikit-learn built in | Pending |
+| 24 | P3 | [Digits](docs/datasets/digits/) | K-means++ | Rust | Pending |
 | 25 | P3 | [AnnThyroid](docs/datasets/thyroid/) | Isolation Forest | Rust | Pending |
 | 26 | P3 | [ECG5000](docs/datasets/ecg/) | 1-NN with DTW | Rust | Pending |
 | 27 | P3 | [OGBG-MolHIV](docs/datasets/mol/) | Fingerprint forest, GIN | Rust | Pending |

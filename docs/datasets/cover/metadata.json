@@ -16,8 +16,8 @@
     "shape": "54 predictors, 7 classes",
     "stat": "Smallest class 2,747, largest 283,301. Inspect macro-F1 as well as accuracy.",
     "transfer": "11.251 MB",
-    "access": "Atlas • on demand",
-    "command": "python atlas.py cover --export",
+    "access": "Direct download",
+    "command": "make download ID=cover\nmake prepare ID=cover",
     "evidence": "Measured",
     "reference": "https://archive.ics.uci.edu/dataset/31/covertype",
     "links": [
