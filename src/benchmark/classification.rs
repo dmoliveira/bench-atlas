@@ -50,7 +50,7 @@ fn standardize(train: &mut DMatrix<f64>, test: &mut DMatrix<f64>) {
 }
 
 // Strict improvement preserves the smallest label when a decision is tied.
-fn argmax(scores: impl Iterator<Item = f64>) -> usize {
+pub(super) fn argmax(scores: impl Iterator<Item = f64>) -> usize {
     scores
         .enumerate()
         .fold((0, f64::NEG_INFINITY), |best, (class, score)| {

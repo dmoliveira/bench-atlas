@@ -36,7 +36,7 @@ help:
 	  '  read-split       Read the Bike training set with the Rust SDK' \
 	  '' \
 	  '🦀  Rust experiments (offline)' \
-	  '  benchmark        Fit and evaluate baselines (ID=movies, har or all)' \
+	  '  benchmark        Fit baselines (ID=movies, har, news, imdb or all)' \
 	  '  reproduce        Also check the published splits and scores' \
 	  '' \
 	  '🔬  Reference experiments (optional Python 3.12)' \
