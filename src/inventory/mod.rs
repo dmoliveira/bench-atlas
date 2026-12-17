@@ -13,6 +13,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::fs::File;
 use std::io::{self, BufReader, Read};
 pub use text::{CleaningAudit, clean_newsgroup};
+pub(crate) use text::{blank, imdb_documents, news_documents};
 
 #[derive(Debug, Default, Serialize)]
 pub struct Partition {
