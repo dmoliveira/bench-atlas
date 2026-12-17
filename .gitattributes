@@ -1,0 +1,4 @@
+docs/vendor/*.min.js -diff linguist-vendored
+docs/field-map.svg -diff linguist-generated
+docs/datasets/*/index.html linguist-generated
+docs/datasets/*/README.md linguist-generated
