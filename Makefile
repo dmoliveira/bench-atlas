@@ -87,23 +87,23 @@ download-all:
 verify:
 	@$(ATLAS) verify "$(ID)" --jobs "$(JOBS)" --data-dir "$(DATA_DIR)"
 inventory:
-	@$(ATLAS) inventory "$(ID)"
+	@$(ATLAS) inventory "$(ID)" --data-dir "$(DATA_DIR)"
 check-inventory:
-	@$(ATLAS) inventory "$(ID)" --check-snapshot
+	@$(ATLAS) inventory "$(ID)" --check-snapshot --data-dir "$(DATA_DIR)"
 example:
-	cargo run --locked --release --example download -- "$(ID)"
+	cargo run --locked --release --example download -- "$(ID)" "$(DATA_DIR)"
 
 prepare:
-	@$(ATLAS) prepare "$(ID)"
+	@$(ATLAS) prepare "$(ID)" --data-dir "$(DATA_DIR)"
 profile:
-	@$(ATLAS) profile "$(ID)"
+	@$(ATLAS) profile "$(ID)" --data-dir "$(DATA_DIR)"
 read-split:
-	@cargo run --locked --quiet --release --example read_split
+	@cargo run --locked --quiet --release --example read_split -- "$(DATA_DIR)"
 
 benchmark:
-	@$(ATLAS) benchmark "$(ID)"
+	@$(ATLAS) benchmark "$(ID)" --data-dir "$(DATA_DIR)"
 reproduce:
-	@$(ATLAS) benchmark "$(ID)" --check-snapshot
+	@$(ATLAS) benchmark "$(ID)" --check-snapshot --data-dir "$(DATA_DIR)"
 audit: export CARGO_NET_OFFLINE := true
 audit: check-site
 	@cargo run --locked --quiet --release --example audit -- "$(GROUP)" --data-dir "$(DATA_DIR)" $(if $(REFERENCE_DIR),--reference-dir "$(REFERENCE_DIR)")
@@ -114,7 +114,7 @@ setup-reference:
 reference:
 	$(PYTHON) atlas.py "$(ID)" --export
 parity:
-	@$(ATLAS) profile "$(ID)" --check-reference
+	@$(ATLAS) profile "$(ID)" --check-reference --data-dir "$(DATA_DIR)"
 compare:
 	@$(ATLAS) compare "$(GROUP)"
 

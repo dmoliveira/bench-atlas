@@ -1,7 +1,7 @@
 //! Original archives with account- or licence-dependent access. Their first
 //! SHA-256 is a local receipt, never presented as a public reference pin.
 use crate::{
-    Artifact, Cache, Dataset, FileRecord, Receipt, State, download::MIB, kaggle, transfer,
+    Artifact, Cache, Dataset, FileRecord, Receipt, State, account, download::MIB, transfer,
 };
 use anyhow::{Context, Result, bail, ensure};
 use md5::Md5;
@@ -36,7 +36,7 @@ impl<'a> Archive<'a> {
                 "Kaggle competition",
                 "kaggle",
                 format!("{slug}.zip"),
-                kaggle::url(slug),
+                account::kaggle_url(slug),
                 format!("https://www.kaggle.com/competitions/{slug}/rules"),
             )
         } else if id == "mslr" {
@@ -61,6 +61,16 @@ impl<'a> Archive<'a> {
             directory: root.join("raw").join(id).join(revision),
             name,
         })
+    }
+
+    pub fn cached_size(&self) -> Result<Option<u64>> {
+        let file = self.directory.join(&self.name);
+        if !file.try_exists()? || !self.directory.join("receipt.json").is_file() {
+            return Ok(None);
+        }
+        let meta = file.symlink_metadata()?;
+        ensure!(meta.is_file(), "expected a regular cached archive");
+        Ok(Some(meta.len()))
     }
 
     fn cached(&self) -> Result<Receipt> {
@@ -109,14 +119,10 @@ impl<'a> Archive<'a> {
             self.id
         );
         let original = self.original.try_exists()?;
-        let credential = match (original, self.slug) {
-            (true, _) => None,
-            (false, Some(_)) => Some(kaggle::credentials()?.context(kaggle::missing())?),
-            (false, None) => bail!(
-                "review {} and save the original ZIP to {}",
-                self.terms,
-                self.original.display()
-            ),
+        let account = if original {
+            None
+        } else {
+            Some(account::Account::load(self.slug)?.with_context(|| self.missing())?)
         };
         let parent = self.directory.parent().unwrap();
         fs::create_dir_all(parent)?;
@@ -130,48 +136,52 @@ impl<'a> Archive<'a> {
         if self.directory.try_exists()? {
             return self.cached();
         }
-        let reserve = fs2::available_space(parent)?.saturating_sub(256 * MIB);
+        let reserve = fs2::available_space(parent)?.saturating_sub(crate::download::RESERVE);
         let stage = tempfile::Builder::new()
             .prefix(".incoming-")
             .tempdir_in(parent)?;
         let path = stage.path().join(&self.name);
         let limit = cache.max_bytes.min(reserve);
-        let (bytes, sha256, state, retrieved_at) =
-            if let (Some(slug), Some(key)) = (self.slug, credential) {
-                let mut attempt = 0;
-                let (bytes, sha) = loop {
-                    let result =
-                        kaggle::request(&cache.client, slug, &key, false).and_then(|response| {
-                            let length = response.content_length();
-                            stage_zip(response, length, limit, &path, None)
-                        });
-                    match result {
-                        Ok(saved) => break saved,
-                        Err(e) if attempt < 2 && transfer::temporary(&e) => {
-                            std::thread::sleep(std::time::Duration::from_millis(300 << attempt));
-                            attempt += 1;
-                        }
-                        Err(e) => return Err(e),
+        let (bytes, sha256, state, retrieved_at) = if let Some(account) = account {
+            let mut attempt = 0;
+            let (bytes, sha) = loop {
+                let result = account.request(&cache.client, false).and_then(|response| {
+                    let length = response.content_length();
+                    stage_zip(
+                        response,
+                        length,
+                        limit,
+                        &path,
+                        (self.id == "mslr").then_some(MSLR_MD5),
+                    )
+                });
+                match result {
+                    Ok(saved) => break saved,
+                    Err(e) if attempt < 2 && transfer::temporary(&e) => {
+                        std::thread::sleep(std::time::Duration::from_millis(300 << attempt));
+                        attempt += 1;
                     }
-                };
-                (
-                    bytes,
-                    sha,
-                    State::Downloaded,
-                    Some(OffsetDateTime::now_utc().format(&Rfc3339)?),
-                )
-            } else {
-                let meta = self.original.symlink_metadata()?;
-                ensure!(meta.is_file(), "expected a regular archive file");
-                let (bytes, sha) = stage_zip(
-                    File::open(&self.original)?,
-                    Some(meta.len()),
-                    limit,
-                    &path,
-                    (self.id == "mslr").then_some(MSLR_MD5),
-                )?;
-                (bytes, sha, State::Imported, None)
+                    Err(e) => return Err(e),
+                }
             };
+            (
+                bytes,
+                sha,
+                State::Downloaded,
+                Some(OffsetDateTime::now_utc().format(&Rfc3339)?),
+            )
+        } else {
+            let meta = self.original.symlink_metadata()?;
+            ensure!(meta.is_file(), "expected a regular archive file");
+            let (bytes, sha) = stage_zip(
+                File::open(&self.original)?,
+                Some(meta.len()),
+                limit,
+                &path,
+                (self.id == "mslr").then_some(MSLR_MD5),
+            )?;
+            (bytes, sha, State::Imported, None)
+        };
         validate_zip(&path, self.id)?;
         let receipt = Receipt {
             id: self.id.into(),
@@ -194,6 +204,18 @@ impl<'a> Archive<'a> {
         drop(file);
         fs::rename(stage.path(), &self.directory)?;
         Ok(receipt)
+    }
+
+    pub fn missing(&self) -> String {
+        if self.slug.is_some() {
+            account::missing().into()
+        } else {
+            format!(
+                "review {} then set MSLR_WEB10K_URL or save the original ZIP to {}",
+                self.terms,
+                self.original.display()
+            )
+        }
     }
 }
 

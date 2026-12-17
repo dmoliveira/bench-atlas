@@ -9,11 +9,11 @@
 //! ```
 
 mod access;
+mod account;
 pub mod benchmark;
 mod catalog;
 mod download;
 pub mod inventory;
-mod kaggle;
 mod local;
 pub mod prepare;
 mod transfer;

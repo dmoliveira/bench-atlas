@@ -11,13 +11,14 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 const KEY: &str = "KAGGLE_API_TOKEN";
+const WEB10K: &str = "MSLR_WEB10K_URL";
 const LIMIT: u64 = 65536;
 
 fn read_optional(path: &Path) -> Result<Option<String>> {
     let file = match File::open(path) {
         Ok(file) => file,
         Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(None),
-        Err(_) => bail!("cannot open the local Kaggle credential file"),
+        Err(_) => bail!("cannot open the local credential file"),
     };
     let mut text = String::new();
     ensure!(
@@ -26,20 +27,20 @@ fn read_optional(path: &Path) -> Result<Option<String>> {
     );
     file.take(LIMIT + 1)
         .read_to_string(&mut text)
-        .context("cannot read the local Kaggle credential file")?;
+        .context("cannot read the local credential file")?;
     ensure!(text.len() <= LIMIT as usize, "oversized credential file");
     Ok(Some(text))
 }
 
 // Read only one key. Never source a shell file or expand variable references.
-fn dotenv(text: &str) -> Option<&str> {
+fn dotenv<'a>(text: &'a str, key: &str) -> Option<&'a str> {
     text.lines().find_map(|line| {
         let line = line.trim();
         let (name, value) = line
             .strip_prefix("export ")
             .unwrap_or(line)
             .split_once('=')?;
-        if name.trim() != KEY {
+        if name.trim() != key {
             return None;
         }
         let value = value.trim();
@@ -63,14 +64,20 @@ fn bearer(value: &str) -> Result<HeaderValue> {
     Ok(header)
 }
 
-pub(crate) fn credentials() -> Result<Option<HeaderValue>> {
-    if let Some(token) = env::var_os(KEY) {
-        return bearer(token.to_str().context("invalid KAGGLE_API_TOKEN")?).map(Some);
+fn setting(key: &str) -> Result<Option<String>> {
+    if let Some(value) = env::var_os(key) {
+        return Ok(Some(
+            value
+                .into_string()
+                .map_err(|_| anyhow::anyhow!("invalid {key}"))?,
+        ));
     }
-    if let Some(text) = read_optional(Path::new(".env"))?
-        && let Some(token) = dotenv(&text)
-    {
-        return bearer(token).map(Some);
+    Ok(read_optional(Path::new(".env"))?.and_then(|text| dotenv(&text, key).map(str::to_owned)))
+}
+
+fn credentials() -> Result<Option<HeaderValue>> {
+    if let Some(token) = setting(KEY)? {
+        return bearer(&token).map(Some);
     }
     let dir = env::var_os("KAGGLE_CONFIG_DIR")
         .map(PathBuf::from)
@@ -83,7 +90,7 @@ pub(crate) fn credentials() -> Result<Option<HeaderValue>> {
     Ok(None)
 }
 
-pub(crate) fn url(slug: &str) -> String {
+pub(crate) fn kaggle_url(slug: &str) -> String {
     format!("https://api.kaggle.com/v1/competitions/data/download-all/{slug}")
 }
 
@@ -119,14 +126,66 @@ fn redirect(value: &HeaderValue) -> Result<Url> {
     Ok(url)
 }
 
-pub(crate) fn request(
-    client: &Client,
-    slug: &str,
-    key: &HeaderValue,
-    probe: bool,
-) -> Result<Response> {
-    let api = transfer::with_redirects(Policy::none())?;
-    download(api.get(url(slug)), client, slug, key, probe)
+// No Debug or Serialize: either variant can contain a secret.
+pub(crate) enum Account<'a> {
+    Kaggle(&'a str, HeaderValue),
+    Microsoft(Url),
+}
+
+fn microsoft_url(value: &str) -> Result<Url> {
+    let url = Url::parse(value).map_err(|_| anyhow::anyhow!("invalid {WEB10K}"))?;
+    ensure!(
+        url.scheme() == "https"
+            && url.username().is_empty()
+            && url.password().is_none()
+            && url.port().is_none()
+            && url.host_str().is_some_and(|h| {
+                matches!(h, "onedrive.live.com" | "1drv.ms" | "api.onedrive.com")
+                    || h.ends_with(".1drv.com")
+                    || h.ends_with(".sharepoint.com")
+            }),
+        "expected an HTTPS OneDrive download link in {WEB10K}"
+    );
+    Ok(url)
+}
+
+impl<'a> Account<'a> {
+    pub fn load(slug: Option<&'a str>) -> Result<Option<Self>> {
+        if let Some(slug) = slug {
+            return Ok(credentials()?.map(|key| Self::Kaggle(slug, key)));
+        }
+        setting(WEB10K)?
+            .map(|v| microsoft_url(&v).map(Self::Microsoft))
+            .transpose()
+    }
+
+    pub fn request(&self, client: &Client, probe: bool) -> Result<Response> {
+        match self {
+            Self::Kaggle(slug, key) => {
+                let api = transfer::with_redirects(Policy::none())?;
+                download(api.get(kaggle_url(slug)), client, slug, key, probe)
+            }
+            Self::Microsoft(url) => {
+                let response = send(client.get(url.clone()), probe)?;
+                ensure!(
+                    response.status() == StatusCode::OK
+                        || (probe && response.status() == StatusCode::PARTIAL_CONTENT),
+                    "OneDrive HTTP {}; refresh {WEB10K} or import the original WEB10K ZIP",
+                    response.status()
+                );
+                if let Some(mime) = response.headers().get(reqwest::header::CONTENT_TYPE) {
+                    let mime = mime.to_str()?.to_ascii_lowercase();
+                    ensure!(
+                        !mime.contains("html")
+                            && !mime.contains("json")
+                            && !mime.starts_with("text/"),
+                        "OneDrive returned a page; use the direct ZIP link or a local file"
+                    );
+                }
+                Ok(response)
+            }
+        }
+    }
 }
 
 fn download(
@@ -247,15 +306,22 @@ mod tests {
 
     #[test]
     fn reads_only_the_requested_value_and_redacts_it() -> Result<()> {
-        let token =
-            dotenv("# KAGGLE_API_TOKEN=old\nOTHER=ignored\nexport KAGGLE_API_TOKEN='test-value'\n")
-                .unwrap();
+        let token = dotenv(
+            "# KAGGLE_API_TOKEN=old\nOTHER=ignored\nexport KAGGLE_API_TOKEN='test-value'\n",
+            KEY,
+        )
+        .unwrap();
         assert_eq!(token, "test-value");
         let header = bearer(token)?;
         assert!(header.is_sensitive());
         assert!(!format!("{header:?}").contains(token));
         assert!(bearer("abc\nbad-header").is_err());
-        assert!(dotenv("export OTHER=value\n").is_none());
+        assert!(dotenv("export OTHER=value\n", KEY).is_none());
+        let text = "KAGGLE_API_TOKEN=test-value\nMSLR_WEB10K_URL=https://public.dm.files.1drv.com/file?sig=abc==";
+        let url = microsoft_url(dotenv(text, WEB10K).unwrap())?;
+        assert_eq!(url.query(), Some("sig=abc=="));
+        let err = microsoft_url("https://onedrive.live.com.example.org/?sig=secret").unwrap_err();
+        assert!(!format!("{err:#}").contains("secret"));
         Ok(())
     }
 

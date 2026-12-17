@@ -102,13 +102,16 @@ fn show_access(record: &Access, json: bool) -> Result<()> {
         let size = record.bytes.map(|n| format!("{n} B")).unwrap_or_default();
         let cap = record
             .bytes
-            .filter(|n| *n > record.max_bytes && record.status != "on disk")
+            .filter(|n| *n > record.max_bytes && record.remaining_bytes != Some(0))
             .map(|n| format!(" · MAX_MIB={}", n.div_ceil(1 << 20)))
             .unwrap_or_default();
         println!(
-            "{:02} {:12} {:9} {:12} {size}{cap} {}",
-            record.rank, record.id, record.method, record.status, record.hint
+            "{:02} {:12} {:9} {:12} {size}{cap}",
+            record.rank, record.id, record.method, record.status
         );
+        if !record.hint.is_empty() {
+            println!("   {}", record.hint);
+        }
         if record.method != "pinned" {
             println!("   {}", record.terms);
         }
@@ -221,19 +224,59 @@ fn main() -> Result<()> {
         } => {
             let cache = Cache::new(data_dir)?.with_max_bytes(u64::from(max_mib) * 1024 * 1024);
             let mut blocked = 0;
-            for item in cache.catalog().select(&selection)? {
+            let items = cache.catalog().select(&selection)?;
+            let mut remaining = 0;
+            let mut above = 0;
+            let mut unknown = 0;
+            for item in &items {
                 let id = &item.info.id;
                 match cache.access(id, probe) {
                     Ok(entry) => {
                         if probe && !matches!(entry.status, "reachable" | "local ZIP") {
                             blocked += 1;
                         }
+                        if let Some(bytes) = entry.remaining_bytes {
+                            remaining += bytes;
+                            above += usize::from(
+                                bytes > 0 && entry.bytes.is_some_and(|n| n > entry.max_bytes),
+                            );
+                        } else {
+                            unknown += 1;
+                        }
                         show_access(&entry, json)?;
                     }
                     Err(e) => {
                         blocked += 1;
-                        eprintln!("{:02} {id:12} FAIL {e:#}", item.download.rank);
+                        unknown += 1;
+                        if json {
+                            println!(
+                                "{}",
+                                serde_json::json!({
+                                    "rank": item.download.rank, "id": id, "status": "failed",
+                                    "hint": format!("{e:#}")
+                                })
+                            );
+                        } else {
+                            eprintln!("{:02} {id:12} FAIL {e:#}", item.download.rank);
+                        }
                     }
+                }
+            }
+            if !json && items.len() > 1 {
+                let available = cache.available_bytes()?;
+                println!(
+                    "{} workloads · {unknown} unknown sizes · {above} over the per-dataset limit",
+                    items.len()
+                );
+                println!(
+                    "Storage before extraction: {:.2} GB of known missing files · {:.2} GB available after reserve",
+                    remaining as f64 / 1e9,
+                    available as f64 / 1e9
+                );
+                if remaining > available {
+                    println!(
+                        "Known files exceed available space. Select a larger cache with --data-dir or DATA_DIR."
+                    );
                 }
             }
             ensure!(blocked == 0, "{blocked} access checks blocked");

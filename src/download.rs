@@ -9,6 +9,7 @@ use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
 pub(crate) const MIB: u64 = 1024 * 1024;
+pub(crate) const RESERVE: u64 = 256 * MIB;
 /// Default per-workload transfer limit, before decompression.
 pub const DEFAULT_MAX_MIB: u32 = 128;
 
@@ -20,6 +21,17 @@ pub struct Plan<'a> {
     pub directory: PathBuf,
     pub bytes: u64,
     pub max_bytes: u64,
+}
+
+impl Plan<'_> {
+    pub fn missing_bytes(&self) -> u64 {
+        self.source
+            .files
+            .iter()
+            .filter(|(name, _)| !self.directory.join(name).is_file())
+            .map(|(_, artifact)| artifact.bytes)
+            .sum()
+    }
 }
 
 #[derive(Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -86,6 +98,16 @@ impl Cache {
         &self.catalog
     }
 
+    /// Resolve a public or private cache location without reading credentials.
+    pub fn raw_directory(&self, id: &str) -> Result<PathBuf> {
+        let d = self.catalog.get(id)?;
+        if let Some(archive) = crate::local::Archive::for_dataset(d, &self.root) {
+            Ok(archive.directory)
+        } else {
+            Ok(self.plan(id)?.directory)
+        }
+    }
+
     pub fn plan(&self, id: &str) -> Result<Plan<'_>> {
         let dataset = self.catalog.get(id)?;
         let source = dataset.source()?;
@@ -118,14 +140,22 @@ impl Cache {
         let _lock = if offline {
             None
         } else {
+            let missing = plan.missing_bytes();
             ensure!(
-                plan.bytes <= self.max_bytes
-                    || source.files.keys().all(|name| dir.join(name).is_file()),
-                "{} bytes exceed the {} byte dataset limit; review the plan and raise --max-mib explicitly",
+                plan.bytes <= self.max_bytes || missing == 0,
+                "{} bytes exceed the {} byte dataset limit; review the plan, then use MAX_MIB={} or --max-mib {}",
                 plan.bytes,
-                self.max_bytes
+                self.max_bytes,
+                plan.bytes.div_ceil(MIB),
+                plan.bytes.div_ceil(MIB)
             );
             fs::create_dir_all(dir)?;
+            if missing > 0 {
+                ensure!(
+                    fs2::available_space(dir)?.saturating_sub(RESERVE) >= missing,
+                    "not enough free disk space for {missing} missing bytes plus a 256 MiB reserve"
+                );
+            }
             let lock = File::options()
                 .create(true)
                 .truncate(false)
@@ -176,9 +206,8 @@ impl Cache {
                     path.display(),
                     plan.id
                 );
-                let available = fs2::available_space(dir)?;
                 ensure!(
-                    available.saturating_sub(256 * MIB) >= pin.bytes,
+                    fs2::available_space(dir)?.saturating_sub(RESERVE) >= pin.bytes,
                     "not enough free disk space for {} bytes plus a 256 MiB reserve",
                     pin.bytes
                 );
