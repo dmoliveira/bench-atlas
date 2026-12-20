@@ -23,7 +23,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
-    <a href="index.html" class="brand"><img alt="" width="44" height="44" src="compass.webp">Bench Atlas</a>
+    <a href="index.html" class="brand"><img alt="" width="44" height="44" src="compass.webp"><span class="kicker">Machine learning field guide</span></a>
     <div>
       <a href="index.html#catalogue">Datasets</a>
       <a href="field-map.svg">Field map</a>
@@ -33,42 +33,54 @@
   </nav>
   <main id="main">
   <header class="hero">
+    <h1>
+      <img src="hero.webp" width="1800" height="600" alt="Bench Atlas" fetchpriority="high"
+           srcset="hero-600.webp 600w, hero-1080.webp 1080w, hero.webp 1800w"
+           sizes="(max-width: 710px) calc(100vw - 28px), (max-width: 1435px) 92vw, 1320px">
+    </h1>
     <div class="intro">
-      <div class="kicker"><span aria-hidden="true">✦</span> Machine learning field guide</div>
-      <h1>Explore the <em>data islands.</em></h1>
-      <p>Find <strong>50 datasets</strong> across <strong>27 domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
-      <div class="actions">
-        <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
-      </div>
+      <p>Explore <strong>50 datasets</strong> across <strong>27 domains</strong>. Choose an island to filter by subject.</p>
+      <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
     </div>
     <div class="ocean" role="group" aria-label="Browse by subject island">
-      <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
-           srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
-           sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
 
-      <a class="port" href="#island-science" aria-label="Science &amp; health, 10 datasets">
-        <span class="tag"><span class="long">Science &amp; health</span><span class="short">Science</span><b>10</b></span>
-      </a>
+      <div class="island-row">
+        <img src="islands.webp" width="1536" height="1024" alt=""
+             srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
+             sizes="(max-width: 710px) 90vw, (max-width: 1435px) 45vw, 647px">
 
-      <a class="port" href="#island-money" aria-label="Finance &amp; society, 9 datasets">
-        <span class="tag"><span class="long">Finance &amp; society</span><span class="short">Finance</span><b>9</b></span>
-      </a>
+        <a class="port" href="#island-science" aria-label="Science &amp; health, 10 datasets">
+          <span class="tag"><span class="long">Science &amp; health</span><span class="short">Science</span><b>10</b></span>
+        </a>
 
-      <a class="port" href="#island-places" aria-label="Places &amp; energy, 8 datasets">
-        <span class="tag"><span class="long">Places &amp; energy</span><span class="short">Places</span><b>8</b></span>
-      </a>
+        <a class="port" href="#island-money" aria-label="Finance &amp; society, 9 datasets">
+          <span class="tag"><span class="long">Finance &amp; society</span><span class="short">Finance</span><b>9</b></span>
+        </a>
 
-      <a class="port" href="#island-commerce" aria-label="Commerce &amp; media, 9 datasets">
-        <span class="tag"><span class="long">Commerce &amp; media</span><span class="short">Commerce</span><b>9</b></span>
-      </a>
+        <a class="port" href="#island-places" aria-label="Places &amp; energy, 8 datasets">
+          <span class="tag"><span class="long">Places &amp; energy</span><span class="short">Places</span><b>8</b></span>
+        </a>
 
-      <a class="port" href="#island-language" aria-label="Text &amp; search, 7 datasets">
-        <span class="tag"><span class="long">Text &amp; search</span><span class="short">Text</span><b>7</b></span>
-      </a>
+      </div>
 
-      <a class="port" href="#island-vision" aria-label="Vision &amp; audio, 7 datasets">
-        <span class="tag"><span class="long">Vision &amp; audio</span><span class="short">Vision</span><b>7</b></span>
-      </a>
+      <div class="island-row">
+        <img src="islands.webp" width="1536" height="1024" alt=""
+             srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
+             sizes="(max-width: 710px) 90vw, (max-width: 1435px) 45vw, 647px">
+
+        <a class="port" href="#island-commerce" aria-label="Commerce &amp; media, 9 datasets">
+          <span class="tag"><span class="long">Commerce &amp; media</span><span class="short">Commerce</span><b>9</b></span>
+        </a>
+
+        <a class="port" href="#island-language" aria-label="Text &amp; search, 7 datasets">
+          <span class="tag"><span class="long">Text &amp; search</span><span class="short">Text</span><b>7</b></span>
+        </a>
+
+        <a class="port" href="#island-vision" aria-label="Vision &amp; audio, 7 datasets">
+          <span class="tag"><span class="long">Vision &amp; audio</span><span class="short">Vision</span><b>7</b></span>
+        </a>
+
+      </div>
 
     </div>
   </header>

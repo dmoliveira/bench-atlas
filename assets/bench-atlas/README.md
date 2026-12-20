@@ -25,7 +25,7 @@ make site           # Rust: pages, Markdown, chart and metadata
 make check-site     # offline: membership, unique symbols and generated output
 ```
 
-The first step generates 160 px card thumbnails and four map resolutions. The resized assets are checked in so normal builds only need Cargo. The Rust publisher embeds the full-size illustrations and fonts in one [SVG chart](../../templates/field-map.svg). Save it locally to view or print it. Each dataset name links to the published report.
+The README and Pages share [one mountain banner](../../docs/hero.png). `make site-art` generates 600, 1080 and 1800 px WebP versions for the homepage, 160 px card thumbnails and four map resolutions. The resized assets are checked in so normal builds only need Cargo. The Rust publisher embeds the full-size illustrations and fonts in one [SVG chart](../../templates/field-map.svg). Save it locally to view or print it. Each dataset name links to the published report.
 
 The six HTML links filter the catalogue using [catalogue.js](../../docs/catalogue.js). Without JavaScript, they jump to the corresponding report groups. The locally served Latin variable fonts are [DM Sans](../../docs/fonts/dm-sans-OFL.txt) from `@fontsource-variable/dm-sans@5.3.1` and [Fraunces](../../docs/fonts/fraunces-OFL.txt) from `@fontsource-variable/fraunces@5.3.2`, under the SIL Open Font License.
 
