@@ -67,7 +67,7 @@ help:
 	  '' \
 	  '📚  Publish' \
 	  '  site             Regenerate reports, guides, Pages, field map and sitemap' \
-	  '  site-art         Resize new artwork for cards and the map (needs cwebp)' \
+	  '  site-art         Resize the banner, map and card artwork (needs cwebp)' \
 	  '  check-site       Check for stale generated files without modifying them' \
 	  '  preview          Serve docs on http://127.0.0.1:8000'
 
@@ -146,7 +146,12 @@ check: lint test check-site
 site:
 	cargo run --quiet --locked --example site
 THUMBNAILS = $(patsubst %/symbol.webp,%/thumb.webp,$(wildcard docs/datasets/*/symbol.webp))
-site-art: docs/islands.webp docs/islands-480.webp docs/islands-804.webp docs/islands-1080.webp $(THUMBNAILS)
+site-art: docs/hero.webp docs/hero-600.webp docs/hero-1080.webp \
+          docs/islands.webp docs/islands-480.webp docs/islands-804.webp docs/islands-1080.webp $(THUMBNAILS)
+docs/hero.webp: docs/hero.png
+	@cwebp -quiet -resize 1800 0 -m 6 -q 87 $< -o $@
+docs/hero-%.webp: docs/hero.png
+	@cwebp -quiet -resize $* 0 -m 6 -q 87 $< -o $@
 docs/islands.webp: assets/bench-atlas/archipelago.png
 	@cwebp -quiet -q 88 -m 6 -mt $< -o $@
 docs/islands-%.webp: assets/bench-atlas/archipelago.png

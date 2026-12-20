@@ -23,7 +23,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
-    <a href="{{ root }}index.html" class="brand"><img alt="" width="44" height="44" src="{{ root }}compass.webp">Bench Atlas</a>
+    <a href="{{ root }}index.html" class="brand"><img alt="" width="44" height="44" src="{{ root }}compass.webp">{% block brand %}Bench Atlas{% endblock %}</a>
     <div>
       <a href="{{ root }}index.html#catalogue">Datasets</a>
       <a href="{{ root }}field-map.svg">Field map</a>

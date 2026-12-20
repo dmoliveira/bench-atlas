@@ -1,22 +1,28 @@
 {% extends "base.html" %}
+{% block brand %}<span class="kicker">Machine learning field guide</span>{% endblock %}
 {% block content %}
   <header class="hero">
+    <h1>
+      <img src="hero.webp" width="1800" height="600" alt="Bench Atlas" fetchpriority="high"
+           srcset="hero-600.webp 600w, hero-1080.webp 1080w, hero.webp 1800w"
+           sizes="(max-width: 710px) calc(100vw - 28px), (max-width: 1435px) 92vw, 1320px">
+    </h1>
     <div class="intro">
-      <div class="kicker"><span aria-hidden="true">✦</span> Machine learning field guide</div>
-      <h1>Explore the <em>data islands.</em></h1>
-      <p>Find <strong>{{ datasets|length }} datasets</strong> across <strong>{{ domains|length }} domains</strong>. Choose an island to compare sources, evaluation splits and reproducible benchmarks.</p>
-      <div class="actions">
-        <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
-      </div>
+      <p>Explore <strong>{{ datasets|length }} datasets</strong> across <strong>{{ domains|length }} domains</strong>. Choose an island to filter by subject.</p>
+      <a class="primary" href="#catalogue">Browse all <span aria-hidden="true">↓</span></a>
     </div>
     <div class="ocean" role="group" aria-label="Browse by subject island">
-      <img src="islands.webp" width="1536" height="1024" fetchpriority="high" alt="Six illustrated islands linked by a sailing route"
-           srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
-           sizes="(max-width: 760px) 89vw, (max-width: 960px) 680px, (max-width: 1430px) 54vw, 778px">
-      {% for island in islands %}
-      <a class="port" href="#island-{{ island.slug }}" aria-label="{{ island.name }}, {{ island.ids|length }} datasets">
-        <span class="tag"><span class="long">{{ island.name }}</span><span class="short">{{ island.short }}</span><b>{{ island.ids|length }}</b></span>
-      </a>
+      {% for row in islands|batch(3) %}
+      <div class="island-row">
+        <img src="islands.webp" width="1536" height="1024" alt=""
+             srcset="islands-480.webp 480w, islands-804.webp 804w, islands-1080.webp 1080w, islands.webp 1536w"
+             sizes="(max-width: 710px) 90vw, (max-width: 1435px) 45vw, 647px">
+        {% for island in row %}
+        <a class="port" href="#island-{{ island.slug }}" aria-label="{{ island.name }}, {{ island.ids|length }} datasets">
+          <span class="tag"><span class="long">{{ island.name }}</span><span class="short">{{ island.short }}</span><b>{{ island.ids|length }}</b></span>
+        </a>
+        {% endfor %}
+      </div>
       {% endfor %}
     </div>
   </header>
