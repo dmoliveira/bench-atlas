@@ -1,0 +1,149 @@
+{
+  "date_utc": "2026-12-21",
+  "revision": "82b309e8b87e951df0228ac6704c1d86857e134a",
+  "binary_sha256": "f37e6a80a133d0bde88c5e69053b810b97e072ea7c300e6221db1060278cff81",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "host": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M5 Pro",
+  "ram_gib": 64,
+  "python": "3.15.3",
+  "rayon_threads": 1,
+  "warmups": 1,
+  "rounds": [
+    [
+      {
+        "id": "digits",
+        "wall_ns": 1397664000,
+        "peak_bytes": 12320768
+      },
+      {
+        "id": "har",
+        "wall_ns": 879641542,
+        "peak_bytes": 215384064
+      },
+      {
+        "id": "imdb",
+        "wall_ns": 1463101375,
+        "peak_bytes": 402358272
+      },
+      {
+        "id": "movies",
+        "wall_ns": 44127125,
+        "peak_bytes": 19038208
+      },
+      {
+        "id": "news",
+        "wall_ns": 2933688167,
+        "peak_bytes": 220004352
+      }
+    ],
+    [
+      {
+        "id": "har",
+        "wall_ns": 878281583,
+        "peak_bytes": 215318528
+      },
+      {
+        "id": "imdb",
+        "wall_ns": 1490104916,
+        "peak_bytes": 402014208
+      },
+      {
+        "id": "movies",
+        "wall_ns": 45476084,
+        "peak_bytes": 18956288
+      },
+      {
+        "id": "news",
+        "wall_ns": 2973879333,
+        "peak_bytes": 219480064
+      },
+      {
+        "id": "digits",
+        "wall_ns": 1431377625,
+        "peak_bytes": 12271616
+      }
+    ],
+    [
+      {
+        "id": "imdb",
+        "wall_ns": 1627359250,
+        "peak_bytes": 402948096
+      },
+      {
+        "id": "movies",
+        "wall_ns": 51429250,
+        "peak_bytes": 18481152
+      },
+      {
+        "id": "news",
+        "wall_ns": 5382621875,
+        "peak_bytes": 218333184
+      },
+      {
+        "id": "digits",
+        "wall_ns": 1895071083,
+        "peak_bytes": 12337152
+      },
+      {
+        "id": "har",
+        "wall_ns": 1447273834,
+        "peak_bytes": 215908352
+      }
+    ],
+    [
+      {
+        "id": "movies",
+        "wall_ns": 76436125,
+        "peak_bytes": 18513920
+      },
+      {
+        "id": "news",
+        "wall_ns": 5978438583,
+        "peak_bytes": 224788480
+      },
+      {
+        "id": "digits",
+        "wall_ns": 1790213834,
+        "peak_bytes": 12369920
+      },
+      {
+        "id": "har",
+        "wall_ns": 1146156292,
+        "peak_bytes": 215777280
+      },
+      {
+        "id": "imdb",
+        "wall_ns": 2050212875,
+        "peak_bytes": 392462336
+      }
+    ],
+    [
+      {
+        "id": "news",
+        "wall_ns": 5540498042,
+        "peak_bytes": 225099776
+      },
+      {
+        "id": "digits",
+        "wall_ns": 1867601291,
+        "peak_bytes": 12419072
+      },
+      {
+        "id": "har",
+        "wall_ns": 1166450875,
+        "peak_bytes": 215826432
+      },
+      {
+        "id": "imdb",
+        "wall_ns": 2102309500,
+        "peak_bytes": 395444224
+      },
+      {
+        "id": "movies",
+        "wall_ns": 67039250,
+        "peak_bytes": 18644992
+      }
+    ]
+  ]
+}

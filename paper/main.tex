@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,footskip=13mm]{geometry}
+\usepackage{amsmath,array,booktabs,graphicx,xcolor}
+\usepackage[pdfusetitle,pdflang=en,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{122E40}
+\definecolor{accent}{HTML}{00665E}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent}
+\input{generated/numbers.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.46em plus .1em minus .05em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{14pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\title{Bench Atlas: A Practical, Multi-Domain Compilation of Reproducible Machine-Learning Workloads for Library Evaluation}
+\author{Diego Marinho de Oliveira}
+\date{21 December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup
+  \raggedright
+  {\sffamily\small\color{accent}\bfseries RESOURCE PAPER\hfill DRAFT \DraftVersion\par}
+  \vspace{3pt}
+  {\color{accent}\hrule height 1pt}
+  \vspace{12pt}
+  {\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont\@title\par}
+  \vspace{4pt}
+  {\large\@author\hfill\normalsize\@date\par}
+  \endgroup}
+\makeatother
+
+\begin{document}
+\maketitle
+\href{mailto:dmarinho.ai@gmail.com}{\texttt{dmarinho.ai@gmail.com}}
+\hfill
+\href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.1.0}{Code and evidence}
+\quad
+\href{https://dmoliveira.github.io/bench-atlas/}{Dataset guide}
+
+\begin{abstract}
+When two machine learning libraries give different scores on a familiar dataset,
+the first question is often whether they saw the same examples.
+Bench Atlas describes the data, evaluation protocol, metric and access
+conditions for 50 workloads across 27 application domains. It combines familiar datasets
+for frequent checks with larger workloads for testing resource limits.
+The collection has public file fingerprints for 41 workloads, prepared
+supervised splits for 12 and fitted models for 13. A comparison with the
+author's separate Rust library study identifies 27 cases that share the
+recorded training and test files. Two text experiments illustrate why both
+inputs and evaluation populations matter. Retaining headers, footers and quotes changed
+20 Newsgroups macro-F1 from 0.688 to 0.852; excluding exact training matches
+from IMDb scoring changed accuracy by less than 0.003 percentage points.
+On one Apple M5 Pro, a serial replay of all five implemented Rust suites
+from cached sources took a median of \MedianRound{} seconds across five
+rounds. These measurements describe a specific development workflow.
+The catalogue has broader coverage than the experiments.
+\end{abstract}
+
+\input{sections/introduction.tex}
+\input{sections/design.tex}
+\input{sections/evidence.tex}
+\input{sections/discussion.tex}
+\clearpage
+\appendix
+\input{sections/appendix.tex}
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

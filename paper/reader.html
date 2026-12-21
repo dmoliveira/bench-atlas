@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$pagetitle$</title>
+<meta name="author" content="$author$">
+<meta name="description" content="A guide to the workload editions, split checks, model results and measured cost of repeating Bench Atlas experiments.">
+<link rel="canonical" href="https://dmoliveira.github.io/bench-atlas/paper/">
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 49rem; padding: 2.5rem 1.25rem; color: #122e40;
+       font: 1.16rem/1.65 Georgia, serif; overflow-wrap: anywhere }
+h1, h2, h3, header, nav, footer, table, figcaption { font-family: system-ui, sans-serif }
+h1 { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.025em; line-height: 1.14;
+     text-wrap: balance; margin: 1.4rem 0 }
+h2, h3 { font-size: 1.6rem; line-height: 1.25; margin: 2.6rem 0 .75rem }
+h3 { font-size: 1.25rem; margin-top: 2rem }
+header, nav, footer { font-size: 1rem }
+header { border-bottom: 1px solid #a6bdbe; padding-bottom: 1.2rem }
+.edition { color: #00665e; border-bottom: 2px solid; padding: 0 0 .5rem; text-transform: uppercase;
+           font-size: .83rem; letter-spacing: .09em; font-weight: 700 }
+.byline { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; align-items: baseline }
+.byline code { font-family: inherit; font-size: 1em }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem }
+a { color: #00625a; text-underline-offset: .16em }
+a:hover { color: #983d17 }
+:focus-visible { outline: 3px solid #983d17; outline-offset: 3px }
+:target { scroll-margin-top: 1rem; background-color: #fff2d6 }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+#abstract { margin-top: 1.5rem; font-size: 1.25rem }
+nav { padding: 1rem 1.25rem; margin-top: 1.5rem; background: #edf6f4 }
+nav ul { margin: .35rem 0 0; padding-left: 1.25rem }
+nav li { margin: .25rem 0; break-inside: avoid }
+@media (min-width: 42rem) { nav ul { columns: 2; column-gap: 2rem } }
+code { font-size: .9em }
+.scroll { overflow: auto; margin: 1.6rem 0 }
+table { width: 100%; font-size: .94rem; line-height: 1.45; font-variant-numeric: tabular-nums;
+        border-collapse: collapse; overflow-wrap: normal }
+caption, figcaption { font-size: .98rem; text-align: left; padding: .6rem 0; line-height: 1.5 }
+caption { position: sticky; left: 0; width: min(100%, 100vw - 2.5rem) }
+th, td { padding: .42rem .5rem; border-bottom: 1px solid #c6d8d6; white-space: nowrap }
+thead { background: #123a47; color: white }
+tbody tr:nth-child(even) { background: #f1f6f6 }
+tbody th { font-weight: 500 }
+@media (max-width: 42rem) {
+  body { padding-top: 1.4rem }
+  th:first-child { position: sticky; left: 0 }
+  thead th:first-child { background: #123a47 }
+  tbody th:first-child { background: #edf6f4; border-right: 1px solid #c6d8d6 }
+  #tab\:reuse tbody th:first-child { position: static; min-width: 12rem; white-space: normal }
+}
+figure { margin: 1.5rem 0 }
+figure img { display: block; width: 100%; height: auto }
+#refs { font-size: 1.03rem }
+.csl-entry { margin: 1em 0; padding-left: 1.4em; text-indent: -1.4em }
+footer { padding-top: 1rem; border-top: 1px solid #a6bdbe; margin-top: 3rem }
+@media print {
+  body { font-size: 11pt; padding: 0 }
+  table { font-size: 8pt }
+  .links, nav, footer { display: none }
+  figure, table { break-inside: avoid }
+  .scroll { overflow: visible }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">Skip to article</a>
+<header id="top">
+<div class="edition">Resource paper &nbsp; / &nbsp; Draft $version$</div>
+<h1>$title$</h1>
+<p class="byline"><strong>$author$</strong><time datetime="2026-12-21">$date$</time></p>
+<div class="links">
+<a href="$download$.pdf">Download PDF</a>
+<a href="$download$-source.zip">LaTeX source</a>
+<a href="$download$-catalogue.tsv">Catalogue (TSV)</a>
+<a href="$download$-evidence.zip">Evidence (ZIP)</a>
+</div>
+</header>
+<main id="article">
+<h2 id="abstract">Abstract</h2>
+$abstract$
+<nav aria-label="Contents">
+<strong>Contents</strong>
+$table-of-contents$
+</nav>
+$body$
+</main>
+<footer class="links"><a href="#top">Back to title</a>
+<a href="https://github.com/dmoliveira/bench-atlas/issues">Report a correction</a></footer>
+</body>
+</html>

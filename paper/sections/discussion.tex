@@ -1,0 +1,70 @@
+\section{Using the collection and interpreting its limits}
+
+\textbf{Choose the smallest workload that exercises the change.}
+For a port of a rating predictor, start with MovieLens and check the
+fallback on unseen items. For a change in the treatment of groups, use
+the activity data and verify participant disjointness. For a sparse
+tokeniser, compare the vocabulary, empty vectors and prediction
+digests on the text workloads. A small case can establish correctness
+on a boundary that a much larger dataset never reaches. Follow it with
+a larger case when the question concerns scaling.
+
+\textbf{Define the comparison before timing it.}
+For a parity test, freeze input order, preprocessing, target units,
+output order, precision, seeds and stopping rules. Specify acceptable
+numerical differences and how non-convergence is reported. For an
+efficiency study, use matched thread counts, batch sizes and hardware.
+Measure loading, transformation, fit and prediction separately alongside
+the end-to-end total. Include bindings and copies when measuring a public
+API. Record failed runs and report variation. For a model selection
+study, give each method the same validation and tuning budget. A speed
+comparison is hard to interpret when one implementation misses its
+quality target.
+
+\textbf{Keep the original units.}
+Average precision for a rare event, error in dollars and agreement with
+digit labels answer different questions. I report them separately.
+Where a deployment entails many predictions per fit, the relevant cost
+also depends on the number and size of prediction batches. A single
+rank would hide both the quality criterion and the usage pattern.
+
+\subsection{Threats to validity and access}
+
+The collection reflects one developer's interests and the availability
+of widely used public datasets. Familiarity helps with debugging but
+can invite tuning to a known test set. English-language text, tabular
+data and classical methods are prominent in the fitted subset. The
+catalogue also lists audio, retrieval, graphs and detection, yet these
+entries have no corresponding native fit here. The paper provides no
+evidence on generative model training, GPU scale, energy use or the
+token cost of AI-assisted development. The one-host replay cannot
+establish a general resource threshold. A useful next measurement is
+the same replay on a lower-memory Linux machine with ordered split
+fingerprints collected from the start.
+
+The evidence comes from the author who maintains both repositories.
+Cross-checking an implementation against another library can reveal
+disagreements, but both can share a mistaken protocol. Exact duplicate
+checks miss paraphrases, related individuals and near-identical images.
+Historical patient, demographic and financial datasets also have
+population and measurement limits. A reproducible score on these tasks
+does not validate a clinical, lending or employment decision.
+
+Source availability can change. A failed digest comparison calls for
+checking the upstream edition before adopting a replacement. Access to
+an archive does not confer redistribution rights. Users acquire the data
+under the provider's terms, including applicable competition, research
+and commercial-use conditions. The manuscript release contains methods,
+aggregate evidence and links, with no source archives or row-level
+predictions. The tagged version preserves the reported results as the
+working catalogue evolves.
+
+\section{Conclusion}
+
+The most useful record of a library experiment is often the detail
+needed to explain a difference later. With ordered tables and row
+identifiers, 27 cases in a separate project could be traced to the
+same preparations. Without those identifiers, four differences in the
+earlier Linux and Mac scores remain unexplained. Bench Atlas documents
+both outcomes and gives readers a way to repeat the checks for the
+workloads that matter to them.

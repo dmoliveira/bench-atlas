@@ -16,3 +16,4 @@ __pycache__/
 *.key
 kaggle.json
 .kaggle/
+/paper/build/

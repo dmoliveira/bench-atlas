@@ -14,9 +14,11 @@ REFERENCE_DIR ?=
 JOBS ?= 1
 MAX_MIB ?= 128
 PYTHON ?= .venv/bin/python
+PAPER_PYTHON ?= uv run --no-project --python 3.12 --with-requirements paper/requirements.txt python
 ATLAS = cargo run --quiet --locked --release --bin atlas --
 
 .PHONY: help build install list inspect access check-access plan download download-all verify plan-sample sample verify-sample example inventory check-inventory prepare profile read-split ames-train parity benchmark reproduce audit setup-reference reference compare test test-reference fmt lint check site site-art check-site preview
+.PHONY: paper paper-site paper-check paper-package
 
 help:
 	@printf '%s\n' \
@@ -66,6 +68,10 @@ help:
 	  '  fmt              Format Rust sources' \
 	  '' \
 	  '📚  Publish' \
+	  '  paper            Build the PDF and HTML from frozen evidence (see paper/)' \
+	  '  paper-site       Refresh the HTML edition in docs/paper/' \
+	  '  paper-check      Check the manuscript, release files and published HTML' \
+	  '  paper-package    Assemble the manuscript release under paper/build/release/' \
 	  '  site             Regenerate reports, guides, Pages, field map and sitemap' \
 	  '  site-art         Resize the banner, map and card artwork (needs cwebp)' \
 	  '  check-site       Check for stale generated files without modifying them' \
@@ -142,6 +148,9 @@ lint:
 	cargo fmt --all --check
 	cargo clippy --locked --all-targets -- -D warnings
 check: lint test check-site
+
+paper paper-site paper-check paper-package:
+	@$(PAPER_PYTHON) paper/build.py $@
 
 site:
 	cargo run --quiet --locked --example site

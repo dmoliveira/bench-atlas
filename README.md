@@ -14,6 +14,8 @@ Find a research dataset, check which split a published score used, and reproduce
 
 **[Explore the atlas ↗](https://dmoliveira.github.io/bench-atlas/)** · [Illustrated field map](https://dmoliveira.github.io/bench-atlas/field-map.svg) · [Quickstart](START_HERE.md) · [Datasets](DATASETS.md) · [Download guide](DOWNLOADS.md) · [Comparison rules](BENCHMARKS.md) · [Manifest](docs/manifest.json)
 
+**[Read the paper](https://dmoliveira.github.io/bench-atlas/paper/)** · [PDF](https://github.com/dmoliveira/bench-atlas/releases/download/paper-v0.1.0/bench-atlas-paper-v0.1.0.pdf) · [LaTeX and reproduction guide](paper/) · [Draft 0.1.0 release](https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.1.0). The paper explains workload selection, checks which experiments share identical inputs and measures the cost of replaying five Rust suites from cache.
+
 Choose a subject on the illustrated map to filter the catalogue. The same symbol follows each dataset from the [printable chart](docs/field-map.svg) to its report.
 
 <details>

@@ -815,7 +815,7 @@ fn main() -> Result<()> {
         )
         .with_context(|| format!("publishing {id}"))?;
     }
-    sitemap.push_str("</urlset>");
+    sitemap.push_str(&format!("  <url><loc>{BASE}paper/</loc></url>\n</urlset>"));
     out.write("docs/sitemap.xml", &sitemap)?;
     for entry in fs::read_dir("docs/datasets")? {
         let entry = entry?;

@@ -1,0 +1,194 @@
+\section{Rebuilding and checking the inputs}
+
+\subsection{Prepared data and fitted models}
+
+The Rust preparation code produces supervised train and test partitions
+for 12 workloads (1,199,793 observations). The Python reference archive
+contains nine workloads. The native Rust experiments cover five, including
+MovieLens in common with Python. The union therefore covers 13 workloads.
+Digits explains why this exceeds the number of prepared splits: it uses
+all images for clustering and reserves labels solely for scoring.
+The remaining 37 catalogue entries have no fitted result in this repository.
+
+The reference splits preserve the official partitions for Fashion-MNIST
+and MovieLens. Bike and Fraud use a chronological cut, with all records
+tied at the boundary assigned to the test set. The other five use
+seed 42 for an 80:20 split, stratified for classification. The source
+order matters even when a random seed is fixed.
+
+For the nine reference workloads I compared the Rust preparations with
+the Python CSV exports from macOS in row order. Column names, discrete
+values and missing positions must agree. For a numeric value \(x\) and
+Python reference \(y\), the allowed difference is
+\(\lvert x-y\rvert \leq 10^{-12}(1+\lvert y\rvert)\).
+All 97,130,394 cells, including targets, met these conditions. Only six
+of the nine workloads had byte-identical training and test files.
+Cancer and Concrete matched exactly after parsing the numbers. On
+Fraud the largest absolute difference was \(9.91 \times 10^{-17}\).
+Requiring identical CSV bytes would have rejected three usable comparisons.
+
+\input{generated/reference.tex}
+
+Table~\ref{tab:reference} answers a different question. I compared the
+archived Linux x86-64 scores with a macOS arm64 rerun, both using Python
+3.12.16 and scikit-learn 1.8.0. The reference fits 32 extremely randomised
+trees of maximum depth 16, with one worker and seed 42, except for
+MovieLens, which uses training item means. Training medians and
+training-only category codes handle missing numbers and categorical
+features. Five scores agree exactly. Concrete, Bank, CoverType and
+Fashion-MNIST differ. The Linux archive lacks ordered split fingerprints;
+the cell comparison above concerns the Mac exports only. These observations
+cannot isolate a hardware effect.
+
+For accuracy, area under the receiver operating characteristic curve
+(ROC-AUC) and average precision (AP), larger values are better. For
+RMSE and mean absolute error (MAE), smaller values are better. Housing
+errors are in dollars, Concrete errors in megapascals and Bike errors
+in hourly rentals.
+
+No source position crosses a supervised split. Yet six Concrete test
+rows, five Bank rows and fifteen Bike rows match complete projected
+training rows, including the target. Two different hours can have the same
+calendar attributes and demand. Conversely, different concrete records
+can describe the same mixture at different curing ages. A random holdout
+tests a different claim from holding out whole formulations. Detecting
+leakage requires identifying the unit to which the result should generalise
+\cite{leakage}.
+
+\subsection{Reuse in a second repository}
+
+My \emph{Scikit-learn in Rust} project includes a GitHub
+report, BenchAtlas v9 \cite{ruststudy}. Its 71 cases cover 36 distinct
+Atlas IDs. A case adds a model and sometimes a variant, fold or seed.
+I pinned the JSON Lines recording by commit and SHA-256 digest,
+joined each case to the catalogue by ID and compared the available
+fingerprints. Table~\ref{tab:reuse} records the strongest match checked
+for each case.
+
+\input{generated/reuse.tex}
+
+MovieLens illustrates the boundary. The v9 Ridge case and the Atlas
+item-mean baseline used the same ordered training and test files. They
+fit different models. Matching inputs makes the distinction visible;
+it does not turn their score difference into a language comparison.
+The v9 study used a single screening round with two timed calls per
+phase and scikit-learn 1.10.0. I use it as a documented instance of
+reuse by the same author, not as independent validation or a source of
+timings for this paper.
+
+\section{What a local replay costs}
+
+The unit of measurement is one invocation of the release binary for one
+workload, including all its baselines. The command verifies cached files,
+rebuilds the data, fits the models, scores them, writes a temporary report
+and checks it against the saved result. It includes process startup and
+excludes compilation and network transfer. A mismatch in counts, IDs or
+digests fails the check. The absolute tolerance for floating-point
+snapshot fields is \(10^{-12}\). Appendix~\ref{sec:models} gives the
+models and quality measures.
+
+I ran all five supported Rust suites on an Apple M5 Pro with 64 GiB of
+memory, macOS 26.4.1 arm64 and Rust 1.100.1. The executable used the
+locked dependencies and release profile. I set the Rayon worker count
+to one, ran one warm-up per workload, then executed five serial rounds
+in fresh processes, rotating the starting workload each round. All 25
+measured invocations passed. The Python driver times process launch
+through exit with a monotonic clock and reads the child's peak resident
+memory with \texttt{wait4}. Files were already local and the operating
+system page cache was not flushed. A failed check or a run exceeding
+300 seconds would terminate the experiment.
+
+\input{generated/replay.tex}
+
+The median of the five round totals was \MedianRound{} seconds
+(range \FastRound{} to \SlowRound{}). I summed the five elapsed intervals
+within each round before taking the median. In Table~\ref{tab:replay},
+the slowest median was for 20 Newsgroups, which fits both cleaned and
+unfiltered text models. IMDb had the highest median memory use.
+Digits required little memory but ran 240 clustering fits. Transfer size
+alone would give a poor account of these differences.
+
+The five required source editions total \RustMiB{} MiB. Including the
+Python reference workloads raises this to \FittedMiB{} MiB across 13
+distinct editions. Each fits the default transfer limit individually.
+This gives a developer a way to budget for an initial download separately
+from the cost of subsequent checks.
+
+The 20 Newsgroups times varied by more than a factor of two. Host load
+was uncontrolled. Repeating a deterministic workload measures timing
+variation on this machine, not uncertainty in prediction on another
+sample \cite{variance}. These measurements are useful for deciding
+whether to repeat the whole check while editing code. They do not
+estimate isolated training speed, inference latency or a library speedup.
+
+\section{Three ways a comparison can change}
+
+\subsection{Changing the input: 20 Newsgroups}
+
+For the by-date edition, I used the same 11,314 training and 7,532 test
+posts twice. One version removes headers, footers and quoted text using
+the scikit-learn cleaning rules \cite{news}; the other retains them.
+I fitted a new training vocabulary, inverse document frequencies and
+one-versus-rest linear support vector machine for each version.
+Macro-F1, the mean F1 across all 20 topics, was 0.688108 on cleaned
+text and 0.851664 on unfiltered posts. The unfiltered model alone was
+correct on 1,417 posts; the cleaned model alone was correct on 194.
+
+Cleaning left 215 test posts blank. To separate the effect of scoring
+these posts from the change in inputs, I kept each model's predictions
+fixed and rescored both on the same 7,317 nonblank posts. The scores
+were 0.703696 and 0.852045 respectively. Most of the gap remains.
+This comparison changes all three cleaning rules together. It cannot
+assign the gap to a particular field or determine whether metadata is
+appropriate for a different application.
+
+\subsection{Changing the evaluation population: IMDb}
+
+Among the 25,000 official test reviews \cite{imdb}, 123 have exactly
+the same text bytes as a labelled training review. A further 269 match
+the unlabelled pool, which the model did not use. The logistic regression
+model correctly classified 22,214 test reviews, including 110 of the 123
+training matches. On the full test set accuracy was 88.856\%. Holding
+predictions fixed and excluding those 123 reviews gives
+22,104 correct out of 24,877, or 88.85316\%. The change is small for
+this particular model. It does not estimate what would happen if we
+removed duplicates from training and refitted.
+
+In both text tasks the original test population remains the primary
+one. Table~\ref{tab:sensitivity} shows how the effect of restricting
+the test set varies by model. A separate scikit-learn implementation
+matched all 105,128 predicted
+labels across the seven recorded model and input combinations. This is
+a count of predictions, including repeated scoring of the same documents,
+not a count of independent examples.
+
+\input{generated/sensitivity.tex}
+
+\subsection{Changing the criterion: Digits}
+
+I standardised the 64 pixel values of all 1,797 images and fitted ten
+clusters with Lloyd's algorithm. For each of 30 seeds and two
+initialisation methods, I retained the lowest-inertia fit from four
+restarts, before consulting the digit labels. Inertia measures the sum
+of squared distances to cluster centres. The adjusted Rand index (ARI)
+measures agreement with the labels after adjustment for chance.
+Renumbering clusters by first appearance allowed a comparison against
+scikit-learn without relying on arbitrary cluster names. All 240
+partitions matched.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{generated/digits.pdf}
+\caption{One point per paired Digits seed. Positive values on each
+axis favour k-means++. Crosses mark seeds for which the method with
+lower inertia agreed less with the labels. The two criteria disagreed
+on 20 of 30 seeds.}
+\label{fig:digits}
+\end{figure}
+
+Mean ARI was 0.517545 with k-means++ and 0.513054 with random
+initialisation. The paired difference had a standard deviation of
+0.053101 across these seeds, much larger than its mean of 0.004491.
+Figure~\ref{fig:digits} shows why checking only the optimisation objective
+can miss a change in label agreement. The experiment describes
+initialisation on one fixed set of images, not performance on new writers.

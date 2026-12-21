@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-12-21",
+  "revision": "82b309e8b87e951df0228ac6704c1d86857e134a",
+  "command": "atlas verify all --json",
+  "exit_code": 1,
+  "public_pin": [
+    "cancer", "housing", "concrete", "bank", "cover", "fraud", "fashion",
+    "movies", "bike", "news", "har", "imdb", "cifar", "higgs", "digits",
+    "thyroid", "ecg", "mol", "rel", "amazon", "rcv1", "energy", "sift",
+    "electricity", "adult", "glove", "shuttle", "veterans", "mnist",
+    "uplift", "taxi", "olist", "rocket", "beir", "arxiv", "esc", "click"
+  ],
+  "local_receipt": ["ames", "credit", "rossmann", "ieee", "santander", "porto", "m5", "otto"],
+  "cache_miss": ["mslr", "cam", "speech", "mvtec", "coco"]
+}
