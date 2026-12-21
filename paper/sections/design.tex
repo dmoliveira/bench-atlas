@@ -1,35 +1,37 @@
-\section{From a dataset to a repeatable comparison}
+\section{What Bench Atlas records}
 
 \subsection{Why these workloads?}
 
-The Energy archive takes just 76 kB to download. Its value in the
-solver study came from two features that file size cannot convey:
-related rows had to stay together, and the estimator had to return two
-predictions for each design. I looked for similar reasons to include
-workloads from other domains.
+The Energy archive takes just 76 kB to download. A library author can
+use it to test two operations that a much larger table might never
+exercise: keeping all variants of a building together and fitting a
+regression with two outputs. MovieLens tests what happens when an item
+is missing altogether. I looked for similarly specific reasons to
+include workloads from other domains.
 
 I started with a
 \href{https://github.com/dmoliveira/bench-atlas/tree/e1e0a2c14eedbefa36cb75a0e7dc27f2dd5b9e08}{working list of 50 tasks}
-for library development and kept every entry, including those I could
-not obtain or run. The examples below explain the choices in retrospect.
-The list reflects the needs of these projects and makes no claim to
-represent the distribution of machine-learning tasks.
+for library development. I kept every entry, including those I could
+not obtain or run. I chose tasks for the operations I needed to test.
+The reasons below are retrospective; the list is a convenience sample.
 
-Some datasets supply a convenient point of agreement. MovieLens 100K
-and Fashion-MNIST provide training and test files that two developers
-can use without coordinating a random split \cite{movies,fashion}.
-MovieLens also poses a useful boundary case. In its first split, 32
-test ratings concern films absent from training. Two otherwise identical
-item-mean predictors can differ simply because their authors chose
-different defaults for those films.
+Familiar tasks offer a starting point. Two developers can use the
+official Fashion-MNIST files without coordinating a random split
+\cite{fashion}. A dense image matrix, however, tells them little about
+the memory cost of representing text as sparse counts. RCV1-v2 supplies
+that contrast \cite{rcv1}. Other choices change what the split must
+protect. To evaluate recognition of a new person's movements, withhold
+whole participants. To predict future rentals, cut the series in time.
 
-Other entries change what a developer must protect or measure. Activity
-recognition calls for a split by person, forecasting requires a cut in
-time, and retrieval requires a specified set of candidates. A dense
-image matrix tells us little about the cost of representing text as
-sparse counts. RCV1-v2 provides that contrast \cite{rcv1}. A reader
-can choose the case that exercises a particular change and reserve
-larger runs for questions about scale.
+Table~\ref{tab:coverage} gives the extent of the evidence. The 12
+supervised preparations contain 1,199,793 observations. Nine workloads
+have Python results and five have native Rust results. MovieLens occurs
+in both sets, giving 13 distinct workloads with fits. Digits accounts
+for the extra workload beyond the 12 supervised splits: it uses all
+images for clustering. Fits in the two downstream libraries do not
+enter this count.
+
+\input{generated/coverage.tex}
 
 The catalogue uses 27 domain labels and 30 task labels. Some task
 labels describe a modality (text), others describe an objective
@@ -39,8 +41,6 @@ so a clothing image task counts under commerce even though it also
 involves vision. These labels describe coverage; they do not define
 independent statistical strata. Fifteen proposed synthetic studies are
 outside all workload and experiment counts.
-
-\input{generated/coverage.tex}
 
 \subsection{What has to match?}
 
@@ -66,15 +66,15 @@ shard supports parser checks; it cannot support the proposed multi-day
 test. The appendix and accompanying tab-separated catalogue identify
 these choices explicitly.
 
-To compare implementations, I follow the data through three stages.
-A file length and a SHA-256 digest identify the source bytes. Ordered
-row identifiers and exported tables establish which examples went to
-training and test. Participant identifiers, where available, let us
-check that related examples stayed together. Finally, the arrays passed
-to the estimator depend on decisions such as vocabulary construction,
-feature scaling and label order. Two runs can agree at any one stage
-and diverge at the next. The useful question is how far the evidence
-lets us follow them.
+I compare runs in the order the software encounters the data. File
+lengths and SHA-256 digests identify the source bytes. Ordered row
+identifiers and exported tables establish which examples went to
+training and test. A downstream project may then take a validation
+set from training. Finally, vocabulary construction, feature scaling
+and label order determine the arrays passed to the estimator. At each
+step, a mismatch suggests a specific comparison to run next. A
+different file digest, for example, calls for a comparison of parsed
+values before anyone retrains a model.
 
 \subsection{Access and transfer budgets}
 
@@ -99,6 +99,7 @@ the competition hides the official test targets.
 
 \begin{figure}[htbp]
 \centering
+\small
 \includegraphics[width=.94\linewidth]{generated/transfer.pdf}
 \caption{Transfer budget for the 41 publicly pinned editions. The solid
 curve counts editions at or below each limit; the dashed curve counts
@@ -108,8 +109,8 @@ archives and development samples are excluded.}
 \end{figure}
 
 The six largest editions account for \LargeShare\% of the 53,039,985,766
-publicly pinned bytes. A developer starting with an empty cache can
-obtain \UnderLimit{} complete editions within the default limit of
+publicly pinned bytes. From an empty cache, \UnderLimit{} complete
+editions fit within the default limit of
 128 MiB per workload. Together they require \UnderBytes{} bytes, just
 1.50\% of the total (Figure~\ref{fig:transfer}). The median edition
 is 49.96 MB, with extremes of 5,260 bytes for Veterans Lung Cancer and

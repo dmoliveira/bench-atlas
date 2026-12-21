@@ -1,13 +1,13 @@
-\section{Using the evidence to make a decision}
+\section{Discussion}
 
-\subsection{What should stay the same?}
+\subsection{Designing a check that can fail for the right reason}
 
-Suppose a developer rewrites the text reader to reduce memory use. A
-natural first test is to compare the predicted topics on 20 Newsgroups.
-If every label agrees, can the change go in?
+Suppose a developer rewrites the text reader to reduce memory use and
+every predicted topic on 20 Newsgroups stays the same. It is tempting
+to accept the change on the strength of those 7,532 predictions.
 
 The cleaning experiment suggests a more revealing check. Of the
-7,532 test messages, 215 were blank after cleaning but 224 produced
+test messages, 215 were blank after cleaning but 224 produced
 empty feature vectors. The other nine contained text, yet none of
 their words survived the training vocabulary filter. A reader that
 silently dropped those words could pass a prediction test for this
@@ -15,27 +15,26 @@ vocabulary and fail as soon as the vocabulary changed. Comparing the
 cleaned documents as well as the predictions locates the difference
 earlier, while it is still easy to explain.
 
-The appropriate check depends on the promise the change makes. A faster
-reader should preserve the documents it returns. A new cleaning rule
-deliberately changes them, so it calls for a refit on the same training
-IDs and a comparison on the same test population. Saving the expected
-result at the point of change makes the check useful even if later
-stages of the pipeline evolve.
+An analogous distinction explains the two opening cases. To test a
+change in the MovieLens fallback rule, I would first hold the fitting
+rows fixed. Otherwise the new rule could face a different set of
+films. To test a new solver, I would first hold the design matrix fixed
+and solve the same equations a second way. In both cases the useful
+check can fail even when the final test score improves.
 
-Timing follows that choice. For a public API, include data copies and
-language bindings in the measured call. Record the representation,
-precision, hardware, thread count, stopping rules and failures. Separate
-the time to fit from the cost of a prediction batch: a model fitted
-once and queried thousands of times has a different budget from one
-refitted every hour. If the goal is model selection, match validation
-and tuning budgets and retain the task's own metric. An average of
-errors in dollars, rating points and hourly rentals has no useful unit.
+The cost to measure follows from the decision. A user who repeatedly
+calls a public interface pays for data copies and language bindings.
+A developer replacing a numerical routine needs to time both versions
+on the same arrays, with matched precision and thread counts. The
+Forest Cover measurements answer the former kind of question. To
+answer the latter I would interleave the two routines on an otherwise
+idle host, after checking their outputs.
 
-\subsection{Trying the building test with another library}
+\subsection{A small replication for another library}
 
 One 76 kB archive is enough to reconstruct the numerical reference in
 Table~\ref{tab:energy}. The
-\href{https://github.com/dmoliveira/bench-atlas/blob/paper-v0.2.0/paper/check_energy.py}{accompanying script}
+\href{https://github.com/dmoliveira/bench-atlas/blob/paper-v0.3.0/paper/check_energy.py}{accompanying script}
 reads the original Energy workbook and rebuilds the five folds.
 With NumPy 2.3.5 and scikit-learn 1.8.0, I recovered the exact input
 and target fingerprints for all five folds of the original study.
@@ -54,23 +53,32 @@ the predictions. They tell us how far the old solver missed the mark
 on fold 3. To find out which building produced that discrepancy, a
 reader would need to run the original Rust build again \cite{rustfirst}.
 
-\clearpage
 \subsection{Limits of the evidence}
 
-I maintain both projects. Their shared records demonstrate reuse by one
-developer. An independent team starting with the provider files might
+I maintain Bench Atlas, TabRivet and Scikit-learn in Rust. These cases
+document reuse by one developer. A team starting with the provider files might
 encounter ambiguities that I missed. Even two implementations that agree
 can share a mistake in the protocol. The four unresolved Linux and Mac
 score differences suggest a useful next replication: preserve ordered
 partitions on both platforms before either model is fitted.
 
+I selected the two opening examples after seeing the results. A
+validation set can improve model selection even though withholding its
+rows hurt the fixed MovieLens predictor. The experiment does not
+estimate that benefit. The TabRivet comparisons use fixed configurations,
+so a different tuning budget could reverse an ordering. Their paired
+ranges omit training and selection uncertainty and do not adjust for
+multiple comparisons. Nine held-out participants or 16 time blocks
+provide little information about variation beyond the observed sample.
+Resampling Forest Cover rows cannot establish transfer to new regions.
+
 The collection reflects my work on classical machine learning. Tabular
 tasks and English text dominate the fitted examples. Audio, graphs,
 retrieval and detection appear in the catalogue but lack native fitted
 results here. Repeated use of the same tests also invites tuning to
-them. The timing study covers one machine and five workloads. It gives
-no estimate of GPU costs, energy use or the cost of AI-assisted
-development.
+them. The five-workload replay covers one machine. It measures the
+wait for verified results from cache; it gives no estimate of GPU
+costs, energy use or the cost of AI-assisted development.
 
 Exact matches miss paraphrases, related individuals and near-identical
 images. Historical patient, demographic and financial datasets have
@@ -85,23 +93,18 @@ digest lets a reader detect the change but cannot restore the old file.
 
 \section{Conclusion}
 
-I would keep the revised ridge solver and report the small increase in
-test error. The solver met the numerical tolerance on all five folds.
-The older code predicted the loads for two held-out building shapes
-slightly better. A developer choosing an implementation and a designer
-trying to predict energy demand have good reasons to care about
-different parts of that result.
+Both MovieLens counts were correct. Thirty-two ratings concerned
+films missing from the supplied training file; 36 concerned films
+missing from the rows TabRivet actually used to fit its model. Saving
+the validation membership resolved the discrepancy. Applying the same
+predictor twice then showed why those four films explained so little
+of the change in error.
 
-What, then, should a library benchmark preserve beyond a score? Enough
-of the inputs to establish that two runs posed the same problem, and
-a check that can fail even when the score improves. For the building
-study that check was a second solution to the equations. For a text
-reader it can be as simple as comparing the words that survived cleaning.
-Only after that check passes does a saving in time or memory have a
-clear interpretation.
-
-That is why the prepared workloads in Bench Atlas include fingerprints
-of the training and test rows in order. I can still quote the error on
-Concrete from the old Linux run to six decimal places. What I cannot
-show is whether both runs used the same 206 test observations in the
-same order. That is the detail I would save first.
+For the building study I would keep the revised solver and report the
+small increase in test error. A second solution of the equations made
+that decision possible. The contrast with the old Linux run is
+instructive: I can still quote its Concrete score to six decimal
+places, but I cannot establish that both runs scored the same 206
+observations in the same order. A useful library benchmark preserves
+the evidence needed to locate a difference while the experiment can
+still be reconstructed.

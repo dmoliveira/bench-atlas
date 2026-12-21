@@ -1,126 +1,178 @@
 \section{Introduction}
 
-I started \href{https://github.com/dmoliveira/scikit-learn-in-rust}{\emph{Scikit-learn in Rust}}
-to learn how machine-learning algorithms work by implementing them and
-comparing them with scikit-learn \cite{sklearn}. I could check a few
-predictions by hand, but a change to a shared routine could affect
-many models. When a new version ran faster, how could I tell whether
-it still solved the same problem?
+How many ratings in the first MovieLens 100K test set concern films
+that a model has never seen? I found two answers in my own projects.
+Bench Atlas counted 32. The
+\href{https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/fa467c8a563f0788e9ccd40168814538ee3261f0/benchmarks/bench_atlas/ratings}{ratings study}
+in TabRivet, a Rust library for tabular learning, counted 36
+\cite{movies,tabrivet}. I checked the row identifiers first.
+Both projects scored the same 20,000 ratings in the same order.
 
-On 18 December 2026, I used Bench Atlas for a first comparison of two
-Rust builds and scikit-learn on 35 datasets \cite{rustfirst}. Counting models,
-folds and seeds separately gave 70 cases. The two Rust builds returned
-identical output fingerprints in 64. The remaining six all involved
-ridge regression: one on retail sales and five on a single spreadsheet
-of building designs. Had I kept only the building scores rounded to
-six decimal places, I would have seen four ties and one small advantage
-for the older build. I would have missed the reason to prefer the new one.
+The projects used the training file differently. Bench Atlas fitted
+on all 80,000 ratings. TabRivet set 12,000 aside for model selection.
+For four of the films in the test set, the only training rating went
+into validation. Each film appeared once in the test set.
 
-This paper asks: \emph{What evidence, beyond a test score, tells us
-whether a change improves a machine-learning library?} Answering it requires a record
-of the problem given to the software and a way to check its answer.
-For a developer trying several changes in an afternoon, it also matters
-how long the check takes.
+\begin{figure}[!htb]
+\centering
+\small
+\includegraphics[width=.9\linewidth]{generated/movies.pdf}
+\caption{One item-mean predictor, one MovieLens test set. Each dot
+represents a fit after withholding 12,000 training ratings. The diamond
+marks TabRivet's split. Seed 38 leaves the same films unseen as the
+full fit (square), yet root mean squared error (RMSE) rises.}
+\label{fig:movies}
+\end{figure}
 
-Bench Atlas brings together tasks as different as estimating credit
-risk, retrieving documents and recognising physical activity. Its
-unit of comparison is a \emph{workload}: a particular edition of a
-dataset used for a specified task. For each one, a reader can inspect
-the source and evaluation rules and see which checks have been carried
-out. The solver example shows what a detailed record can reveal. An
-earlier experiment, whose scores I could only partly reproduce, shows
-what happens when a crucial detail is missing.
+The four films explained the difference in counts. Would they also
+explain the difference in prediction error?
 
-\clearpage
+I built Bench Atlas to trace differences like this one from the
+source file to the predictions. A \emph{workload} pairs a particular
+edition of a dataset with a task and an evaluation rule. The catalogue
+links each of 50 workloads to its source, access conditions and protocol.
+For a subset it also supplies ordered records of the examples used,
+reference results and executable checks. I examine how far these
+records let me reconstruct comparisons in two projects I maintain,
+then measure the cost of repeating five checks during development.
+
+\section{One test set, two training histories}
+
+Comparing the two projects' published scores would change the model
+as well as the data. Instead, I fitted the same simple predictor
+twice. It predicts a film's mean rating in the fitting set, falling
+back to the overall mean
+of that set for an unseen film. This predictor needs no validation data.
+Withholding ratings therefore measures the cost of fitting on fewer
+observations, without any benefit from model selection.
+
+Using all 80,000 training ratings, I recovered the Bench Atlas RMSE of
+\FullError{}. On TabRivet's 68,000 fitting ratings it rose to
+\ReducedError{}. To locate the difference, I subtracted the two squared
+errors for each test rating, then summed within groups. This works
+because squared errors add; the square roots reported as RMSE do not.
+
+\input{generated/movies.tex}
+
+The four films accounted for only 7.2\% of the net increase
+(Table~\ref{tab:movies}). The larger effect was easy to miss. Among
+19,964 ratings of films present in both fits, 19,400 predictions
+changed as the film averages shifted. Together these ratings accounted
+for \KnownShare\% of the increase. Even the 32 ratings that required a
+fallback in both fits received slightly different predictions because
+the overall mean changed.
+
+\textbf{How unusual was this split?}
+I repeated the calculation for 100 uniform draws without replacement
+from the training file (seeds 0 through 99, including TabRivet's 42).
+All 100 reduced fits had higher RMSE (Figure~\ref{fig:movies}). Films
+still present accounted for more than half of the net increase in every
+draw (median 93.9\%, range 58.3--133.8\%). A share can exceed 100\%
+when the other groups improve. These draws reuse one test set. They measure
+sensitivity to the validation draw, not uncertainty about new viewers.
+
+The expected count can also be computed without fitting a model.
+Let \(k_f\) and \(t_f\) be the training and test counts for film
+\(f\). A draw of \(v\) out of \(N\) training ratings leaves the
+film unseen if all \(k_f\) fall in validation. The expected number
+of test ratings requiring the fallback is therefore
+\[
+  \mathrm{E}[U] = \sum_f t_f\,\frac{\binom{v}{k_f}}{\binom{N}{k_f}}.
+\]
+For \(v=12{,}000\) and \(N=80{,}000\), this gives \ExpectedUnseen{}
+ratings. The observed mean was 38.98 (range 32 to 46). Even a correct
+count cannot substitute for the actual fitting rows: seed 38 reproduces
+the original count but changes the film means.
+
 \section{Two ways to judge a solver}
+
+In \emph{Scikit-learn in Rust}, I wanted to know whether a change to
+a shared solver preserved the model it was meant to compute. A first
+comparison of two Rust builds and scikit-learn \cite{sklearn,rustfirst}
+covered 70 cases on 35 datasets. The Rust builds produced identical
+prediction fingerprints in 64 cases. All six exceptions involved
+ridge regression: one on retail sales and five on a spreadsheet of
+building designs.
 
 The Energy Efficiency dataset describes 12 residential building shapes,
 each with 64 variations in orientation and glazing \cite{energy}. Each
-of the 768 designs has two simulated loads, one for heating and one for
-cooling. To test predictions for new shapes, I kept all variants of a
-shape together. Each of five folds held out two or three entire shapes.
-
-The older Rust build used a singular value decomposition. The
+design has two simulated loads, for heating and cooling. To test
+predictions for new shapes, I held out two or three entire shapes in
+each of five folds. Both builds used the same folds and inputs. The
+older build used a singular value decomposition. The
 \href{https://github.com/dmoliveira/scikit-learn-in-rust/commit/9c508c258615a633bbce53972224c7d5ae8f58d6}{revision}
-let the two outputs share a Cholesky factorisation when the system was
-well conditioned. Both builds were meant to compute the same model.
-
-For a building designer, the reference is the simulated load. For a
-library developer, it is the prediction obtained by solving the same
-regression problem independently. Only the first comparison needs the
-held-out targets. In Table~\ref{tab:energy}, the RMSE columns give the
-mean of the heating and cooling root mean squared errors. The gap columns
-give the largest absolute difference from the independent solution
-across all predictions in a fold.
+allowed both outputs to share a Cholesky factorisation when the
+system was well conditioned.
 
 \input{generated/energy.tex}
 
-On fold 3, the old solver had an RMSE of
-1.526798 for heating and 2.142492 for cooling. The revised solver had
-slightly larger errors on both, 1.527755 and 2.142892. Yet the largest
-discrepancy from the independent solution fell from 0.01365 to
-\(8.17 \times 10^{-14}\). Applying the study's absolute tolerance of
-\(10^{-8}\) to both builds, the older one missed it on this fold alone.
-The revised solver and scikit-learn met it on every fold.
+For a building designer, the reference is the simulated load. For a
+library developer, it is the prediction obtained by solving the same
+regression problem independently. Table~\ref{tab:energy} reports the
+mean of the two load RMSEs and the largest absolute discrepancy from
+the independent solution across all predictions in each fold.
 
-Ridge regression minimises a penalised loss on the training data. Its
-solution need not minimise error on new designs. On the two shapes in
-fold 3 the numerical discrepancy happened to help. A rule that rejected
-every increase in test error would have rejected the more faithful
-implementation.
+The distinction matters on fold 3. The older solver predicted both
+loads slightly better. Its heating and cooling RMSEs were 1.526798 and
+2.142492, compared with 1.527755 and 2.142892 for the revision.
+Yet the largest discrepancy from the independent solution fell from
+0.01365 to \(8.17 \times 10^{-14}\). The revised solver and scikit-learn
+met the study's absolute tolerance of \(10^{-8}\) on all five folds.
+The older solver missed it only on fold 3.
 
-\textbf{How to check the comparison.}
-The \href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/tabular.py#L66}{study code}
-groups rows by the first five design fields and assigns whole groups
-to folds with \texttt{GroupKFold(5)}. It standardises the eight predictors
-using each training fold. For ridge penalty \(\alpha=1\), the
-\href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/case.py#L55}{reference calculation}
-centres predictors and responses, appends an eight-row identity matrix
-to the predictors and eight zero rows to the responses, then solves
-ordinary least squares with NumPy. Adding back the response means leaves
-the intercept unpenalised. On fold 3 this gives 256 predictions to check.
+Ridge regression minimises a penalised loss on the training data.
+Its solution need not minimise error on new designs. On these two
+held-out shapes the numerical discrepancy happened to help. I chose
+this case because the criteria disagreed; it gives no estimate of
+how frequently they do. The first and ninth editions of the GitHub
+study \cite{rustfirst,ruststudy} record identical inputs, targets and
+predictions for these folds. I count them as one example.
 
-I selected this example because the two criteria disagreed. It gives
-no estimate of how often that happens. The first GitHub study and its
-ninth edition \cite{rustfirst,ruststudy} record identical input, target
-and prediction fingerprints for these folds. I count them as one example.
-
-\clearpage
 \section{Related work}
 
-The building example places Bench Atlas between two uses of benchmarks:
-choosing a model for a task and checking the implementation of a model
-already chosen. The following narrative review considers how existing
-resources support those decisions.
+Dataset reuse lets researchers compare methods on familiar problems.
+It also concentrates attention on a small number of datasets within
+many research communities \cite{koch}. For a library developer this
+creates a selection problem: which familiar examples exercise different
+parts of an implementation? This focused review considers three ways
+existing benchmarks help answer that question.
 
+\textbf{Specifying the task.}
 OpenML represents experiments as tasks and runs. Its benchmarking
 suites group tasks with defined splits, as in OpenML-CC18 for
-classification \cite{openml,suites}. The Penn Machine Learning Benchmarks
-collection (PMLB) offers curated datasets in a common format
-\cite{pmlb,pmlb1}. Both spare researchers much of the work of preparing
-a new study. For a library author, the preparation itself may be under
-test. Bench Atlas keeps the source files in view so a reader can check
-whether two loaders interpreted the same spreadsheet or reconstructed
-the same sparse matrix.
+classification \cite{openml,suites}. The Penn Machine Learning
+Benchmarks collection supplies curated datasets in a common format
+\cite{pmlb,pmlb1}. Both reduce preparation work. In Bench Atlas the
+preparation can itself be under test: two readers of a spreadsheet
+may disagree before the estimator sees a single row. Benchmark Radar
+helps readers discover benchmarks and trace scores \cite{radar};
+here the aim is to follow a particular edition from provider files
+to the inputs of a local run.
 
-Task difficulty also serves different purposes. TabZilla selects 36
-challenging datasets from a study of 176 \cite{tabzilla}. TabArena
-tracks model comparisons as implementations and tuning practices evolve
-\cite{tabarena}. For a test of a solver, a small problem with a reliable
-second solution can be more informative than a hard prediction task.
-For a test of training systems, MLPerf Training measures time to a
-quality target \cite{mlperf}. Here the relevant interval is the time
-from launching a local check to learning whether it passed.
+\textbf{Choosing the comparison.}
+TabZilla selects 36 challenging datasets from a study of 176
+\cite{tabzilla}. TabArena tracks comparisons as implementations and
+tuning practices evolve \cite{tabarena}. A task's difficulty depends
+on the model, and an aggregate score can hide differences among
+examples \cite{ethayarajh}. The training procedure matters too:
+Amos et al.\ found that pretraining on the downstream data narrowed
+apparent differences between sequence architectures \cite{amos}.
+The MovieLens experiment takes the complementary approach of fixing
+the model and varying only which training observations it can use.
 
-Some decisions belong to the application. WILDS defines distribution
-shifts, the Open Graph Benchmark specifies graph splits, BEIR supplies
-retrieval collections and relevance judgements, and RelBench defines
-tasks on relational databases \cite{wilds,ogb,beir,relbench}. Bench
-Atlas draws individual workloads from these resources. Its SciFact
-entry, for instance, gives a developer a retrieval test without
-supporting a claim about performance across BEIR.
+\textbf{Choosing the unit.}
+WILDS specifies distribution shifts, the Open Graph Benchmark defines
+graph splits, BEIR supplies relevance judgements, and RelBench defines
+tasks on relational databases \cite{wilds,ogb,beir,relbench}. Taking
+SciFact from BEIR gives a library author a retrieval check; it does
+not support a conclusion about all of BEIR. The unit matters within a
+dataset too. PRISM links conversations to individual participants so
+that feedback can be studied by person \cite{prism}. An analogous
+choice arises here when one person contributes many ratings or
+overlapping sensor windows.
 
-Benchmark Radar helps readers discover benchmarks and trace reported
-scores \cite{radar}. Bench Atlas addresses the next step for a smaller
-selection: obtaining a particular edition and checking which parts of
-an experiment a second implementation can reproduce locally.
+For training systems, MLPerf Training measures time to a quality
+target \cite{mlperf}. For a developer deciding whether to run a
+regression check after each edit, a more useful interval starts at
+process launch and ends when the check passes or fails. I measure
+that interval separately from training time.
