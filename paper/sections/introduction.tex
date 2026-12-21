@@ -1,0 +1,66 @@
+\section{Introduction}
+
+Suppose a developer ports a regression model and tests it on California
+Housing. One loader returns eight numerical features and a response in
+hundreds of thousands of dollars. Another supplies a categorical field for
+ocean proximity, missing bedroom counts and a response in dollars
+\cite{housing,geron}. A large difference in root mean squared error (RMSE)
+could be a change of units. Rescaling alone would still leave two different
+feature sets. Even the name of a well-known dataset can be a poor identifier
+for a computation.
+
+This project grew out of my work implementing estimators in Rust and
+comparing them with scikit-learn \cite{sklearn,ruststudy}. A developer
+checking a change to a solver needs a small experiment that can run many
+times. Testing a sparse reader, a temporal split or a memory limit requires
+quite different inputs. Preparing each comparison independently makes it
+easy to lose the details needed to explain a discrepancy.
+
+Bench Atlas is a collection of \emph{workloads}: a particular use of a
+dataset, with a source edition, prediction or analysis task, protocol and
+metric. Its contributions are a versioned catalogue and acquisition tools,
+an audit of the evidence available for each entry, and worked examples of
+how to check input identity and interpret results. Three questions guide
+this description. What can a reader actually obtain and run? How much
+work is involved in repeating a check? When two experiments share a
+dataset, what evidence establishes that they used the same inputs?
+
+\section{Related work}
+
+This is a narrative comparison of resources that informed the design.
+I selected examples by the decisions they help a developer make. I did
+not conduct a systematic literature search or test the relative usability
+of these systems.
+
+OpenML already models experiments as tasks and runs. Its benchmarking
+suites group tasks with defined splits; OpenML-CC18 is an example for
+classification \cite{openml,suites}. The Penn Machine Learning Benchmarks
+(PMLB) collection provides curated data in a common format with convenient
+interfaces \cite{pmlb,pmlb1}. For a supervised tabular study, these are
+natural starting points. Bench Atlas keeps the original input formats
+visible because reading an archive, reconstructing a sparse matrix or
+joining tables at the correct time may itself be the operation under test.
+
+The choice of workloads depends on the purpose of a benchmark. TabZilla
+selects 36 challenging datasets from a study of 176; TabArena maintains
+model comparisons as implementations and tuning practices change
+\cite{tabzilla,tabarena}. An easy dataset can be valuable here: a small
+case with a known label convention can catch an error before a larger
+fit. MLPerf Training measures time to a quality target \cite{mlperf}.
+This paper measures a narrower quantity, the time to rerun a fixed
+experiment and check its outputs on one machine.
+
+Specialist benchmarks supply decisions that a general catalogue should
+preserve. WILDS specifies distribution shifts; the Open Graph Benchmark
+(OGB) supplies application-specific graph splits; BEIR provides retrieval
+collections and relevance judgements; RelBench defines tasks on relational
+databases \cite{wilds,ogb,beir,relbench}. An Atlas entry such as SciFact
+points into a larger evaluation. A score on it says little about performance
+across BEIR. Benchmark Radar indexes evaluation resources and reported
+scores \cite{radar}. Here the object a reader retrieves is a recipe for
+rebuilding one workload locally.
+
+These resources could support much of the same work. The practical reason
+for a separate compilation is the ability to move between them while
+keeping the same local checks for editions, partitions and evidence.
+Table~\ref{tab:coverage} shows how far the current implementation goes.

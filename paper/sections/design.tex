@@ -1,0 +1,118 @@
+\section{Building the collection}
+
+\subsection{Selection and scope}
+
+The starting point was a
+\href{https://github.com/dmoliveira/bench-atlas/tree/e1e0a2c14eedbefa36cb75a0e7dc27f2dd5b9e08}{working list of 50 tasks}
+assembled for library development. I retained every entry, including
+those with restricted access or no implemented model. The following
+criteria describe that choice retrospectively. There was no candidate
+census, exclusion count, popularity survey or optimisation of the number 50.
+
+\begin{itemize}
+\item \textbf{Recognisable reference points.} Teaching examples and
+established tasks give a reader a way to check a loader or compare a
+protocol with familiar practice. MovieLens 100K and Fashion-MNIST serve
+this role \cite{movies,fashion}. Familiarity does not imply difficulty.
+\item \textbf{Different failure modes.} Retain workloads where a different
+decision can invalidate a comparison: a positive label in breast cancer
+classification, participant identity in activity recognition, event time
+in forecasting, or the candidate set in retrieval.
+\item \textbf{Variation in scale and representation.} Include inputs that
+fit a short local loop and others that expose pressure on memory, disk
+or readers. For example, the sparse RCV1-v2 collection tests a different
+path from a dense image matrix \cite{rcv1}.
+\item \textbf{Traceability.} Specify a provider, a task and an evaluation
+rule. Record unresolved access or execution requirements alongside the
+entry. The index in Appendix~\ref{sec:index} links each workload to
+its report and upstream source.
+\end{itemize}
+
+The catalogue uses 27 domain labels and 30 task labels. Some task
+labels describe a modality (text), others describe an objective
+(regression). The six subject groups in Table~\ref{tab:coverage} are
+the browsing categories of the field guide. They assign each ID once,
+so a clothing image task counts under commerce even though it also
+involves vision. These labels describe coverage; they do not define
+independent statistical strata. Fifteen proposed synthetic studies are
+outside all workload and experiment counts.
+
+\input{generated/coverage.tex}
+
+\subsection{What counts as the same workload?}
+
+The catalogue joins an ID to a source, a revision where available,
+provider terms, the unit of observation, a target, a split and a metric
+with its direction. Each report describes intended use and a specific
+pitfall, following the documentation goals of datasheets \cite{datasheets}.
+The machine-readable manifest distinguishes suggested baselines from
+recorded results. A suggestion such as a graph model does not establish
+that a corresponding loader or estimator has been implemented.
+
+A source name can denote a larger parent collection. The Amazon Reviews
+entry selects the All\_Beauty category, NYC Taxi selects yellow trips in
+January 2024, and Criteo Click Logs selects one Parquet shard. Here a
+\emph{complete edition} means all files in the named recipe. The Criteo
+shard supports parser checks; it cannot support the proposed multi-day
+test. The appendix and accompanying tab-separated catalogue identify
+these choices explicitly.
+
+There are three useful levels of identity. First, file lengths and SHA-256
+digests identify the bytes acquired. Second, the supervised preparations
+record the ordered training and test source positions, exported tables
+and, where applicable, participant IDs. Third, a model comparison needs
+the same feature construction, label conventions and estimator semantics.
+An equal file digest at one level does not answer questions at the next.
+For example, two models can read identical reviews and construct different
+vocabularies.
+
+\subsection{Access and transfer budgets}
+
+I froze the catalogue at
+\href{https://github.com/dmoliveira/bench-atlas/tree/82b309e8b87e951df0228ac6704c1d86857e134a}{revision \texttt{82b309e}}
+and checked the local cache offline on 21 December 2026. The 41 public
+recipes list lengths and digests for 59 files. Of these recipes, 37
+matched every pin. All eight Kaggle competition archives matched their
+local import receipts. A receipt can reveal a change since import; it
+does not provide a public reference digest. Hence the 45 cached editions
+and 41 publicly pinned editions are overlapping counts. In the earlier
+\href{https://github.com/dmoliveira/bench-atlas/blob/82b309e8b87e951df0228ac6704c1d86857e134a/AUDIT.md}{17 December audit},
+35 public recipes and one competition archive had passed local checks.
+
+The strict check returned failure because five editions were absent.
+Camelyon17, Speech Commands, MVTec AD and COCO were deferred for storage
+reasons. The licensed MSLR-WEB10K archive was unavailable. A local miss
+says nothing about whether another researcher can reach the provider.
+Competition test rows with hidden targets cannot serve as labelled
+holdouts. For House Prices the proposed local experiment splits only
+the labelled training table.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{generated/transfer.pdf}
+\caption{Transfer budget for the 41 publicly pinned editions. The solid
+curve counts editions at or below each limit; the dashed curve counts
+their share of all bytes. The vertical line marks 128 MiB. Restricted
+archives and development samples are excluded.}
+\label{fig:transfer}
+\end{figure}
+
+The public editions range from 5,260 bytes for Veterans Lung Cancer to
+20.41 GB for COCO, with a median of 49.96 MB (decimal units). They total
+53,039,985,766 bytes. The six largest
+recipes account for \LargeShare\% of this total. With an empty cache, the
+default per-workload ceiling of 128 MiB admits \UnderLimit{} complete
+editions totalling \UnderBytes{} bytes (Figure~\ref{fig:transfer}).
+This is a limit on transfer, not on expanded storage or memory. To
+reconstruct the figure, sum the pinned lengths for each edition, sort
+those sums and accumulate both the number of editions and their bytes.
+Each curve uses its own total as the denominator.
+
+I distinguish three uses. A \emph{development sample} checks parsing or
+schema. The six sample recipes include a 1,000-row HIGGS prefix and COCO
+annotations without the images. A \emph{routine check} uses a complete
+named edition and a defined protocol. A \emph{stress test} deliberately
+raises a resource limit, for example by streaming the 11 million HIGGS
+events with the final 500,000 reserved for testing \cite{higgs}. A sample
+does not stand in for a full run. Whether a complete workload is routine
+depends on the estimator, machine and operation being measured.

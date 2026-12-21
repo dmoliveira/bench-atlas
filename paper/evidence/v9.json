@@ -1,0 +1,46 @@
+{
+  "revision": "80078861dd545602c90263df31d54d1d9f72a147",
+  "sha256": "7c37f7c25c96fce7853a3c61e073c51c1a88eaad6de10b6dad453c9f9cd8c68e",
+  "prepared": {
+    "cancer": 3,
+    "concrete": 3,
+    "bike": 4,
+    "housing": 3,
+    "bank": 3,
+    "fraud": 3,
+    "har": 3,
+    "cover": 1,
+    "fashion": 1,
+    "news": 1,
+    "imdb": 1,
+    "movies": 1
+  },
+  "source": {
+    "adult": 1,
+    "ecg": 1,
+    "energy": 5,
+    "thyroid": 3,
+    "shuttle": 3,
+    "veterans": 5,
+    "electricity": 2,
+    "digits": 3,
+    "mnist": 2,
+    "cifar": 1,
+    "esc": 5,
+    "mol": 1,
+    "arxiv": 1,
+    "beir": 1,
+    "olist": 1,
+    "amazon": 1,
+    "taxi": 1
+  },
+  "id_only": {
+    "ames": 1,
+    "credit": 1,
+    "ieee": 1,
+    "porto": 1,
+    "santander": 1,
+    "rossmann": 1,
+    "m5": 1
+  }
+}

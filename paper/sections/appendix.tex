@@ -1,0 +1,51 @@
+\section{Model specifications and reproduction}\label{sec:models}
+
+All native results in Table~\ref{tab:rust} use fixed configurations.
+For accuracy, macro-F1 and ARI, larger values are better. RMSE is in
+rating points and smaller values are better. The unfiltered Newsgroups
+refit is a sensitivity experiment, separate from the 14 primary baselines.
+
+\input{generated/rust.tex}
+
+\textbf{Ratings and activities.} MovieLens uses the supplied first split,
+80,000 training and 20,000 test ratings. For 32 test ratings of unseen
+items, the item-mean predictor returns the training global mean. It does
+not personalise ratings. UCI Human Activity Recognition (HAR)
+\cite{har} uses the 561 supplied features and holds out nine of 30
+participants. Adjacent windows overlap. Participant IDs determine
+membership but are excluded from the predictors. Ridge fits one-hot
+responses with an unpenalised intercept. The pooled macro-F1 of 0.962370
+and the equal-participant mean of 0.959599 weight the test data differently.
+
+\textbf{Text.} Count words of at least two ASCII letters, digits or
+underscores, after lowercasing ASCII. Retain terms in at least two
+training documents. Multinomial naive Bayes (NB) uses additive smoothing
+of one. The linear models use sublinear term frequency, smoothed inverse
+document frequency (TF-IDF) and unit-length nonempty vectors. Both use
+\(C=1\) without an intercept. Details of optimisation, tie handling and
+the reference solvers are in the
+\href{https://github.com/dmoliveira/bench-atlas/blob/82b309e8b87e951df0228ac6704c1d86857e134a/BENCHMARKS.md}{frozen protocol}.
+
+\textbf{Reproduction.} From the tagged checkout, \texttt{make paper}
+builds the exhibits from aggregate records. To repeat an experiment,
+inspect the source terms and size with \texttt{make plan ID=movies},
+obtain the archive with \texttt{make download ID=movies}, then run
+\texttt{make reproduce ID=movies}. Replace the ID with \texttt{har},
+\texttt{news}, \texttt{imdb} or \texttt{digits} for the other suites.
+The \href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.1.0/paper}{reproduction guide}
+gives the timing driver, overlap check and environment requirements.
+
+\clearpage
+\section{Workload index}\label{sec:index}
+
+Route P identifies a public file pin, K a Kaggle competition and L a
+licensed archive. MiB gives the pinned transfer size, rounded to two
+decimals. Cached means the whole specified edition passed the
+local check. Split denotes an exported supervised profile. Fit lists
+Python (P) or native Rust (R) results in this repository. The last
+column counts cases in the separate v9 report. A dash means no record
+of that kind. The accompanying catalogue provides the task, protocol,
+metric, access notes, size in bytes where pinned and further reading.
+
+\input{generated/index1.tex}
+\input{generated/index2.tex}
