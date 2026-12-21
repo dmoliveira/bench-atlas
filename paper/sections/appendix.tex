@@ -32,8 +32,72 @@ inspect the source terms and size with \texttt{make plan ID=movies},
 obtain the archive with \texttt{make download ID=movies}, then run
 \texttt{make reproduce ID=movies}. Replace the ID with \texttt{har},
 \texttt{news}, \texttt{imdb} or \texttt{digits} for the other suites.
-The \href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.2.0/paper}{reproduction guide}
+The \href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.3.0/paper}{reproduction guide}
 gives the timing driver, overlap check and environment requirements.
+
+\clearpage
+\section{Reconstructing the two case studies}\label{sec:tabrivet}
+
+\textbf{MovieLens.} Keep the provider's \texttt{u1.test} fixed. In
+\texttt{u1.base} order, assign the first 12,000 indices of a NumPy
+\texttt{RandomState} permutation to validation and the rest to fitting.
+The split audit sorts each subset into source order and permutes the
+fit again with seed 42 to match TabRivet's input order. The item mean
+is invariant to that order. The
+\href{https://github.com/dmoliveira/bench-atlas/blob/paper-v0.3.0/paper/validation.py}{reconstruction}
+checks the Atlas CSV files and identifiers and hashes each ordered
+partition as little-endian signed 64-bit identifiers. The release
+records each draw's RMSE, fallback count and change in squared error.
+
+\textbf{Validation membership.} The inner split uses 15\% of training
+as a target. It preserves class proportions for Cancer, Bank, Forest
+Cover, Fashion-MNIST and the text tasks. Fraud and Bike use the final
+time segment, with tied timestamps kept together. HAR and Concrete
+hold out participants and mixtures respectively. Housing and MovieLens
+sample rows uniformly. For the additional Concrete split, hold out
+20\% of mixtures before drawing the validation groups. Group and time
+boundaries can change the fraction of rows withheld.
+
+\textbf{Energy Efficiency.} The
+\href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/tabular.py#L66}{study code}
+groups rows by the first five design fields and assigns whole groups
+to folds with \texttt{GroupKFold(5)}. It standardises the eight predictors
+using each training fold. For ridge penalty \(\alpha=1\), the
+\href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/case.py#L55}{reference calculation}
+centres predictors and responses, appends an eight-row identity matrix
+to the predictors and eight zero rows to the responses, then solves
+ordinary least squares with NumPy. Adding back the response means leaves
+the intercept unpenalised.
+
+\textbf{TabRivet comparisons.} I used the
+\href{https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/fa467c8a563f0788e9ccd40168814538ee3261f0/benchmarks/bench-atlas-protocol.md}{original protocol}
+without the alternative quantile encodings. The default network has
+one residual block of width 64. MovieLens uses width 16 and no residual
+block. Text uses sparse logistic regression with AdaGrad. XGBoost
+3.4.1 uses histogram trees of depth six and learning rate 0.1. Forest
+Cover caps training at 15 epochs or 100 boosting rounds. Validation
+selects the earliest minimum log loss or RMSE for the dense models.
+The study fits transformations on the fitting rows alone.
+
+\textbf{Test units in Table~\ref{tab:paired}.} Use individual rows
+for Cancer, Bank, Forest Cover and Fashion-MNIST; participants for
+HAR; viewers for MovieLens; and identical sparse vectors as groups
+for both text tasks. Fraud uses 30-minute blocks, Bike uses 168
+consecutive observed hours, Housing uses quarter-degree tiles and
+both Concrete splits use mixtures. Each draw samples as many units
+as the test contains and retains all rows of each sampled unit,
+including repeats. AUC denotes ROC-AUC and F1 denotes macro-F1.
+
+\textbf{Timing.} The TabRivet passes ran on a shared Apple M5 Pro,
+macOS arm64, with one compute thread per supervised worker. Fit CPU
+time adds user and system time. Peak memory includes the runtime.
+The batch statistic is the median over seeds of each worker's
+95th percentile over 128 timed requests after warm-up. Pass 006
+measured TabRivet revision \texttt{7763b03}; the later recording
+revision in the bibliography contains all six passes. The serving
+check compares class scores with their exported values \(y\) using
+absolute tolerance \(10^{-6}+10^{-5}|y|\) and checks decisions
+separately.
 
 \clearpage
 \section{Workload index}\label{sec:index}

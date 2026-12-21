@@ -1,44 +1,39 @@
-\section{How much of a comparison can we reconstruct?}
+\section{Tracing inputs across libraries}
 
-\subsection{Following a workload from one project to another}
+\subsection{What the two projects reused}
 
-The building study left a detailed record. How often could I follow a
-workload from Bench Atlas into \emph{Scikit-learn in Rust} with the same
-confidence? I used the ninth edition of the GitHub study
-\cite{ruststudy}, which covers 71 cases on 36 datasets. I verified the
-recording against its SHA-256 digest, matched cases by workload ID and
-compared revisions and fingerprints. Table~\ref{tab:reuse} shows where
-the trail ends for each case.
+An experiment may reuse an archive, a prepared table or the precise
+arrays that reached an estimator. I checked the strongest match I
+could establish for each of the 71 cases in the ninth
+\emph{Scikit-learn in Rust} study \cite{ruststudy}. A case identifies
+a particular run configuration, so several cases may use one dataset.
+I verified the public recording against its SHA-256 digest, matched
+cases by workload ID and compared revisions and fingerprints
+(Table~\ref{tab:reuse}).
 
 \input{generated/reuse.tex}
 
-For 27 cases, both repositories record the same ordered training and
-test tables and source identifiers. Those cases cover all 12 supervised
-splits prepared by Bench Atlas. MovieLens is one of them. The two
-projects agree on which 80,000 ratings were available for training and
-which 20,000 were held out. The Atlas baseline predicts an item mean;
-the other project fits ridge regression. A difference between their
-scores would compare modelling choices, even with identical input files.
+The 27 cases with matching tables and identifiers cover all 12
+supervised preparations. For 37 more, I could match the source files
+but Bench Atlas had no prepared partitions to compare. Energy belongs
+here. The catalogue identifies the workbook and a grouping rule; the
+Rust study records the folds. Reconstructing them requires an extra
+step (Appendix~\ref{sec:tabrivet}). For seven competition cases I could
+establish only a shared workload ID.
 
-For another 37 cases, I could match the original files but the frozen
-Bench Atlas catalogue had no prepared partitions to compare. Energy
-belongs here. The catalogue specifies the workbook and a grouping rule;
-the Rust study records the actual folds. For seven competition cases
-I could establish only a shared workload ID.
-
-These are examples of reuse by the same author. The ninth study used
-scikit-learn 1.10.0 and one screening round with two timed calls per
-phase. The timing experiment below measures a different operation in
-Bench Atlas itself.
+TabRivet \cite{tabrivet} used a different
+\href{https://github.com/dmoliveira/bench-atlas/tree/0b742aab4769b17891922229da1ce40b525a969d}{Bench Atlas revision}.
+Its 12 prepared profiles were byte-for-byte identical to the ones in
+this paper. I checked the local tables and source identifiers against
+those profiles, then reconstructed the fitting, validation and test
+partitions from TabRivet's rules. All 36 ordered lists of identifiers
+matched its published fingerprints. The original 255,611 test rows
+stayed in place. Of the remaining rows, 802,173 went to fitting and
+142,009 to validation. A second split of Concrete, checked separately,
+changed the test as well. These counts describe records of different
+kinds, from individual ratings to sensor windows.
 
 \subsection{When different files contain the same numbers}
-
-The 12 supervised preparations contain 1,199,793 observations. Nine
-workloads have a Python reference result and five have native Rust
-results. MovieLens appears in both sets. That gives 13 distinct
-workloads with fitted results in the frozen catalogue. Digits explains
-why this exceeds the number of supervised splits: it uses all the
-images for clustering. The other 37 entries have no fitted result here.
 
 For the nine Python workloads, I compared the training and test tables
 from two loaders on the same Mac. Rust and Python both followed the
@@ -58,7 +53,7 @@ and Concrete agreed exactly once parsed. On Fraud, the largest absolute
 difference was \(9.91 \times 10^{-17}\). Rejecting a comparison whenever
 the files differed would have ruled out three usable pairs of inputs.
 
-\subsection{When the record is too thin to explain a difference}
+\subsection{Four score differences that remain unexplained}
 
 The same investigation reached a different conclusion for an earlier
 Python experiment. I compared its archived Linux x86-64 scores with a
@@ -83,21 +78,117 @@ RMSE and mean absolute error (MAE), smaller values are better. Housing
 errors are in dollars, MovieLens errors in rating points and Bike
 errors in hourly rentals.
 
-One further distinction emerged from the split audit. No source row
-appears on both sides of a split. Yet six Concrete test rows, five
-Bank rows and fifteen Bike rows match training rows on every retained
-field, including the target. Two hours can share both their calendar
-features and their rental count. Conversely, records that differ in
-curing age can describe the same concrete mixture. To assess leakage,
-we have to decide whether the model should generalise to a new
-observation or to an entirely new mixture \cite{leakage}.
+No source identifier appears on both sides of an audited split.
+Still, six Concrete test rows, five Bank rows and fifteen Bike rows
+match training rows on every retained field, including the target.
 
-\section{What changes when the records stay the same?}
+\section{What repeated TabRivet results establish}
 
-Even a perfect match between row identifiers leaves room for different
-experiments. The next three comparisons hold the source records fixed
-and vary what the model can read, which predictions count, or how a
-result is judged.
+\subsection{A new observation or a new mixture?}
+
+Two different rows can also describe the same object.
+Concrete Strength records how much pressure a sample withstands
+after a specified curing time \cite{concrete}. A developer testing
+prediction at a different age may want training examples of the same
+mixture. Someone screening new recipes needs a test of unseen mixtures.
+Whether overlap is leakage depends on the intended use \cite{leakage}.
+
+I grouped samples by the exact amounts of the seven ingredients,
+ignoring age and strength. Of 206 test rows in the random split, 125
+shared a mixture with fitting examples and 25 more with validation
+examples. Only 56 rows involved mixtures absent from both. TabRivet's second
+split held out whole mixtures: all 195 test rows represented unseen
+recipes. This contrast changes both the fitting and the test sets.
+Subtracting the two RMSEs would not isolate the effect of familiarity.
+
+\subsection{Sensitivity to the test cases}
+
+I compared the original TabRivet and XGBoost configurations
+\cite{tabrivet,xgboost} on all 12 prepared workloads and the
+additional Concrete split. The study averages scores over seeds
+42, 7 and 123, without choosing a seed by its test result or refitting
+on validation rows. Appendix~\ref{sec:tabrivet} gives the training
+rules and resampling units.
+
+\input{generated/paired.tex}
+
+How much does the apparent ordering depend on which cases were
+tested? A retrospective
+\href{https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/fa467c8a563f0788e9ccd40168814538ee3261f0/benchmarks/bench_atlas/sensitivity.md}{paired analysis}
+resampled the test units with replacement 2,000 times. Each draw
+kept the fitted models fixed and used the same units for both models
+and all seeds. I recomputed the full-test gaps from the recorded
+scores and report the study's percentile ranges in
+Table~\ref{tab:paired}. Five ranges lie entirely on the TabRivet
+side of zero, three favour XGBoost and five span zero, including both
+Concrete splits. The splits share data and measure different outcomes,
+so these counts do not rank the libraries.
+
+Consider two accuracy comparisons. On Forest Cover \cite{cover},
+the network led the trees by 4.58 percentage points on average
+(paired range 4.41 to 4.75). On Fashion-MNIST the mean gap was just
+0.02 points (range \(-0.39\) to \(0.45\)). The network classified
+5 fewer images correctly on seed 42, 27 fewer on seed 7 and 39 more
+on seed 123. Repeating these fits could reproduce every prediction
+while leaving the ordering sensitive to the test sample.
+
+\subsection{Stable predictions, variable running times}
+
+I checked six successive
+\href{https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/fa467c8a563f0788e9ccd40168814538ee3261f0/benchmarks/bench_atlas/cycles}{benchmark passes}
+against the original supervised recording. This broader study used
+28 sources for 34 main splits and 196 fits, including linear baselines
+and alternative encodings. Five follow-up comparisons added 31 fits
+on previously used tests. For each pass I matched the recorded source,
+partition and encoded-input fingerprints, model identifiers and seeds.
+All 227 prediction digests and primary scores agreed with the original
+recording in every pass. The 1,362 matches are repeated checks of the
+same comparisons.
+
+\begin{figure}[htbp]
+\centering
+\small
+\includegraphics[width=.96\linewidth]{generated/cover.pdf}
+\caption{Forest Cover fit processes on a shared host. Markers give
+medians and bars span the three seeds in each pass. The prediction
+files for each model and seed stayed identical across passes. The
+recorded times include different input and saving costs.}
+\label{fig:cover}
+\end{figure}
+
+On Forest Cover the median fit time ranged from 12.17 to 21.71
+seconds for TabRivet and from 24.65 to 43.42 seconds for XGBoost
+(Figure~\ref{fig:cover}). The
+\href{https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/benchmarks/?pass=006\&vs=tree\&split=cover\&clock=fit\&filter=all\&metric=fit\&view=line\&topic=time}{interactive comparison}
+opens at pass 006. Both models used 395,087 fitting rows, 69,722
+validation rows and 116,203 test rows. Table~\ref{tab:cover} follows
+the same two configurations through fitting and prediction.
+
+\input{generated/cover.tex}
+
+The timer includes process startup, input, validation and model saving.
+The network worker reads CSV, fits preprocessing and writes recovery
+checkpoints. The tree worker starts from encoded inputs. At prediction
+time the XGBoost path constructs a new matrix for each request. The
+figures describe the cost of those particular calls. Differences in
+the work inside the timer, software revisions and competing host load
+prevent attributing a speed ratio to the learning algorithms.
+
+A second check within the same pass illustrates the limits of
+exact replay. For the scikit-learn ridge baseline on Forest Cover, one
+class score from the prediction interface differed from the full export
+by more than the specified tolerance. The largest absolute discrepancy
+was \(2.25\times10^{-6}\). No predicted class changed. Comparing only
+test accuracy, or comparing exports only across revisions, would have
+missed the difference between these two ways of calling the model.
+
+\section{Inputs, scoring and objectives}
+
+The validation experiment changed the rows available for training.
+Bench Atlas also supports comparisons in which the rows stay fixed.
+The following examples vary the text available to a classifier,
+the predictions included in a score and the criterion used to choose
+a clustering.
 
 \subsection{What the classifier can read: 20 Newsgroups}
 
@@ -140,21 +231,19 @@ a different experiment.
 
 \input{generated/sensitivity.tex}
 
-Table~\ref{tab:sensitivity} retains the official test set as the primary
-result. A separate scikit-learn implementation matched all 105,128
-predicted labels across the seven rows. Several models score the same
-documents. The count describes agreement between implementations, not
-the number of independent examples.
+The official test set remains the primary result
+(Table~\ref{tab:sensitivity}). A separate scikit-learn implementation
+matched all 105,128 predictions across the seven rows. Several models
+score the same documents, so these are paired implementation checks.
 
 \subsection{What counts as a better answer: Digits}
 
-The distinction between a fitting objective and an external judgement
-also arises in clustering. I standardised the 64 pixel values of all
-1,797 images and fitted ten clusters with Lloyd's algorithm. For each
-of 30 seeds and two initialisation methods I kept the best of four
-restarts by inertia, the sum of squared distances to cluster centres.
-Only then did I consult the digit labels and measure agreement using
-the adjusted Rand index (ARI), which corrects for chance.
+Do more compact clusters agree more closely with the digit labels?
+I standardised the 64 pixels of all 1,797 images and fitted ten
+clusters with Lloyd's algorithm. For each of 30 seeds and two
+initialisations, I kept the best of four restarts by inertia, the sum
+of squared distances to cluster centres. I then measured agreement
+with the labels using the chance-corrected adjusted Rand index (ARI).
 
 Renumbering clusters by first appearance allowed a comparison with
 scikit-learn without relying on arbitrary cluster names. All 240
@@ -162,9 +251,10 @@ partitions matched. Yet on 20 of the 30 paired seeds, the method that
 produced the more compact clusters agreed less with the labels
 (Figure~\ref{fig:digits}).
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=.94\linewidth]{generated/digits.pdf}
+\small
+\includegraphics[width=.90\linewidth]{generated/digits.pdf}
 \caption{One point per paired Digits seed. Positive values on either
 axis favour k-means++. Crosses mark disagreements between the two
 criteria. In the lower right, for example, k-means++ reduced inertia
@@ -175,16 +265,15 @@ but recovered the digit labels less well.}
 Mean ARI was 0.517545 for k-means++ and 0.513054 for random
 initialisation. The paired difference had a population standard
 deviation of 0.053101 across seeds, much larger than its mean of
-0.004491. Here the implementations agreed. It was the choice of
-criterion that changed the judgement. These runs describe one set of
-images and do not measure performance on new writers.
+0.004491. The implementations agreed; the two criteria often did
+not. These runs describe one set of images, not new writers.
 
-\newpage
 \section{What does it cost to check a change?}
 
-A developer working on a rating predictor can repeat the MovieLens
-check in about 50 milliseconds on the machine used here. Digits requires
-far fewer input bytes, yet its median runtime was 1.79 seconds: one
+A developer can repeat the two original MovieLens baselines in about
+50 milliseconds on the machine used here. This excludes the 100-draw
+analysis. Digits requires far fewer input bytes, yet its median runtime
+was 1.79 seconds: one
 invocation fits 240 clusterings. To estimate the cost of a development
 cycle I timed the whole operation a developer would repeat.
 

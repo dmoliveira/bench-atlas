@@ -22,8 +22,14 @@ NAME = f"bench-atlas-{TAG}"
 WEB = ROOT / "docs/paper/index.html"
 DOWNLOAD = f"https://github.com/dmoliveira/bench-atlas/releases/download/{TAG}/{NAME}"
 ALT = {
+    "movies": "All 100 fits using 68,000 ratings score worse than the full fit (RMSE 1.03341). "
+              "The TabRivet split gives 36 unseen-film ratings and RMSE 1.03761. "
+              "Seed 38 gives 32, just as in the full fit, but RMSE rises to 1.03544.",
     "transfer": "At 128 MiB, 28 of 41 workloads fit, accounting for only 1.5% of the bytes. "
                 "Six large workloads account for nearly 93% of all bytes.",
+    "cover": "Forest Cover median fit times in seconds, passes 001 to 006. "
+             "TabRivet: 12.17, 14.24, 18.58, 14.97, 21.71 and 17.81. "
+             "XGBoost: 24.65, 38.94, 43.42, 27.72, 33.56 and 31.85.",
     "digits": "Across 30 seeds, k-means++ had higher adjusted Rand index 17 times "
               "and lower inertia 13 times. Only 10 seeds favoured the same method on both axes.",
 }
@@ -82,9 +88,13 @@ def reader(labels):
             cell.name, cell["scope"] = "th", "row"
     for figure in doc.find_all("figure"):
         name = figure["id"].split(":")[1]
-        data = base64.b64encode((BUILD / f"{name}.svg").read_bytes()).decode("ascii")
-        figure.find(["embed", "img"]).replace_with(
-            doc.new_tag("img", src=f"data:image/svg+xml;base64,{data}", alt=ALT[name]))
+        picture = doc.new_tag("picture")
+        for suffix, tag, attrs in [("-narrow", "source", {"media": "(max-width: 32rem)"}),
+                                   ("", "img", {"alt": ALT[name]})]:
+            data = base64.b64encode((BUILD / f"{name}{suffix}.svg").read_bytes()).decode("ascii")
+            attrs["srcset" if tag == "source" else "src"] = f"data:image/svg+xml;base64,{data}"
+            picture.append(doc.new_tag(tag, **attrs))
+        figure.find(["embed", "img"]).replace_with(picture)
         figure.figcaption.insert(0, f"Figure {labels[figure['id']]}. ")
     ids = [node["id"] for node in doc.select("[id]")]
     missing = {link["href"][1:] for link in doc.select('a[href^="#"]')} - set(ids)
@@ -93,9 +103,12 @@ def reader(labels):
     citations = set(re.findall(r"\\bibcite\{([^}]+)\}", (BUILD / "main.aux").read_text()))
     if (len(doc.select("nav a")) < 10 or not citations
             or {entry["id"] for entry in doc.select(".csl-entry")} != {"ref-" + key for key in citations}
+            or len(doc.select('div[id="tab:movies"] tbody tr')) != 3
             or len(doc.select('div[id="tab:energy"] tbody tr')) != 5
+            or len(doc.select('div[id="tab:paired"] tbody tr')) != 13
+            or len(doc.select('div[id="tab:cover"] tbody tr')) != 2
             or len(doc.select('div[id^="tab:index"] tbody tr')) != 50
-            or len(doc.select("figure img[alt]")) != 2 or not doc.find("math")
+            or len(doc.select("figure img[alt]")) != len(ALT) or not doc.find("math")
             or doc.find(["script", "embed"]) or "10.40 seconds" not in doc.get_text(" ", strip=True)):
         raise ValueError("Incomplete HTML article; check tables, figures, math, references and values")
     (BUILD / "main.html").write_text(str(doc), encoding="utf-8")
@@ -122,7 +135,8 @@ def package():
     tex.extend(BUILD / f.relative_to(HERE) for f in HERE.glob("sections/*.tex"))
     tex.extend(BUILD / "generated" / f for f in (
         "numbers.tex", "energy.tex", "coverage.tex", "reference.tex", "reuse.tex", "replay.tex", "sensitivity.tex",
-        "rust.tex", "index1.tex", "index2.tex", "transfer.pdf", "digits.pdf"))
+        "rust.tex", "movies.tex", "paired.tex", "cover.tex", "index1.tex", "index2.tex",
+        "movies.pdf", "transfer.pdf", "cover.pdf", "digits.pdf"))
     archive(source, BUILD, tex)
     evidence = release / f"{NAME}-evidence.zip"
     inputs = ["docs/" + key + ".json" for key in (
@@ -130,7 +144,8 @@ def package():
         "source-inventories", "text-crosscheck", "digits-crosscheck")]
     inputs += ["BENCHMARKS.md", "assets/bench-atlas/islands.json", "paper/README.md", "paper/generate.py",
                "paper/replay.py", "paper/crosswalk.py", "paper/check_energy.py", "paper/requirements.txt",
-               "paper/evidence/cache.json", "paper/evidence/v9.json", "paper/evidence/replay.json"]
+               "paper/evidence/cache.json", "paper/evidence/v9.json", "paper/evidence/replay.json",
+               "paper/tabrivet.py", "paper/validation.py", "paper/evidence/tabrivet.json", "paper/evidence/validation.json"]
     archive(evidence, ROOT, [ROOT / path for path in inputs])
     sums = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n"
                    for f in sorted(files + [source, evidence]))
@@ -152,10 +167,11 @@ def main():
         published = BeautifulSoup(WEB.read_text(), "html.parser")
         # FreeType and font metrics can change the SVG bytes across platforms.
         for page in (doc, published):
-            for image in page.find_all("img"):
-                if not image["src"].startswith("data:image/svg+xml;base64,"):
+            for image in page.find_all(["img", "source"]):
+                attr = "srcset" if image.name == "source" else "src"
+                if not image[attr].startswith("data:image/svg+xml;base64,"):
                     raise ValueError("Reader requires an external image")
-                del image["src"]
+                del image[attr]
         if str(doc) != str(published):
             raise ValueError("Reader is stale; run make paper-site and inspect the changes")
     if args.target in ("paper-check", "paper-package"):

@@ -4,7 +4,10 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-from statistics import median
+from math import isclose
+from statistics import mean, median
+
+from tabrivet import PINS, REVISION, SEEDS
 
 
 HERE = Path(__file__).resolve().parent
@@ -13,7 +16,7 @@ BUILD = HERE / "build"
 OUT = BUILD / "generated"
 EVIDENCE = HERE / "evidence"
 BASE = "https://github.com/dmoliveira/bench-atlas/tree/"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def load(name):
@@ -67,14 +70,106 @@ def solver_comparison(v9):
             raise ValueError(f"Check the Energy comparison on fold {k}")
         rows.append([k, test, f"{old:.6f}", f"{new:.6f}", scientific(gaps["baseline"]), scientific(gaps["rust"])])
     if rows[2][1:4] != [128, "1.834645", "1.835323"] or sum(row[1] for row in rows) != 768:
-        raise ValueError("Check the opening example against the saved folds")
+        raise ValueError("Check the Energy example against the saved folds")
     table("energy", "rrrrrr", ["Fold", "Test", "Old RMSE", "New RMSE", "Old gap", "New gap"], rows,
           "Energy Efficiency: predicting the simulated loads (RMSE) and matching "
           "the numerical reference (gap). Test gives the number of held-out designs. "
           "Only the old solver on fold 3 exceeded the tolerance of $10^{-8}$.")
 
 
-def catalogue(datasets, profiles, rust, python, cache, v9):
+def ratings_comparison(movies, rust, split):
+    by_history = movies["by_history"]
+    trials = movies["draws"]
+    chosen = trials[42]
+    reference = next(m for m in rust["models"] if m["model"] == "Item mean")
+    n = split["rows"][2]
+    changes = [t["seen_delta_sse"] / t["total_delta_sse"] for t in trials]
+    unseen = [t["unseen"] for t in trials]
+    if (len(trials) != 100 or split["rows"] != [68000, 12000, 20000]
+            or not isclose(movies["full_rmse"], reference["score"], abs_tol=1e-12, rel_tol=0)
+            or reference["unseen_item_ratings"] != by_history["unseen_in_both"]["ratings"]
+            or sum(g["ratings"] for g in by_history.values()) != n
+            or not isclose(sum(g["delta_sse"] for g in by_history.values()), chosen["total_delta_sse"])
+            or chosen["seen_delta_sse"] != by_history["seen_in_both"]["delta_sse"]
+            or any(t["rmse"] <= movies["full_rmse"] or not isclose(
+                n * (t["rmse"]**2 - movies["full_rmse"]**2), t["total_delta_sse"], abs_tol=1e-7)
+                   for t in trials)
+            or (min(unseen), max(unseen), mean(unseen), unseen[38], unseen[42]) != (32, 46, 38.98, 32, 36)
+            or [round(100*x, 1) for x in (min(changes), median(changes), max(changes), changes[42])]
+            != [58.3, 93.9, 133.8, 92.8]):
+        raise ValueError("Check the MovieLens holdouts and additive error decomposition")
+    groups = [("seen_in_both", "Both fits"), ("validation_only", "Full fit only"),
+              ("unseen_in_both", "Neither fit")]
+    rows = []
+    for key, label in groups:
+        g = by_history[key]
+        rows.append([label, f'{g["films"]:,}', f'{g["ratings"]:,}', f'{g["changed"]:,}',
+                     f'{g["delta_sse"]:.3f}', f'{100*g["delta_sse"]/chosen["total_delta_sse"]:.2f}'])
+    table("movies", "lrrrrr", ["Film appears in", "Films", "Ratings", "Changed", r"$\Delta$ SSE", "Share (\\%)"],
+          rows, "MovieLens, validation seed 42. The Changed column counts predictions that differ. "
+          "The change in summed squared error (SSE) is the reduced fit minus the full fit. "
+          "Shares use the net increase over all 20,000 ratings.")
+
+
+def tabrivet_comparison(study, audit, profiles):
+    splits, passes = study["splits"], study["passes"]
+    if (study["revision"] != REVISION or study["pins"] != PINS or study["seeds"] != SEEDS
+            or hashlib.sha256((ROOT / "docs/profiles.json").read_bytes()).hexdigest() != study["profile_sha256"]
+            or (study["main_splits"], study["followup_splits"], study["draws"]) != (34, 5, 2000)
+            or list(passes) != [f"{k:03d}" for k in range(1, 7)]
+            or any(p["matched"] != {"main": 196, "followup": 31} for p in passes.values())
+            or splits.keys() != profiles.keys() | {"mixtures"}
+            or audit["ordered_ids"] != {k: s["ids"] for k, s in splits.items()}
+            or audit["concrete"] != {k: splits[k]["history"] for k in ("concrete", "mixtures")}
+            or [sum(splits[k]["rows"][i] for k in profiles) for i in range(3)] != [802173, 142009, 255611]):
+        raise ValueError("Check the TabRivet study against the reconstructed partitions")
+    probe = passes["006"]["cover_ridge_probe"]
+    if (probe["decisions_changed"] or probe["outside_tolerance"] != 1
+            or round(probe["max_abs"], 8) != 2.25e-6):
+        raise ValueError("Review the Forest Cover ridge serving comparison")
+    for k, profile in profiles.items():
+        fit, valid, test = splits[k]["rows"]
+        if fit + valid != profile["train"]["target"]["rows"] or test != profile["test"]["target"]["rows"]:
+            raise ValueError(f"Unexpected outer split: {k}")
+    labels = {"auc": "AUC", "ap": "AP", "accuracy": "Acc.", "macro_f1": "F1",
+              "rmse": "RMSE", "mae": "MAE"}
+    if (sum(s["paired"][1] > 0 for s in splits.values()) != 5
+            or sum(s["paired"][2] < 0 for s in splits.values()) != 3):
+        raise ValueError("Review the signs of the conditional ranges")
+    rows = []
+    for k, split in splits.items():
+        metric = split["metric"]
+        low_error = metric in ("mae", "rmse")
+        scores = [split["scores"][e] for e in ("native", "tree")]
+        a, b = map(mean, scores)
+        delta, lo, hi = split["paired"]
+        if (any(len(s) != 3 for s in scores) or lo > hi
+                or not isclose(b - a if low_error else a - b, delta, abs_tol=1e-10)):
+            raise ValueError(f"Unpaired TabRivet results: {k}")
+        precision = {"housing": 0, "bike": 2, "concrete": 3, "mixtures": 3}.get(k, 5)
+        numbers = [f"{v:,.{precision}f}" for v in (a, b, delta, lo, hi)]
+        rows.append([k, labels[metric], f'{split["units"]:,}', *numbers])
+    table("paired", "llrrrrrr", ["Split", "Metric", "Units", "TabRivet", "XGBoost", "Gap", "2.5\\%", "97.5\\%"],
+          rows, "Test scores averaged over three fits per model. Positive gaps favour TabRivet: "
+          "subtract XGBoost for scores and reverse the order for errors. The last two columns "
+          "give percentiles of the paired gap over 2,000 resamples of the test units. "
+          "Differences precede rounding.", size="footnotesize")
+    rows = []
+    for engine, title in [("native", "TabRivet"), ("tree", "XGBoost")]:
+        current = passes["006"]
+        cost = current["cover_costs"][engine]
+        wall = current["cover_fit_s"][engine]
+        scores = splits["cover"]["scores"][engine]
+        rows.append([title, f"{100*mean(scores):.2f}", f"{median(wall):.2f}",
+                     f'{median(cost["fit_cpu_s"]):.2f}', f'{median(cost["fit_rss_mib"]):.2f}',
+                     f'{median(cost["batch64_p95_us"]):.2f}'])
+    table("cover", "lrrrrr", ["Model", r"Acc. (\%)", "Wall (s)", "CPU (s)", "RSS (MiB)", r"p95 ($\mu$s)"],
+          rows, "Forest Cover, pass 006. Mean test accuracy and median costs across three seeds. "
+          "Wall time, CPU time and peak resident memory refer to the fit process. "
+          "The final column times a warm prediction request for 64 rows.")
+
+
+def catalogue(datasets, profiles, rust, python, cache, v9, splits):
     public = {i for i, d in datasets.items() if d["native"]}
     received = set(cache["public_pin"]) | set(cache["local_receipt"])
     missing = set(cache["cache_miss"])
@@ -108,7 +203,7 @@ def catalogue(datasets, profiles, rust, python, cache, v9):
     table("coverage", "lrrrrrr",
           ["Subject", "Listed", "Pins", "Cached", "Splits", "Fitted", "v9"], counts,
           "Coverage by subject, 21 December 2026. Each column counts distinct workloads. "
-          "The last column refers to a separate GitHub study.")
+          "The last column counts those used in the ninth Scikit-learn in Rust study.")
 
     sizes = {i: sum(f["bytes"] for f in datasets[i]["native"]["files"].values()) for i in public}
     matrix = []
@@ -116,7 +211,8 @@ def catalogue(datasets, profiles, rust, python, cache, v9):
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(["id", "workload", "subject", "domain", "task", "edition", "access",
                          "pinned_bytes", "cache_check", "sample_recipe", "protocol", "metric", "split_profile",
-                         "python_reference", "rust_baselines", "v9_cases", "v9_match", "source", "reading", "report"])
+                         "python_reference", "rust_baselines", "v9_cases", "v9_match", "source", "reading", "report",
+                         "tabrivet_prepared_fit", "tabrivet_prepared_validation", "tabrivet_prepared_test"])
         for i, d in datasets.items():
             name = {"amazon": "Amazon / All Beauty", "click": "Criteo / one shard",
                     "taxi": "NYC Taxi / Jan 2024", "har": "UCI HAR",
@@ -135,7 +231,8 @@ def catalogue(datasets, profiles, rust, python, cache, v9):
                              d["download"]["access"], sizes.get(i, ""), status, "sample" in native,
                              d["protocol"], d["metric"], i in profiles, i in python,
                              len(rust[i]["models"]) if i in rust else 0, cases.get(i, 0),
-                             next((k for k in matches if i in v9[k]), ""), d["source"], d["research"]["url"], report])
+                              next((k for k in matches if i in v9[k]), ""), d["source"], d["research"]["url"], report,
+                              *(splits[i]["rows"] if i in profiles else ["", "", ""])])
     for part, rows in enumerate((matrix[:25], matrix[25:]), 1):
         table(f"index{part}", "llcrcccr", ["ID", "Source", "Route", "MiB", "Cached", "Split", "Fit", "v9"],
               rows, f"Workloads in acquisition order, part {part} of 2. "
@@ -214,20 +311,81 @@ def results(datasets, profiles, rust, comparisons, replay):
     return totals
 
 
-def figures(sizes, digits):
+def figures(sizes, digits, movies, passes):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
-    plt.rcParams.update({"font.size": 10, "text.color": "#122e40", "axes.labelcolor": "#122e40",
+    ink, green, rust = "#122e40", "#00665e", "#9c431a"
+    plt.rcParams.update({"font.size": 10, "text.color": ink, "axes.labelcolor": ink,
+                         "xtick.color": ink, "ytick.color": ink, "axes.edgecolor": "#70828c",
                          "axes.spines.top": False, "axes.spines.right": False,
                          "pdf.fonttype": 42, "svg.hashsalt": "atlas", "svg.fonttype": "none"})
 
     def save(fig, name):
         fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})
         fig.savefig(BUILD / f"{name}.svg", metadata={"Date": None})
+        # Reflow the plot inside a smaller canvas rather than shrinking the labels.
+        fig.set_size_inches(3.9, 2.85)
+        ax = fig.axes[0]
+        if name == "cover":
+            ax.set_xlim(.5, 8.4)
+        elif name == "movies":
+            ax.set_ylim(1.033, 1.0388)
+            ax.set_xlabel("Ratings for unseen films")
+            for note in ax.texts:
+                if note.get_text() == "TabRivet split":
+                    note.set_position((31.9, 1.03832))
+                elif note.get_text() == "Seed 38":
+                    note.set_position((32.1, 1.0342))
+        elif name == "transfer":
+            ax.set_xticks([.01, 1, 128, 10240], ["0.01", "1", "128", "10,240"])
+            ax.set_xlabel("Transfer limit (MiB, log scale)")
+            ax.legend(frameon=False, loc="upper left", fontsize=8.5)
+        elif name == "digits":
+            ax.set_xlabel("Inertia: random − k-means++")
+            ax.set_ylabel("ARI: k-means++ − random")
+            ax.legend(frameon=False, loc="upper right", fontsize=8)
+        fig.savefig(BUILD / f"{name}-narrow.svg", metadata={"Date": None})
         plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6.3, 2.45), layout="constrained")
+    trials = movies["draws"]
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#dfe6ea")
+    ax.set(xticks=range(32, 47, 2), xlim=(31.5, 46.7), ylim=(1.0331, 1.03835),
+           yticks=[1.034, 1.035, 1.036, 1.037, 1.038],
+           xlabel="Test ratings for films absent from the fit", ylabel="RMSE (rating points)")
+    ax.scatter([t["unseen"] for t in trials], [t["rmse"] for t in trials],
+               color=green, s=22, alpha=.7, edgecolors="white", linewidths=.4)
+    ax.axhline(movies["full_rmse"], color=ink, lw=1, linestyle="--")
+    ax.scatter([32], [movies["full_rmse"]], color=ink, marker="s", s=38, zorder=4)
+    ax.text(32.45, movies["full_rmse"]+.00012, "All 80,000 training ratings", color=ink, fontsize=9)
+    chosen = trials[42]
+    ax.scatter(chosen["unseen"], chosen["rmse"], color=rust, edgecolors="white", marker="D", s=65, zorder=4)
+    ax.annotate("TabRivet split", xy=(chosen["unseen"], chosen["rmse"]), xytext=(31.95, 1.0378),
+                arrowprops={"arrowstyle": "-", "color": rust, "shrinkB": 6}, color=rust, weight="bold", fontsize=9)
+    ax.annotate("Seed 38", xy=(trials[38]["unseen"], trials[38]["rmse"]), xytext=(32.3, 1.03435),
+                arrowprops={"arrowstyle": "-", "color": green}, color=green, fontsize=9)
+    save(fig, "movies")
+
+    fig, ax = plt.subplots(figsize=(6.3, 2.7), layout="constrained")
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#dfe6ea")
+    ax.set(xlim=(.55, 7.2), ylim=(0, 49), xticks=range(1, 7), xticklabels=list(passes),
+           xlabel="Recorded pass", ylabel="Fit wall time (seconds)")
+    for engine, name, marker, color, offset in [("native", "TabRivet", "o", green, -.09),
+                                                 ("tree", "XGBoost", "D", rust, .09)]:
+        values = [p["cover_fit_s"][engine] for p in passes.values()]
+        x = [i + offset for i in range(1, 7)]
+        y = [median(v) for v in values]
+        ax.errorbar(x, y, yerr=[[m - min(v) for v, m in zip(values, y)],
+                                [max(v) - m for v, m in zip(values, y)]],
+                    fmt=marker, color=color, capsize=3, lw=1.4, ms=6, markeredgewidth=1.2)
+        ax.annotate(name, (x[-1], y[-1]), xytext=(8, 0), textcoords="offset points",
+                    color=color, va="center", fontsize=9, weight="bold")
+    save(fig, "cover")
 
     fig, ax = plt.subplots(figsize=(6.3, 2.75), layout="constrained")
     sizes_sorted = sorted(sizes.values())
@@ -245,6 +403,11 @@ def figures(sizes, digits):
                                        (volume, "#9c431a", "--", "Share of bytes")]:
         ax.step(x, values, where="post", lw=2, ls=style, color=colour, label=text)
     ax.legend(frameon=False, loc="upper left")
+    ax.minorticks_off()
+    below = sum(n <= 128 for n in x)
+    ax.scatter([128, 128], [y[below-1], volume[below-1]], color=[green, rust], zorder=3, s=30)
+    ax.text(103, 74, f"{below} of {len(x)}", color=green, ha="right", weight="bold", fontsize=9)
+    ax.text(103, 6, f"{volume[below-1]:.2f}% of bytes", color=rust, ha="right", fontsize=9)
     ax.set_xlabel("Maximum transfer per workload (MiB, logarithmic scale)")
     save(fig, "transfer")
 
@@ -288,10 +451,13 @@ def main():
     rust = indexed(load("rust-results"))
     python = indexed(load("results"))
     comparisons = load("reproduction-macos-arm64")
-    cache, v9, replay = (json.loads((EVIDENCE / f"{f}.json").read_text())
-                         for f in ("cache", "v9", "replay"))
+    cache, v9, replay, study, audit = (json.loads((EVIDENCE / f"{f}.json").read_text())
+                                      for f in ("cache", "v9", "replay", "tabrivet", "validation"))
+    movies = audit["movies"]
+    tabrivet_comparison(study, audit, profiles)
+    ratings_comparison(movies, rust["movies"], study["splits"]["movies"])
     solver_comparison(v9)
-    sizes = catalogue(datasets, profiles, rust, python, cache, v9)
+    sizes = catalogue(datasets, profiles, rust, python, cache, v9, study["splits"])
     sensitivity(rust)
     totals = results(datasets, profiles, rust, comparisons, replay)
     # Guard prose tied to the paper snapshot, including dates and denominators.
@@ -308,6 +474,9 @@ def main():
         raise ValueError(f"Review manuscript claims before updating the evidence: {facts}")
     under = [s for s in sizes.values() if s <= 128 * 2**20]
     numbers = {"DraftVersion": VERSION, "UnderLimit": len(under), "UnderBytes": f"{sum(under):,}",
+               "FullError": f'{movies["full_rmse"]:.6f}', "ReducedError": f'{movies["draws"][42]["rmse"]:.6f}',
+               "ExpectedUnseen": f'{movies["expected_unseen"]:.2f}',
+               "KnownShare": f'{100 * movies["draws"][42]["seen_delta_sse"] / movies["draws"][42]["total_delta_sse"]:.1f}',
                "RustMiB": f"{sum(sizes[i] for i in rust) / 2**20:.2f}",
                "FittedMiB": f"{sum(sizes[i] for i in rust.keys() | python.keys()) / 2**20:.2f}",
                "LargeShare": f"{100 * sum(sorted(sizes.values())[-6:]) / sum(sizes.values()):.2f}",
@@ -315,7 +484,7 @@ def main():
                "SlowRound": f"{max(totals):.2f}"}
     (OUT / "numbers.tex").write_text("".join(r"\newcommand{\%s}{%s}" % pair + "\n"
                                              for pair in numbers.items()))
-    figures(sizes, rust["digits"])
+    figures(sizes, rust["digits"], movies, study["passes"])
 
 
 if __name__ == "__main__":

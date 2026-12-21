@@ -9,9 +9,11 @@
 \hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent}
 \input{generated/numbers.tex}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{.46em plus .1em minus .05em}
+\setlength{\parskip}{.41em plus .1em minus .05em}
 \setlength{\emergencystretch}{1.6em}
 \setlength{\textfloatsep}{14pt}
+\setlength{\intextsep}{10pt}
+\renewcommand{\floatpagefraction}{.8}
 \renewcommand{\arraystretch}{1.16}
 \renewcommand{\topfraction}{.9}
 \renewcommand{\bottomfraction}{.8}
@@ -41,29 +43,26 @@
 \maketitle
 \href{mailto:dmarinho.ai@gmail.com}{\texttt{dmarinho.ai@gmail.com}}
 \hfill
-\href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.2.0}{Code and evidence}
+\href{https://github.com/dmoliveira/bench-atlas/tree/paper-v0.3.0}{Code and evidence}
 \quad
 \href{https://dmoliveira.github.io/bench-atlas/}{Dataset guide}
 
 \begin{abstract}
-In a test of 128 building designs, the better predictions came from
-the less accurate solver. I encountered this puzzle while developing
-the open-source project \emph{Scikit-learn in Rust}. The older of two
-ridge regression routines predicted heating and cooling demand slightly
-better, yet only its replacement passed an independent numerical check.
-What evidence, beyond a test score, tells us whether a change improves
-a machine-learning library?
-I assembled Bench Atlas to make such comparisons repeatable. For 50
-workloads across 27 domains, it specifies which data to use, which
-examples to score and what to measure. The collection includes the
-76 kB building archive and 20 GB of COCO images and annotations. Thirteen
-workloads have fitted baselines. When I compared Rust and Python data
-loaders, the files differed on three of nine workloads. Once parsed,
-all 97 million cells agreed to the required precision. Replaying the
-five Rust suites from cached data took a median of \MedianRound{}
-seconds on one Apple M5 Pro. For the buildings, the test set told me
-which model came closer to the simulated loads. Solving the same
-equations a second way told me which solver to keep.
+A change in test error can reflect a change in the training data or
+in the computation a library performs. How can a developer tell the
+difference? I present Bench Atlas, a collection of 50 workloads across
+27 domains with documented source editions and evaluation rules.
+Thirteen workloads have fitted baselines. I reconstructed all 36
+ordered fitting, validation and test partitions that TabRivet derived
+from the 12 prepared workloads. On MovieLens, setting aside 15\% of
+the training ratings left four additional films unseen. Yet when I
+fitted the same item-mean predictor with and without this holdout,
+films present in both fits accounted for \KnownShare\% of the
+increase in summed squared error.
+In Scikit-learn in Rust, a revised ridge solver increased test error
+on one fold but matched an independent numerical solution more closely.
+Replaying five Bench Atlas checks from cache took a median of
+\MedianRound{} seconds on one Apple M5 Pro.
 \end{abstract}
 
 \input{sections/introduction.tex}
@@ -74,6 +73,8 @@ equations a second way told me which solver to keep.
 \appendix
 \input{sections/appendix.tex}
 \clearpage
+\small
+\setlength{\parskip}{0pt}
 \bibliographystyle{unsrt}
 \bibliography{references}
 \end{document}
