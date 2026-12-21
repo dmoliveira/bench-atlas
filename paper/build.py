@@ -90,7 +90,10 @@ def reader(labels):
     missing = {link["href"][1:] for link in doc.select('a[href^="#"]')} - set(ids)
     if missing or len(ids) != len(set(ids)) or not labels.keys() <= set(ids):
         raise ValueError(f"Check reader anchors: {missing | (labels.keys() - set(ids))}")
-    if (len(doc.select("nav a")) < 10 or len(doc.select(".csl-entry")) != 26
+    citations = set(re.findall(r"\\bibcite\{([^}]+)\}", (BUILD / "main.aux").read_text()))
+    if (len(doc.select("nav a")) < 10 or not citations
+            or {entry["id"] for entry in doc.select(".csl-entry")} != {"ref-" + key for key in citations}
+            or len(doc.select('div[id="tab:energy"] tbody tr')) != 5
             or len(doc.select('div[id^="tab:index"] tbody tr')) != 50
             or len(doc.select("figure img[alt]")) != 2 or not doc.find("math")
             or doc.find(["script", "embed"]) or "10.40 seconds" not in doc.get_text(" ", strip=True)):
@@ -118,7 +121,7 @@ def package():
     tex = [BUILD / f for f in ("main.tex", "references.bib", "main.bbl")]
     tex.extend(BUILD / f.relative_to(HERE) for f in HERE.glob("sections/*.tex"))
     tex.extend(BUILD / "generated" / f for f in (
-        "numbers.tex", "coverage.tex", "reference.tex", "reuse.tex", "replay.tex", "sensitivity.tex",
+        "numbers.tex", "energy.tex", "coverage.tex", "reference.tex", "reuse.tex", "replay.tex", "sensitivity.tex",
         "rust.tex", "index1.tex", "index2.tex", "transfer.pdf", "digits.pdf"))
     archive(source, BUILD, tex)
     evidence = release / f"{NAME}-evidence.zip"
@@ -126,7 +129,7 @@ def package():
         "manifest", "profiles", "results", "rust-results", "reproduction-macos-arm64",
         "source-inventories", "text-crosscheck", "digits-crosscheck")]
     inputs += ["BENCHMARKS.md", "assets/bench-atlas/islands.json", "paper/README.md", "paper/generate.py",
-               "paper/replay.py", "paper/crosswalk.py", "paper/requirements.txt",
+               "paper/replay.py", "paper/crosswalk.py", "paper/check_energy.py", "paper/requirements.txt",
                "paper/evidence/cache.json", "paper/evidence/v9.json", "paper/evidence/replay.json"]
     archive(evidence, ROOT, [ROOT / path for path in inputs])
     sums = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n"

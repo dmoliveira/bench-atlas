@@ -1,10 +1,12 @@
-# Bench Atlas · manuscript 0.1.0
+# Bench Atlas · manuscript 0.2.0
 
-**[Read in the browser](https://dmoliveira.github.io/bench-atlas/paper/)** · [PDF](https://github.com/dmoliveira/bench-atlas/releases/download/paper-v0.1.0/bench-atlas-paper-v0.1.0.pdf) · [Release files and checksums](https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.1.0)
+**[Read in the browser](https://dmoliveira.github.io/bench-atlas/paper/)** · [PDF](https://github.com/dmoliveira/bench-atlas/releases/download/paper-v0.2.0/bench-atlas-paper-v0.2.0.pdf) · [Release files and checksums](https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.2.0)
 
-Diego Marinho de Oliveira · [dmarinho.ai@gmail.com](mailto:dmarinho.ai@gmail.com) · 21 December 2026
+[Diego Marinho de Oliveira](https://dmoliveira.github.io/my-cv-public/cv/human/) · [dmarinho.ai@gmail.com](mailto:dmarinho.ai@gmail.com) · 21 December 2026
 
-This single-author draft describes the collection, how to choose a workload, and which results have been checked. The manuscript tag `paper-v0.1.0` is independent of the software version. For this edition, use the tagged checkout or the standalone bundles below. Later changes to the live catalogue can change counts and results.
+**What evidence, beyond a test score, tells us whether a change improves a machine-learning library?** The paper begins with a comparison from [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust). On 128 building designs, the solver that came closer to the numerical solution earned a slightly worse prediction score. All five folds are included in the evidence.
+
+The manuscript tag `paper-v0.2.0` is independent of the software version. For this edition, use the tagged checkout or the standalone bundles below. The [first draft](https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.1.0) remains available.
 
 ## Read, cite or edit
 
@@ -19,8 +21,8 @@ This single-author draft describes the collection, how to choose a workload, and
   title = {{Bench Atlas}: A Practical, Multi-Domain Compilation of
            Reproducible Machine-Learning Workloads for Library Evaluation},
   year = {2026},
-  note = {Resource paper, draft 0.1.0},
-  url = {https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.1.0}
+  note = {Resource paper, draft 0.2.0},
+  url = {https://github.com/dmoliveira/bench-atlas/releases/tag/paper-v0.2.0}
 }
 ```
 
@@ -43,19 +45,32 @@ Edit [main.tex](main.tex), [sections](sections/) or [references.bib](references.
 
 ## Trace the evidence
 
-The catalogue and experiments come from [82b309e](https://github.com/dmoliveira/bench-atlas/tree/82b309e8b87e951df0228ac6704c1d86857e134a). The dated cache check and timing runs are recorded separately.
+The Atlas catalogue and fitted baselines come from [82b309e](https://github.com/dmoliveira/bench-atlas/tree/82b309e8b87e951df0228ac6704c1d86857e134a). The dated cache check, timing runs and the author's GitHub software studies are recorded separately.
 
 | Exhibit | Inputs and interpretation |
 |---|---|
+| Energy Efficiency | [First GitHub study](https://github.com/dmoliveira/scikit-learn-in-rust/tree/80078861dd545602c90263df31d54d1d9f72a147/docs/research/benchatlas-746357ff) and [v9](https://github.com/dmoliveira/scikit-learn-in-rust/tree/80078861dd545602c90263df31d54d1d9f72a147/docs/research/benchatlas-v9). The `energy` records in [v9.json](evidence/v9.json) preserve all five folds. `baseline` and `rust` denote the earlier and revised Rust builds. The scores are means of heating and cooling RMSE; `ridge_errors` are maximum absolute prediction gaps against an augmented least-squares solution. |
 | Coverage, transfer figure, index and TSV | `docs/manifest.json`, `assets/bench-atlas/islands.json`, [cache.json](evidence/cache.json). Full source sizes exclude development samples and restricted archives. |
 | Ordered splits and Python scores | `docs/profiles.json`, `docs/results.json`, `docs/reproduction-macos-arm64.json`. The ordered cell comparison is Rust versus Mac Python; the older Linux scores lack split hashes. |
 | Rust baselines, sensitivity and Digits figure | `docs/rust-results.json`, `docs/source-inventories.json`, `docs/text-crosscheck.json`, `docs/digits-crosscheck.json`. See the [model and scoring rules](../BENCHMARKS.md). |
 | Checked replays | [replay.json](evidence/replay.json). Each row is a complete checked process. One round total is the sum of its five elapsed intervals. |
 | Cross-repository reuse | [v9.json](evidence/v9.json). The author's [v9 GitHub report](https://github.com/dmoliveira/scikit-learn-in-rust/tree/80078861dd545602c90263df31d54d1d9f72a147/docs/research/benchatlas-v9) is a software study. Only the `prepared` group establishes ordered split identity. |
 
-### Optional independent checks
+### Reconstruct the opening example
 
-To recompute the overlap, `python3 paper/crosswalk.py` fetches only the pinned `screen.jsonl` recording, checks its SHA-256, then prints the grouped counts. Compare the output with `paper/evidence/v9.json`. This step needs network access to GitHub.
+The [first comparison](https://github.com/dmoliveira/scikit-learn-in-rust/tree/80078861dd545602c90263df31d54d1d9f72a147/docs/research/benchatlas-746357ff) used Rust builds [`fdfa4413`](https://github.com/dmoliveira/scikit-learn-in-rust/commit/fdfa44132d8e16ef243500d90043070a6d5f2d42) and [`746357ff`](https://github.com/dmoliveira/scikit-learn-in-rust/commit/746357ff5d2c89526159cd8992f02e01809f7c1a) and scikit-learn 1.10.0. The [change to multi-output ridge](https://github.com/dmoliveira/scikit-learn-in-rust/commit/9c508c258615a633bbce53972224c7d5ae8f58d6) introduced a shared Cholesky factorisation for qualifying inputs.
+
+To check the reference without building Rust, use the original [UCI Energy Efficiency](https://archive.ics.uci.edu/dataset/242/energy+efficiency) `energy.zip` (76,321 bytes). Run this from the repository or the unpacked evidence ZIP, substituting your local archive path:
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.3.5 --with scikit-learn==1.8.0 python paper/check_energy.py data/raw/energy/uci-242/energy.zip
+```
+
+[The script](check_energy.py) checks the archive, keeps each of the 12 shapes together and matches the five sets of standardised inputs and held-out targets to the recorded bytes. It solves the augmented least-squares problem and checks each load's RMSE against the recorded revised Rust and scikit-learn errors (absolute tolerance `1e-8`). Fold 3 holds out two shapes, 128 designs. Expect heating RMSE `1.527755`, cooling RMSE `2.142892` and mean `1.835323`. This reconstruction uses the Atlas Python versions. The per-prediction gaps in Table 1 come from the original study; its instructions describe how to rerun both Rust builds.
+
+### Other optional checks
+
+To retrace the solver comparison and workload overlap, run `python3 paper/crosswalk.py` and compare its output with `paper/evidence/v9.json`. This optional step fetches the two `screen.jsonl` recordings from GitHub and verifies both SHA-256 digests. It checks the recorded inputs, targets, outputs and numerical gaps across study editions. Energy matches Atlas at the source-file level. Its grouped splits and fits are from the Rust studies and do not enter the 13 Atlas workload count.
 
 For a fresh timing record on macOS or Linux, first obtain `digits`, `har`, `imdb`, `movies` and `news` under the [download guide](../DOWNLOADS.md). Use the same checkout for the release build and the driver. Substitute your processor model and installed RAM:
 

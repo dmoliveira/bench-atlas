@@ -1,66 +1,126 @@
 \section{Introduction}
 
-Suppose a developer ports a regression model and tests it on California
-Housing. One loader returns eight numerical features and a response in
-hundreds of thousands of dollars. Another supplies a categorical field for
-ocean proximity, missing bedroom counts and a response in dollars
-\cite{housing,geron}. A large difference in root mean squared error (RMSE)
-could be a change of units. Rescaling alone would still leave two different
-feature sets. Even the name of a well-known dataset can be a poor identifier
-for a computation.
+I started \href{https://github.com/dmoliveira/scikit-learn-in-rust}{\emph{Scikit-learn in Rust}}
+to learn how machine-learning algorithms work by implementing them and
+comparing them with scikit-learn \cite{sklearn}. I could check a few
+predictions by hand, but a change to a shared routine could affect
+many models. When a new version ran faster, how could I tell whether
+it still solved the same problem?
 
-This project grew out of my work implementing estimators in Rust and
-comparing them with scikit-learn \cite{sklearn,ruststudy}. A developer
-checking a change to a solver needs a small experiment that can run many
-times. Testing a sparse reader, a temporal split or a memory limit requires
-quite different inputs. Preparing each comparison independently makes it
-easy to lose the details needed to explain a discrepancy.
+On 18 December 2026, I used Bench Atlas for a first comparison of two
+Rust builds and scikit-learn on 35 datasets \cite{rustfirst}. Counting models,
+folds and seeds separately gave 70 cases. The two Rust builds returned
+identical output fingerprints in 64. The remaining six all involved
+ridge regression: one on retail sales and five on a single spreadsheet
+of building designs. Had I kept only the building scores rounded to
+six decimal places, I would have seen four ties and one small advantage
+for the older build. I would have missed the reason to prefer the new one.
 
-Bench Atlas is a collection of \emph{workloads}: a particular use of a
-dataset, with a source edition, prediction or analysis task, protocol and
-metric. Its contributions are a versioned catalogue and acquisition tools,
-an audit of the evidence available for each entry, and worked examples of
-how to check input identity and interpret results. Three questions guide
-this description. What can a reader actually obtain and run? How much
-work is involved in repeating a check? When two experiments share a
-dataset, what evidence establishes that they used the same inputs?
+This paper asks: \emph{What evidence, beyond a test score, tells us
+whether a change improves a machine-learning library?} Answering it requires a record
+of the problem given to the software and a way to check its answer.
+For a developer trying several changes in an afternoon, it also matters
+how long the check takes.
 
+Bench Atlas brings together tasks as different as estimating credit
+risk, retrieving documents and recognising physical activity. Its
+unit of comparison is a \emph{workload}: a particular edition of a
+dataset used for a specified task. For each one, a reader can inspect
+the source and evaluation rules and see which checks have been carried
+out. The solver example shows what a detailed record can reveal. An
+earlier experiment, whose scores I could only partly reproduce, shows
+what happens when a crucial detail is missing.
+
+\clearpage
+\section{Two ways to judge a solver}
+
+The Energy Efficiency dataset describes 12 residential building shapes,
+each with 64 variations in orientation and glazing \cite{energy}. Each
+of the 768 designs has two simulated loads, one for heating and one for
+cooling. To test predictions for new shapes, I kept all variants of a
+shape together. Each of five folds held out two or three entire shapes.
+
+The older Rust build used a singular value decomposition. The
+\href{https://github.com/dmoliveira/scikit-learn-in-rust/commit/9c508c258615a633bbce53972224c7d5ae8f58d6}{revision}
+let the two outputs share a Cholesky factorisation when the system was
+well conditioned. Both builds were meant to compute the same model.
+
+For a building designer, the reference is the simulated load. For a
+library developer, it is the prediction obtained by solving the same
+regression problem independently. Only the first comparison needs the
+held-out targets. In Table~\ref{tab:energy}, the RMSE columns give the
+mean of the heating and cooling root mean squared errors. The gap columns
+give the largest absolute difference from the independent solution
+across all predictions in a fold.
+
+\input{generated/energy.tex}
+
+On fold 3, the old solver had an RMSE of
+1.526798 for heating and 2.142492 for cooling. The revised solver had
+slightly larger errors on both, 1.527755 and 2.142892. Yet the largest
+discrepancy from the independent solution fell from 0.01365 to
+\(8.17 \times 10^{-14}\). Applying the study's absolute tolerance of
+\(10^{-8}\) to both builds, the older one missed it on this fold alone.
+The revised solver and scikit-learn met it on every fold.
+
+Ridge regression minimises a penalised loss on the training data. Its
+solution need not minimise error on new designs. On the two shapes in
+fold 3 the numerical discrepancy happened to help. A rule that rejected
+every increase in test error would have rejected the more faithful
+implementation.
+
+\textbf{How to check the comparison.}
+The \href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/tabular.py#L66}{study code}
+groups rows by the first five design fields and assigns whole groups
+to folds with \texttt{GroupKFold(5)}. It standardises the eight predictors
+using each training fold. For ridge penalty \(\alpha=1\), the
+\href{https://github.com/dmoliveira/scikit-learn-in-rust/blob/1e40a523da9cf184c29ee0d6e46957fd6651f44e/benchmarks/atlas/case.py#L55}{reference calculation}
+centres predictors and responses, appends an eight-row identity matrix
+to the predictors and eight zero rows to the responses, then solves
+ordinary least squares with NumPy. Adding back the response means leaves
+the intercept unpenalised. On fold 3 this gives 256 predictions to check.
+
+I selected this example because the two criteria disagreed. It gives
+no estimate of how often that happens. The first GitHub study and its
+ninth edition \cite{rustfirst,ruststudy} record identical input, target
+and prediction fingerprints for these folds. I count them as one example.
+
+\clearpage
 \section{Related work}
 
-This is a narrative comparison of resources that informed the design.
-I selected examples by the decisions they help a developer make. I did
-not conduct a systematic literature search or test the relative usability
-of these systems.
+The building example places Bench Atlas between two uses of benchmarks:
+choosing a model for a task and checking the implementation of a model
+already chosen. The following narrative review considers how existing
+resources support those decisions.
 
-OpenML already models experiments as tasks and runs. Its benchmarking
-suites group tasks with defined splits; OpenML-CC18 is an example for
+OpenML represents experiments as tasks and runs. Its benchmarking
+suites group tasks with defined splits, as in OpenML-CC18 for
 classification \cite{openml,suites}. The Penn Machine Learning Benchmarks
-(PMLB) collection provides curated data in a common format with convenient
-interfaces \cite{pmlb,pmlb1}. For a supervised tabular study, these are
-natural starting points. Bench Atlas keeps the original input formats
-visible because reading an archive, reconstructing a sparse matrix or
-joining tables at the correct time may itself be the operation under test.
+collection (PMLB) offers curated datasets in a common format
+\cite{pmlb,pmlb1}. Both spare researchers much of the work of preparing
+a new study. For a library author, the preparation itself may be under
+test. Bench Atlas keeps the source files in view so a reader can check
+whether two loaders interpreted the same spreadsheet or reconstructed
+the same sparse matrix.
 
-The choice of workloads depends on the purpose of a benchmark. TabZilla
-selects 36 challenging datasets from a study of 176; TabArena maintains
-model comparisons as implementations and tuning practices change
-\cite{tabzilla,tabarena}. An easy dataset can be valuable here: a small
-case with a known label convention can catch an error before a larger
-fit. MLPerf Training measures time to a quality target \cite{mlperf}.
-This paper measures a narrower quantity, the time to rerun a fixed
-experiment and check its outputs on one machine.
+Task difficulty also serves different purposes. TabZilla selects 36
+challenging datasets from a study of 176 \cite{tabzilla}. TabArena
+tracks model comparisons as implementations and tuning practices evolve
+\cite{tabarena}. For a test of a solver, a small problem with a reliable
+second solution can be more informative than a hard prediction task.
+For a test of training systems, MLPerf Training measures time to a
+quality target \cite{mlperf}. Here the relevant interval is the time
+from launching a local check to learning whether it passed.
 
-Specialist benchmarks supply decisions that a general catalogue should
-preserve. WILDS specifies distribution shifts; the Open Graph Benchmark
-(OGB) supplies application-specific graph splits; BEIR provides retrieval
-collections and relevance judgements; RelBench defines tasks on relational
-databases \cite{wilds,ogb,beir,relbench}. An Atlas entry such as SciFact
-points into a larger evaluation. A score on it says little about performance
-across BEIR. Benchmark Radar indexes evaluation resources and reported
-scores \cite{radar}. Here the object a reader retrieves is a recipe for
-rebuilding one workload locally.
+Some decisions belong to the application. WILDS defines distribution
+shifts, the Open Graph Benchmark specifies graph splits, BEIR supplies
+retrieval collections and relevance judgements, and RelBench defines
+tasks on relational databases \cite{wilds,ogb,beir,relbench}. Bench
+Atlas draws individual workloads from these resources. Its SciFact
+entry, for instance, gives a developer a retrieval test without
+supporting a claim about performance across BEIR.
 
-These resources could support much of the same work. The practical reason
-for a separate compilation is the ability to move between them while
-keeping the same local checks for editions, partitions and evidence.
-Table~\ref{tab:coverage} shows how far the current implementation goes.
+Benchmark Radar helps readers discover benchmarks and trace reported
+scores \cite{radar}. Bench Atlas addresses the next step for a smaller
+selection: obtaining a particular edition and checking which parts of
+an experiment a second implementation can reproduce locally.

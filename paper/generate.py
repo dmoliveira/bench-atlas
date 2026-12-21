@@ -13,7 +13,7 @@ BUILD = HERE / "build"
 OUT = BUILD / "generated"
 EVIDENCE = HERE / "evidence"
 BASE = "https://github.com/dmoliveira/bench-atlas/tree/"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def load(name):
@@ -40,6 +40,40 @@ def table(name, columns, headings, rows, caption, size="small"):
     (OUT / f"{name}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def solver_comparison(v9):
+    def scientific(value):
+        mantissa, exponent = f"{value:.3e}".split("e")
+        return rf"${mantissa} \times 10^{{{int(exponent)}}}$"
+
+    first = v9["first_screen"]
+    if ((first["ids"], first["cases"]) != (35, 70)
+            or sorted(first["changed"]) != [f"energy fold{k}" for k in range(1, 6)] + ["m5"]):
+        raise ValueError("Review the account of the first Rust comparison")
+    rows = []
+    for k in range(1, 6):
+        fold = v9["energy"][f"fold{k}"]
+        train, features, test = fold["shape"]
+        gaps = fold["ridge_errors"]
+        scores = {}
+        for engine in ("baseline", "rust", "sklearn"):
+            metrics = fold["quality"][engine]
+            scores[engine] = (metrics["heating"] + metrics["cooling"]) / 2
+            if abs(metrics["score"] - scores[engine]) > 1e-12:
+                raise ValueError(f"Unexpected Energy score for {engine} on fold {k}")
+        old, new = scores["baseline"], scores["rust"]
+        if (features != 8 or train + test != 768
+                or (gaps["baseline"] > 1e-8) != (k == 3) or max(gaps["rust"], gaps["sklearn"]) > 1e-8
+                or (round(old, 6) != round(new, 6)) != (k == 3)):
+            raise ValueError(f"Check the Energy comparison on fold {k}")
+        rows.append([k, test, f"{old:.6f}", f"{new:.6f}", scientific(gaps["baseline"]), scientific(gaps["rust"])])
+    if rows[2][1:4] != [128, "1.834645", "1.835323"] or sum(row[1] for row in rows) != 768:
+        raise ValueError("Check the opening example against the saved folds")
+    table("energy", "rrrrrr", ["Fold", "Test", "Old RMSE", "New RMSE", "Old gap", "New gap"], rows,
+          "Energy Efficiency: predicting the simulated loads (RMSE) and matching "
+          "the numerical reference (gap). Test gives the number of held-out designs. "
+          "Only the old solver on fold 3 exceeded the tolerance of $10^{-8}$.")
+
+
 def catalogue(datasets, profiles, rust, python, cache, v9):
     public = {i for i, d in datasets.items() if d["native"]}
     received = set(cache["public_pin"]) | set(cache["local_receipt"])
@@ -60,8 +94,8 @@ def catalogue(datasets, profiles, rust, python, cache, v9):
         raise ValueError("Check the dated cache and v9 crosswalk against this catalogue")
     table("reuse", "lrr", ["Evidence checked", "IDs", "Cases"],
           [[label, len(v9[k]), sum(v9[k].values())] for k, label in matches.items()],
-          "Overlap with the author's v9 report. Each case occurs in one row. "
-          "Counts describe reuse, not additional experiments in this repository.")
+          "What could be matched between Bench Atlas and the v9 Rust study? "
+          "Each case appears once, under the strongest match available.")
     groups = json.loads((ROOT / "assets/bench-atlas/islands.json").read_text())
     group_for = {i: g["name"] for g in groups for i in g["ids"]}
     if set(group_for) != datasets.keys() or sum(len(g["ids"]) for g in groups) != len(datasets):
@@ -256,6 +290,7 @@ def main():
     comparisons = load("reproduction-macos-arm64")
     cache, v9, replay = (json.loads((EVIDENCE / f"{f}.json").read_text())
                          for f in ("cache", "v9", "replay"))
+    solver_comparison(v9)
     sizes = catalogue(datasets, profiles, rust, python, cache, v9)
     sensitivity(rust)
     totals = results(datasets, profiles, rust, comparisons, replay)

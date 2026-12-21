@@ -1,70 +1,107 @@
-\section{Using the collection and interpreting its limits}
+\section{Using the evidence to make a decision}
 
-\textbf{Choose the smallest workload that exercises the change.}
-For a port of a rating predictor, start with MovieLens and check the
-fallback on unseen items. For a change in the treatment of groups, use
-the activity data and verify participant disjointness. For a sparse
-tokeniser, compare the vocabulary, empty vectors and prediction
-digests on the text workloads. A small case can establish correctness
-on a boundary that a much larger dataset never reaches. Follow it with
-a larger case when the question concerns scaling.
+\subsection{What should stay the same?}
 
-\textbf{Define the comparison before timing it.}
-For a parity test, freeze input order, preprocessing, target units,
-output order, precision, seeds and stopping rules. Specify acceptable
-numerical differences and how non-convergence is reported. For an
-efficiency study, use matched thread counts, batch sizes and hardware.
-Measure loading, transformation, fit and prediction separately alongside
-the end-to-end total. Include bindings and copies when measuring a public
-API. Record failed runs and report variation. For a model selection
-study, give each method the same validation and tuning budget. A speed
-comparison is hard to interpret when one implementation misses its
-quality target.
+Suppose a developer rewrites the text reader to reduce memory use. A
+natural first test is to compare the predicted topics on 20 Newsgroups.
+If every label agrees, can the change go in?
 
-\textbf{Keep the original units.}
-Average precision for a rare event, error in dollars and agreement with
-digit labels answer different questions. I report them separately.
-Where a deployment entails many predictions per fit, the relevant cost
-also depends on the number and size of prediction batches. A single
-rank would hide both the quality criterion and the usage pattern.
+The cleaning experiment suggests a more revealing check. Of the
+7,532 test messages, 215 were blank after cleaning but 224 produced
+empty feature vectors. The other nine contained text, yet none of
+their words survived the training vocabulary filter. A reader that
+silently dropped those words could pass a prediction test for this
+vocabulary and fail as soon as the vocabulary changed. Comparing the
+cleaned documents as well as the predictions locates the difference
+earlier, while it is still easy to explain.
 
-\subsection{Threats to validity and access}
+The appropriate check depends on the promise the change makes. A faster
+reader should preserve the documents it returns. A new cleaning rule
+deliberately changes them, so it calls for a refit on the same training
+IDs and a comparison on the same test population. Saving the expected
+result at the point of change makes the check useful even if later
+stages of the pipeline evolve.
 
-The collection reflects one developer's interests and the availability
-of widely used public datasets. Familiarity helps with debugging but
-can invite tuning to a known test set. English-language text, tabular
-data and classical methods are prominent in the fitted subset. The
-catalogue also lists audio, retrieval, graphs and detection, yet these
-entries have no corresponding native fit here. The paper provides no
-evidence on generative model training, GPU scale, energy use or the
-token cost of AI-assisted development. The one-host replay cannot
-establish a general resource threshold. A useful next measurement is
-the same replay on a lower-memory Linux machine with ordered split
-fingerprints collected from the start.
+Timing follows that choice. For a public API, include data copies and
+language bindings in the measured call. Record the representation,
+precision, hardware, thread count, stopping rules and failures. Separate
+the time to fit from the cost of a prediction batch: a model fitted
+once and queried thousands of times has a different budget from one
+refitted every hour. If the goal is model selection, match validation
+and tuning budgets and retain the task's own metric. An average of
+errors in dollars, rating points and hourly rentals has no useful unit.
 
-The evidence comes from the author who maintains both repositories.
-Cross-checking an implementation against another library can reveal
-disagreements, but both can share a mistaken protocol. Exact duplicate
-checks miss paraphrases, related individuals and near-identical images.
-Historical patient, demographic and financial datasets also have
-population and measurement limits. A reproducible score on these tasks
-does not validate a clinical, lending or employment decision.
+\subsection{Trying the building test with another library}
 
-Source availability can change. A failed digest comparison calls for
-checking the upstream edition before adopting a replacement. Access to
-an archive does not confer redistribution rights. Users acquire the data
-under the provider's terms, including applicable competition, research
-and commercial-use conditions. The manuscript release contains methods,
-aggregate evidence and links, with no source archives or row-level
-predictions. The tagged version preserves the reported results as the
-working catalogue evolves.
+One 76 kB archive is enough to reconstruct the numerical reference in
+Table~\ref{tab:energy}. The
+\href{https://github.com/dmoliveira/bench-atlas/blob/paper-v0.2.0/paper/check_energy.py}{accompanying script}
+reads the original Energy workbook and rebuilds the five folds.
+With NumPy 2.3.5 and scikit-learn 1.8.0, I recovered the exact input
+and target fingerprints for all five folds of the original study.
+The reference calculation reproduced the revised solver's heating
+and cooling RMSE to within \(10^{-8}\) on each fold.
+
+To check a third implementation, start with fold 3. Give it the same
+640 training rows and ask for both loads on the 128 held-out designs.
+Compare all 256 predictions with the reference before averaging any
+errors. Two swapped predictions could leave the average nearly unchanged.
+Then check the other four folds, which include training sets of a
+different size.
+
+The recordings preserve the largest discrepancies and fingerprints of
+the predictions. They tell us how far the old solver missed the mark
+on fold 3. To find out which building produced that discrepancy, a
+reader would need to run the original Rust build again \cite{rustfirst}.
+
+\clearpage
+\subsection{Limits of the evidence}
+
+I maintain both projects. Their shared records demonstrate reuse by one
+developer. An independent team starting with the provider files might
+encounter ambiguities that I missed. Even two implementations that agree
+can share a mistake in the protocol. The four unresolved Linux and Mac
+score differences suggest a useful next replication: preserve ordered
+partitions on both platforms before either model is fitted.
+
+The collection reflects my work on classical machine learning. Tabular
+tasks and English text dominate the fitted examples. Audio, graphs,
+retrieval and detection appear in the catalogue but lack native fitted
+results here. Repeated use of the same tests also invites tuning to
+them. The timing study covers one machine and five workloads. It gives
+no estimate of GPU costs, energy use or the cost of AI-assisted
+development.
+
+Exact matches miss paraphrases, related individuals and near-identical
+images. Historical patient, demographic and financial datasets have
+limits of population coverage and measurement. Reproducing a score
+does not validate a clinical, employment or lending decision.
+
+Providers retain their own access and redistribution terms. Readers
+obtain the source files directly. The tagged release preserves the
+methods, fingerprints and aggregate measurements, without distributing
+archives or individual predictions. If a source changes, the recorded
+digest lets a reader detect the change but cannot restore the old file.
 
 \section{Conclusion}
 
-The most useful record of a library experiment is often the detail
-needed to explain a difference later. With ordered tables and row
-identifiers, 27 cases in a separate project could be traced to the
-same preparations. Without those identifiers, four differences in the
-earlier Linux and Mac scores remain unexplained. Bench Atlas documents
-both outcomes and gives readers a way to repeat the checks for the
-workloads that matter to them.
+I would keep the revised ridge solver and report the small increase in
+test error. The solver met the numerical tolerance on all five folds.
+The older code predicted the loads for two held-out building shapes
+slightly better. A developer choosing an implementation and a designer
+trying to predict energy demand have good reasons to care about
+different parts of that result.
+
+What, then, should a library benchmark preserve beyond a score? Enough
+of the inputs to establish that two runs posed the same problem, and
+a check that can fail even when the score improves. For the building
+study that check was a second solution to the equations. For a text
+reader it can be as simple as comparing the words that survived cleaning.
+Only after that check passes does a saving in time or memory have a
+clear interpretation.
+
+That is why the prepared workloads in Bench Atlas include fingerprints
+of the training and test rows in order. I can still quote the error on
+Concrete from the old Linux run to six decimal places. What I cannot
+show is whether both runs used the same 206 test observations in the
+same order. That is the detail I would save first.

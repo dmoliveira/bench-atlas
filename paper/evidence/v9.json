@@ -42,5 +42,190 @@
     "santander": 1,
     "rossmann": 1,
     "m5": 1
+  },
+  "first_screen": {
+    "sha256": "d6ef0ff47b596652bea06a0f78a0654c102d28dbea541c5607551fcb5419b693",
+    "ids": 35,
+    "cases": 70,
+    "changed": [
+      "energy fold1",
+      "energy fold2",
+      "energy fold3",
+      "energy fold4",
+      "energy fold5",
+      "m5"
+    ]
+  },
+  "energy": {
+    "fold1": {
+      "sha256": "6facdc979b5eacb0df602447214e79d692414fbf5259e811cb02bf06a925fbea",
+      "truth_sha256": "8c5caac19ba1657a9662886f257ccb8b935ff09ff1cbeabcf94e4167e36f75f2",
+      "shape": [
+        576,
+        8,
+        192
+      ],
+      "quality": {
+        "baseline": {
+          "score": 3.7607230618837395,
+          "heating": 3.445350042995032,
+          "cooling": 4.076096080772447,
+          "sha256": "3b28764174f4054c308b7f8c1d45c8ee0b4f1097a3ff80b9e47b4f4290270c24"
+        },
+        "sklearn": {
+          "score": 3.7607230618856633,
+          "heating": 3.4453500429968673,
+          "cooling": 4.076096080774459,
+          "sha256": "17b11ce6682d54c619c030f2c290d4f7618e0fc01f26d8a4f8ec168aeb3206c6"
+        },
+        "rust": {
+          "score": 3.760723061884102,
+          "heating": 3.445350042995283,
+          "cooling": 4.0760960807729205,
+          "sha256": "fb21d9363e83b066ca1977e2cd08aee7201ba6f0e0c250cfaccf4c09c8294a6c"
+        }
+      },
+      "ridge_errors": {
+        "baseline": 1.2789769243681803e-13,
+        "sklearn": 5.17985654369113e-12,
+        "rust": 9.308109838457312e-13
+      }
+    },
+    "fold2": {
+      "sha256": "3f81056815b26507e1c8d81a4e0a2c07254622d5f9618187a29d49bcdb91c4db",
+      "truth_sha256": "4fd4d4b336efca992948e9db12fe8b1ccfee2eaf4068e17ee63b1e90eea6f5cd",
+      "shape": [
+        576,
+        8,
+        192
+      ],
+      "quality": {
+        "rust": {
+          "score": 3.8873013369365452,
+          "heating": 3.3035787026584127,
+          "cooling": 4.471023971214677,
+          "sha256": "88b091d1abce5a1953c0b18c87caa0d99cb1a23aa8d119e7c20a3fd37cebedaa"
+        },
+        "sklearn": {
+          "score": 3.8873013369349936,
+          "heating": 3.303578702657237,
+          "cooling": 4.47102397121275,
+          "sha256": "9f0c78e3f767c0dd701d8664fa27cea1f32481f0c21fb2e92206a30b5cb1066e"
+        },
+        "baseline": {
+          "score": 3.887301336937002,
+          "heating": 3.303578702658781,
+          "cooling": 4.4710239712152235,
+          "sha256": "d1a793da1136d92987e8b6ca7dcc4b0d7c705740c26dd1aaa6f0589ce4c82b4e"
+        }
+      },
+      "ridge_errors": {
+        "rust": 9.450218385609332e-13,
+        "sklearn": 3.8404834867833415e-12,
+        "baseline": 1.5987211554602254e-13
+      }
+    },
+    "fold3": {
+      "sha256": "ae7c044e8cc529209655838e2e1453645a936337aa02f191284775eedef5c3eb",
+      "truth_sha256": "35ca624242bf24b6ad87b5f4ec35020b638b4cb1362203c8ef163d619da5e5ec",
+      "shape": [
+        640,
+        8,
+        128
+      ],
+      "quality": {
+        "rust": {
+          "score": 1.8353234325613799,
+          "heating": 1.527754709986738,
+          "cooling": 2.1428921551360216,
+          "sha256": "7f8c815b81392b4f0839bbf7d4cb9e1749c3bf21e30b076ac74a30a0ecf46810"
+        },
+        "sklearn": {
+          "score": 1.8353234325616126,
+          "heating": 1.5277547099870195,
+          "cooling": 2.1428921551362055,
+          "sha256": "321cc5b75b0e94149b08d4c104d807546f9456325d3f5a33c6f7737e7bc973cc"
+        },
+        "baseline": {
+          "score": 1.8346449418700777,
+          "heating": 1.5267979825787346,
+          "cooling": 2.1424919011614207,
+          "sha256": "9c7a1bf84e898ba15a3dd14f8f4252337a5346c3fd65de267bfd59cbc77e9dfe"
+        }
+      },
+      "ridge_errors": {
+        "rust": 8.171241461241152e-14,
+        "sklearn": 6.963318810448982e-13,
+        "baseline": 0.013649595668777437
+      }
+    },
+    "fold4": {
+      "sha256": "9e2fdb020d479b1eff54191d43ff0d6711ed1651bad10a14d106543b88b87214",
+      "truth_sha256": "2399ca90f10de1bff85d837d6dc601aa2431b5bddfc5264e12575f08b489d801",
+      "shape": [
+        640,
+        8,
+        128
+      ],
+      "quality": {
+        "sklearn": {
+          "score": 5.781732574523714,
+          "heating": 5.903902214735276,
+          "cooling": 5.6595629343121505,
+          "sha256": "5d3fffea4ec7d9aa054a34419c77d768e8c16f4d58b4e2b1944e8c5127b89002"
+        },
+        "baseline": {
+          "score": 5.781732574523735,
+          "heating": 5.903902214735262,
+          "cooling": 5.659562934312209,
+          "sha256": "fbfc4d81f7f633934bf79358d9e87c8e07adb9a1e20fe9ed3dcd5f3f8724a5d2"
+        },
+        "rust": {
+          "score": 5.781732574523785,
+          "heating": 5.903902214735287,
+          "cooling": 5.659562934312282,
+          "sha256": "da6c4584113df7baec8da5609c58c0cdd13bf67dbd08e14fba269c094b6b979c"
+        }
+      },
+      "ridge_errors": {
+        "sklearn": 1.2789769243681803e-13,
+        "baseline": 4.796163466380676e-14,
+        "rust": 8.526512829121202e-14
+      }
+    },
+    "fold5": {
+      "sha256": "fa71968981781f0ed651cc99ee2045398364a03b7377be5913dc1f0408c923d9",
+      "truth_sha256": "a3c35849e6c372f1223bab2654fbd326a9a3ae5ab1850367617992dfa4f99d75",
+      "shape": [
+        640,
+        8,
+        128
+      ],
+      "quality": {
+        "sklearn": {
+          "score": 6.777531690485524,
+          "heating": 6.724495781316673,
+          "cooling": 6.830567599654374,
+          "sha256": "b29fc65db09d88eb237a2749c6658e08003bcb3646b2c09063ef90d3b4fd7575"
+        },
+        "rust": {
+          "score": 6.77753169048553,
+          "heating": 6.724495781316663,
+          "cooling": 6.8305675996543975,
+          "sha256": "99e746fdfbb3333abe136ea8a7c2cec3eacfac7cfead182aae17de1bf490cca8"
+        },
+        "baseline": {
+          "score": 6.777531690485502,
+          "heating": 6.7244957813166355,
+          "cooling": 6.830567599654369,
+          "sha256": "afad4378a12f55c44f4b388266eebdb875abf540760df43c919f3755e76af00d"
+        }
+      },
+      "ridge_errors": {
+        "sklearn": 9.769962616701378e-14,
+        "rust": 4.263256414560601e-14,
+        "baseline": 7.815970093361102e-14
+      }
+    }
   }
 }
