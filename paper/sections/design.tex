@@ -1,32 +1,35 @@
-\section{Building the collection}
+\section{From a dataset to a repeatable comparison}
 
-\subsection{Selection and scope}
+\subsection{Why these workloads?}
 
-The starting point was a
+The Energy archive takes just 76 kB to download. Its value in the
+solver study came from two features that file size cannot convey:
+related rows had to stay together, and the estimator had to return two
+predictions for each design. I looked for similar reasons to include
+workloads from other domains.
+
+I started with a
 \href{https://github.com/dmoliveira/bench-atlas/tree/e1e0a2c14eedbefa36cb75a0e7dc27f2dd5b9e08}{working list of 50 tasks}
-assembled for library development. I retained every entry, including
-those with restricted access or no implemented model. The following
-criteria describe that choice retrospectively. There was no candidate
-census, exclusion count, popularity survey or optimisation of the number 50.
+for library development and kept every entry, including those I could
+not obtain or run. The examples below explain the choices in retrospect.
+The list reflects the needs of these projects and makes no claim to
+represent the distribution of machine-learning tasks.
 
-\begin{itemize}
-\item \textbf{Recognisable reference points.} Teaching examples and
-established tasks give a reader a way to check a loader or compare a
-protocol with familiar practice. MovieLens 100K and Fashion-MNIST serve
-this role \cite{movies,fashion}. Familiarity does not imply difficulty.
-\item \textbf{Different failure modes.} Retain workloads where a different
-decision can invalidate a comparison: a positive label in breast cancer
-classification, participant identity in activity recognition, event time
-in forecasting, or the candidate set in retrieval.
-\item \textbf{Variation in scale and representation.} Include inputs that
-fit a short local loop and others that expose pressure on memory, disk
-or readers. For example, the sparse RCV1-v2 collection tests a different
-path from a dense image matrix \cite{rcv1}.
-\item \textbf{Traceability.} Specify a provider, a task and an evaluation
-rule. Record unresolved access or execution requirements alongside the
-entry. The index in Appendix~\ref{sec:index} links each workload to
-its report and upstream source.
-\end{itemize}
+Some datasets supply a convenient point of agreement. MovieLens 100K
+and Fashion-MNIST provide training and test files that two developers
+can use without coordinating a random split \cite{movies,fashion}.
+MovieLens also poses a useful boundary case. In its first split, 32
+test ratings concern films absent from training. Two otherwise identical
+item-mean predictors can differ simply because their authors chose
+different defaults for those films.
+
+Other entries change what a developer must protect or measure. Activity
+recognition calls for a split by person, forecasting requires a cut in
+time, and retrieval requires a specified set of candidates. A dense
+image matrix tells us little about the cost of representing text as
+sparse counts. RCV1-v2 provides that contrast \cite{rcv1}. A reader
+can choose the case that exercises a particular change and reserve
+larger runs for questions about scale.
 
 The catalogue uses 27 domain labels and 30 task labels. Some task
 labels describe a modality (text), others describe an objective
@@ -39,15 +42,21 @@ outside all workload and experiment counts.
 
 \input{generated/coverage.tex}
 
-\subsection{What counts as the same workload?}
+\subsection{What has to match?}
 
-The catalogue joins an ID to a source, a revision where available,
-provider terms, the unit of observation, a target, a split and a metric
-with its direction. Each report describes intended use and a specific
+Consider a request to reproduce a California Housing result. The
+scikit-learn loader returns eight numerical features and a target in
+units of 100,000 dollars \cite{housing}. The CSV used here includes a
+categorical field for ocean proximity, missing bedroom counts and a
+target in dollars \cite{geron}. Converting the units would make two
+RMSE values easier to read side by side. The predictors would still
+differ.
+
+To make these choices visible, each workload report describes the
+provider, access conditions, observations, split, metric and a potential
 pitfall, following the documentation goals of datasheets \cite{datasheets}.
-The machine-readable manifest distinguishes suggested baselines from
-recorded results. A suggestion such as a graph model does not establish
-that a corresponding loader or estimator has been implemented.
+Appendix~\ref{sec:index} links to the reports and original sources. The
+manifest distinguishes suggested experiments from completed runs.
 
 A source name can denote a larger parent collection. The Amazon Reviews
 entry selects the All\_Beauty category, NYC Taxi selects yellow trips in
@@ -57,35 +66,36 @@ shard supports parser checks; it cannot support the proposed multi-day
 test. The appendix and accompanying tab-separated catalogue identify
 these choices explicitly.
 
-There are three useful levels of identity. First, file lengths and SHA-256
-digests identify the bytes acquired. Second, the supervised preparations
-record the ordered training and test source positions, exported tables
-and, where applicable, participant IDs. Third, a model comparison needs
-the same feature construction, label conventions and estimator semantics.
-An equal file digest at one level does not answer questions at the next.
-For example, two models can read identical reviews and construct different
-vocabularies.
+To compare implementations, I follow the data through three stages.
+A file length and a SHA-256 digest identify the source bytes. Ordered
+row identifiers and exported tables establish which examples went to
+training and test. Participant identifiers, where available, let us
+check that related examples stayed together. Finally, the arrays passed
+to the estimator depend on decisions such as vocabulary construction,
+feature scaling and label order. Two runs can agree at any one stage
+and diverge at the next. The useful question is how far the evidence
+lets us follow them.
 
 \subsection{Access and transfer budgets}
 
 I froze the catalogue at
 \href{https://github.com/dmoliveira/bench-atlas/tree/82b309e8b87e951df0228ac6704c1d86857e134a}{revision \texttt{82b309e}}
-and checked the local cache offline on 21 December 2026. The 41 public
-recipes list lengths and digests for 59 files. Of these recipes, 37
-matched every pin. All eight Kaggle competition archives matched their
-local import receipts. A receipt can reveal a change since import; it
-does not provide a public reference digest. Hence the 45 cached editions
-and 41 publicly pinned editions are overlapping counts. In the earlier
+and checked the local cache offline on 21 December 2026. The 41
+workloads with public fingerprints cover 59 files. I could verify all
+files for 37 of those workloads. Eight Kaggle competition archives also
+matched their local import receipts, bringing the total to 45 complete
+editions. A receipt detects a change since import; another researcher
+would still need an independent way to confirm the original download.
+In the earlier
 \href{https://github.com/dmoliveira/bench-atlas/blob/82b309e8b87e951df0228ac6704c1d86857e134a/AUDIT.md}{17 December audit},
 35 public recipes and one competition archive had passed local checks.
 
-The strict check returned failure because five editions were absent.
-Camelyon17, Speech Commands, MVTec AD and COCO were deferred for storage
-reasons. The licensed MSLR-WEB10K archive was unavailable. A local miss
-says nothing about whether another researcher can reach the provider.
-Competition test rows with hidden targets cannot serve as labelled
-holdouts. For House Prices the proposed local experiment splits only
-the labelled training table.
+The strict check reported five missing editions and exited with an error.
+I deferred Camelyon17, Speech Commands, MVTec AD and COCO for storage
+reasons and lacked the licensed MSLR-WEB10K archive. Even a verified
+archive may leave a researcher without labels. For House Prices, the
+proposed local holdout comes from the labelled training table because
+the competition hides the official test targets.
 
 \begin{figure}[htbp]
 \centering
@@ -97,22 +107,19 @@ archives and development samples are excluded.}
 \label{fig:transfer}
 \end{figure}
 
-The public editions range from 5,260 bytes for Veterans Lung Cancer to
-20.41 GB for COCO, with a median of 49.96 MB (decimal units). They total
-53,039,985,766 bytes. The six largest
-recipes account for \LargeShare\% of this total. With an empty cache, the
-default per-workload ceiling of 128 MiB admits \UnderLimit{} complete
-editions totalling \UnderBytes{} bytes (Figure~\ref{fig:transfer}).
-This is a limit on transfer, not on expanded storage or memory. To
-reconstruct the figure, sum the pinned lengths for each edition, sort
-those sums and accumulate both the number of editions and their bytes.
-Each curve uses its own total as the denominator.
+The six largest editions account for \LargeShare\% of the 53,039,985,766
+publicly pinned bytes. A developer starting with an empty cache can
+obtain \UnderLimit{} complete editions within the default limit of
+128 MiB per workload. Together they require \UnderBytes{} bytes, just
+1.50\% of the total (Figure~\ref{fig:transfer}). The median edition
+is 49.96 MB, with extremes of 5,260 bytes for Veterans Lung Cancer and
+20.41 GB for COCO. These are transfer sizes. A compressed archive can
+expand into a much larger training matrix.
 
-I distinguish three uses. A \emph{development sample} checks parsing or
-schema. The six sample recipes include a 1,000-row HIGGS prefix and COCO
-annotations without the images. A \emph{routine check} uses a complete
-named edition and a defined protocol. A \emph{stress test} deliberately
-raises a resource limit, for example by streaming the 11 million HIGGS
-events with the final 500,000 reserved for testing \cite{higgs}. A sample
-does not stand in for a full run. Whether a complete workload is routine
-depends on the estimator, machine and operation being measured.
+I use three scales of experiment. A \emph{development sample}, such as
+the first 1,000 HIGGS records, is enough to check a parser. A
+\emph{routine check} fits and scores a model on a complete named edition
+such as MovieLens. A \emph{stress test} might stream all 11 million
+HIGGS events, reserving the last 500,000 for testing \cite{higgs}.
+The catalogue offers six samples, each stored separately so a successful
+parser check cannot be mistaken for a full experiment.

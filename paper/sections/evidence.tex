@@ -1,194 +1,223 @@
-\section{Rebuilding and checking the inputs}
+\section{How much of a comparison can we reconstruct?}
 
-\subsection{Prepared data and fitted models}
+\subsection{Following a workload from one project to another}
 
-The Rust preparation code produces supervised train and test partitions
-for 12 workloads (1,199,793 observations). The Python reference archive
-contains nine workloads. The native Rust experiments cover five, including
-MovieLens in common with Python. The union therefore covers 13 workloads.
-Digits explains why this exceeds the number of prepared splits: it uses
-all images for clustering and reserves labels solely for scoring.
-The remaining 37 catalogue entries have no fitted result in this repository.
+The building study left a detailed record. How often could I follow a
+workload from Bench Atlas into \emph{Scikit-learn in Rust} with the same
+confidence? I used the ninth edition of the GitHub study
+\cite{ruststudy}, which covers 71 cases on 36 datasets. I verified the
+recording against its SHA-256 digest, matched cases by workload ID and
+compared revisions and fingerprints. Table~\ref{tab:reuse} shows where
+the trail ends for each case.
 
-The reference splits preserve the official partitions for Fashion-MNIST
-and MovieLens. Bike and Fraud use a chronological cut, with all records
-tied at the boundary assigned to the test set. The other five use
-seed 42 for an 80:20 split, stratified for classification. The source
-order matters even when a random seed is fixed.
+\input{generated/reuse.tex}
 
-For the nine reference workloads I compared the Rust preparations with
-the Python CSV exports from macOS in row order. Column names, discrete
-values and missing positions must agree. For a numeric value \(x\) and
-Python reference \(y\), the allowed difference is
+For 27 cases, both repositories record the same ordered training and
+test tables and source identifiers. Those cases cover all 12 supervised
+splits prepared by Bench Atlas. MovieLens is one of them. The two
+projects agree on which 80,000 ratings were available for training and
+which 20,000 were held out. The Atlas baseline predicts an item mean;
+the other project fits ridge regression. A difference between their
+scores would compare modelling choices, even with identical input files.
+
+For another 37 cases, I could match the original files but the frozen
+Bench Atlas catalogue had no prepared partitions to compare. Energy
+belongs here. The catalogue specifies the workbook and a grouping rule;
+the Rust study records the actual folds. For seven competition cases
+I could establish only a shared workload ID.
+
+These are examples of reuse by the same author. The ninth study used
+scikit-learn 1.10.0 and one screening round with two timed calls per
+phase. The timing experiment below measures a different operation in
+Bench Atlas itself.
+
+\subsection{When different files contain the same numbers}
+
+The 12 supervised preparations contain 1,199,793 observations. Nine
+workloads have a Python reference result and five have native Rust
+results. MovieLens appears in both sets. That gives 13 distinct
+workloads with fitted results in the frozen catalogue. Digits explains
+why this exceeds the number of supervised splits: it uses all the
+images for clustering. The other 37 entries have no fitted result here.
+
+For the nine Python workloads, I compared the training and test tables
+from two loaders on the same Mac. Rust and Python both followed the
+official partitions for Fashion-MNIST and MovieLens. Bike and Fraud
+used a chronological cut with boundary ties assigned to the test set.
+The other five used seed 42 for an 80:20 split, stratified for
+classification.
+
+Only six of the nine workloads produced byte-identical pairs of CSV
+files. To find out what differed, I read each pair in order. I required
+exact agreement on column names, discrete values and the positions of
+missing entries. For a floating-point value \(x\) and its Python
+reference \(y\), I required
 \(\lvert x-y\rvert \leq 10^{-12}(1+\lvert y\rvert)\).
-All 97,130,394 cells, including targets, met these conditions. Only six
-of the nine workloads had byte-identical training and test files.
-Cancer and Concrete matched exactly after parsing the numbers. On
-Fraud the largest absolute difference was \(9.91 \times 10^{-17}\).
-Requiring identical CSV bytes would have rejected three usable comparisons.
+All 97,130,394 cells, including targets, passed. The values for Cancer
+and Concrete agreed exactly once parsed. On Fraud, the largest absolute
+difference was \(9.91 \times 10^{-17}\). Rejecting a comparison whenever
+the files differed would have ruled out three usable pairs of inputs.
+
+\subsection{When the record is too thin to explain a difference}
+
+The same investigation reached a different conclusion for an earlier
+Python experiment. I compared its archived Linux x86-64 scores with a
+macOS arm64 rerun (Table~\ref{tab:reference}). Both used Python 3.12.16
+and scikit-learn 1.8.0. The reference fits 32 extremely randomised
+trees of maximum depth 16 with one worker and seed 42, except for
+MovieLens, which uses training item means. Category codes and medians
+for missing numbers come from the training set.
 
 \input{generated/reference.tex}
 
-Table~\ref{tab:reference} answers a different question. I compared the
-archived Linux x86-64 scores with a macOS arm64 rerun, both using Python
-3.12.16 and scikit-learn 1.8.0. The reference fits 32 extremely randomised
-trees of maximum depth 16, with one worker and seed 42, except for
-MovieLens, which uses training item means. Training medians and
-training-only category codes handle missing numbers and categorical
-features. Five scores agree exactly. Concrete, Bank, CoverType and
-Fashion-MNIST differ. The Linux archive lacks ordered split fingerprints;
-the cell comparison above concerns the Mac exports only. These observations
-cannot isolate a hardware effect.
+Five scores agree exactly. Concrete, Bank, CoverType and Fashion-MNIST
+differ. For Concrete, for example, RMSE fell from 5.465 to 5.424
+megapascals. The training and test counts agree, but the original Linux
+run lacks ordered split fingerprints. The cell comparison above verifies
+the Mac tables only. It cannot rule out a difference in the Linux inputs,
+so the score change cannot be attributed to hardware.
 
 For accuracy, area under the receiver operating characteristic curve
 (ROC-AUC) and average precision (AP), larger values are better. For
 RMSE and mean absolute error (MAE), smaller values are better. Housing
-errors are in dollars, Concrete errors in megapascals and Bike errors
-in hourly rentals.
+errors are in dollars, MovieLens errors in rating points and Bike
+errors in hourly rentals.
 
-No source position crosses a supervised split. Yet six Concrete test
-rows, five Bank rows and fifteen Bike rows match complete projected
-training rows, including the target. Two different hours can have the same
-calendar attributes and demand. Conversely, different concrete records
-can describe the same mixture at different curing ages. A random holdout
-tests a different claim from holding out whole formulations. Detecting
-leakage requires identifying the unit to which the result should generalise
-\cite{leakage}.
+One further distinction emerged from the split audit. No source row
+appears on both sides of a split. Yet six Concrete test rows, five
+Bank rows and fifteen Bike rows match training rows on every retained
+field, including the target. Two hours can share both their calendar
+features and their rental count. Conversely, records that differ in
+curing age can describe the same concrete mixture. To assess leakage,
+we have to decide whether the model should generalise to a new
+observation or to an entirely new mixture \cite{leakage}.
 
-\subsection{Reuse in a second repository}
+\section{What changes when the records stay the same?}
 
-My \emph{Scikit-learn in Rust} project includes a GitHub
-report, BenchAtlas v9 \cite{ruststudy}. Its 71 cases cover 36 distinct
-Atlas IDs. A case adds a model and sometimes a variant, fold or seed.
-I pinned the JSON Lines recording by commit and SHA-256 digest,
-joined each case to the catalogue by ID and compared the available
-fingerprints. Table~\ref{tab:reuse} records the strongest match checked
-for each case.
+Even a perfect match between row identifiers leaves room for different
+experiments. The next three comparisons hold the source records fixed
+and vary what the model can read, which predictions count, or how a
+result is judged.
 
-\input{generated/reuse.tex}
+\subsection{What the classifier can read: 20 Newsgroups}
 
-MovieLens illustrates the boundary. The v9 Ridge case and the Atlas
-item-mean baseline used the same ordered training and test files. They
-fit different models. Matching inputs makes the distinction visible;
-it does not turn their score difference into a language comparison.
-The v9 study used a single screening round with two timed calls per
-phase and scikit-learn 1.10.0. I use it as a documented instance of
-reuse by the same author, not as independent validation or a source of
-timings for this paper.
+Should a topic classifier see the address and signature of the person
+who wrote a message? For a mail filter these may be useful clues. For
+a study of the words in the message, they may defeat the purpose of
+the experiment.
 
-\section{What a local replay costs}
+I used the same 11,314 training and 7,532 test posts from the by-date
+edition twice. In one run I removed headers, footers and quotations
+using the scikit-learn rules \cite{news}. In the other I kept the
+original posts. I learned a new vocabulary and inverse document
+frequencies from each training set and fitted a one-versus-rest linear
+support vector machine (SVM). Macro-F1, the mean F1 across the 20
+topics, rose from 0.688108 on cleaned text to 0.851664 on the originals.
+The unfiltered model alone was right on 1,417 posts; the cleaned model
+alone was right on 194.
 
-The unit of measurement is one invocation of the release binary for one
-workload, including all its baselines. The command verifies cached files,
-rebuilds the data, fits the models, scores them, writes a temporary report
-and checks it against the saved result. It includes process startup and
-excludes compilation and network transfer. A mismatch in counts, IDs or
-digests fails the check. The absolute tolerance for floating-point
-snapshot fields is \(10^{-12}\). Appendix~\ref{sec:models} gives the
-models and quality measures.
+One possible explanation was that cleaning left 215 test posts blank.
+I kept each model's predictions fixed and rescored both on the same
+7,317 nonblank posts. The gap narrowed from 0.164 to 0.148. Most of it
+survived. This comparison changes all three cleaning rules together,
+so it cannot isolate the contribution of any one field.
 
-I ran all five supported Rust suites on an Apple M5 Pro with 64 GiB of
-memory, macOS 26.4.1 arm64 and Rust 1.100.1. The executable used the
-locked dependencies and release profile. I set the Rayon worker count
-to one, ran one warm-up per workload, then executed five serial rounds
-in fresh processes, rotating the starting workload each round. All 25
-measured invocations passed. The Python driver times process launch
-through exit with a monotonic clock and reads the child's peak resident
-memory with \texttt{wait4}. Files were already local and the operating
-system page cache was not flushed. A failed check or a run exceeding
-300 seconds would terminate the experiment.
+\subsection{Which predictions count: IMDb}
 
-\input{generated/replay.tex}
+The IMDb reviews raise a different concern. Of the 25,000 official test
+reviews \cite{imdb}, 123 have exactly the same text bytes as a labelled
+training review. A further 269 match the unlabelled pool, which the
+model never saw. How much did the first 123 contribute to the reported
+accuracy?
 
-The median of the five round totals was \MedianRound{} seconds
-(range \FastRound{} to \SlowRound{}). I summed the five elapsed intervals
-within each round before taking the median. In Table~\ref{tab:replay},
-the slowest median was for 20 Newsgroups, which fits both cleaned and
-unfiltered text models. IMDb had the highest median memory use.
-Digits required little memory but ran 240 clustering fits. Transfer size
-alone would give a poor account of these differences.
-
-The five required source editions total \RustMiB{} MiB. Including the
-Python reference workloads raises this to \FittedMiB{} MiB across 13
-distinct editions. Each fits the default transfer limit individually.
-This gives a developer a way to budget for an initial download separately
-from the cost of subsequent checks.
-
-The 20 Newsgroups times varied by more than a factor of two. Host load
-was uncontrolled. Repeating a deterministic workload measures timing
-variation on this machine, not uncertainty in prediction on another
-sample \cite{variance}. These measurements are useful for deciding
-whether to repeat the whole check while editing code. They do not
-estimate isolated training speed, inference latency or a library speedup.
-
-\section{Three ways a comparison can change}
-
-\subsection{Changing the input: 20 Newsgroups}
-
-For the by-date edition, I used the same 11,314 training and 7,532 test
-posts twice. One version removes headers, footers and quoted text using
-the scikit-learn cleaning rules \cite{news}; the other retains them.
-I fitted a new training vocabulary, inverse document frequencies and
-one-versus-rest linear support vector machine for each version.
-Macro-F1, the mean F1 across all 20 topics, was 0.688108 on cleaned
-text and 0.851664 on unfiltered posts. The unfiltered model alone was
-correct on 1,417 posts; the cleaned model alone was correct on 194.
-
-Cleaning left 215 test posts blank. To separate the effect of scoring
-these posts from the change in inputs, I kept each model's predictions
-fixed and rescored both on the same 7,317 nonblank posts. The scores
-were 0.703696 and 0.852045 respectively. Most of the gap remains.
-This comparison changes all three cleaning rules together. It cannot
-assign the gap to a particular field or determine whether metadata is
-appropriate for a different application.
-
-\subsection{Changing the evaluation population: IMDb}
-
-Among the 25,000 official test reviews \cite{imdb}, 123 have exactly
-the same text bytes as a labelled training review. A further 269 match
-the unlabelled pool, which the model did not use. The logistic regression
-model correctly classified 22,214 test reviews, including 110 of the 123
-training matches. On the full test set accuracy was 88.856\%. Holding
-predictions fixed and excluding those 123 reviews gives
-22,104 correct out of 24,877, or 88.85316\%. The change is small for
-this particular model. It does not estimate what would happen if we
-removed duplicates from training and refitted.
-
-In both text tasks the original test population remains the primary
-one. Table~\ref{tab:sensitivity} shows how the effect of restricting
-the test set varies by model. A separate scikit-learn implementation
-matched all 105,128 predicted
-labels across the seven recorded model and input combinations. This is
-a count of predictions, including repeated scoring of the same documents,
-not a count of independent examples.
+Logistic regression classified 22,214 test reviews correctly, including
+110 of the 123 matches. Excluding the matches from scoring leaves
+22,104 correct predictions out of 24,877. Accuracy changes from
+88.856\% to 88.85316\%. The small change is easier to understand from
+the counts: accuracy on the matches was 89.43\%, close to accuracy on
+the rest. Removing duplicates from training and fitting again would be
+a different experiment.
 
 \input{generated/sensitivity.tex}
 
-\subsection{Changing the criterion: Digits}
+Table~\ref{tab:sensitivity} retains the official test set as the primary
+result. A separate scikit-learn implementation matched all 105,128
+predicted labels across the seven rows. Several models score the same
+documents. The count describes agreement between implementations, not
+the number of independent examples.
 
-I standardised the 64 pixel values of all 1,797 images and fitted ten
-clusters with Lloyd's algorithm. For each of 30 seeds and two
-initialisation methods, I retained the lowest-inertia fit from four
-restarts, before consulting the digit labels. Inertia measures the sum
-of squared distances to cluster centres. The adjusted Rand index (ARI)
-measures agreement with the labels after adjustment for chance.
-Renumbering clusters by first appearance allowed a comparison against
+\subsection{What counts as a better answer: Digits}
+
+The distinction between a fitting objective and an external judgement
+also arises in clustering. I standardised the 64 pixel values of all
+1,797 images and fitted ten clusters with Lloyd's algorithm. For each
+of 30 seeds and two initialisation methods I kept the best of four
+restarts by inertia, the sum of squared distances to cluster centres.
+Only then did I consult the digit labels and measure agreement using
+the adjusted Rand index (ARI), which corrects for chance.
+
+Renumbering clusters by first appearance allowed a comparison with
 scikit-learn without relying on arbitrary cluster names. All 240
-partitions matched.
+partitions matched. Yet on 20 of the 30 paired seeds, the method that
+produced the more compact clusters agreed less with the labels
+(Figure~\ref{fig:digits}).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.94\linewidth]{generated/digits.pdf}
-\caption{One point per paired Digits seed. Positive values on each
-axis favour k-means++. Crosses mark seeds for which the method with
-lower inertia agreed less with the labels. The two criteria disagreed
-on 20 of 30 seeds.}
+\caption{One point per paired Digits seed. Positive values on either
+axis favour k-means++. Crosses mark disagreements between the two
+criteria. In the lower right, for example, k-means++ reduced inertia
+but recovered the digit labels less well.}
 \label{fig:digits}
 \end{figure}
 
-Mean ARI was 0.517545 with k-means++ and 0.513054 with random
-initialisation. The paired difference had a standard deviation of
-0.053101 across these seeds, much larger than its mean of 0.004491.
-Figure~\ref{fig:digits} shows why checking only the optimisation objective
-can miss a change in label agreement. The experiment describes
-initialisation on one fixed set of images, not performance on new writers.
+Mean ARI was 0.517545 for k-means++ and 0.513054 for random
+initialisation. The paired difference had a population standard
+deviation of 0.053101 across seeds, much larger than its mean of
+0.004491. Here the implementations agreed. It was the choice of
+criterion that changed the judgement. These runs describe one set of
+images and do not measure performance on new writers.
+
+\newpage
+\section{What does it cost to check a change?}
+
+A developer working on a rating predictor can repeat the MovieLens
+check in about 50 milliseconds on the machine used here. Digits requires
+far fewer input bytes, yet its median runtime was 1.79 seconds: one
+invocation fits 240 clusterings. To estimate the cost of a development
+cycle I timed the whole operation a developer would repeat.
+
+For each workload I launched a fresh release binary. It verified the
+cached files, rebuilt the data, fitted and scored every baseline, wrote
+a temporary report and checked it against the saved result. The interval
+includes startup and excludes compilation and network transfer. Counts,
+identifiers and digests must match exactly. The absolute tolerance for
+floating-point results is \(10^{-12}\). A failed check or a 300-second
+timeout would stop the experiment. Appendix~\ref{sec:models} describes
+the models.
+
+\input{generated/replay.tex}
+
+I used an Apple M5 Pro with 64 GiB of memory, macOS 26.4.1 arm64,
+Rust 1.100.1, locked dependencies and one Rayon worker. After one warm-up
+per workload I ran five serial rounds, rotating the starting workload each
+time. A Python driver measured elapsed time from process launch through
+exit with a monotonic clock and read the child's peak resident memory
+with \texttt{wait4}. I did not flush the operating system page cache.
+All 25 measured invocations passed.
+
+I summed the five intervals in each round. The median total was
+\MedianRound{} seconds (range \FastRound{} to \SlowRound{}).
+Table~\ref{tab:replay} shows where the time went. The slowest check,
+20 Newsgroups, refits the text models for the cleaning comparison.
+IMDb had the highest median memory use. The five source editions
+together require \RustMiB{} MiB of transfer. Including all Python
+reference workloads raises this to \FittedMiB{} MiB across 13 editions.
+
+These timings help decide whether to run one check after each edit or
+the entire set before a commit. Host load was uncontrolled; even on
+this machine the Newsgroups times varied by more than a factor of two.
+Repeating a deterministic check measures runtime variation, not
+uncertainty in prediction on another sample \cite{variance}. The totals
+cannot establish a speed advantage for either library.
